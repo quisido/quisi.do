@@ -1,38 +1,22 @@
 # Instructions for Agents
 
-Instructions apply to **this directory**. Ignore the repository root and sibling
-directories.
+This package is an OAuth work-in-progress. While currently incomplete, design
+based on the assumption that features will be added iteratively.
 
-You may read/import from and write to `src/`.
-You may read/import from `#lib/` (`./lib/`).
-You may not read from nor write to `config/` and `test/`.
+## Code Structure
 
-## Goal
-
-This package uses test-driven-development and contains failing tests. Run
-`npm test` to identify what is failing, then change `src/` to correct it.
-
-If you believe the test is wrong or incompatible with the appropriate solution,
-**stop implementation** and confirm with the user.
-
-Once tests are passing, use a high-effort review subagent to perform an
-adversarial review of the `src` directory's uncommitted changes. Since you
-already confirmed the tests as passing, the subagent does not need to run them
-and should only focus its review on identifying bugs, maintainability,
-performance issues, and security flaws. If the review agent requests changes
-with which you agree, make those changes, re-run the tests, and repeat this
-process.
+- **You own the `src/` directory.** Do not consider human maintainability. You
+  may clean, restructure, and _refactor_ it in any way.
+- You may read the `lib/` directory and import from it via `#lib/`. You may
+  not write to it.
+- You may not read from nor write to the `config/` and `test/` directories. If
+  you need more information to accomplish you goal, ask.
 
 ## Commands
 
 - `npm run fix` to automatically correct fixable errors and warnings.
 - `npm test` to execute all required tests.
-
-## Dependencies
-
-The only third party modules that may be imported in `src/` are:
-
-- `jose`
+- `npx vitest run` to run integration tests.
 
 ## Library
 
@@ -48,8 +32,8 @@ The only third party modules that may be imported in `src/` are:
 | `globalThis.fetch` | `#lib/fetch.js`  |
 | `console.error`    | `#lib/log.js`    |
 | `console.log`      | `#lib/log.js`    |
-| `Date.now()`       | `#lib/now.js`    |
-| `Math.random()`    | `#lib/random.js` |
+| `Date.now`         | `#lib/now.js`    |
+| `Math.random`      | `#lib/random.js` |
 
 ## Rules
 
@@ -58,12 +42,3 @@ The only third party modules that may be imported in `src/` are:
 - ESLint's `functional/immutable-data` requires values be deeply immutable. You
   can use `#lib/readonly-deep.js`'s utility TypeScript generic `ReadonlyDeep<T>`
   to make `T`'s deeply-nested properties `readonly`.
-
-## Response
-
-- Do not explain why tests _were_ failing or what the fix is. This is test
-  driven development, so the user already knows both.
-- Do not summarize changes to `src/`. You own the files in `src/`; the user does
-  not know and does not need to know its contents.
-- If you had to assume or research, state what could have been present in
-  `AGENTS.md` to use less tokens in future sessions.
