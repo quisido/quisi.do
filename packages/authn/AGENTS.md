@@ -22,6 +22,8 @@ based on the assumption that features will be added iteratively.
 
 - `#lib/error-code.js` contains an `ErrorCode` `enum` for response bodies.
 - `#lib/favicon.js` contains a `Uint8Array` for a transparent 32x32 icon.
+- `#lib/form-urlencoded.js` contains `formUrlEncoded` to form-URL-encode any
+  value to a string.
 - `#lib/status-code.js` contains a `StatusCode` `enum` for response `status`es.
 
 ## Restrictions

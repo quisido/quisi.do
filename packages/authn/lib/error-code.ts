@@ -1,5 +1,6 @@
-enum ErrorCode {
+export enum ErrorCode {
   "Unauthenticated" = 1,
+  "PatreonCodeMissing" = 11,
   "PatreonCsrfInvalid" = 10,
   "PatreonCsrfMissing" = 9,
   "PatreonStateMissing" = 2,
@@ -9,6 +10,7 @@ enum ErrorCode {
   "PatreonStateReturnPathMissing" = 5,
   "PatreonStateSessionIdInvalid" = 8,
   "PatreonStateSessionIdMissing" = 7,
+  "PatreonTokenResponseErrorBodyInvalid" = 13,
+  "PatreonTokenResponseErrorBodyMissing" = 12,
+  "PatreonTokenResponseErrorBodyNonRecord" = 14,
 }
-
-export default ErrorCode;

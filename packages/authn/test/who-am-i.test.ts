@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fetch } from "./index.js";
-import ErrorCode from "#lib/error-code.js";
+import { ErrorCode } from "#lib/error-code.js";
 import { StatusCode } from "#lib/status-code.js";
 
 describe("Who Am I?", (): void => {

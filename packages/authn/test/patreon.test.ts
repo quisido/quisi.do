@@ -1,16 +1,33 @@
 import { describe, it } from "vitest";
+import { env } from "cloudflare:workers";
+import formUrlEncoded from "form-urlencoded";
 import { fetch } from "./index.js";
-import ErrorCode from "#lib/error-code.js";
+import type { FetchOptions } from "./index.js";
+import { ErrorCode } from "#lib/error-code.js";
 import { StatusCode } from "#lib/status-code.js";
 
-const toPath = (state: unknown): string => {
+const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`;
 
-  const stateStr: string = JSON.stringify(state);
-  return `/patreon/?state=${encodeURIComponent(stateStr)}`;
-
+const FETCH_OPTIONS: Readonly<FetchOptions> = {
+  "headers": {
+    "Cookie": "__Secure-Session-ID=test-session-id",
+  },
 };
 
-describe("Who Am I?", (): void => {
+const PATREON_OAUTH_TOKEN_BODY: string = formUrlEncoded({
+  "client_id": env.PATREON_OAUTH_CLIENT_ID,
+  "client_secret": env.PATREON_OAUTH_CLIENT_SECRET,
+  "code": "test-code",
+  "grant_type": "authorization_code",
+  "redirect_uri": env.PATREON_OAUTH_REDIRECT_URI,
+});
+
+const PATREON_OAUTH_TOKEN_HEADERS: Readonly<Record<string, string>> = {
+  "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+  "user-agent": "quisido.dev",
+};
+
+describe("Patreon OAuth", (): void => {
 
   it("supports OPTIONS", async (): Promise<void> => {
 
@@ -19,81 +36,51 @@ describe("Who Am I?", (): void => {
 
   });
 
-  it("handles missing state", async (): Promise<void> => {
+  it("handles missing error response bodies", async (): Promise<void> => {
 
-    const { expectErrorRedirect } = await fetch("/patreon/");
-    expectErrorRedirect(ErrorCode.PatreonStateMissing);
-
-  });
-
-  it("handles non-JSON state", async (): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch("/patreon/?state=abc");
-    expectErrorRedirect(ErrorCode.PatreonStateNonJson);
-
-  });
-
-  it.each([1, false, null, true, [], [{}]])("handles non-record state %s", async (state: unknown): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(toPath(state));
-    expectErrorRedirect(ErrorCode.PatreonStateNonRecord);
-
-  });
-
-  it("handles missing return paths", async (): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(toPath({}));
-    expectErrorRedirect(ErrorCode.PatreonStateReturnPathMissing);
-
-  });
-
-  it("handles non-string return paths", async (): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(toPath({ "returnPath": 123 }));
-    expectErrorRedirect(ErrorCode.PatreonStateReturnPathInvalid);
-
-  });
-
-  it("handles missing session IDs", async (): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(toPath({ "returnPath": "/" }));
-    expectErrorRedirect(ErrorCode.PatreonStateSessionIdMissing, "/");
-
-  });
-
-  it("handles non-string session IDs", async (): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(toPath({ "returnPath": "/return-path", "sessionId": 123 }));
-    expectErrorRedirect(ErrorCode.PatreonStateSessionIdInvalid, "/return-path");
-
-  });
-
-  it("handles CSRF with no session ID", async (): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(toPath({ "returnPath": "/return-path.html", "sessionId": "test-session-id" }));
-    expectErrorRedirect(ErrorCode.PatreonCsrfMissing, "/return-path.html");
-
-  });
-
-  it("handles CSRF with empty session ID", async (): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(toPath({ "returnPath": "/", "sessionId": "test-session-id" }), {
-      "headers": {
-        "Cookie": "__Secure-Session-ID=",
-      },
+    const { expectErrorRedirect } = await fetch(PATH, {
+      ...FETCH_OPTIONS,
+      "requests": [
+        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
+          "body": PATREON_OAUTH_TOKEN_BODY,
+          "headers": PATREON_OAUTH_TOKEN_HEADERS,
+          "method": "POST",
+        }, new Response(null, { "status": StatusCode.BadRequest })],
+      ],
     });
-    expectErrorRedirect(ErrorCode.PatreonCsrfMissing, "/");
+    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyMissing, "/return-path/");
 
   });
 
-  it("handles CSRF with invalid session ID", async (): Promise<void> => {
+  it("handles non-JSON error response bodies", async (): Promise<void> => {
 
-    const { expectErrorRedirect } = await fetch(toPath({ "returnPath": "/return-path/", "sessionId": "test-session-id" }), {
-      "headers": {
-        "Cookie": "__Secure-Session-ID=invalid-session-id",
-      },
+    const { expectErrorRedirect } = await fetch(PATH, {
+      ...FETCH_OPTIONS,
+      "requests": [
+        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
+          "body": PATREON_OAUTH_TOKEN_BODY,
+          "headers": PATREON_OAUTH_TOKEN_HEADERS,
+          "method": "POST",
+        }, new Response("{a[", { "status": StatusCode.BadRequest })],
+      ],
     });
-    expectErrorRedirect(ErrorCode.PatreonCsrfInvalid, "/return-path/");
+    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyInvalid, "/return-path/");
+
+  });
+
+  it.each(["123", "false", "true", "null", "[]", "\"string\""])("handles non-record error response body %s", async (body: string): Promise<void> => {
+
+    const { expectErrorRedirect } = await fetch(PATH, {
+      ...FETCH_OPTIONS,
+      "requests": [
+        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
+          "body": PATREON_OAUTH_TOKEN_BODY,
+          "headers": PATREON_OAUTH_TOKEN_HEADERS,
+          "method": "POST",
+        }, new Response(body, { "status": StatusCode.BadRequest })],
+      ],
+    });
+    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyNonRecord, "/return-path/");
 
   });
 

@@ -1,4 +1,4 @@
-import ErrorCode from "#lib/error-code.js";
+import { ErrorCode } from "#lib/error-code.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import getBaseHeaders from "./base-headers.js";
 

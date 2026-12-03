@@ -1,5 +1,5 @@
 import assert from "#lib/assert.js";
-import ErrorCode from "#lib/error-code.js";
+import { ErrorCode } from "#lib/error-code.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";
 import getBaseHeaders from "./base-headers.js";

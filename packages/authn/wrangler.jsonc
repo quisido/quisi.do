@@ -176,7 +176,7 @@
         "JWT_ISSUER": "urn:quisi.do:authn:test",
         "ORIGIN": "https://test.origin:3000",
         "PATREON_OAUTH_CLIENT_ID": "4kCae2AHZdKyyuonaPzhGillxJ2HyyLQEDu8StvMtixBHmWmN4KVG0QVP6R45tjG",
-        "PATREON_OAUTH_HOST": "https://www.patreon.com",
+        "PATREON_OAUTH_HOST": "https://patreon.oauth.host",
         "PATREON_OAUTH_REDIRECT_URI": "https://localhost:5882/patreon/",
         "VERSION": "unknown",
       },

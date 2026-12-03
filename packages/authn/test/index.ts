@@ -1,12 +1,13 @@
 import { env, exports as worker } from "cloudflare:workers";
-import { expect } from "vitest";
-import type { ReadonlyDeep } from "../lib/readonly-deep.js";
-import { StatusCode } from "../lib/status-code.js";
-import type ErrorCode from "../lib/error-code.js";
+import { assert, expect, vi } from "vitest";
+import type { ReadonlyDeep } from "#lib/readonly-deep.js";
+import { StatusCode } from "#lib/status-code.js";
+import type { ErrorCode } from "#lib/error-code.js";
 
-interface Options {
+export interface FetchOptions {
   readonly "headers"?: Record<string, string> | undefined;
   readonly "method"?: string | undefined;
+  readonly "requests"?: ReadonlyArray<readonly [string, RequestInit, Response] | readonly [string, Response]> | undefined;
 }
 
 interface TestUtils {
@@ -19,16 +20,58 @@ interface TestUtils {
   readonly "response": ReadonlyDeep<Response>;
 }
 
+const FETCH_SPY = vi.spyOn(globalThis, "fetch");
+
 export async function fetch (
   url: string,
-  { headers = {}, method = "GET" }: Options = {},
+  { headers = {}, method = "GET", requests = [] }: FetchOptions = {},
 ): Promise<TestUtils> {
+
+  const requestQueue:
+    | Array<readonly [string, RequestInit, Response] |
+    readonly [string, Response]> = [...requests];
+
+  FETCH_SPY.mockImplementation(
+    async (
+      input: RequestInfo | URL,
+      init?: RequestInit,
+    ): Promise<Response> => {
+
+      const expectedRequest:
+        | readonly [string, RequestInit, Response] |
+        readonly [string, Response] |
+        undefined = requestQueue.shift();
+      if (expectedRequest === undefined) {
+
+        throw new Error(`Unexpected fetch call with ${JSON.stringify(input)}`);
+
+      }
+      const [expectedInput, expectedInit, mockedResponse] = expectedRequest;
+
+      expect(input).toBe(expectedInput);
+
+      if (expectedInit instanceof Response) {
+
+        return Promise.resolve(expectedInit);
+
+      }
+
+      expect(init).toMatchObject(expectedInit);
+
+      assert(mockedResponse instanceof Response);
+
+      return Promise.resolve(mockedResponse);
+
+    },
+  );
 
   const response: ReadonlyDeep<Response> = await worker.default.fetch(`${env.ORIGIN}${url}`, {
     headers,
     method,
     "redirect": "manual",
   });
+
+  expect(requestQueue).toStrictEqual([]);
 
   /**
    * TODO:
