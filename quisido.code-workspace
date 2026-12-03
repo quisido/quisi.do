@@ -56,7 +56,8 @@
   "settings": {
     "files.associations": {
       "**/.aiexclude": "ignore",
-      "**/.vscode/settings.json": "jsonc",
+      "**/.devcontainer/*.json": "jsonc",
+      "**/.vscode/*.json": "jsonc",
       "**/*.code-workspace": "jsonc",
       "**/config/api-extractor.json": "jsonc",
       "**/hintrc.*.json": "jsonc",

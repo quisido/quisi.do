@@ -1,5 +1,4 @@
-import { type Plugin } from '@eslint/config-helpers';
-import jsonc from 'eslint-plugin-jsonc';
+import * as jsoncPlugin from 'eslint-plugin-jsonc';
 import { meta, parseForESLint } from 'jsonc-eslint-parser';
 import defineConfig, { type Config } from './define-config.js';
 import fileGlobsByExtension from './file-globs-by-extension.js';
@@ -10,6 +9,9 @@ export const JSONC_CONFIG: Config = defineConfig({
   ...JSON_CONFIG,
   files: [
     ...fileGlobsByExtension('code-workspace', 'json5', 'jsonc'),
+
+    // DevContainers
+    '**/.devcontainer/*.json',
 
     // TypeScript
     '**/tsconfig.json',
@@ -34,8 +36,7 @@ export const JSONC_CONFIG: Config = defineConfig({
   name: '@quisido/jsonc',
   plugins: {
     ...JSON_CONFIG.plugins,
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-    jsonc: jsonc as Plugin,
+    jsonc: jsoncPlugin,
   },
   rules: {
     'jsonc/no-bigint-literals': 'error',
@@ -64,6 +65,6 @@ export const JSONC_CONFIG: Config = defineConfig({
     'no-unused-expressions': 'off',
     'no-unused-vars': 'off',
     strict: 'off',
-    ...mapFlatConfigToRulesRecord(jsonc.configs['flat/prettier']),
+    ...mapFlatConfigToRulesRecord(jsoncPlugin.configs['flat/prettier']),
   },
 });

@@ -1,6 +1,5 @@
-import { type Plugin } from '@eslint/config-helpers';
 import jsonPlugin from '@eslint/json';
-import jsonc from 'eslint-plugin-jsonc';
+import * as jsoncPlugin from 'eslint-plugin-jsonc';
 import defineConfig, { type Config } from './define-config.js';
 import fileGlobsByExtension from './file-globs-by-extension.js';
 import { LINTER_OPTIONS } from './linter-options.js';
@@ -47,8 +46,7 @@ export const JSON_CONFIG: Config = defineConfig({
   plugins: {
     ...jsonPlugin.configs.recommended.plugins,
     json: jsonPlugin,
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-    jsonc: jsonc as Plugin,
+    jsonc: jsoncPlugin,
   },
 
   rules: {

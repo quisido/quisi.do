@@ -85,7 +85,7 @@ reviews:
     - "**/*.vars"
     - "**/*.yml"
     - "**/LICENSE"
-  poem: true
+  poem: false
   pre_merge_checks:
     custom_checks:
       - instructions: >
@@ -107,7 +107,7 @@ reviews:
       mode: warning
     title:
       mode: warning
-      requirements: >
+      requirements: >-
         Title should be concise and descriptive, ideally under 50 characters
   profile: assertive
   related_issues: true
@@ -146,7 +146,6 @@ reviews:
       enabled: false
     github-checks:
       enabled: true
-      timeout_ms: 900000 # 15 minutes
     gitleaks:
       enabled: true
     golangci-lint:

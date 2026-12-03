@@ -78,7 +78,8 @@
   ],
   "files.associations": {
     "**/.aiexclude": "ignore",
-    "**/.vscode/settings.json": "jsonc",
+    "**/.devcontainer/*.json": "jsonc",
+    "**/.vscode/*.json": "jsonc",
     "**/*.code-workspace": "jsonc",
     "**/config/api-extractor.json": "jsonc",
     "**/hintrc.*.json": "jsonc",
@@ -104,6 +105,20 @@
    */
   "js/ts.tsdk.path": "./node_modules/@typescript/old/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "**/.devcontainer/*.json",
+        "**/.vscode/*.json",
+        "**/*.code-workspace",
+        "**/config/api-extractor.json",
+        "**/hintrc.*.json",
+      ],
+      "schema": {
+        "allowTrailingCommas": true,
+      },
+    },
+  ],
   "npm.packageManager": "npm",
   "remote.portsAttributes": {
     "378": {

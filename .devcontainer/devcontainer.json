@@ -1,0 +1,35 @@
+{
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "github.vscode-github-actions",
+        "ms-vscode.vscode-chat-customizations-evaluations",
+        "redhat.vscode-yaml",
+        "vitest.explorer",
+      ],
+    },
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "latest",
+    },
+  },
+  "forwardPorts": [3000],
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb",
+  },
+  "image": "mcr.microsoft.com/devcontainers/base:noble",
+  "name": "quisi.do",
+  "portsAttributes": {
+    "3000": {
+      "label": "localhost",
+      "onAutoForward": "notify",
+    },
+  },
+  "secrets": {},
+  "updateContentCommand": "bash .devcontainer/post-create.sh",
+}

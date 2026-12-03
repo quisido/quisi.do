@@ -7,8 +7,8 @@
 /debug.log
 /dist/
 /graphify-out/
-node_modules/
 /playwright/storage-state.json
+node_modules/
 .DS_Store
 .env.*.local
 .env.local
