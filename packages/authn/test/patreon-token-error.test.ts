@@ -27,7 +27,7 @@ const PATREON_OAUTH_TOKEN_HEADERS: Readonly<Record<string, string>> = {
   "user-agent": "quisido.dev",
 };
 
-describe("Patreon OAuth", (): void => {
+describe("Patreon OAuth token error", (): void => {
 
   it("handles missing error response bodies", async (): Promise<void> => {
 

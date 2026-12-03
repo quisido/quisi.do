@@ -1,9 +1,10 @@
 import { describe, it } from "vitest";
 import { env } from "cloudflare:workers";
 import formUrlEncoded from "form-urlencoded";
+import { expectPatreonOAuthIdentity } from "./expect-patreon-oauth-identity.js";
 import { fetch } from "./index.js";
 import type { FetchOptions } from "./index.js";
-import { ErrorCode } from "#lib/error-code.js";
+import { createToken } from "#lib/create-token.js";
 import { StatusCode } from "#lib/status-code.js";
 
 const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`;
@@ -36,31 +37,36 @@ describe("Patreon OAuth", (): void => {
 
   });
 
-  it("handles non-JSON error response bodies", async (): Promise<void> => {
+  it("succeeds", async (): Promise<void> => {
 
-    const { expectErrorRedirect } = await fetch(PATH, {
-      ...FETCH_OPTIONS,
-      "requests": [
-        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
-          "body": PATREON_OAUTH_TOKEN_BODY,
-          "headers": PATREON_OAUTH_TOKEN_HEADERS,
-          "method": "POST",
-        }, new Response("{\"access_token\": \"test-access-token\"}", { "status": StatusCode.OK })],
-        [
-
-          `${env.PATREON_OAUTH_HOST}/api/oauth2/v2/identity?fields%5Bcampaign%5D=summary,is_monthly&fields%5Buser%5D=about,can_see_nsfw,created,email,first_name,full_name,hide_pledges,image_url,is_email_verified,last_name,like_count,social_connections,thumb_url,url,vanity`,
-          {
-            "headers": {
-              "authorization": "Bearer test-access-token",
-              "user-agent": "quisido.dev",
+    const { expectHeaders, expectRedirect, expectUncacheable } =
+      await fetch(PATH, {
+        ...FETCH_OPTIONS,
+        "requests": [
+          [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
+            "body": PATREON_OAUTH_TOKEN_BODY,
+            "headers": PATREON_OAUTH_TOKEN_HEADERS,
+            "method": "POST",
+          }, new Response("{\"access_token\": \"test-access-token\"}", { "status": StatusCode.OK })],
+          [
+            expectPatreonOAuthIdentity,
+            {
+              "headers": {
+                "authorization": "Bearer test-access-token",
+                "user-agent": "quisido.dev",
+              },
+              "method": "GET",
             },
-            "method": "GET",
-          },
-          new Response("{\"data\": { \"attributes\": {}, \"id\": \"test-id\" }}", { "status": StatusCode.OK }),
+            new Response("{\"data\": { \"attributes\": {}, \"id\": \"test-id\" }}", { "status": StatusCode.OK }),
+          ],
         ],
-      ],
+      });
+
+    expectUncacheable();
+    expectRedirect(`${env.ORIGIN}/return-path/`);
+    expectHeaders({
+      "set-cookie": [`__Secure-Authentication-Token=${await createToken(env, 1)}`, `Domain=${env.COOKIE_DOMAIN}`, "Max-Age=86400", "HttpOnly", "Partitioned", "Path=/", "SameSite=Lax", "Secure"].join("; "),
     });
-    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyInvalid, "/return-path/");
 
   });
 

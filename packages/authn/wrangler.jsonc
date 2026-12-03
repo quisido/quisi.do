@@ -2,6 +2,13 @@
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "compatibility_date": "2026-11-24",
   "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "AUTHN_DB",
+      "database_id": "AUTHN",
+      "database_name": "authn-unknown",
+    },
+  ],
   "dev": {
     "local_protocol": "https",
     "port": 5882, // parseInt('authn', 36) % 9999
@@ -163,6 +170,13 @@
     },
     "test": {
       "compatibility_flags": ["nodejs_compat"],
+      "d1_databases": [
+        {
+          "binding": "AUTHN_DB",
+          "database_id": "AUTHN",
+          "database_name": "authn-test",
+        },
+      ],
       "secrets": {
         "required": [
           "JWT_ENCRYPTION_SECRET",

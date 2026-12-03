@@ -7,14 +7,16 @@ import type { ErrorCode } from "#lib/error-code.js";
 export interface FetchOptions {
   readonly "headers"?: Record<string, string> | undefined;
   readonly "method"?: string | undefined;
-  readonly "requests"?: ReadonlyArray<readonly [string, RequestInit, Response] | readonly [string, Response]> | undefined;
+  readonly "requests"?: ReadonlyArray<readonly [((url: string) => void) | string, RequestInit, Response] | readonly [((url: string) => void) | string, Response]> | undefined;
 }
 
 interface TestUtils {
   readonly "expectContentType": (type: string) => void;
   readonly "expectErrorRedirect": (code: ErrorCode, returnPath?: string | undefined) => void;
   readonly "expectHeaders": (headers: Readonly<Record<string, string>>) => void;
+  readonly "expectNoBody": () => void;
   readonly "expectPermanentCache": () => void;
+  readonly "expectRedirect": (to: string) => void;
   readonly "expectStatus": (code: StatusCode) => void;
   readonly "expectUncacheable": () => void;
   readonly "response": ReadonlyDeep<Response>;
@@ -28,8 +30,8 @@ export async function fetch (
 ): Promise<TestUtils> {
 
   const requestQueue:
-    | Array<readonly [string, RequestInit, Response] |
-    readonly [string, Response]> = [...requests];
+    | Array<readonly [string | ((url: string) => void), RequestInit, Response] |
+    readonly [((url: string) => void) | string, Response]> = [...requests];
 
   FETCH_SPY.mockImplementation(
     async (
@@ -38,8 +40,8 @@ export async function fetch (
     ): Promise<Response> => {
 
       const expectedRequest:
-        | readonly [string, RequestInit, Response] |
-        readonly [string, Response] |
+        | readonly [((url: string) => void) | string, RequestInit, Response] |
+        readonly [((url: string) => void) | string, Response] |
         undefined = requestQueue.shift();
       if (expectedRequest === undefined) {
 
@@ -48,7 +50,16 @@ export async function fetch (
       }
       const [expectedInput, expectedInit, mockedResponse] = expectedRequest;
 
-      expect(input).toBe(expectedInput);
+      if (typeof expectedInput === "string") {
+
+        expect(input).toBe(expectedInput);
+
+      } else {
+
+        assert(typeof input === "string");
+        expectedInput(input);
+
+      }
 
       if (expectedInit instanceof Response) {
 
@@ -131,6 +142,22 @@ export async function fetch (
 
   }
 
+  const responseText: string = await response.text();
+
+  const expectHeaders = (
+    expectedHeaders: Readonly<Record<string, string>>,
+  ): void => {
+
+    expect(responseHeaders).toMatchObject(expectedHeaders);
+
+  };
+
+  const expectNoBody = (): void => {
+
+    expect(responseText).toBe("");
+
+  };
+
   const expectStatus = (code: StatusCode): void => {
 
     expect(response.status).toBe(code);
@@ -146,6 +173,15 @@ export async function fetch (
 
   };
 
+  const expectRedirect = (to: string): void => {
+
+    expectStatus(StatusCode.SeeOther);
+    expectUncacheable();
+    expectHeaders({ "content-location": to, "location": to });
+    expectNoBody();
+
+  };
+
   return {
     "expectContentType": (contentType: string): void => {
 
@@ -158,18 +194,11 @@ export async function fetch (
     "expectErrorRedirect": (code: ErrorCode, returnPath = "/"): void => {
 
       const errorUrl = `${env.ORIGIN}${returnPath}#authn:error=${code.toString()}`;
-
-      expect(response.headers.get("location")).toBe(errorUrl);
-
-      expectStatus(StatusCode.SeeOther);
-      expectUncacheable();
+      expectRedirect(errorUrl);
 
     },
-    "expectHeaders": (expectedHeaders: Readonly<Record<string, string>>): void => {
-
-      expect(responseHeaders).toMatchObject(expectedHeaders);
-
-    },
+    expectHeaders,
+    expectNoBody,
     "expectPermanentCache": (): void => {
 
       expect(responseHeaders).toMatchObject({
@@ -178,6 +207,7 @@ export async function fetch (
       expect(responseHeaders).not.toHaveProperty("vary");
 
     },
+    expectRedirect,
     expectStatus,
     expectUncacheable,
     response,
