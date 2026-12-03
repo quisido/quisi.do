@@ -36,22 +36,6 @@ describe("Patreon OAuth", (): void => {
 
   });
 
-  it("handles missing error response bodies", async (): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(PATH, {
-      ...FETCH_OPTIONS,
-      "requests": [
-        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
-          "body": PATREON_OAUTH_TOKEN_BODY,
-          "headers": PATREON_OAUTH_TOKEN_HEADERS,
-          "method": "POST",
-        }, new Response(null, { "status": StatusCode.BadRequest })],
-      ],
-    });
-    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyMissing, "/return-path/");
-
-  });
-
   it("handles non-JSON error response bodies", async (): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch(PATH, {
@@ -61,26 +45,22 @@ describe("Patreon OAuth", (): void => {
           "body": PATREON_OAUTH_TOKEN_BODY,
           "headers": PATREON_OAUTH_TOKEN_HEADERS,
           "method": "POST",
-        }, new Response("{a[", { "status": StatusCode.BadRequest })],
+        }, new Response("{\"access_token\": \"test-access-token\"}", { "status": StatusCode.OK })],
+        [
+
+          `${env.PATREON_OAUTH_HOST}/api/oauth2/v2/identity?fields%5Bcampaign%5D=summary,is_monthly&fields%5Buser%5D=about,can_see_nsfw,created,email,first_name,full_name,hide_pledges,image_url,is_email_verified,last_name,like_count,social_connections,thumb_url,url,vanity`,
+          {
+            "headers": {
+              "authorization": "Bearer test-access-token",
+              "user-agent": "quisido.dev",
+            },
+            "method": "GET",
+          },
+          new Response("{\"data\": { \"attributes\": {}, \"id\": \"test-id\" }}", { "status": StatusCode.OK }),
+        ],
       ],
     });
     expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyInvalid, "/return-path/");
-
-  });
-
-  it.each(["123", "false", "true", "null", "[]", "\"string\""])("handles non-record error response body %s", async (body: string): Promise<void> => {
-
-    const { expectErrorRedirect } = await fetch(PATH, {
-      ...FETCH_OPTIONS,
-      "requests": [
-        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
-          "body": PATREON_OAUTH_TOKEN_BODY,
-          "headers": PATREON_OAUTH_TOKEN_HEADERS,
-          "method": "POST",
-        }, new Response(body, { "status": StatusCode.BadRequest })],
-      ],
-    });
-    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyNonRecord, "/return-path/");
 
   });
 

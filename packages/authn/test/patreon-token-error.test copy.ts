@@ -1,0 +1,80 @@
+import { describe, it } from "vitest";
+import { env } from "cloudflare:workers";
+import formUrlEncoded from "form-urlencoded";
+import { fetch } from "./index.js";
+import type { FetchOptions } from "./index.js";
+import { ErrorCode } from "#lib/error-code.js";
+import { StatusCode } from "#lib/status-code.js";
+
+const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`;
+
+const FETCH_OPTIONS: Readonly<FetchOptions> = {
+  "headers": {
+    "Cookie": "__Secure-Session-ID=test-session-id",
+  },
+};
+
+const PATREON_OAUTH_TOKEN_BODY: string = formUrlEncoded({
+  "client_id": env.PATREON_OAUTH_CLIENT_ID,
+  "client_secret": env.PATREON_OAUTH_CLIENT_SECRET,
+  "code": "test-code",
+  "grant_type": "authorization_code",
+  "redirect_uri": env.PATREON_OAUTH_REDIRECT_URI,
+});
+
+const PATREON_OAUTH_TOKEN_HEADERS: Readonly<Record<string, string>> = {
+  "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+  "user-agent": "quisido.dev",
+};
+
+describe("Patreon OAuth", (): void => {
+
+  it("handles missing error response bodies", async (): Promise<void> => {
+
+    const { expectErrorRedirect } = await fetch(PATH, {
+      ...FETCH_OPTIONS,
+      "requests": [
+        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
+          "body": PATREON_OAUTH_TOKEN_BODY,
+          "headers": PATREON_OAUTH_TOKEN_HEADERS,
+          "method": "POST",
+        }, new Response(null, { "status": StatusCode.BadRequest })],
+      ],
+    });
+    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyMissing, "/return-path/");
+
+  });
+
+  it("handles non-JSON error response bodies", async (): Promise<void> => {
+
+    const { expectErrorRedirect } = await fetch(PATH, {
+      ...FETCH_OPTIONS,
+      "requests": [
+        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
+          "body": PATREON_OAUTH_TOKEN_BODY,
+          "headers": PATREON_OAUTH_TOKEN_HEADERS,
+          "method": "POST",
+        }, new Response("{a[", { "status": StatusCode.BadRequest })],
+      ],
+    });
+    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyInvalid, "/return-path/");
+
+  });
+
+  it.each(["123", "false", "true", "null", "[]", "\"string\""])("handles non-record error response body %s", async (body: string): Promise<void> => {
+
+    const { expectErrorRedirect } = await fetch(PATH, {
+      ...FETCH_OPTIONS,
+      "requests": [
+        [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
+          "body": PATREON_OAUTH_TOKEN_BODY,
+          "headers": PATREON_OAUTH_TOKEN_HEADERS,
+          "method": "POST",
+        }, new Response(body, { "status": StatusCode.BadRequest })],
+      ],
+    });
+    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyNonRecord, "/return-path/");
+
+  });
+
+});
