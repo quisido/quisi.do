@@ -1,5 +1,4 @@
 import type AuthnFetchHandler from '../authn-fetch-handler.js';
-import { MetricName } from '../constants/metric-name.js';
 import { OAuthProvider } from '../constants/oauth-provider.js';
 import createOAuthResponse from '../oauth/create-oauth-response.js';
 import getOAuthUserId from '../oauth/get-oauth-user-id.js';
@@ -23,11 +22,8 @@ export default async function handlePatreonFetchRequest(
     accessToken,
   );
 
-  const userId: number | null = await getOAuthUserId.call(
-    this,
-    OAuthProvider.Patreon,
-    identity.id,
-  );
+  // error handling still needs to be migrated:
+  const userId: number | null = getOAuthUserId.call(this);
 
   // Existing user
   if (userId !== null) {

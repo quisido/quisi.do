@@ -15,18 +15,6 @@ export default function handlePatreonTokenErrorResponseBody(
   this: AuthnFetchHandler,
   { body, json, requestCode }: Options,
 ): never {
-  if (!isRecord(json)) {
-    this.emitPrivateMetric(MetricName.InvalidPatreonTokenErrorResponse, {
-      value: body,
-    });
-
-    this.emitPublicMetric(MetricName.InvalidPatreonTokenErrorResponse, {
-      type: typeof json,
-    });
-
-    throw new FatalError(ErrorCode.InvalidPatreonTokenErrorResponse);
-  }
-
   const { error: errorCode } = json;
   if (typeof errorCode === 'undefined') {
     this.emitPrivateMetric(MetricName.MissingPatreonTokenErrorResponseCode, {
