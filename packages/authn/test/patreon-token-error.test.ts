@@ -6,8 +6,6 @@ import type { FetchOptions } from "./index.js";
 import { ErrorCode } from "#lib/error-code.js";
 import { StatusCode } from "#lib/status-code.js";
 
-const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`;
-
 const FETCH_OPTIONS: Readonly<FetchOptions> = {
   "headers": {
     "Cookie": "__Secure-Session-ID=test-session-id",
@@ -31,7 +29,7 @@ describe("Patreon OAuth token error", (): void => {
 
   it("handles missing error response bodies", async (): Promise<void> => {
 
-    const { expectErrorRedirect } = await fetch(PATH, {
+    const { expectErrorRedirect } = await fetch(`/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`, {
       ...FETCH_OPTIONS,
       "requests": [
         [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
@@ -47,7 +45,7 @@ describe("Patreon OAuth token error", (): void => {
 
   it("handles non-JSON error response bodies", async (): Promise<void> => {
 
-    const { expectErrorRedirect } = await fetch(PATH, {
+    const { expectErrorRedirect } = await fetch(`/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`, {
       ...FETCH_OPTIONS,
       "requests": [
         [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
@@ -63,7 +61,7 @@ describe("Patreon OAuth token error", (): void => {
 
   it.each(["123", "false", "true", "null", "[]", "\"string\""])("handles non-record error response body %s", async (body: string): Promise<void> => {
 
-    const { expectErrorRedirect } = await fetch(PATH, {
+    const { expectErrorRedirect } = await fetch(`/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`, {
       ...FETCH_OPTIONS,
       "requests": [
         [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {

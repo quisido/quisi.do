@@ -3,17 +3,9 @@ import { env } from "cloudflare:workers";
 import formUrlEncoded from "form-urlencoded";
 import { expectPatreonOAuthIdentity } from "./expect-patreon-oauth-identity.js";
 import { fetch } from "./index.js";
-import type { FetchOptions } from "./index.js";
 import { createToken } from "#lib/create-token.js";
 import { StatusCode } from "#lib/status-code.js";
-
-const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`;
-
-const FETCH_OPTIONS: Readonly<FetchOptions> = {
-  "headers": {
-    "Cookie": "__Secure-Session-ID=test-session-id",
-  },
-};
+import random from "#lib/random.js";
 
 const PATREON_OAUTH_TOKEN_BODY: string = formUrlEncoded({
   "client_id": env.PATREON_OAUTH_CLIENT_ID,
@@ -39,9 +31,15 @@ describe("Patreon OAuth", (): void => {
 
   it("succeeds", async (): Promise<void> => {
 
+    const returnPath: number = random(1, 9999);
+    const sessionId: number = random(1, 9999);
+    const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": `/return-path-${returnPath.toString()}/`, "sessionId": `test-session-id-${sessionId.toString()}` }))}`;
+
     const { expectHeaders, expectRedirect, expectUncacheable } =
       await fetch(PATH, {
-        ...FETCH_OPTIONS,
+        "headers": {
+          "Cookie": `__Secure-Session-ID=test-session-id-${sessionId.toString()}`,
+        },
         "requests": [
           [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
             "body": PATREON_OAUTH_TOKEN_BODY,
@@ -63,7 +61,7 @@ describe("Patreon OAuth", (): void => {
       });
 
     expectUncacheable();
-    expectRedirect(`${env.ORIGIN}/return-path/`);
+    expectRedirect(`${env.ORIGIN}/return-path-${returnPath.toString()}/`);
     expectHeaders({
       "set-cookie": [`__Secure-Authentication-Token=${await createToken(env, 1)}`, `Domain=${env.COOKIE_DOMAIN}`, "Max-Age=86400", "HttpOnly", "Partitioned", "Path=/", "SameSite=Lax", "Secure"].join("; "),
     });
