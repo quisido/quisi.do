@@ -54,6 +54,12 @@
       "effect": "deny",
       "resource": "src/instrument.server.ts",
     },
+    // Execute
+    {
+      "action": "execute",
+      "effect": "allow",
+      "resource": "*",
+    },
     // External Directory
     {
       "action": "external_directory",
@@ -91,6 +97,11 @@
       "action": "read",
       "effect": "deny",
       "resource": "*",
+    },
+    {
+      "action": "read",
+      "effect": "allow",
+      "resource": "/tmp/*",
     },
     {
       "action": "read",
@@ -420,6 +431,27 @@
       "action": "websearch",
       "effect": "allow",
       "resource": "*",
+    },
+    // Write
+    {
+      "action": "write",
+      "effect": "deny",
+      "resource": "*",
+    },
+    {
+      "action": "write",
+      "effect": "allow",
+      "resource": "/tmp/*",
+    },
+    {
+      "action": "write",
+      "effect": "allow",
+      "resource": "src/*",
+    },
+    {
+      "action": "write",
+      "effect": "deny",
+      "resource": "src/instrument.server.ts",
     },
   ],
   "policies": [
