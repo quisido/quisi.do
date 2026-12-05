@@ -23,6 +23,11 @@
       "effect": "ask",
       "resource": "*",
     },
+    {
+      "action": "question",
+      "effect": "allow",
+      "resource": "*",
+    },
     // Edit
     {
       "action": "edit",
@@ -311,7 +316,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "npx vitest run",
+      "resource": "npx vitest run *",
     },
     {
       "action": "shell",

@@ -9,17 +9,27 @@ import getRootResponse from "./root-response.js";
 import getWhoAmIResponse from "./who-am-i-response.js";
 
 type Route = (
-	origin: Env["ORIGIN"],
+	env: ReadonlyDeep<Env>,
 	isPreflight: boolean,
 	request: ReadonlyDeep<Request>,
-) => ReadonlyDeep<Response>;
+) => ReadonlyDeep<Response> | Promise<ReadonlyDeep<Response>>;
 
 const ROUTES: ReadonlyDeep<Record<string, Route>> = {
-	"/": getRootResponse,
-	"/favicon.ico": getFaviconIcoResponse,
+	"/": (env: ReadonlyDeep<Env>, isPreflight: boolean): ReadonlyDeep<Response> =>
+		getRootResponse(env.ORIGIN, isPreflight),
+	"/favicon.ico": (
+		env: ReadonlyDeep<Env>,
+		isPreflight: boolean,
+	): ReadonlyDeep<Response> => getFaviconIcoResponse(env.ORIGIN, isPreflight),
 	"/patreon/": getPatreonResponse,
-	"/robots.txt": getRobotsTxtResponse,
-	"/whoami/": getWhoAmIResponse,
+	"/robots.txt": (
+		env: ReadonlyDeep<Env>,
+		isPreflight: boolean,
+	): ReadonlyDeep<Response> => getRobotsTxtResponse(env.ORIGIN, isPreflight),
+	"/whoami/": (
+		env: ReadonlyDeep<Env>,
+		isPreflight: boolean,
+	): ReadonlyDeep<Response> => getWhoAmIResponse(env.ORIGIN, isPreflight),
 };
 
 function getRoute(pathname: string): ReadonlyDeep<Route | undefined> {
@@ -45,6 +55,6 @@ export default {
 			);
 		}
 
-		return Promise.resolve(route(env.ORIGIN, isPreflight, request));
+		return Promise.resolve(route(env, isPreflight, request));
 	},
 };

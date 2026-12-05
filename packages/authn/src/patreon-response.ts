@@ -1,7 +1,11 @@
 import assert from "#lib/assert.js";
+import { createToken } from "#lib/create-token.js";
 import { ErrorCode } from "#lib/error-code.js";
+import fetch from "#lib/fetch.js";
+import { formUrlEncoded } from "#lib/form-urlencoded.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";
+import { toUserId } from "#lib/to-user-id.js";
 import getBaseHeaders from "./base-headers.js";
 
 interface PatreonState {
@@ -31,13 +35,41 @@ interface PatreonStateParseSuccess {
 	readonly state: unknown;
 }
 
-type PatreonStateParse =
-	| PatreonStateParseError
-	| PatreonStateParseSuccess;
+type PatreonStateParse = PatreonStateParseError | PatreonStateParseSuccess;
+
+const AUTHENTICATION_COOKIE_NAME: string = "__Secure-Authentication-ID";
+
+const COOKIE_MAX_AGE: number = 86_400;
 
 const DEFAULT_RETURN_PATH: string = "/";
 
+const HTTP_REDIRECTION: number = 300;
+
 const MAX_PATREON_STATE_FIELD_LENGTH: number = 2_048;
+
+const PATREON_CAMPAIGN_FIELDS: readonly string[] = ["summary", "is_monthly"];
+
+const PATREON_PROVIDER: string = "patreon";
+
+const PATREON_USER_AGENT: string = "quisido.dev";
+
+const PATREON_USER_FIELDS: readonly string[] = [
+	"about",
+	"can_see_nsfw",
+	"created",
+	"email",
+	"first_name",
+	"full_name",
+	"hide_pledges",
+	"image_url",
+	"is_email_verified",
+	"last_name",
+	"like_count",
+	"social_connections",
+	"thumb_url",
+	"url",
+	"vanity",
+];
 
 const SESSION_ID_COOKIE_NAME: string = "__Secure-Session-ID";
 
@@ -60,7 +92,7 @@ const PATREON_CSRF_ERROR_CODES: ReadonlyDeep<Record<string, ErrorCode | null>> =
 		"true": null,
 	};
 
-function isObjectRecord(value: unknown): value is PatreonState {
+function isObjectRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -72,9 +104,7 @@ function isPatreonStateFieldValue(
 		value.length > 0 &&
 		value.length <= MAX_PATREON_STATE_FIELD_LENGTH &&
 		(field !== "returnPath" ||
-			/^\/(?!\/)[\x21\x22\x24-\x5b\x5d-\x7e]*$/u.test(
-				value,
-			))
+			/^\/(?!\/)[\x21\x22\x24-\x5b\x5d-\x7e]*$/u.test(value))
 	);
 }
 
@@ -204,40 +234,231 @@ function getCsrfErrorCode(
 	return csrfErrorCode;
 }
 
-export default function getPatreonResponse(
-	origin: Env["ORIGIN"],
+function getPatreonTokenRequestBody(env: ReadonlyDeep<Env>, code: string): string {
+	return formUrlEncoded({
+		"client_id": env.PATREON_OAUTH_CLIENT_ID,
+		"client_secret": env.PATREON_OAUTH_CLIENT_SECRET,
+		"code": code,
+		"grant_type": "authorization_code",
+		"redirect_uri": env.PATREON_OAUTH_REDIRECT_URI,
+	});
+}
+
+async function getPatreonTokenErrorCode(
+	response: Readonly<Response>,
+): Promise<ErrorCode> {
+	const body: string = await response.text();
+
+	if (body.length === 0) {
+		return ErrorCode.PatreonTokenResponseErrorBodyMissing;
+	}
+
+	let json: unknown;
+	try {
+		json = JSON.parse(body);
+	} catch {
+		return ErrorCode.PatreonTokenResponseErrorBodyInvalid;
+	}
+
+	if (!isObjectRecord(json)) {
+		return ErrorCode.PatreonTokenResponseErrorBodyNonRecord;
+	}
+
+	return ErrorCode.PatreonTokenResponseErrorBodyMissing;
+}
+
+async function getPatreonAccessToken(
+	env: ReadonlyDeep<Env>,
+	code: string,
+): Promise<string> {
+	const response: Readonly<Response> = await fetch(
+		`${env.PATREON_OAUTH_HOST}/api/oauth2/token`,
+		{
+			"body": getPatreonTokenRequestBody(env, code),
+			"headers": {
+				"content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+				"user-agent": PATREON_USER_AGENT,
+			},
+			"method": "POST",
+		},
+	);
+
+	if (response.status >= HTTP_REDIRECTION) {
+		throw new PatreonError(await getPatreonTokenErrorCode(response));
+	}
+
+	const json: unknown = JSON.parse(await response.text());
+	assert(isObjectRecord(json));
+
+	const { access_token: accessToken } = json;
+	assert(typeof accessToken === "string");
+
+	return accessToken;
+}
+
+function getPatreonIdentityUrl(env: ReadonlyDeep<Env>): string {
+	const search: string = [
+		`fields%5Bcampaign%5D=${PATREON_CAMPAIGN_FIELDS.join(",")}`,
+		`fields%5Buser%5D=${PATREON_USER_FIELDS.join(",")}`,
+	].join("&");
+
+	return `${env.PATREON_OAUTH_HOST}/api/oauth2/v2/identity?${search}`;
+}
+
+async function getPatreonIdentityId(
+	env: ReadonlyDeep<Env>,
+	accessToken: string,
+): Promise<string> {
+	const response: Readonly<Response> = await fetch(
+		getPatreonIdentityUrl(env),
+		{
+			"headers": {
+				"authorization": `Bearer ${accessToken}`,
+				"user-agent": PATREON_USER_AGENT,
+			},
+			"method": "GET",
+		},
+	);
+
+	const json: unknown = JSON.parse(await response.text());
+	assert(isObjectRecord(json));
+
+	const { data } = json;
+	assert(isObjectRecord(data));
+
+	const { id } = data;
+	assert(typeof id === "string");
+
+	return id;
+}
+
+class PatreonError extends Error {
+	public constructor(public readonly errorCode: ErrorCode) {
+		super(`Patreon OAuth failed with error code ${String(errorCode)}.`);
+	}
+}
+
+function createAuthenticationCookie(
+	env: ReadonlyDeep<Env>,
+	token: string,
+): string {
+	return [
+		`${AUTHENTICATION_COOKIE_NAME}=${token}`,
+		`Domain=${env.COOKIE_DOMAIN}`,
+		`Max-Age=${String(COOKIE_MAX_AGE)}`,
+		"HttpOnly",
+		"Partitioned",
+		"Path=/",
+		"SameSite=Lax",
+		"Secure",
+	].join("; ");
+}
+
+function createPatreonRedirectResponse(
+	env: ReadonlyDeep<Env>,
+	returnPath: string,
+	errorCode: ErrorCode | null,
+	token?: string,
+): ReadonlyDeep<Response> {
+	const location: string = `${env.ORIGIN}${returnPath}${
+		errorCode === null ? "" : `#authn:error=${String(errorCode)}`
+	}`;
+
+	return new Response(null, {
+		"headers": {
+			...getBaseHeaders(false),
+			"access-control-allow-origin": env.ORIGIN,
+			"cache-control": "no-store",
+			"content-location": location,
+			"location": location,
+			...(token === undefined
+				? {}
+				: {
+						"set-cookie": createAuthenticationCookie(env, token),
+					}),
+			"vary": "*",
+		},
+		"status": StatusCode.SeeOther,
+	});
+}
+
+export default async function getPatreonResponse(
+	env: ReadonlyDeep<Env>,
 	isPreflight: boolean,
 	request: ReadonlyDeep<Request>,
-): ReadonlyDeep<Response> {
+): Promise<ReadonlyDeep<Response>> {
 	if (isPreflight) {
 		return new Response(null, {
 			"headers": {
 				...getBaseHeaders(true),
-				"access-control-allow-origin": origin,
+				"access-control-allow-origin": env.ORIGIN,
 				"access-control-max-age": "31536000",
 			},
 		});
 	}
 
+	const url: URL = new URL(request.url);
 	const validation: ReadonlyDeep<PatreonStateValidation> =
-		getPatreonStateValidation(new URL(request.url).searchParams.get("state"));
+		getPatreonStateValidation(url.searchParams.get("state"));
 
-	const errorCode: ErrorCode | null =
-		"errorCode" in validation
-			? validation.errorCode
-			: getCsrfErrorCode(
-					validation.sessionId,
-					request.headers.get("cookie"),
-				);
+	if ("errorCode" in validation) {
+		return createPatreonRedirectResponse(
+			env,
+			validation.returnPath,
+			validation.errorCode,
+		);
+	}
 
-	return new Response(null, {
-		"headers": {
-			...getBaseHeaders(false),
-			"access-control-allow-origin": origin,
-			"cache-control": "no-store",
-			"location": `${origin}${validation.returnPath}#authn:error=${String(errorCode)}`,
-			"vary": "*",
-		},
-		"status": StatusCode.SeeOther,
-	});
+	const csrfErrorCode: ErrorCode | null = getCsrfErrorCode(
+		validation.sessionId,
+		request.headers.get("cookie"),
+	);
+
+	if (csrfErrorCode !== null) {
+		return createPatreonRedirectResponse(
+			env,
+			validation.returnPath,
+			csrfErrorCode,
+		);
+	}
+
+	const code: null | string = url.searchParams.get("code");
+	if (code === null || code.length === 0) {
+		return createPatreonRedirectResponse(
+			env,
+			validation.returnPath,
+			ErrorCode.PatreonCodeMissing,
+		);
+	}
+
+	try {
+		const accessToken: string = await getPatreonAccessToken(env, code);
+		const identityId: string = await getPatreonIdentityId(env, accessToken);
+		const userId: number | null = await toUserId(
+			env,
+			PATREON_PROVIDER,
+			identityId,
+		);
+
+		assert(userId !== null);
+
+		const token: string = await createToken(env, userId);
+
+		return createPatreonRedirectResponse(
+			env,
+			validation.returnPath,
+			null,
+			token,
+		);
+	} catch (err: unknown) {
+		if (err instanceof PatreonError) {
+			return createPatreonRedirectResponse(
+				env,
+				validation.returnPath,
+				err.errorCode,
+			);
+		}
+
+		throw err;
+	}
 }

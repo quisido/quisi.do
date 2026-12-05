@@ -45,7 +45,7 @@ describe("Patreon OAuth", (): void => {
             "body": PATREON_OAUTH_TOKEN_BODY,
             "headers": PATREON_OAUTH_TOKEN_HEADERS,
             "method": "POST",
-          }, new Response("{\"access_token\": \"test-access-token\"}", { "status": StatusCode.OK })],
+          }, "{\"access_token\": \"test-access-token\"}", { "status": StatusCode.OK }],
           [
             expectPatreonOAuthIdentity,
             {
@@ -55,13 +55,14 @@ describe("Patreon OAuth", (): void => {
               },
               "method": "GET",
             },
-            new Response("{\"data\": { \"attributes\": {}, \"id\": \"test-id\" }}", { "status": StatusCode.OK }),
+            "{\"data\": { \"attributes\": {}, \"id\": \"test-id\" }}",
+            { "status": StatusCode.OK },
           ],
         ],
       });
 
     expectUncacheable();
-    expectRedirect(`${env.ORIGIN}/return-path-${returnPath.toString()}/`);
+    await expectRedirect(`${env.ORIGIN}/return-path-${returnPath.toString()}/`);
     expectHeaders({
       "set-cookie": [`__Secure-Authentication-Token=${await createToken(env, 1)}`, `Domain=${env.COOKIE_DOMAIN}`, "Max-Age=86400", "HttpOnly", "Partitioned", "Path=/", "SameSite=Lax", "Secure"].join("; "),
     });

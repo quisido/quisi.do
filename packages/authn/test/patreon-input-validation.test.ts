@@ -14,56 +14,56 @@ describe("Patreon OAuth input validation", (): void => {
   it("handles missing state", async (): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch("/patreon/");
-    expectErrorRedirect(ErrorCode.PatreonStateMissing);
+    await expectErrorRedirect(ErrorCode.PatreonStateMissing);
 
   });
 
   it("handles non-JSON state", async (): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch("/patreon/?state=abc");
-    expectErrorRedirect(ErrorCode.PatreonStateNonJson);
+    await expectErrorRedirect(ErrorCode.PatreonStateNonJson);
 
   });
 
   it.each([1, false, null, true, [], [{}]])("handles non-record state %s", async (state: unknown): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch(toPath(state));
-    expectErrorRedirect(ErrorCode.PatreonStateNonRecord);
+    await expectErrorRedirect(ErrorCode.PatreonStateNonRecord);
 
   });
 
   it("handles missing return paths", async (): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch(toPath({}));
-    expectErrorRedirect(ErrorCode.PatreonStateReturnPathMissing);
+    await expectErrorRedirect(ErrorCode.PatreonStateReturnPathMissing);
 
   });
 
   it("handles non-string return paths", async (): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch(toPath({ "returnPath": 123 }));
-    expectErrorRedirect(ErrorCode.PatreonStateReturnPathInvalid);
+    await expectErrorRedirect(ErrorCode.PatreonStateReturnPathInvalid);
 
   });
 
   it("handles missing session IDs", async (): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch(toPath({ "returnPath": "/" }));
-    expectErrorRedirect(ErrorCode.PatreonStateSessionIdMissing, "/");
+    await expectErrorRedirect(ErrorCode.PatreonStateSessionIdMissing, "/");
 
   });
 
   it("handles non-string session IDs", async (): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch(toPath({ "returnPath": "/return-path", "sessionId": 123 }));
-    expectErrorRedirect(ErrorCode.PatreonStateSessionIdInvalid, "/return-path");
+    await expectErrorRedirect(ErrorCode.PatreonStateSessionIdInvalid, "/return-path");
 
   });
 
   it("handles CSRF with no session ID", async (): Promise<void> => {
 
     const { expectErrorRedirect } = await fetch(toPath({ "returnPath": "/return-path.html", "sessionId": "test-session-id" }));
-    expectErrorRedirect(ErrorCode.PatreonCsrfMissing, "/return-path.html");
+    await expectErrorRedirect(ErrorCode.PatreonCsrfMissing, "/return-path.html");
 
   });
 
@@ -74,7 +74,7 @@ describe("Patreon OAuth input validation", (): void => {
         "Cookie": "__Secure-Session-ID=",
       },
     });
-    expectErrorRedirect(ErrorCode.PatreonCsrfMissing, "/");
+    await expectErrorRedirect(ErrorCode.PatreonCsrfMissing, "/");
 
   });
 
@@ -85,7 +85,7 @@ describe("Patreon OAuth input validation", (): void => {
         "Cookie": "__Secure-Session-ID=invalid-session-id",
       },
     });
-    expectErrorRedirect(ErrorCode.PatreonCsrfInvalid, "/return-path/");
+    await expectErrorRedirect(ErrorCode.PatreonCsrfInvalid, "/return-path/");
 
   });
 
@@ -96,7 +96,7 @@ describe("Patreon OAuth input validation", (): void => {
         "Cookie": "__Secure-Session-ID=test-session-id",
       },
     });
-    expectErrorRedirect(ErrorCode.PatreonCodeMissing, "/return-path/");
+    await expectErrorRedirect(ErrorCode.PatreonCodeMissing, "/return-path/");
 
   });
 

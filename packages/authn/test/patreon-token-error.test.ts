@@ -36,10 +36,10 @@ describe("Patreon OAuth token error", (): void => {
           "body": PATREON_OAUTH_TOKEN_BODY,
           "headers": PATREON_OAUTH_TOKEN_HEADERS,
           "method": "POST",
-        }, new Response(null, { "status": StatusCode.BadRequest })],
+        }, null, { "status": StatusCode.BadRequest }],
       ],
     });
-    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyMissing, "/return-path/");
+    await expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyMissing, "/return-path/");
 
   });
 
@@ -52,10 +52,10 @@ describe("Patreon OAuth token error", (): void => {
           "body": PATREON_OAUTH_TOKEN_BODY,
           "headers": PATREON_OAUTH_TOKEN_HEADERS,
           "method": "POST",
-        }, new Response("{a[", { "status": StatusCode.BadRequest })],
+        }, "{a[", { "status": StatusCode.BadRequest }],
       ],
     });
-    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyInvalid, "/return-path/");
+    await expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyInvalid, "/return-path/");
 
   });
 
@@ -68,10 +68,10 @@ describe("Patreon OAuth token error", (): void => {
           "body": PATREON_OAUTH_TOKEN_BODY,
           "headers": PATREON_OAUTH_TOKEN_HEADERS,
           "method": "POST",
-        }, new Response(body, { "status": StatusCode.BadRequest })],
+        }, body, { "status": StatusCode.BadRequest }],
       ],
     });
-    expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyNonRecord, "/return-path/");
+    await expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyNonRecord, "/return-path/");
 
   });
 

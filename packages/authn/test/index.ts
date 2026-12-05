@@ -4,19 +4,26 @@ import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";
 import type { ErrorCode } from "#lib/error-code.js";
 
+type ExpectedRequest = readonly [
+  ((url: string) => void) | string,
+  RequestInit,
+  string | null,
+  ResponseInit,
+];
+
 export interface FetchOptions {
   readonly "headers"?: Record<string, string> | undefined;
   readonly "method"?: string | undefined;
-  readonly "requests"?: ReadonlyArray<readonly [((url: string) => void) | string, RequestInit, Response] | readonly [((url: string) => void) | string, Response]> | undefined;
+  readonly "requests"?: readonly ExpectedRequest[] | undefined;
 }
 
 interface TestUtils {
   readonly "expectContentType": (type: string) => void;
-  readonly "expectErrorRedirect": (code: ErrorCode, returnPath?: string | undefined) => void;
+  readonly "expectErrorRedirect": (code: ErrorCode, returnPath?: string | undefined) => Promise<void>;
   readonly "expectHeaders": (headers: Readonly<Record<string, string>>) => void;
-  readonly "expectNoBody": () => void;
+  readonly "expectNoBody": () => Promise<void>;
   readonly "expectPermanentCache": () => void;
-  readonly "expectRedirect": (to: string) => void;
+  readonly "expectRedirect": (to: string) => Promise<void>;
   readonly "expectStatus": (code: StatusCode) => void;
   readonly "expectUncacheable": () => void;
   readonly "response": ReadonlyDeep<Response>;
@@ -29,9 +36,7 @@ export async function fetch (
   { headers = {}, method = "GET", requests = [] }: FetchOptions = {},
 ): Promise<TestUtils> {
 
-  const requestQueue:
-    | Array<readonly [string | ((url: string) => void), RequestInit, Response] |
-    readonly [((url: string) => void) | string, Response]> = [...requests];
+  const requestQueue: ExpectedRequest[] = [...requests];
 
   FETCH_SPY.mockImplementation(
     async (
@@ -40,15 +45,15 @@ export async function fetch (
     ): Promise<Response> => {
 
       const expectedRequest:
-        | readonly [((url: string) => void) | string, RequestInit, Response] |
-        readonly [((url: string) => void) | string, Response] |
+        | ExpectedRequest |
         undefined = requestQueue.shift();
       if (expectedRequest === undefined) {
 
         throw new Error(`Unexpected fetch call with ${JSON.stringify(input)}`);
 
       }
-      const [expectedInput, expectedInit, mockedResponse] = expectedRequest;
+      const [expectedInput, expectedInit, mockedBody, mockedResponse] =
+        expectedRequest;
 
       if (typeof expectedInput === "string") {
 
@@ -61,17 +66,9 @@ export async function fetch (
 
       }
 
-      if (expectedInit instanceof Response) {
-
-        return Promise.resolve(expectedInit);
-
-      }
-
       expect(init).toMatchObject(expectedInit);
 
-      assert(mockedResponse instanceof Response);
-
-      return Promise.resolve(mockedResponse);
+      return Promise.resolve(new Response(mockedBody, mockedResponse));
 
     },
   );
@@ -142,8 +139,6 @@ export async function fetch (
 
   }
 
-  const responseText: string = await response.text();
-
   const expectHeaders = (
     expectedHeaders: Readonly<Record<string, string>>,
   ): void => {
@@ -152,7 +147,9 @@ export async function fetch (
 
   };
 
-  const expectNoBody = (): void => {
+  const expectNoBody = async (): Promise<void> => {
+
+    const responseText: string = await response.text();
 
     expect(responseText).toBe("");
 
@@ -173,12 +170,12 @@ export async function fetch (
 
   };
 
-  const expectRedirect = (to: string): void => {
+  const expectRedirect = async (to: string): Promise<void> => {
 
     expectStatus(StatusCode.SeeOther);
     expectUncacheable();
     expectHeaders({ "content-location": to, "location": to });
-    expectNoBody();
+    await expectNoBody();
 
   };
 
@@ -191,10 +188,10 @@ export async function fetch (
       });
 
     },
-    "expectErrorRedirect": (code: ErrorCode, returnPath = "/"): void => {
+    "expectErrorRedirect": async (code: ErrorCode, returnPath = "/"): Promise<void> => {
 
       const errorUrl = `${env.ORIGIN}${returnPath}#authn:error=${code.toString()}`;
-      expectRedirect(errorUrl);
+      await expectRedirect(errorUrl);
 
     },
     expectHeaders,
