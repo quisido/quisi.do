@@ -1,7 +1,7 @@
 import assert from "#lib/assert.js";
 import { createToken } from "#lib/create-token.js";
 import { ErrorCode } from "#lib/error-code.js";
-import fetch from "#lib/fetch.js";
+import { fetch } from "#lib/fetch.js";
 import { formUrlEncoded } from "#lib/form-urlencoded.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";

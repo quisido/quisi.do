@@ -3,7 +3,7 @@ import { cpus } from "node:os";
 import { defineConfig } from "vitest/config";
 import type { InlineConfig } from "vitest/node";
 import type { UserConfig } from "vite";
-import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
 
 const CPU_COUNT: number = cpus().length;
 const REPORTERS: InlineConfig["reporters"] = [["agent", { "summary": false }]];
@@ -43,6 +43,11 @@ const CONFIG: UserConfig = defineConfig({
         "extends": true,
         "plugins": [
           cloudflareTest({
+            "miniflare": {
+              "bindings": {
+                "TEST_MIGRATIONS": await readD1Migrations("migrations"),
+              },
+            },
             "wrangler": {
               "configPath": "./wrangler.jsonc",
               "environment": "test",

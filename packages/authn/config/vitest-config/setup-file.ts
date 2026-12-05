@@ -1,13 +1,16 @@
-const isFunction = (value: unknown): value is (...params: readonly unknown[]) => unknown => typeof value === "function";
+/// <reference types="@cloudflare/vitest-plugin/types" />
+import { applyD1Migrations } from "cloudflare:test";
+import type { D1Migration } from "cloudflare:test";
+import { env } from "cloudflare:workers";
+import { beforeEach, vi } from "vitest";
+import { mockFetch } from "../../test/mock-fetch.js";
+import { freezePrototypes } from "./freeze-prototypes.js";
 
-for (const value of Object.values(globalThis)) {
+await applyD1Migrations(env.AUTHN_DB, env.TEST_MIGRATIONS);
+freezePrototypes();
 
-  if (isFunction(value) && value.prototype !== undefined) {
+beforeEach((): void => {
 
-    Object.freeze(value.prototype);
+  vi.spyOn(globalThis, "fetch").mockImplementation(mockFetch);
 
-  }
-
-}
-
-export {};
+});

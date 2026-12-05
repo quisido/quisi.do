@@ -1,7 +1,0 @@
-CREATE TABLE IF NOT EXISTS [users] (
-  "id" INTEGER PRIMARY KEY,
-  "firstName" TEXT DEFAULT NULL,
-  "fullName" TEXT DEFAULT NULL,
-  "gender" UNSIGNED INTEGER NOT NULL DEFAULT 0,
-  "registrationTimestamp" UNSIGNED INTEGER NOT NULL
-);

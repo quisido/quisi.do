@@ -1,15 +1,10 @@
 import { env, exports as worker } from "cloudflare:workers";
-import { assert, expect, vi } from "vitest";
+import { assert, expect } from "vitest";
+import { REQUEST_QUEUE } from "./mock-fetch.js";
+import type { ExpectedRequest } from "./mock-fetch.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";
 import type { ErrorCode } from "#lib/error-code.js";
-
-type ExpectedRequest = readonly [
-  ((url: string) => void) | string,
-  RequestInit,
-  string | null,
-  ResponseInit,
-];
 
 export interface FetchOptions {
   readonly "headers"?: Record<string, string> | undefined;
@@ -29,49 +24,16 @@ interface TestUtils {
   readonly "response": ReadonlyDeep<Response>;
 }
 
-const FETCH_SPY = vi.spyOn(globalThis, "fetch");
-
 export async function fetch (
   url: string,
   { headers = {}, method = "GET", requests = [] }: FetchOptions = {},
 ): Promise<TestUtils> {
 
-  const requestQueue: ExpectedRequest[] = [...requests];
+  for (const request of requests) {
 
-  FETCH_SPY.mockImplementation(
-    async (
-      input: RequestInfo | URL,
-      init?: RequestInit,
-    ): Promise<Response> => {
+    REQUEST_QUEUE.add(request);
 
-      const expectedRequest:
-        | ExpectedRequest |
-        undefined = requestQueue.shift();
-      if (expectedRequest === undefined) {
-
-        throw new Error(`Unexpected fetch call with ${JSON.stringify(input)}`);
-
-      }
-      const [expectedInput, expectedInit, mockedBody, mockedResponse] =
-        expectedRequest;
-
-      if (typeof expectedInput === "string") {
-
-        expect(input).toBe(expectedInput);
-
-      } else {
-
-        assert(typeof input === "string");
-        expectedInput(input);
-
-      }
-
-      expect(init).toMatchObject(expectedInit);
-
-      return Promise.resolve(new Response(mockedBody, mockedResponse));
-
-    },
-  );
+  }
 
   const response: ReadonlyDeep<Response> = await worker.default.fetch(`${env.ORIGIN}${url}`, {
     headers,
@@ -79,7 +41,11 @@ export async function fetch (
     "redirect": "manual",
   });
 
-  expect(requestQueue).toStrictEqual([]);
+  for (const request of requests) {
+
+    assert(!REQUEST_QUEUE.has(request), `Expected to have made fetch request with ${JSON.stringify(request[1])}`);
+
+  }
 
   /**
    * TODO:
