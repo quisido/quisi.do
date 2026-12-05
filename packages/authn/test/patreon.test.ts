@@ -41,7 +41,7 @@ describe("Patreon OAuth", (): void => {
           "Cookie": `__Secure-Session-ID=test-session-id-${sessionId.toString()}`,
         },
         "requests": [
-          [`${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
+          [`https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
             "body": PATREON_OAUTH_TOKEN_BODY,
             "headers": PATREON_OAUTH_TOKEN_HEADERS,
             "method": "POST",

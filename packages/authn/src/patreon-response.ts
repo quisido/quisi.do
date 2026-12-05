@@ -272,7 +272,7 @@ async function getPatreonAccessToken(
 	code: string,
 ): Promise<string> {
 	const response: Readonly<Response> = await fetch(
-		`${env.PATREON_OAUTH_HOST}/api/oauth2/token`,
+		`https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`,
 		{
 			"body": getPatreonTokenRequestBody(env, code),
 			"headers": {
@@ -302,7 +302,7 @@ function getPatreonIdentityUrl(env: ReadonlyDeep<Env>): string {
 		`fields%5Buser%5D=${PATREON_USER_FIELDS.join(",")}`,
 	].join("&");
 
-	return `${env.PATREON_OAUTH_HOST}/api/oauth2/v2/identity?${search}`;
+	return `https://${env.PATREON_OAUTH_HOST}/api/oauth2/v2/identity?${search}`;
 }
 
 async function getPatreonIdentityId(

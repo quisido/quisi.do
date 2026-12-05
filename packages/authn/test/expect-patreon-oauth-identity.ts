@@ -13,12 +13,12 @@ export function expectPatreonOAuthIdentity (input: string): void {
   assert(campaignFieldsParam !== null, "The Patreon OAuth identity request should contain a `fields[campaign]` parameter.");
 
   const campaignFields: readonly string[] = campaignFieldsParam.split(",");
-  expectToContainExactly(campaignFields, ["is_monthly", "summary"]);
+  expectToContainExactly(campaignFields, ["is_monthly", "summary"], "The Patreon OAuth identity request should contain the correct `fields[campaign]` parameters.");
 
   const userFieldsParam: string | null = url.searchParams.get("fields[user]");
   assert(userFieldsParam !== null, "The Patreon OAuth identity request should contain a `fields[user]` parameter.");
 
   const userFields: readonly string[] = userFieldsParam.split(",");
-  expectToContainExactly(userFields, ["about", "can_see_nsfw", "created", "email", "first_name", "full_name", "hide_pledges", "image_url", "is_email_verified", "last_name", "like_count", "social_connections", "thumb_url", "url", "vanity"]);
+  expectToContainExactly(userFields, ["about", "can_see_nsfw", "created", "email", "first_name", "full_name", "hide_pledges", "image_url", "is_email_verified", "last_name", "like_count", "social_connections", "thumb_url", "url", "vanity"], "The Patreon OAuth identity request should contain the correct `fields[user]` parameters.");
 
 }
