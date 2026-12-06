@@ -1,12 +1,14 @@
 import { assertType, describe, it, vi } from "vitest";
 import type { UserConfig } from "vite";
+import type { D1Migration } from "cloudflare:test";
 import vitestConfig from "./vitest.config.js";
 
 // eslint-disable-next-line vitest/prefer-import-in-mock -- Importing the Cloudflare Vitest plugin spawns the workerd runtime.
-vi.mock("@cloudflare/vitest-plugin", (): Readonly<Record<"cloudflareTest", () => Readonly<Record<"name", string>>>> => ({
+vi.mock("@cloudflare/vitest-plugin", () => ({
   "cloudflareTest": (): Readonly<Record<"name", string>> => ({
     "name": "mock-cloudflare-vitest-plugin",
   }),
+  "readD1Migrations": async (): Promise<readonly D1Migration[]> => Promise.resolve([]),
 }));
 
 describe("Vitest configuration", (): void => {

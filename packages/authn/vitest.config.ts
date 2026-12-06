@@ -58,6 +58,7 @@ const CONFIG: UserConfig = defineConfig({
           "detectAsyncLeaks": true,
           "include": ["test/**/*.test.ts"],
           "name": "Cloudflare Worker",
+          "setupFiles": ["./config/vitest-config/workerd-setup-file.ts"],
         },
       },
       {
@@ -77,7 +78,6 @@ const CONFIG: UserConfig = defineConfig({
         "tests": true,
       },
     },
-    "setupFiles": ["./config/vitest-config/setup-file.ts"],
     "typecheck": {
       "build": false,
       "enabled": true,

@@ -3,14 +3,15 @@ import { createToken } from "#lib/create-token.js";
 import { ErrorCode } from "#lib/error-code.js";
 import { fetch } from "#lib/fetch.js";
 import { formUrlEncoded } from "#lib/form-urlencoded.js";
+import now from "#lib/now.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";
 import { toUserId } from "#lib/to-user-id.js";
 import getBaseHeaders from "./base-headers.js";
 
 interface PatreonState {
-	readonly returnPath: unknown;
-	readonly sessionId: unknown;
+	readonly returnPath?: unknown;
+	readonly sessionId?: unknown;
 }
 
 type PatreonStateField = keyof PatreonState;
@@ -37,7 +38,7 @@ interface PatreonStateParseSuccess {
 
 type PatreonStateParse = PatreonStateParseError | PatreonStateParseSuccess;
 
-const AUTHENTICATION_COOKIE_NAME: string = "__Secure-Authentication-ID";
+const AUTHENTICATION_COOKIE_NAME: string = "__Secure-Authentication-Token";
 
 const COOKIE_MAX_AGE: number = 86_400;
 
@@ -47,9 +48,11 @@ const HTTP_REDIRECTION: number = 300;
 
 const MAX_PATREON_STATE_FIELD_LENGTH: number = 2_048;
 
+const MILLISECONDS_PER_SECOND: number = 1_000;
+
 const PATREON_CAMPAIGN_FIELDS: readonly string[] = ["summary", "is_monthly"];
 
-const PATREON_PROVIDER: string = "patreon";
+const PATREON_PROVIDER_ID: string = "0";
 
 const PATREON_USER_AGENT: string = "quisido.dev";
 
@@ -91,6 +94,11 @@ const PATREON_CSRF_ERROR_CODES: ReadonlyDeep<Record<string, ErrorCode | null>> =
 		"false": ErrorCode.PatreonCsrfInvalid,
 		"true": null,
 	};
+
+const PATREON_TOKEN_ERROR_CODES: ReadonlyDeep<Record<string, ErrorCode>> = {
+	"false": ErrorCode.PatreonTokenResponseErrorBodyNonRecord,
+	"true": ErrorCode.PatreonTokenResponseErrorBodyMissing,
+};
 
 function isObjectRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -260,17 +268,18 @@ async function getPatreonTokenErrorCode(
 		return ErrorCode.PatreonTokenResponseErrorBodyInvalid;
 	}
 
-	if (!isObjectRecord(json)) {
-		return ErrorCode.PatreonTokenResponseErrorBodyNonRecord;
-	}
+	const errorCode: ErrorCode | undefined =
+		PATREON_TOKEN_ERROR_CODES[String(isObjectRecord(json))];
 
-	return ErrorCode.PatreonTokenResponseErrorBodyMissing;
+	assert(errorCode !== undefined);
+
+	return errorCode;
 }
 
 async function getPatreonAccessToken(
 	env: ReadonlyDeep<Env>,
 	code: string,
-): Promise<string> {
+): Promise<ReadonlyDeep<PatreonAccessToken>> {
 	const response: Readonly<Response> = await fetch(
 		`https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`,
 		{
@@ -284,7 +293,7 @@ async function getPatreonAccessToken(
 	);
 
 	if (response.status >= HTTP_REDIRECTION) {
-		throw new PatreonError(await getPatreonTokenErrorCode(response));
+		return { "errorCode": await getPatreonTokenErrorCode(response) };
 	}
 
 	const json: unknown = JSON.parse(await response.text());
@@ -293,7 +302,7 @@ async function getPatreonAccessToken(
 	const { access_token: accessToken } = json;
 	assert(typeof accessToken === "string");
 
-	return accessToken;
+	return { accessToken };
 }
 
 function getPatreonIdentityUrl(env: ReadonlyDeep<Env>): string {
@@ -303,6 +312,28 @@ function getPatreonIdentityUrl(env: ReadonlyDeep<Env>): string {
 	].join("&");
 
 	return `https://${env.PATREON_OAUTH_HOST}/api/oauth2/v2/identity?${search}`;
+}
+
+async function createUserId(
+	env: ReadonlyDeep<Env>,
+	identityId: string,
+): Promise<number> {
+	const [result] = await env.AUTHN_DB.batch([
+		env.AUTHN_DB.prepare(
+			"INSERT INTO users (registrationTimestamp) VALUES (?);",
+		).bind(Math.floor(now() / MILLISECONDS_PER_SECOND)),
+		env.AUTHN_DB.prepare(
+			"INSERT INTO oauth (userId, oAuthProvider, oAuthId) SELECT last_insert_rowid(), ?, ?;",
+		).bind(PATREON_PROVIDER_ID, identityId),
+	]);
+
+	assert(result !== undefined, "Failed to create user.");
+
+	const userId: number = result.meta.last_row_id;
+	assert(Number.isSafeInteger(userId), "Failed to create user.");
+	assert(userId > 0, "Failed to create user.");
+
+	return userId;
 }
 
 async function getPatreonIdentityId(
@@ -332,11 +363,15 @@ async function getPatreonIdentityId(
 	return id;
 }
 
-class PatreonError extends Error {
-	public constructor(public readonly errorCode: ErrorCode) {
-		super(`Patreon OAuth failed with error code ${String(errorCode)}.`);
-	}
+interface PatreonAccessTokenError {
+	readonly errorCode: ErrorCode;
 }
+
+interface PatreonAccessTokenSuccess {
+	readonly accessToken: string;
+}
+
+type PatreonAccessToken = PatreonAccessTokenError | PatreonAccessTokenSuccess;
 
 function createAuthenticationCookie(
 	env: ReadonlyDeep<Env>,
@@ -431,34 +466,37 @@ export default async function getPatreonResponse(
 		);
 	}
 
-	try {
-		const accessToken: string = await getPatreonAccessToken(env, code);
-		const identityId: string = await getPatreonIdentityId(env, accessToken);
-		const userId: number | null = await toUserId(
-			env,
-			PATREON_PROVIDER,
-			identityId,
-		);
+	const accessToken: ReadonlyDeep<PatreonAccessToken> =
+		await getPatreonAccessToken(env, code);
 
-		assert(userId !== null);
-
-		const token: string = await createToken(env, userId);
-
+	if ("errorCode" in accessToken) {
 		return createPatreonRedirectResponse(
 			env,
 			validation.returnPath,
-			null,
-			token,
+			accessToken.errorCode,
 		);
-	} catch (err: unknown) {
-		if (err instanceof PatreonError) {
-			return createPatreonRedirectResponse(
-				env,
-				validation.returnPath,
-				err.errorCode,
-			);
-		}
-
-		throw err;
 	}
+
+	const identityId: string = await getPatreonIdentityId(
+		env,
+		accessToken.accessToken,
+	);
+
+	const userId: number | null = await toUserId(
+		env,
+		PATREON_PROVIDER_ID,
+		identityId,
+	);
+
+	const resolvedUserId: number =
+		userId ?? (await createUserId(env, identityId));
+
+	const token: string = await createToken(env, resolvedUserId);
+
+	return createPatreonRedirectResponse(
+		env,
+		validation.returnPath,
+		null,
+		token,
+	);
 }

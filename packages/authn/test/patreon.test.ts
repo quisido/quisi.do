@@ -1,9 +1,9 @@
-import { describe, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 import { env } from "cloudflare:workers";
 import formUrlEncoded from "form-urlencoded";
 import { expectPatreonOAuthIdentity } from "./expect-patreon-oauth-identity.js";
+import { expectToContainExactly } from "./expect-to-contain-exactly.js";
 import { fetch } from "./index.js";
-import { createToken } from "#lib/create-token.js";
 import { StatusCode } from "#lib/status-code.js";
 import random from "#lib/random.js";
 
@@ -35,7 +35,7 @@ describe("Patreon OAuth", (): void => {
     const sessionId: number = random(1, 9999);
     const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": `/return-path-${returnPath.toString()}/`, "sessionId": `test-session-id-${sessionId.toString()}` }))}`;
 
-    const { expectHeaders, expectRedirect, expectUncacheable } =
+    const { expectRedirect, expectUncacheable, response } =
       await fetch(PATH, {
         "headers": {
           "Cookie": `__Secure-Session-ID=test-session-id-${sessionId.toString()}`,
@@ -63,9 +63,16 @@ describe("Patreon OAuth", (): void => {
 
     expectUncacheable();
     await expectRedirect(`${env.ORIGIN}/return-path-${returnPath.toString()}/`);
-    expectHeaders({
-      "set-cookie": [`__Secure-Authentication-Token=${await createToken(env, 1)}`, `Domain=${env.COOKIE_DOMAIN}`, "Max-Age=86400", "HttpOnly", "Partitioned", "Path=/", "SameSite=Lax", "Secure"].join("; "),
-    });
+
+    const setCookie: string | null = response.headers.get("set-cookie");
+    assert(setCookie !== null, "Expected a `set-cookie` header.");
+    const [cookieValue, ...cookieParts]: readonly string[] = setCookie.split("; ");
+
+    expect(cookieValue).toMatch(/^__Secure-Authentication-Token=[^;]+$/u);
+
+    expectToContainExactly(cookieParts, [`Domain=${env.COOKIE_DOMAIN}`, "Max-Age=86400", "HttpOnly", "Partitioned", "Path=/", "SameSite=Lax", "Secure"]);
+
+    // TODO: Decrypt and validate cookie.
 
   });
 

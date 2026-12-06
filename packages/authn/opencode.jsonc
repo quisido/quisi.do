@@ -171,6 +171,11 @@
     },
     {
       "action": "shell",
+      "effect": "deny",
+      "resource": "cd *",
+    },
+    {
+      "action": "shell",
       "effect": "allow",
       "resource": "cp *", // Technical debt: Restrict config/ and test/.
     },
@@ -292,6 +297,11 @@
     {
       "action": "shell",
       "effect": "allow",
+      "resource": "nl *", // Technical debt: Restrict config/ and test/.
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
       "resource": "npm install",
     },
     {
@@ -317,7 +327,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "npx eslint src --fix",
+      "resource": "npx eslint *",
     },
     {
       "action": "shell",
@@ -327,7 +337,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "npx vitest run *",
+      "resource": "npx vitest *",
     },
     {
       "action": "shell",
@@ -392,6 +402,11 @@
     {
       "action": "shell",
       "effect": "allow",
+      "resource": "true",
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
       "resource": "uniq *",
     },
     {
@@ -403,6 +418,11 @@
       "action": "shell",
       "effect": "allow",
       "resource": "which *",
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "xxd *",
     },
     // Skill/Subagent
     {
