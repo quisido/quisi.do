@@ -12,7 +12,7 @@ type Route = (
 	env: ReadonlyDeep<Env>,
 	isPreflight: boolean,
 	request: ReadonlyDeep<Request>,
-) => ReadonlyDeep<Response> | Promise<ReadonlyDeep<Response>>;
+) => ReadonlyDeep<Response> | ReadonlyDeep<Promise<ReadonlyDeep<Response>>>;
 
 const ROUTES: ReadonlyDeep<Record<string, Route>> = {
 	"/": (env: ReadonlyDeep<Env>, isPreflight: boolean): ReadonlyDeep<Response> =>
