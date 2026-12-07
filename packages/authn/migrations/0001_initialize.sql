@@ -1,5 +1,5 @@
 -- Migration number: 0001 	 2026-12-05T08:23:27.159Z
-CREATE TABLE IF NOT EXISTS [users] (
+CREATE TABLE [users] (
   "id" INTEGER PRIMARY KEY,
   "firstName" TEXT DEFAULT NULL,
   "fullName" TEXT DEFAULT NULL,
@@ -7,17 +7,17 @@ CREATE TABLE IF NOT EXISTS [users] (
   "registrationTimestamp" UNSIGNED INTEGER NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS [emails] (
+CREATE TABLE [emails] (
   "address" TEXT NOT NULL,
   "userId" UNSIGNED INTEGER NOT NULL,
   PRIMARY KEY(`address`),
   FOREIGN KEY(`userId`) REFERENCES users(`id`) ON DELETE CASCADE
 );
 
-CREATE INDEX IF NOT EXISTS idx_emails_userId
+CREATE INDEX idx_emails_userId
 ON emails(`userId`);
 
-CREATE TABLE IF NOT EXISTS [oauth] (
+CREATE TABLE [oauth] (
   "userId" UNSIGNED INTEGER NOT NULL,
   "oAuthProvider" UNSIGNED INTEGER NOT NULL,
   "oAuthId" TEXT NOT NULL,
@@ -25,8 +25,8 @@ CREATE TABLE IF NOT EXISTS [oauth] (
   UNIQUE(`oAuthProvider`, `oAuthId`)
 );
 
-CREATE INDEX IF NOT EXISTS idx_oauth_oAuthProvider_oAuthId
+CREATE INDEX idx_oauth_oAuthProvider_oAuthId
 ON oauth(`oAuthProvider`, `oAuthId`);
 
-CREATE INDEX IF NOT EXISTS idx_oauth_userId
+CREATE INDEX idx_oauth_userId
 ON oauth(`userId`);

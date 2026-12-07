@@ -7,9 +7,9 @@ import { StatusCode } from "#lib/status-code.js";
 import type { ErrorCode } from "#lib/error-code.js";
 
 export interface FetchOptions {
+  readonly "expectedRequests"?: readonly ExpectedRequest[] | undefined;
   readonly "headers"?: Record<string, string> | undefined;
   readonly "method"?: string | undefined;
-  readonly "requests"?: readonly ExpectedRequest[] | undefined;
 }
 
 interface TestUtils {
@@ -26,12 +26,12 @@ interface TestUtils {
 
 export async function fetch (
   url: string,
-  { headers = {}, method = "GET", requests = [] }: FetchOptions = {},
+  { headers = {}, method = "GET", expectedRequests = [] }: FetchOptions = {},
 ): Promise<TestUtils> {
 
-  for (const request of requests) {
+  for (const expectedRequest of expectedRequests) {
 
-    REQUEST_QUEUE.add(request);
+    REQUEST_QUEUE.add(expectedRequest);
 
   }
 
@@ -41,9 +41,9 @@ export async function fetch (
     "redirect": "manual",
   });
 
-  for (const request of requests) {
+  for (const expectedRequest of expectedRequests) {
 
-    assert(!REQUEST_QUEUE.has(request), `Expected to have made fetch request with ${JSON.stringify(request[1])}`);
+    assert(!REQUEST_QUEUE.has(expectedRequest), `Expected to have made fetch request with ${JSON.stringify(expectedRequest[1])}`);
 
   }
 

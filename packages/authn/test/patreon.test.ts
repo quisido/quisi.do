@@ -40,7 +40,7 @@ describe("Patreon OAuth", (): void => {
         "headers": {
           "Cookie": `__Secure-Session-ID=test-session-id-${sessionId.toString()}`,
         },
-        "requests": [
+        "expectedRequests": [
           [`https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
             "body": PATREON_OAUTH_TOKEN_BODY,
             "headers": PATREON_OAUTH_TOKEN_HEADERS,
@@ -70,7 +70,7 @@ describe("Patreon OAuth", (): void => {
 
     expect(cookieValue).toMatch(/^__Secure-Authentication-Token=[^;]+$/u);
 
-    expectToContainExactly(cookieParts, [`Domain=${env.COOKIE_DOMAIN}`, "Max-Age=86400", "HttpOnly", "Partitioned", "Path=/", "SameSite=Lax", "Secure"]);
+    expectToContainExactly(cookieParts, [`Domain=${env.COOKIE_DOMAIN}`, "Max-Age=86400", "HttpOnly", "Partitioned", "Path=/", "SameSite=Lax", "Secure"], "Expected secure authentication token cookie to contain all required parts.");
 
     // TODO: Decrypt and validate cookie.
 

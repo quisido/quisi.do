@@ -85,6 +85,7 @@ reviews:
     - "**/*.vars"
     - "**/*.yml"
     - "**/LICENSE"
+    - "!packages/authn.bak/**"
   poem: false
   pre_merge_checks:
     custom_checks:

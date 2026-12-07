@@ -55,6 +55,8 @@ export default {
 			);
 		}
 
-		return Promise.resolve(route(env, isPreflight, request));
+		return Promise.resolve().then(() =>
+			route(env, isPreflight, request),
+		);
 	},
 };

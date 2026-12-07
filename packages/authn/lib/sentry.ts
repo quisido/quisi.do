@@ -8,10 +8,10 @@ type OptionsFn = (env: ReadonlyDeep<Env>) =>
 /** @see https://docs.sentry.io/platforms/javascript/configuration/options/#traces-sample-rate */
 const OPTIONS: OptionsFn =
   defineCloudflareOptions(
-    (env: ReadonlyDeep<Env>): CloudflareOptions => ({
+    (env: ReadonlyDeep<Env>): Readonly<CloudflareOptions> => ({
       "dataCollection": {
         "cookies": {
-          "deny": ["__Secure-Authentication-ID", "__Secure-Session-ID"],
+          "deny": ["__Secure-Authentication-Token", "__Secure-Session-ID"],
         },
       },
       "dsn": "https://cbf35b377ced590510b13dec4ec3a0d5@o592283.ingest.us.sentry.io/4512484768153600",

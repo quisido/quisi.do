@@ -4,6 +4,7 @@ import { fetch } from "#lib/fetch.js";
 import { formUrlEncoded } from "#lib/form-urlencoded.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import isObjectRecord from "./is-object-record.js";
+import PATREON_USER_AGENT from "./patreon-user-agent.js";
 
 interface PatreonAccessTokenError {
 	readonly errorCode: ErrorCode;
@@ -28,8 +29,6 @@ const PATREON_TOKEN_ERROR_CODES: ReadonlyDeep<Record<string, ErrorCode>> = {
 	"false": ErrorCode.PatreonTokenResponseErrorBodyNonRecord,
 	"true": ErrorCode.PatreonTokenResponseErrorBodyMissing,
 };
-
-const PATREON_USER_AGENT: string = "quisido.dev";
 
 function parsePatreonTokenBody(
 	body: string,

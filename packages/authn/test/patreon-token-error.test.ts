@@ -31,7 +31,7 @@ describe("Patreon OAuth token error", (): void => {
 
     const { expectErrorRedirect } = await fetch(`/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`, {
       ...FETCH_OPTIONS,
-      "requests": [
+      "expectedRequests": [
         [`https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
           "body": PATREON_OAUTH_TOKEN_BODY,
           "headers": PATREON_OAUTH_TOKEN_HEADERS,
@@ -47,7 +47,7 @@ describe("Patreon OAuth token error", (): void => {
 
     const { expectErrorRedirect } = await fetch(`/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`, {
       ...FETCH_OPTIONS,
-      "requests": [
+      "expectedRequests": [
         [`https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
           "body": PATREON_OAUTH_TOKEN_BODY,
           "headers": PATREON_OAUTH_TOKEN_HEADERS,
@@ -63,7 +63,7 @@ describe("Patreon OAuth token error", (): void => {
 
     const { expectErrorRedirect } = await fetch(`/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": "/return-path/", "sessionId": "test-session-id" }))}`, {
       ...FETCH_OPTIONS,
-      "requests": [
+      "expectedRequests": [
         [`https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
           "body": PATREON_OAUTH_TOKEN_BODY,
           "headers": PATREON_OAUTH_TOKEN_HEADERS,

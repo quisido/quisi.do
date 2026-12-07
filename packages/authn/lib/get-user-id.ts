@@ -1,4 +1,5 @@
 import assert from "./assert.js";
+import type { OAuthProvider } from "./oauth-provider.js";
 
 const SELECT_USERID_FROM_OAUTH_QUERY = `
 SELECT \`userId\`
@@ -8,9 +9,9 @@ WHERE \`oAuthProvider\` = ?
 LIMIT 1;
 `;
 
-export async function toUserId (
-  env: Env,
-  oAuthProvider: string,
+export async function getUserId (
+  env: Readonly<Env>,
+  oAuthProvider: OAuthProvider,
   oAuthId: string,
 ): Promise<number | null> {
 

@@ -20,10 +20,18 @@ based on the assumption that features will be added iteratively.
 
 ## Library
 
+- `#lib/create-token.js` contains an async `createToken` function that
+  generates a JWT when given `env` and a user's numeric ID from the `getUserId`
+  function.
 - `#lib/error-code.js` contains an `ErrorCode` `enum` for response bodies.
 - `#lib/favicon.js` contains a `Uint8Array` for a transparent 32x32 icon.
 - `#lib/form-urlencoded.js` contains `formUrlEncoded` to form-URL-encode any
   value to a string.
+- `#lib/get-user-id.js` contains an async `getUserId` function that - when given
+  `env`, the `OAuthProvider`, and the OAuth user ID - returns the user's numeric
+  ID or `null` if the user does not exist.
+- `#lib/oauth-provider.js` contains the `OAuthProvider` `enum` to use with the
+  `getUserId` function.
 - `#lib/status-code.js` contains a `StatusCode` `enum` for response `status`es.
 
 ## Restrictions
