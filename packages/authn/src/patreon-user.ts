@@ -1,11 +1,10 @@
 import assert from "#lib/assert.js";
 import now from "#lib/now.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
+import { OAuthProvider } from "#lib/oauth-provider.js";
 import isObjectRecord from "./is-object-record.js";
 
 const MILLISECONDS_PER_SECOND: number = 1_000;
-
-export const PATREON_PROVIDER_ID: string = "0";
 
 export default function createUserId(
 	env: ReadonlyDeep<Env>,
@@ -17,7 +16,7 @@ export default function createUserId(
 		).bind(Math.floor(now() / MILLISECONDS_PER_SECOND)),
 		env.AUTHN_DB.prepare(
 			"INSERT INTO oauth (userId, oAuthProvider, oAuthId) SELECT last_insert_rowid(), ?, ?;",
-		).bind(PATREON_PROVIDER_ID, identityId),
+		).bind(OAuthProvider.Patreon, identityId),
 	]).then((results: unknown): number => {
 		assert(Array.isArray(results), "Failed to create user.");
 

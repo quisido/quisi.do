@@ -1,7 +1,7 @@
 import { createToken } from "#lib/create-token.js";
 import { ErrorCode } from "#lib/error-code.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
-import { toUserId } from "#lib/to-user-id.js";
+import { getUserId } from "#lib/get-user-id.js";
 import getBaseHeaders from "./base-headers.js";
 import getPatreonIdentityId from "./patreon-identity.js";
 import createPatreonRedirectResponse from "./patreon-redirect-response.js";
@@ -12,7 +12,8 @@ import {
 import type { PatreonStateValidation } from "./patreon-state.js";
 import getPatreonAccessToken from "./patreon-token.js";
 import type { PatreonAccessToken } from "./patreon-token.js";
-import createUserId, { PATREON_PROVIDER_ID } from "./patreon-user.js";
+import createUserId from "./patreon-user.js";
+import { OAuthProvider } from "#lib/oauth-provider.js";
 
 function getPatreonPreflightResponse(
 	env: ReadonlyDeep<Env>,
@@ -30,7 +31,7 @@ function resolveUserId(
 	env: ReadonlyDeep<Env>,
 	identityId: string,
 ): ReadonlyDeep<Promise<number>> {
-	return toUserId(env, PATREON_PROVIDER_ID, identityId).then(
+	return getUserId(env, OAuthProvider.Patreon, identityId).then(
 		(userId: number | null): ReadonlyDeep<Promise<number>> | number =>
 			userId ?? createUserId(env, identityId),
 	);

@@ -178,10 +178,7 @@
         },
       ],
       "secrets": {
-        "required": [
-          "JWT_ENCRYPTION_SECRET",
-          "PATREON_OAUTH_CLIENT_SECRET",
-        ],
+        "required": [],
       },
       "vars": {
         "COOKIE_DOMAIN": "cookie.domain",
