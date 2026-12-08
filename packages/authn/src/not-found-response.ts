@@ -1,6 +1,7 @@
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";
 import getBaseHeaders from "./base-headers.js";
+import { SAME_ORIGIN_POLICY } from "./cross-origin-resource-policy.js";
 
 export default function getNotFoundResponse(
 	origin: Env["ORIGIN"],
@@ -8,7 +9,7 @@ export default function getNotFoundResponse(
 ): ReadonlyDeep<Response> {
 	return new Response(isPreflight ? new Blob(["Not Found"]) : "Not Found", {
 		"headers": {
-			...getBaseHeaders(isPreflight),
+			...getBaseHeaders(isPreflight, SAME_ORIGIN_POLICY),
 			"access-control-allow-origin": origin,
 			"access-control-max-age": "31536000",
 			...(isPreflight

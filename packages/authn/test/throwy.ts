@@ -1,5 +1,3 @@
-export function throwy (): never {
-
+export function throwy(): never {
   throw new Error();
-
 }

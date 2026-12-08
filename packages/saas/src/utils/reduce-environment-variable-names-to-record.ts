@@ -7,14 +7,9 @@ import validateString from './validate-string.js';
 // eslint-disable-next-line @typescript-eslint/dot-notation
 const NODE_ENV: string = validateString(process.env['NODE_ENV']);
 
-const processEnv: Record<string, string> = {
-  NODE_ENV,
-};
+const processEnv: Record<string, string> = { NODE_ENV };
 
-config({
-  path: mapNodeEnvToEnvPath(NODE_ENV),
-  processEnv,
-});
+config({ path: mapNodeEnvToEnvPath(NODE_ENV), processEnv });
 
 export default function reduceEnvironmentVariableNamesToRecord(
   record: Record<string, string | undefined>,

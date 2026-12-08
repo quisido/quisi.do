@@ -14,20 +14,14 @@ export default class CspFetchHandler extends FetchHandler {
     name: MetricName,
     dimensions?: MetricDimensions,
   ): void {
-    this.emitMetric(name, {
-      ...dimensions,
-      [PUBLIC]: false,
-    });
+    this.emitMetric(name, { ...dimensions, [PUBLIC]: false });
   }
 
   public emitPublicMetric(
     name: MetricName,
     dimensions?: MetricDimensions,
   ): void {
-    this.emitMetric(name, {
-      ...dimensions,
-      [PUBLIC]: true,
-    });
+    this.emitMetric(name, { ...dimensions, [PUBLIC]: true });
   }
 
   public async queries<N extends number>(

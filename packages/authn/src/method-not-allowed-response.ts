@@ -1,6 +1,7 @@
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";
 import getBaseHeaders from "./base-headers.js";
+import { SAME_ORIGIN_POLICY } from "./cross-origin-resource-policy.js";
 
 export default function getMethodNotAllowedResponse(
 	origin: Env["ORIGIN"],
@@ -10,7 +11,7 @@ export default function getMethodNotAllowedResponse(
 		method === "HEAD" ? null : `Method "${method}" is not allowed.`,
 		{
 			"headers": {
-				...getBaseHeaders(false),
+				...getBaseHeaders(false, SAME_ORIGIN_POLICY),
 				"access-control-allow-origin": origin,
 				"cache-control": "no-store",
 				"content-type": "text/plain; charset=utf-8",

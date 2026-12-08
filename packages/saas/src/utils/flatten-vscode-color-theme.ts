@@ -46,10 +46,7 @@ const mapTokenColorsToRecord = <T extends VSCodeColorTheme>(
       if (typeof value === 'undefined') {
         return settingsRecord;
       }
-      return {
-        ...settingsRecord,
-        [key]: value,
-      };
+      return { ...settingsRecord, [key]: value };
     };
 
     return mapObjectToEntries(settings).reduce<FlatTokenColors<T>>(
@@ -88,9 +85,5 @@ export default function flattenVSCodeColorTheme<T extends VSCodeColorTheme>({
   tokenColors,
 }: T): FlatVSCodeColorTheme<T> {
   const flatTokenColors: FlatTokenColors<T> = flattenTokenColors(tokenColors);
-  return {
-    ...colors,
-    ...flatTokenColors,
-    ...semanticTokenColors,
-  };
+  return { ...colors, ...flatTokenColors, ...semanticTokenColors };
 }

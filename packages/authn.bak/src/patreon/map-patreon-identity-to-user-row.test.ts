@@ -17,10 +17,7 @@ describe('mapPatreonIdentityToUserRow', (): void => {
       fetchPatreon,
       mockPatreonIdentity,
       mockPatreonToken,
-    } = new TestAuthnExportedHandler({
-      lastUsersRowId: 1,
-      oAuthResults: [],
-    });
+    } = new TestAuthnExportedHandler({ lastUsersRowId: 1, oAuthResults: [] });
 
     mockPatreonIdentity();
     mockPatreonToken();
@@ -54,10 +51,7 @@ describe('mapPatreonIdentityToUserRow', (): void => {
       new Response(
         JSON.stringify({
           data: {
-            attributes: {
-              email: 'test@quisi.do',
-              is_email_verified: true,
-            },
+            attributes: { email: 'test@quisi.do', is_email_verified: true },
             id: 'test-id',
           },
         }),
@@ -92,10 +86,7 @@ describe('mapPatreonIdentityToUserRow', (): void => {
       new Response(
         JSON.stringify({
           data: {
-            attributes: {
-              email: 'test@quisi.do',
-              is_email_verified: false,
-            },
+            attributes: { email: 'test@quisi.do', is_email_verified: false },
             id: 'test-id',
           },
         }),

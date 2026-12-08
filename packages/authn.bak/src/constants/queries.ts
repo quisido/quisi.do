@@ -17,11 +17,3 @@ INSERT INTO \`users\` (
 )
 VALUES (?, ?, ?, ?);
 `;
-
-export const SELECT_USERID_FROM_OAUTH_QUERY = `
-SELECT \`userId\`
-FROM \`oauth\`
-WHERE \`oAuthProvider\` = ?
-  AND \`oAuthId\` = ?
-LIMIT 1;
-`;

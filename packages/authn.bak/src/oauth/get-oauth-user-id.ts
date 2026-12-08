@@ -2,20 +2,10 @@ import { ErrorCode } from '@quisido/authn-shared';
 import { isRecord } from 'fmrs';
 import type AuthnFetchHandler from '../authn-fetch-handler.js';
 import { MetricName } from '../constants/metric-name.js';
-import { type OAuthProvider } from '../constants/oauth-provider.js';
-import { SELECT_USERID_FROM_OAUTH_QUERY } from '../constants/queries.js';
 import FatalError from '../utils/fatal-error.js';
 
-export default async function getOAuthUserId(
-  this: AuthnFetchHandler,
-  oAuthProvider: OAuthProvider,
-  oAuthId: string,
-): Promise<number | null> {
-  const { results } = await this.getD1Results(
-    'AUTHN_DB',
-    SELECT_USERID_FROM_OAUTH_QUERY,
-    [oAuthProvider, oAuthId],
-  );
+export default function getOAuthUserId(this: AuthnFetchHandler): number | null {
+  const { results } = { results: [] }; // ... already migrated
 
   // Non-existent user
   const [firstResult] = results;

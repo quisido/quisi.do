@@ -16,9 +16,7 @@ describe('getPatreonRequestCode', (): void => {
       new TestAuthnExportedHandler();
 
     // Act
-    const search: string = new URLSearchParams({
-      state: testState,
-    }).toString();
+    const search: string = new URLSearchParams({ state: testState }).toString();
 
     const { expectOAuthErrorResponse } = await fetch(`/patreon/?${search}`, {
       headers: new Headers({

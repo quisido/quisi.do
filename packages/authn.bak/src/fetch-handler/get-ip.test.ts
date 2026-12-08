@@ -14,9 +14,7 @@ describe('getIp', (): void => {
 
     // Act
     await fetch(TEST_PATREON_URL, {
-      headers: new Headers({
-        cookie: '__Secure-Session-ID=test-session-id',
-      }),
+      headers: new Headers({ cookie: '__Secure-Session-ID=test-session-id' }),
     });
 
     // Assert
@@ -27,18 +25,14 @@ describe('getIp', (): void => {
     // Assemble
     const { expectNotToHaveEmitPublicMetric, fetch, mockPatreonToken } =
       new TestAuthnExportedHandler({
-        env: {
-          ENVIRONMENT_NAME: EnvironmentName.Development,
-        },
+        env: { ENVIRONMENT_NAME: EnvironmentName.Development },
         now: (): number => TEST_NOW + 10_000,
       });
     mockPatreonToken(new Response(null, { status: 400 }));
 
     // Act
     await fetch(TEST_PATREON_URL, {
-      headers: new Headers({
-        cookie: '__Secure-Session-ID=test-session-id',
-      }),
+      headers: new Headers({ cookie: '__Secure-Session-ID=test-session-id' }),
     });
 
     // Assert

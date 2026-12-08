@@ -13,12 +13,9 @@ import {
   INSERT_INTO_EMAILS_QUERY,
   INSERT_INTO_OAUTH_QUERY,
   INSERT_INTO_USERS_QUERY,
-  SELECT_USERID_FROM_OAUTH_QUERY,
 } from '../src/constants/queries.js';
 import handleError from '../src/handle-error.js';
-import handleFinally from '../src/handle-finally.js';
 import handleLog from '../src/handle-log.js';
-import handleMetric from '../src/handle-metric.js';
 import {
   TEST_ENCRYPTION_SECRET,
   TEST_JWT_AUDIENCE,
@@ -27,6 +24,7 @@ import {
 } from './authentication-token.js';
 import AuthnTestResponse from './authn-test-response.js';
 import mapStringToIp from './map-string-to-ip.js';
+import noop from './noop.js';
 import { PATREON_IDENTITY_URL } from './patreon-identity-url.js';
 import { TEST_PATREON_URL } from './test-patreon-url.js';
 
@@ -40,7 +38,7 @@ interface Options {
 
 const DEFAULT_LAST_USERS_ROW_ID = 1;
 
-export default class TestAuthnExportedHandler extends TestExportedHandler<Env> {
+export default class TestAuthnExportedHandler extends TestExportedHandler {
   #authnData: TestR2Bucket;
   #authnDb: TestD1Database;
   public override mockResponse: TestExportedHandler['mockResponse'] =
@@ -54,23 +52,15 @@ export default class TestAuthnExportedHandler extends TestExportedHandler<Env> {
 
   public constructor({
     env = {},
-    includeFinally = false,
     lastUsersRowId = DEFAULT_LAST_USERS_ROW_ID,
     now = (): number => TEST_NOW,
-    oAuthResults = [{ userId: 1 }],
   }: Options = {}) {
     const authnData = new TestR2Bucket();
     const authnDb = new TestD1Database({
       [INSERT_INTO_EMAILS_QUERY]: {},
       [INSERT_INTO_OAUTH_QUERY]: {},
 
-      [INSERT_INTO_USERS_QUERY]: {
-        lastRowId: lastUsersRowId,
-      },
-
-      [SELECT_USERID_FROM_OAUTH_QUERY]: {
-        results: oAuthResults,
-      },
+      [INSERT_INTO_USERS_QUERY]: { lastRowId: lastUsersRowId },
     });
 
     super({
@@ -91,11 +81,10 @@ export default class TestAuthnExportedHandler extends TestExportedHandler<Env> {
         ...env,
       },
       FetchHandler: AuthnFetchHandler,
-      finally: includeFinally ? handleFinally : undefined,
       now,
       onError: handleError,
       onLog: handleLog,
-      onMetric: handleMetric,
+      onMetric: noop,
     });
 
     this.#authnData = authnData;
@@ -168,20 +157,12 @@ export default class TestAuthnExportedHandler extends TestExportedHandler<Env> {
 
   public mockPatreonIdentity = (
     response: Response = new Response(
-      JSON.stringify({
-        data: {
-          attributes: {},
-          id: 'test-id',
-        },
-      }),
+      JSON.stringify({ data: { attributes: {}, id: 'test-id' } }),
     ),
   ): void => {
     this.mockResponse(
       PATREON_IDENTITY_URL,
-      {
-        headers: EXPECT_ANY_HEADERS,
-        method: 'GET',
-      },
+      { headers: EXPECT_ANY_HEADERS, method: 'GET' },
       response,
     );
   };
@@ -193,11 +174,7 @@ export default class TestAuthnExportedHandler extends TestExportedHandler<Env> {
   ): void => {
     this.mockResponse(
       'https://host.test.patreon.com/api/oauth2/token',
-      {
-        body: EXPECT_ANY_STRING,
-        headers: EXPECT_ANY_HEADERS,
-        method: 'POST',
-      },
+      { body: EXPECT_ANY_STRING, headers: EXPECT_ANY_HEADERS, method: 'POST' },
       response,
     );
   };

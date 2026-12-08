@@ -5,16 +5,8 @@ describe('mapRequestInitToTestHeaders', (): void => {
   it('should support traceparent', (): void => {
     expect(
       mapRequestInitToTestHeaders({
-        headers: {
-          cookie: 'test',
-          traceparent: '1234',
-        },
+        headers: { cookie: 'test', traceparent: '1234' },
       }),
-    ).toEqual(
-      new Headers({
-        cookie: 'test',
-        traceparent: '1234',
-      }),
-    );
+    ).toEqual(new Headers({ cookie: 'test', traceparent: '1234' }));
   });
 });

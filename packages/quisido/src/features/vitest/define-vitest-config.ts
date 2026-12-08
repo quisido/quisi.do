@@ -25,10 +25,7 @@ export default async function defineVitestConfig({
 }: Options): Promise<Options> {
   return {
     plugins: [...PLUGIN_OPTIONS, ...plugins],
-    test: defineVitestInlineConfig({
-      ...test,
-      disableReports,
-    }),
+    test: defineVitestInlineConfig({ ...test, disableReports }),
     ...userConfig,
   };
 }

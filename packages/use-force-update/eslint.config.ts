@@ -9,10 +9,7 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
     files: ['**/*.ts', '**/*.tsx'],
     plugins: {
       'react-compiler': reactCompilerPlugin,
-      'react-hooks': {
-        ...reactHooksPlugin,
-        configs: {},
-      },
+      'react-hooks': { ...reactHooksPlugin, configs: {} },
       'react-refresh': reactRefreshPlugin,
     },
     rules: {

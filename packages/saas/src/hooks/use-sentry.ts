@@ -22,20 +22,14 @@ const RELEASE: string = GITHUB_SHA ?? 'unknown';
 const DATA_COLLECTION: DataCollection = {
   cookies: true,
   frameContextLines: 7,
-  genAI: {
-    inputs: true,
-    outputs: true,
-  },
+  genAI: { inputs: true, outputs: true },
   httpBodies: [
     'incomingRequest',
     'outgoingRequest',
     'incomingResponse',
     'outgoingResponse',
   ],
-  httpHeaders: {
-    request: true,
-    response: true,
-  },
+  httpHeaders: { request: true, response: true },
   stackFrameVariables: true,
   urlQueryParams: true,
   userInfo: true,
@@ -73,10 +67,7 @@ export default function useSentry(): void {
       return;
     }
 
-    return {
-      ...authn.data,
-      id,
-    };
+    return { ...authn.data, id };
   }, [authn]);
 
   // Effects
@@ -101,9 +92,6 @@ export default function useSentry(): void {
   }, []);
 
   useEffect((): void => {
-    setUser({
-      ip_address: '{{auto}}',
-      ...user,
-    });
+    setUser({ ip_address: '{{auto}}', ...user });
   }, [user]);
 }

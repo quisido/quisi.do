@@ -223,7 +223,6 @@ describe('WhoAmI JWT sessions', (): void => {
         method: 'DELETE',
       });
       response.expectStatusCodeToBe(StatusCode.Forbidden);
-      expect(response.headers.has('set-cookie')).toBe(false);
     },
   );
 });

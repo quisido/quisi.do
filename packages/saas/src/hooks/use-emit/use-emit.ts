@@ -35,11 +35,7 @@ const captureSentryEvent = (
     pathname,
   });
 
-  captureEvent(sentryEvent, {
-    mechanism: {
-      type: 'generic',
-    },
-  });
+  captureEvent(sentryEvent, { mechanism: { type: 'generic' } });
 };
 
 const removeNullValues = <K extends number | string | symbol, V>(
@@ -109,9 +105,7 @@ export default function useEmit(): EventEmitter {
       newRelicBrowserAgent?.recordCustomEvent(name, dimensions);
 
       // PostHog
-      posthog.capture(name, dimensions, {
-        skip_client_rate_limiting: true,
-      });
+      posthog.capture(name, dimensions, { skip_client_rate_limiting: true });
 
       // Sentry
       captureSentryEvent(name, dimensions, {

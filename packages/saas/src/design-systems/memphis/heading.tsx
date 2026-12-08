@@ -17,9 +17,7 @@ export default function Heading({
   id,
   level: levelProp,
 }: HeadingProps): ReactElement | null {
-  const { level, ref } = useHeading<HTMLHeadingElement>({
-    level: levelProp,
-  });
+  const { level, ref } = useHeading<HTMLHeadingElement>({ level: levelProp });
 
   /**
    * If there is no heading, render nothing. This utility condition is easier

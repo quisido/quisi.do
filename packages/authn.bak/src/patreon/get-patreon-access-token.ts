@@ -6,7 +6,6 @@ import { PATREON_USER_AGENT } from '../constants/patreon-user-agent.js';
 import FatalError from '../utils/fatal-error.js';
 import parseJson from '../utils/parse-json.js';
 import getPatreonRequestCode from './get-patreon-request-code.js';
-import handlePatreonTokenErrorResponse from './handle-patreon-token-error-response.js';
 import mapPatreonOAuthTokenToAccessToken from './map-patreon-oauth-token-to-access-token.js';
 
 const HTTP_REDIRECTION = 300;
@@ -35,19 +34,14 @@ export default async function getPatreonAccessToken(
   );
 
   if (response.status >= HTTP_REDIRECTION) {
-    return handlePatreonTokenErrorResponse.call(this, {
-      requestCode,
-      response,
-    });
+    return '';
   }
 
   const text: string = await response.text();
   const json: unknown = parseJson(text);
   if (typeof json === 'undefined') {
     this.emitPublicMetric(MetricName.InvalidPatreonTokenResponse);
-    this.emitPrivateMetric(MetricName.InvalidPatreonTokenResponse, {
-      text,
-    });
+    this.emitPrivateMetric(MetricName.InvalidPatreonTokenResponse, { text });
 
     throw new FatalError(ErrorCode.InvalidPatreonTokenResponse);
   }

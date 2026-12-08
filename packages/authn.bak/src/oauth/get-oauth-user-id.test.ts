@@ -13,11 +13,7 @@ describe('getOAuthUserId', (): void => {
       fetchPatreon,
       mockPatreonIdentity,
       mockPatreonToken,
-    } = new TestAuthnExportedHandler({
-      env: {
-        AUTHN_DB: true,
-      },
-    });
+    } = new TestAuthnExportedHandler({ env: { AUTHN_DB: true } });
 
     mockPatreonIdentity();
     mockPatreonToken();
@@ -48,9 +44,7 @@ describe('getOAuthUserId', (): void => {
       fetchPatreon,
       mockPatreonIdentity,
       mockPatreonToken,
-    } = new TestAuthnExportedHandler({
-      oAuthResults: [{ userId: 'test' }],
-    });
+    } = new TestAuthnExportedHandler({ oAuthResults: [{ userId: 'test' }] });
 
     mockPatreonIdentity();
     mockPatreonToken();
@@ -80,9 +74,7 @@ describe('getOAuthUserId', (): void => {
       fetchPatreon,
       mockPatreonIdentity,
       mockPatreonToken,
-    } = new TestAuthnExportedHandler({
-      oAuthResults: [{ userId: 1234 }],
-    });
+    } = new TestAuthnExportedHandler({ oAuthResults: [{ userId: 1234 }] });
 
     mockPatreonIdentity();
     mockPatreonToken();

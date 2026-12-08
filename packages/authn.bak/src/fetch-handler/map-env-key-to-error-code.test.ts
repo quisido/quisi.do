@@ -11,11 +11,7 @@ describe('mapEnvKeyToErrorCode', (): void => {
       expectToHaveEmitPrivateMetric,
       expectToHaveEmitPublicMetric,
       fetch,
-    } = new TestAuthnExportedHandler({
-      env: {
-        ANALYTICS_ID: true,
-      },
-    });
+    } = new TestAuthnExportedHandler({ env: { ANALYTICS_ID: true } });
 
     // Act
     const { expectJsonErrorResponse } = await fetch('/analytics/');
@@ -41,10 +37,7 @@ describe('mapEnvKeyToErrorCode', (): void => {
       expectToHaveEmitPublicMetric,
       fetch,
     } = new TestAuthnExportedHandler({
-      env: {
-        ANALYTICS_ID: 'test-analytics-id',
-        ANALYTICS_SECRET: true,
-      },
+      env: { ANALYTICS_ID: 'test-analytics-id', ANALYTICS_SECRET: true },
     });
 
     // Act

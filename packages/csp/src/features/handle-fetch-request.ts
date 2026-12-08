@@ -23,9 +23,7 @@ export default async function handleFetchRequest(
   if (Number.isNaN(projectId)) {
     const error = new Error(
       `The pathname "${this.requestPathname}" does not exist.`,
-      {
-        cause: this.requestPathname,
-      },
+      { cause: this.requestPathname },
     );
 
     this.logError(error);

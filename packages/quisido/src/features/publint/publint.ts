@@ -9,9 +9,7 @@ export const publint: ReportingTool = new ReportingTool(
     const { exitCode, stdout } = await npx('publint', '--strict');
 
     if (exitCode === 0) {
-      return {
-        status: 'success',
-      };
+      return { status: 'success' };
     }
 
     return {

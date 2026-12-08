@@ -12,9 +12,7 @@ export default function generateLocaleStaticParams(): readonly Params[] {
       continue;
     }
 
-    params.push({
-      locale,
-    });
+    params.push({ locale });
   }
 
   return params;

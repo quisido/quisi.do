@@ -30,10 +30,7 @@ const ISOLATED_DECLARATIONS_OPTIONS: IsolatedDeclarationsOptions = {
 };
 
 /** @see {@link https://oxc.rs/docs/guide/usage/transformer/jsx} */
-const JSX_OPTIONS: JsxOptions = {
-  refresh: true,
-  runtime: 'automatic',
-};
+const JSX_OPTIONS: JsxOptions = { refresh: true, runtime: 'automatic' };
 
 /** @see {@link https://oxc.rs/docs/guide/usage/transformer/typescript} */
 const TYPESCRIPT_OPTIONS: TypeScriptOptions = {
@@ -64,23 +61,10 @@ const CONFIG: UserConfigFnObject = defineConfig(
     if (env.mode !== 'production') {
       return {
         ...USER_CONFIG,
-        css: {
-          preprocessorMaxWorkers: true,
-        },
-        oxc: {
-          ...OXC_OPTIONS,
-          jsx: {
-            ...JSX_OPTIONS,
-            development: true,
-          },
-        },
+        css: { preprocessorMaxWorkers: true },
+        oxc: { ...OXC_OPTIONS, jsx: { ...JSX_OPTIONS, development: true } },
         plugins: [basicSsl(), ddPlugin],
-        server: {
-          headers: {
-            'document-policy': 'js-profiling',
-          },
-          port: 3000,
-        },
+        server: { headers: { 'document-policy': 'js-profiling' }, port: 3000 },
         tsconfig: '../tsconfig.json', // relative to `root` ('src/')
       };
     }
@@ -92,13 +76,7 @@ const CONFIG: UserConfigFnObject = defineConfig(
         outDir: '../dist/', // relative to `root` ('src/')
         sourcemap: true,
       },
-      oxc: {
-        ...OXC_OPTIONS,
-        jsx: {
-          ...JSX_OPTIONS,
-          development: false,
-        },
-      },
+      oxc: { ...OXC_OPTIONS, jsx: { ...JSX_OPTIONS, development: false } },
       plugins: [],
     };
   },

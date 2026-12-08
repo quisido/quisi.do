@@ -51,11 +51,7 @@ export default function Figure({
   labelledBy: labelledByProp,
 }: FigureProps): ReactElement {
   const { describedBy, descriptionId, details, labelledBy, nameId } = useFigure(
-    {
-      description,
-      label,
-      labelledBy: labelledByProp,
-    },
+    { description, label, labelledBy: labelledByProp },
   );
 
   return (

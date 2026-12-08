@@ -17,10 +17,7 @@ export default class WhoAmIResponse extends Response {
     status = StatusCode.OK,
   }: Options) {
     super(
-      JSON.stringify({
-        code,
-        id,
-      }),
+      JSON.stringify({ code, id }),
       new WhoAmIResponseInit(status, { accessControlAllowOrigin }),
     );
   }

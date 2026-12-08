@@ -19,9 +19,7 @@ const initReactI18n = async (locale: Locale): Promise<void> => {
   await REACT_I18N.init({
     defaultNS: 'index',
     fallbackLng: Locale.English,
-    interpolation: {
-      escapeValue: false,
-    },
+    interpolation: { escapeValue: false },
     lng: locale,
     resources: RESOURCES,
     supportedLngs: Object.values(Locale),

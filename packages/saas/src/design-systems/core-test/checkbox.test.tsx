@@ -117,10 +117,7 @@ describe('Checkbox', (): void => {
 
   it('should toggle with the Space key', async (): Promise<void> => {
     const { checkbox, focus, handleCheck, handleUncheck, space } =
-      renderCheckbox({
-        label: 'Keyboard checkbox',
-        value: false,
-      });
+      renderCheckbox({ label: 'Keyboard checkbox', value: false });
 
     focus(checkbox);
     expect(checkbox).toHaveFocus();

@@ -200,21 +200,12 @@ export default function Tree({
           readonly childItems: readonly TreeItem[];
           readonly isExpanded: boolean;
         }
-      | {
-          readonly childItems: undefined;
-          readonly isExpanded: true;
-        } => {
+      | { readonly childItems: undefined; readonly isExpanded: true } => {
       if (hasChildItems(item)) {
-        return {
-          childItems: item.items,
-          isExpanded: item.expanded !== false,
-        };
+        return { childItems: item.items, isExpanded: item.expanded !== false };
       }
 
-      return {
-        childItems: undefined,
-        isExpanded: true,
-      };
+      return { childItems: undefined, isExpanded: true };
     })();
 
     return (

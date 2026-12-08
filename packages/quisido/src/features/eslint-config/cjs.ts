@@ -10,10 +10,7 @@ export const CJS_CONFIG: Config = defineConfig({
   ignores: [],
   languageOptions: {
     ...JS_CONFIG.languageOptions,
-    globals: {
-      module: 'writable',
-      require: 'writable',
-    },
+    globals: { module: 'writable', require: 'writable' },
   },
   linterOptions: LINTER_OPTIONS,
   name: '@quisido/cjs',

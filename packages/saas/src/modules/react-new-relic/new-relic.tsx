@@ -22,10 +22,7 @@ export default function NewRelic({
   const [browserAgent] = useState(
     (): BrowserAgent =>
       new BrowserAgent({
-        info: {
-          applicationID,
-          licenseKey,
-        },
+        info: { applicationID, licenseKey },
 
         init: {
           ajax: {
@@ -42,9 +39,7 @@ export default function NewRelic({
             exclude_newrelic_header: false,
           },
 
-          page_action: {
-            enabled: true,
-          },
+          page_action: { enabled: true },
 
           performance: {
             capture_detail: true,
@@ -56,9 +51,7 @@ export default function NewRelic({
             },
           },
 
-          privacy: {
-            cookies_enabled: true,
-          },
+          privacy: { cookies_enabled: true },
 
           session_replay: {
             enabled: true,

@@ -12,8 +12,10 @@ directories.
 This package uses test-driven-development and contains failing tests. Run
 `npx vitest run` to identify what is failing, then change `src/` to correct it.
 
-If you believe the test is wrong or incompatible with the appropriate solution,
-**stop implementation** and confirm with the user.
+If you don't know how to accomplish the task, it's possible that the constraints
+are wrong (e.g. the environment, tests, library, etc.). Call out any tests that
+can't pass, branches that can't be covered, values you can't determine how to
+set, etc. If a test failure isn't clear, ask for clarification.
 
 Once tests are passing, use a high-effort review subagent to perform an
 adversarial review of the `src` directory's uncommitted changes. Since you

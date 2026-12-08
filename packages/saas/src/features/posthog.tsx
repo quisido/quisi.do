@@ -21,10 +21,7 @@ export default function PostHog({ children }: PropsWithChildren): ReactElement {
 
   // Effects
   useLayoutEffect((): VoidFunction => {
-    posthog.init(TOKEN, {
-      api_host: API_HOST,
-      person_profiles: 'always',
-    });
+    posthog.init(TOKEN, { api_host: API_HOST, person_profiles: 'always' });
 
     posthog.startSessionRecording();
 

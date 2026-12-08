@@ -7,7 +7,5 @@ interface State {
 export default function useTabs(): State {
   const idPrefix: string = useId();
 
-  return {
-    idPrefix,
-  };
+  return { idPrefix };
 }

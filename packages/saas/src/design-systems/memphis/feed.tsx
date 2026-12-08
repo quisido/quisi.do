@@ -128,10 +128,7 @@ export default function Feed({
     handleAppend,
     handlePrepend,
     prepending,
-  } = useFeed({
-    onAppend,
-    onPrepend,
-  });
+  } = useFeed({ onAppend, onPrepend });
 
   return (
     <section

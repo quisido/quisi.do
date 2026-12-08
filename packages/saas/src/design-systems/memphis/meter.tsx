@@ -26,9 +26,7 @@ export default function Meter({
   useMeter({ high, low, max, min, optimum, value });
 
   const percentage = ((value - min) / (max - min)) * 100;
-  const meterStyle = {
-    '--meter-value': `${percentage}%`,
-  } as CSSProperties;
+  const meterStyle = { '--meter-value': `${percentage}%` } as CSSProperties;
 
   return (
     <span className={classes['root']} style={meterStyle}>

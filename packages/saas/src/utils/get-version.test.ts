@@ -2,15 +2,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import getVersion from './get-version.js';
 
 const setGitHubSha = (value: string | undefined): void => {
-  Object.assign(import.meta.env, {
-    GITHUB_SHA: value,
-  });
+  Object.assign(import.meta.env, { GITHUB_SHA: value });
 };
 
 const setNodeEnv = (value: string): void => {
-  Object.assign(import.meta.env, {
-    NODE_ENV: value,
-  });
+  Object.assign(import.meta.env, { NODE_ENV: value });
 };
 
 const unsetGitHubSha = (): void => {

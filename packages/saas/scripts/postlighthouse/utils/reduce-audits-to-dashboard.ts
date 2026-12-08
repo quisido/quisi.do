@@ -17,11 +17,5 @@ export default function reduceAuditsToDashboard(
     return audits;
   }
 
-  return {
-    ...audits,
-    [id]: {
-      ...audit,
-      scoreDisplayMode,
-    },
-  };
+  return { ...audits, [id]: { ...audit, scoreDisplayMode } };
 }

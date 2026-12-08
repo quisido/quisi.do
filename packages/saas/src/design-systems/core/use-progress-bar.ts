@@ -68,7 +68,5 @@ export default function useProgressBar({
     );
   }, [min, value]);
 
-  return {
-    id,
-  };
+  return { id };
 }

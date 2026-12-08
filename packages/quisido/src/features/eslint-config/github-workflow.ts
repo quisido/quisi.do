@@ -7,14 +7,10 @@ export const GITHUB_WORKFLOW_CONFIG: Config = defineConfig({
   extends: [],
   files: ['.github/workflows/*.{yaml,yml}'],
   ignores: [],
-  languageOptions: {
-    parser: yamlParser,
-  },
+  languageOptions: { parser: yamlParser },
   linterOptions: LINTER_OPTIONS,
   name: '@quisido/github-workflow',
-  plugins: {
-    'json-schema-validator': jsonSchemaValidator,
-  },
+  plugins: { 'json-schema-validator': jsonSchemaValidator },
   rules: {
     // This should be enabled, but it throws an error when using a JSONC schema.
     // 'json-schema-validator/no-invalid': ['error', { useSchemastoreCatalog: true }],

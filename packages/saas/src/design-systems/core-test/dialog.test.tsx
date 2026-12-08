@@ -75,9 +75,7 @@ describe('Dialog', (): void => {
   });
 
   it('should be modeless by default', (): void => {
-    const { getByName } = renderDialog({
-      heading: 'Modeless',
-    });
+    const { getByName } = renderDialog({ heading: 'Modeless' });
 
     const dialog: HTMLElement = getByName('dialog', 'Modeless');
     expect(dialog).toHaveAttribute('aria-modal', 'false');

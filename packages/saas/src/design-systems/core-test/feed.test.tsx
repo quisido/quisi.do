@@ -7,21 +7,9 @@ import render from './render.js';
 const { Feed } = await importTestedDesignSystem();
 
 const ARTICLES = [
-  {
-    children: 'First content',
-    heading: 'First article',
-    key: 'first',
-  },
-  {
-    children: 'Second content',
-    heading: 'Second article',
-    key: 'second',
-  },
-  {
-    children: 'Third content',
-    heading: 'Third article',
-    key: 'third',
-  },
+  { children: 'First content', heading: 'First article', key: 'first' },
+  { children: 'Second content', heading: 'Second article', key: 'second' },
+  { children: 'Third content', heading: 'Third article', key: 'third' },
 ] as const;
 
 describe('Feed', (): void => {

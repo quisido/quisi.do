@@ -9,9 +9,7 @@ export const knip: ReportingTool = new ReportingTool(
     const { exitCode, stdout } = await npx('knip');
 
     if (exitCode === 0) {
-      return {
-        status: 'success',
-      };
+      return { status: 'success' };
     }
 
     return {

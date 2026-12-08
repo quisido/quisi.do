@@ -23,6 +23,11 @@
       "effect": "ask",
       "resource": "*",
     },
+    {
+      "action": "question",
+      "effect": "allow",
+      "resource": "*",
+    },
     // Edit
     {
       "action": "edit",
@@ -48,6 +53,12 @@
       "action": "edit",
       "effect": "deny",
       "resource": "src/instrument.server.ts",
+    },
+    // Execute
+    {
+      "action": "execute",
+      "effect": "allow",
+      "resource": "*",
     },
     // External Directory
     {
@@ -86,6 +97,11 @@
       "action": "read",
       "effect": "deny",
       "resource": "*",
+    },
+    {
+      "action": "read",
+      "effect": "allow",
+      "resource": "/tmp/*",
     },
     {
       "action": "read",
@@ -152,6 +168,11 @@
       "action": "shell",
       "effect": "allow",
       "resource": "cat *", // Technical debt: Restrict config/ and test/.
+    },
+    {
+      "action": "shell",
+      "effect": "deny",
+      "resource": "cd *",
     },
     {
       "action": "shell",
@@ -276,6 +297,11 @@
     {
       "action": "shell",
       "effect": "allow",
+      "resource": "nl *", // Technical debt: Restrict config/ and test/.
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
       "resource": "npm install",
     },
     {
@@ -301,7 +327,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "npx eslint src --fix",
+      "resource": "npx eslint *",
     },
     {
       "action": "shell",
@@ -311,7 +337,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "npx vitest run",
+      "resource": "npx vitest *",
     },
     {
       "action": "shell",
@@ -376,6 +402,11 @@
     {
       "action": "shell",
       "effect": "allow",
+      "resource": "true",
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
       "resource": "uniq *",
     },
     {
@@ -387,6 +418,11 @@
       "action": "shell",
       "effect": "allow",
       "resource": "which *",
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "xxd *",
     },
     // Skill/Subagent
     {
@@ -415,6 +451,27 @@
       "action": "websearch",
       "effect": "allow",
       "resource": "*",
+    },
+    // Write
+    {
+      "action": "write",
+      "effect": "deny",
+      "resource": "*",
+    },
+    {
+      "action": "write",
+      "effect": "allow",
+      "resource": "/tmp/*",
+    },
+    {
+      "action": "write",
+      "effect": "allow",
+      "resource": "src/*",
+    },
+    {
+      "action": "write",
+      "effect": "deny",
+      "resource": "src/instrument.server.ts",
     },
   ],
   "policies": [

@@ -7,7 +7,5 @@ interface State {
 export default function useTable(): State {
   const captionId: string = useId();
 
-  return {
-    captionId,
-  };
+  return { captionId };
 }

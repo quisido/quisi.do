@@ -52,8 +52,5 @@ export const PACKAGE_JSON_SORT_KEYS_OPTIONS: readonly JsoncSortKeysOption[] = [
     pathPattern: 'scripts',
   },
 
-  {
-    order: { type: 'asc' },
-    pathPattern: '.*',
-  },
+  { order: { type: 'asc' }, pathPattern: '.*' },
 ];

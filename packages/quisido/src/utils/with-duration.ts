@@ -25,16 +25,8 @@ export default async function withDuration<T>(
 
   try {
     const result: T = await callback();
-    return {
-      duration: getDuration(),
-      error: null,
-      result,
-    };
+    return { duration: getDuration(), error: null, result };
   } catch (error: unknown) {
-    return {
-      duration: getDuration(),
-      error,
-      result: null,
-    };
+    return { duration: getDuration(), error, result: null };
   }
 }

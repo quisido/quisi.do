@@ -378,9 +378,7 @@ export default class QuisidoReconciler<
       },
 
       getRootHostContext(rootContainer: Root): HostContext<Root> {
-        return {
-          rootContainer,
-        };
+        return { rootContainer };
       },
 
       getSuspendedCommitReason(

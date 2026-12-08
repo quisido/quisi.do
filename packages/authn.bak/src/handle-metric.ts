@@ -117,18 +117,9 @@ export default async function handleMetric(
           return;
         }
 
-        emitPrivately({
-          endTime,
-          env,
-          query,
-          startTime,
-        });
+        emitPrivately({ endTime, env, query, startTime });
 
-        emitPublicly({
-          endTime,
-          env,
-          startTime,
-        });
+        emitPublicly({ endTime, env, startTime });
         return;
       }
 

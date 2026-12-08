@@ -24,9 +24,7 @@ export default function useLogRocketInitImpl(): void {
       return;
     }
 
-    return {
-      id: data.id.toString(),
-    };
+    return { id: data.id.toString() };
   }, [data]);
 
   // Effects

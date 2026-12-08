@@ -15,14 +15,6 @@ const HTTP_REDIRECTION = 300;
 const USER_FIELDS: readonly string[] = [
   'about',
   'can_see_nsfw',
-  /**
-   * 'comment_count',
-   * 'facebook',
-   * 'facebook_id',
-   * 'gender',
-   * 'twitter',
-   * 'youtube',
-   */
   'created',
   'email',
   'first_name',

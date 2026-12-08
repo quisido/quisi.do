@@ -40,10 +40,7 @@ export default function handlePatreonTokenErrorResponseCode(
       this.emitPublicMetric(MetricName.UnknownPatreonTokenErrorResponseCode);
       this.emitPrivateMetric(MetricName.UnknownPatreonTokenErrorResponseCode, {
         code: toString(errorCode),
-        value: JSON.stringify({
-          ...json,
-          error: undefined,
-        }),
+        value: JSON.stringify({ ...json, error: undefined }),
       });
 
       throw new FatalError(ErrorCode.UnknownPatreonTokenErrorResponseCode);

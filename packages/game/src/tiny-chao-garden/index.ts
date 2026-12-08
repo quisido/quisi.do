@@ -7,18 +7,12 @@ if (canvas === undefined) {
   throw new Error('Expected a canvas.');
 }
 
-const game = new BrowserGame({
-  canvas,
-  initialState: {},
-  world: World,
-});
+const game = new BrowserGame({ canvas, initialState: {}, world: World });
 
 window.addEventListener(
   'beforeunload',
   (): void => {
     JSON.stringify(game.state);
   },
-  {
-    passive: true,
-  },
+  { passive: true },
 );

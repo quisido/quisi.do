@@ -53,9 +53,7 @@ export const tsc: ReportingTool<[Options]> = new ReportingTool<[Options]>(
     );
 
     if (exitCode === 0) {
-      return {
-        status: 'success',
-      };
+      return { status: 'success' };
     }
 
     const cmd: string = ['tsc', ...args].join(' ');

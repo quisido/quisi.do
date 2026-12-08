@@ -12,10 +12,7 @@ export default class FatalOAuthErrorResponseInit extends ResponseInitImpl {
     const location = `https://${host}${returnPath}#authn:error=${code.toString()}`;
 
     super({
-      headers: new Headers({
-        'content-location': location,
-        location,
-      }),
+      headers: new Headers({ 'content-location': location, location }),
       status: StatusCode.SeeOther,
     });
   }

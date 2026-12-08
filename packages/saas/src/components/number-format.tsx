@@ -14,9 +14,7 @@ interface State {
 const useNumberFormat = (): State => {
   const [locale] = useLocale();
 
-  return {
-    locale,
-  };
+  return { locale };
 };
 
 export default function CustomNumberFormat({ children }: Props): ReactElement {

@@ -7,17 +7,17 @@ const OWNER_READ_WRITE = 0o600;
 
 const { GITHUB_STATE } = process.env;
 
-const escapeData = data =>
+const escapeData = (data) =>
   data.replace(/%/gu, '%25').replace(/\r/gu, '%0D').replace(/\n/gu, '%0A');
 
-const getInput = name =>
+const getInput = (name) =>
   process.env[`INPUT_${name.replace(/ /gu, '_').toUpperCase()}`] ?? '';
 
 const saveState = async (name, value) => {
   await appendFile(GITHUB_STATE, `${name}=${value}\n`);
 };
 
-const setFailed = message => {
+const setFailed = (message) => {
   process.exitCode = 1;
   process.stdout.write(`::error::${escapeData(message)}\n`);
 };

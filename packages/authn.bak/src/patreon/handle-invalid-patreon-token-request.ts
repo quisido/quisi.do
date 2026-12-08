@@ -29,12 +29,7 @@ export default function handleInvalidPatreonTokenRequest(
 
     this.emitPrivateMetric(
       MetricName.MissingInvalidPatreonTokenRequestDescription,
-      {
-        value: JSON.stringify({
-          ...json,
-          error: undefined,
-        }),
-      },
+      { value: JSON.stringify({ ...json, error: undefined }) },
     );
 
     throw new FatalError(
@@ -44,19 +39,12 @@ export default function handleInvalidPatreonTokenRequest(
 
   this.emitPrivateMetric(
     MetricName.InvalidInvalidPatreonTokenRequestDescription,
-    {
-      value: JSON.stringify({
-        ...json,
-        error: undefined,
-      }),
-    },
+    { value: JSON.stringify({ ...json, error: undefined }) },
   );
 
   this.emitPublicMetric(
     MetricName.InvalidInvalidPatreonTokenRequestDescription,
-    {
-      type: typeof description,
-    },
+    { type: typeof description },
   );
 
   throw new FatalError(ErrorCode.InvalidInvalidPatreonTokenRequestDescription);

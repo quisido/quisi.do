@@ -1,6 +1,5 @@
 import { ErrorCode } from '@quisido/authn-shared';
 import { FetchHandler, type MetricDimensions } from '@quisido/worker';
-import { type Pricing } from 'cloudflare-utils';
 import { isString } from 'fmrs';
 import { EnvironmentName } from './constants/environment-name.js';
 import { PUBLIC } from './constants/metric-dimensions.js';
@@ -11,7 +10,6 @@ import getAccessControlAllowOrigin from './fetch-handler/get-access-control-allo
 import getIp from './fetch-handler/get-ip.js';
 import getSessionIdCookie from './fetch-handler/get-session-id-cookie.js';
 import handleFetchError from './fetch-handler/handle-fetch-error.js';
-import handleFetchRequest from './fetch-handler/handle-fetch-request.js';
 import mapEnvKeyToErrorCode from './fetch-handler/map-env-key-to-error-code.js';
 import FatalError from './utils/fatal-error.js';
 import isEnvironmentName from './utils/is-environment-name.js';
@@ -22,18 +20,14 @@ const DEFAULT_FISCAL_USER_ID = 0;
 const NONE = 0;
 const OAUTH_IP_THROTTLE_LIMIT = 10_000;
 
-export default class AuthnFetchHandler extends FetchHandler<Env> {
+export default class AuthnFetchHandler extends FetchHandler {
   static #OAUTH_IP_THROTTLER = new Throttler();
 
   #fiscalUserId: number | undefined;
   #totalExpense = NONE;
 
   public constructor() {
-    super(handleFetchRequest, handleFetchError);
-
-    this.onExpense((pricing: Pricing, amount: number): void => {
-      this.#totalExpense += pricing * amount;
-    });
+    super(() => new Response(), handleFetchError);
   }
 
   public get accessControlAllowOrigin(): string {
