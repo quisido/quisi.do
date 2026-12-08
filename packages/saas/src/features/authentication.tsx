@@ -36,9 +36,7 @@ export default function AuthenticationFeature({
       }
 
       if ('code' in json && isUnauthenticatedResponseCode(json.code)) {
-        return {
-          id: null,
-        };
+        return { id: null };
       }
 
       if (!('id' in json)) {
@@ -50,10 +48,7 @@ export default function AuthenticationFeature({
         throw new Error('Your ID is invalid.');
       }
 
-      return {
-        ...json,
-        id,
-      };
+      return { ...json, id };
     });
   }, []);
 

@@ -1,8 +1,6 @@
 import { ErrorCode } from '@quisido/authn-shared';
 import { FetchHandler, type MetricDimensions } from '@quisido/worker';
-import { type Pricing } from 'cloudflare-utils';
 import { isString } from 'fmrs';
-import noop from '../test/noop.js';
 import { EnvironmentName } from './constants/environment-name.js';
 import { PUBLIC } from './constants/metric-dimensions.js';
 import { MetricName } from './constants/metric-name.js';
@@ -22,18 +20,14 @@ const DEFAULT_FISCAL_USER_ID = 0;
 const NONE = 0;
 const OAUTH_IP_THROTTLE_LIMIT = 10_000;
 
-export default class AuthnFetchHandler extends FetchHandler<Env> {
+export default class AuthnFetchHandler extends FetchHandler {
   static #OAUTH_IP_THROTTLER = new Throttler();
 
   #fiscalUserId: number | undefined;
   #totalExpense = NONE;
 
   public constructor() {
-    super(noop, handleFetchError);
-
-    this.onExpense((pricing: Pricing, amount: number): void => {
-      this.#totalExpense += pricing * amount;
-    });
+    super(() => new Response(), handleFetchError);
   }
 
   public get accessControlAllowOrigin(): string {

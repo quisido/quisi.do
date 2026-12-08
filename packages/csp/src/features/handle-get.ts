@@ -63,9 +63,7 @@ export default async function handleGet(
   // Bad gateway
   const { userId } = keysRow;
   if (typeof userId !== 'number') {
-    this.emitPublicMetric(MetricName.InvalidDatabaseProjectsRow, {
-      projectId,
-    });
+    this.emitPublicMetric(MetricName.InvalidDatabaseProjectsRow, { projectId });
 
     const projectIdStr: string = projectId.toString();
     this.logError(

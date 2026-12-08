@@ -47,8 +47,5 @@ export default function useElementWidth<T extends HTMLElement>(): State<T> {
     };
   }, [handleResize]);
 
-  return {
-    ref,
-    width,
-  };
+  return { ref, width };
 }

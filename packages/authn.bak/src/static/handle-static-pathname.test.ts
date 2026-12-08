@@ -16,9 +16,7 @@ describe('handleStaticPathname', (): void => {
       // Assert
       expectToHaveEmitPublicMetric(MetricName.RootPathname);
       expectStatusCodeToBe(StatusCode.PermanentRedirect);
-      expectHeadersToBe({
-        location: `https://host.test.quisi.do/`,
-      });
+      expectHeadersToBe({ location: `https://host.test.quisi.do/` });
     });
   });
 

@@ -56,10 +56,7 @@ export const quisidoTest: ReportingTool = new ReportingTool(
 
       const type: PackageType = getType({ homepage, isPrivate });
       const jsx: boolean = new Set(
-        Object.keys({
-          ...dependencies,
-          ...devDependencies,
-        }),
+        Object.keys({ ...dependencies, ...devDependencies }),
       ).has('react');
 
       await Promise.all([
@@ -67,9 +64,7 @@ export const quisidoTest: ReportingTool = new ReportingTool(
         testTSConfig({ type }),
         testVsCodeSettings(),
       ]);
-      return {
-        status: 'success',
-      };
+      return { status: 'success' };
     } catch (err: unknown) {
       return {
         context: 'The quisido built-in tests failed.',

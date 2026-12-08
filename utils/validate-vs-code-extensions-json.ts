@@ -27,8 +27,5 @@ export default function validateVSCodeExtensionsJson(
     'Expected all VS Code extension recommendations to be strings.',
   );
 
-  return {
-    ...contents,
-    recommendations,
-  };
+  return { ...contents, recommendations };
 }

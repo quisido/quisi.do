@@ -65,42 +65,24 @@ const CONFIG: PlaywrightTestConfig<TestArgs, WorkerArgs> = defineConfig<
   TestArgs,
   WorkerArgs
 >({
-  captureGitInfo: {
-    commit: true,
-    diff: true,
-  },
+  captureGitInfo: { commit: true, diff: true },
   failOnFlakyTests: true,
   forbidOnly: IS_CI,
   fullyParallel: true,
   maxFailures: 0,
-  metadata: {
-    baseUrl: BASE_URL,
-    ci: IS_CI,
-    cpuCount: CPU_COUNT,
-  },
+  metadata: { baseUrl: BASE_URL, ci: IS_CI, cpuCount: CPU_COUNT },
   name: 'Playwright',
   outputDir: '.tests/playwright/output',
   preserveOutput: 'always',
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-  ],
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   quiet: false,
   repeatEach: 0,
   reporter: [...REPORTERS, ...(IS_CI ? CI_REPORTERS : LOCAL_REPORTERS)],
-  reportSlowTests: {
-    max: 5,
-    threshold: 300_000,
-  },
+  reportSlowTests: { max: 5, threshold: 300_000 },
   respectGitIgnore: true,
   // Retrying once allows us to only collect traces on the first retry.
   retries: IS_CI ? 1 : 0,
-  shard: {
-    current: 1,
-    total: 1,
-  },
+  shard: { current: 1, total: 1 },
   snapshotDir: '.tests/playwright/snapshots',
   tag: [`@${ENVIRONMENT}`],
   testDir: 'src/',

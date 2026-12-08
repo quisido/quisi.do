@@ -1,6 +1,7 @@
 import { ErrorCode } from "#lib/error-code.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import getBaseHeaders from "./base-headers.js";
+import { SAME_SITE_POLICY } from "./cross-origin-resource-policy.js";
 
 export default function getWhoAmIResponse(
 	origin: Env["ORIGIN"],
@@ -12,7 +13,7 @@ export default function getWhoAmIResponse(
 			: JSON.stringify({ code: ErrorCode.Unauthenticated }),
 		{
 			"headers": {
-				...getBaseHeaders(isPreflight),
+				...getBaseHeaders(isPreflight, SAME_SITE_POLICY),
 				"access-control-allow-origin": origin,
 				"access-control-max-age": "31536000",
 				...(isPreflight

@@ -4,14 +4,8 @@ import reduceConfigsToRules from './reduce-configs-to-rules.js';
 
 const CONFIGS: readonly Linter.Config[] = [
   {},
-  {
-    rules: {},
-  },
-  {
-    rules: {
-      '@quisido/test-error-rule': 'error',
-    },
-  },
+  { rules: {} },
+  { rules: { '@quisido/test-error-rule': 'error' } },
   {
     rules: {
       '@quisido/test-off-rule': 'off',

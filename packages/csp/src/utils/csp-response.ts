@@ -20,9 +20,6 @@ export default class CspResponse extends Response {
     headers: Record<string, string> | undefined = {},
   ) {
     const newBody: string | null = mapToBody(body);
-    super(newBody, {
-      headers: new CspHeaders(headers),
-      status,
-    });
+    super(newBody, { headers: new CspHeaders(headers), status });
   }
 }

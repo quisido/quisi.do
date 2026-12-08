@@ -1,19 +1,16 @@
-import { env } from "cloudflare:workers";
+import { env } from 'cloudflare:workers';
 
 const ALLOWED_HOSTS: ReadonlySet<string> = new Set<string>([
   env.PATREON_OAUTH_HOST,
 ]);
 
-export async function fetch (
+export async function fetch(
   request: string,
   options: Readonly<RequestInit> = {},
 ): Promise<Readonly<Response>> {
-
   const { host } = new URL(request);
   if (!ALLOWED_HOSTS.has(host)) {
-
     throw new Error(`Unexpected host: ${host}`);
-
   }
 
   /**
@@ -22,5 +19,4 @@ export async function fetch (
    * - deny secrets in body, headers, etc.
    */
   return globalThis.fetch(request, options);
-
 }

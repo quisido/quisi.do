@@ -34,10 +34,7 @@ export const JSONC_CONFIG: Config = defineConfig({
     parser: { meta, parseForESLint },
   },
   name: '@quisido/jsonc',
-  plugins: {
-    ...JSON_CONFIG.plugins,
-    jsonc: jsoncPlugin,
-  },
+  plugins: { ...JSON_CONFIG.plugins, jsonc: jsoncPlugin },
   rules: {
     'jsonc/no-bigint-literals': 'error',
     'jsonc/no-binary-expression': 'error',

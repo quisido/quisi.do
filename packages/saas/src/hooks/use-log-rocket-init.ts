@@ -16,13 +16,7 @@ const BROWSER: Required<Compulsory<LogRocketOptions['browser']>> = {
 
 const CONSOLE_IS_ENABLED: Required<
   Compulsory<Compulsory<LogRocketOptions['console']>>['isEnabled']
-> = {
-  debug: false,
-  error: true,
-  info: true,
-  log: true,
-  warn: true,
-};
+> = { debug: false, error: true, info: true, log: true, warn: true };
 
 const CONSOLE: Required<Compulsory<LogRocketOptions['console']>> = {
   isEnabled: CONSOLE_IS_ENABLED,
@@ -120,10 +114,7 @@ export default function useLogRocketInit({
     LogRocket.init(appId, {
       ...OPTIONS,
       ...partialOptions,
-      dom: {
-        ...OPTIONS.dom,
-        baseHref: `${window.location.origin}/`,
-      },
+      dom: { ...OPTIONS.dom, baseHref: `${window.location.origin}/` },
       network: {
         isEnabled: true,
         requestSanitizer(request: LogRocketRequest): LogRocketRequest | null {

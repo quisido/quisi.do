@@ -69,10 +69,7 @@ export default function defineVitestInlineConfig({
     // pool: 'typescript',
     reporters: getReporters(),
     setupFiles: ['quisido/vitest-setup-file.js', ...getSetupFiles()],
-    typecheck: {
-      ...typecheck,
-      enabled: false,
-    },
+    typecheck: { ...typecheck, enabled: false },
     ...vitestInlineConfig,
   };
 }

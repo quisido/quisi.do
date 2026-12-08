@@ -105,20 +105,12 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
     },
   },
   [WorkerMetricName.Fetch]: {
-    required: {
-      endTime: 'number',
-      startTime: 'number',
-      url: 'string',
-    },
+    required: { endTime: 'number', startTime: 'number', url: 'string' },
   },
   [WorkerMetricName.InvalidBinding]: {
     privateKeys: ['key', 'value'],
     publicKeys: ['key', 'type'],
-    required: {
-      key: 'string',
-      type: 'string',
-      value: 'string',
-    },
+    required: { key: 'string', type: 'string', value: 'string' },
   },
   [WorkerMetricName.KVNamespaceGet]: {
     privateKeys: ['endTime', 'env', 'key', 'startTime'],
@@ -132,11 +124,7 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
   },
   [WorkerMetricName.KVNamespaceGetError]: {
     publicKeys: ['endTime', 'env', 'startTime'],
-    required: {
-      endTime: 'number',
-      env: 'string',
-      startTime: 'number',
-    },
+    required: { endTime: 'number', env: 'string', startTime: 'number' },
   },
   [WorkerMetricName.KVNamespacePut]: {
     publicKeys: ['bytes', 'endTime', 'env', 'startTime', 'ttl'],
@@ -150,11 +138,7 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
   },
   [WorkerMetricName.KVNamespacePutError]: {
     publicKeys: ['endTime', 'env', 'startTime'],
-    required: {
-      endTime: 'number',
-      env: 'string',
-      startTime: 'number',
-    },
+    required: { endTime: 'number', env: 'string', startTime: 'number' },
   },
   [WorkerMetricName.R2BucketPut]: {
     publicKeys: ['bytes', 'endTime', 'env', 'startTime'],
@@ -167,11 +151,7 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
   },
   [WorkerMetricName.R2BucketPutError]: {
     publicKeys: ['endTime', 'env', 'startTime'],
-    required: {
-      endTime: 'number',
-      env: 'string',
-      startTime: 'number',
-    },
+    required: { endTime: 'number', env: 'string', startTime: 'number' },
   },
 };
 

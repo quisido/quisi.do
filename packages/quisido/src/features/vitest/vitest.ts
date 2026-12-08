@@ -8,9 +8,7 @@ export const vitest: ReportingTool = new ReportingTool(
   async (): Promise<ReportingToolResult> => {
     const { exitCode, stderr } = await npx('vitest', 'run');
     if (exitCode === 0) {
-      return {
-        status: 'success',
-      };
+      return { status: 'success' };
     }
 
     return {

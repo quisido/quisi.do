@@ -70,9 +70,7 @@ export default function ProgressBar({
   });
 
   const percentage = getPercentage(value, min, max);
-  const rootStyle = {
-    '--progress-value': `${percentage}%`,
-  } as CSSProperties;
+  const rootStyle = { '--progress-value': `${percentage}%` } as CSSProperties;
 
   return (
     <label

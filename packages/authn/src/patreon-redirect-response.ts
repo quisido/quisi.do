@@ -3,6 +3,7 @@ import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { StatusCode } from "#lib/status-code.js";
 import createAuthenticationCookie from "./authentication-cookie.js";
 import getBaseHeaders from "./base-headers.js";
+import { SAME_ORIGIN_POLICY } from "./cross-origin-resource-policy.js";
 
 export interface PatreonRedirectOptions {
 	readonly errorCode: ErrorCode | null;
@@ -22,7 +23,7 @@ export default function createPatreonRedirectResponse(
 
 	return new Response(null, {
 		"headers": {
-			...getBaseHeaders(false),
+			...getBaseHeaders(false, SAME_ORIGIN_POLICY),
 			"access-control-allow-origin": env.ORIGIN,
 			"cache-control": "no-store",
 			"content-location": location,

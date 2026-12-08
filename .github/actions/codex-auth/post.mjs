@@ -5,12 +5,12 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
 
-const escapeData = data =>
+const escapeData = (data) =>
   data.replace(/%/gu, '%25').replace(/\r/gu, '%0D').replace(/\n/gu, '%0A');
 
-const getState = name => process.env[`STATE_${name}`] ?? '';
+const getState = (name) => process.env[`STATE_${name}`] ?? '';
 
-const setFailed = message => {
+const setFailed = (message) => {
   process.exitCode = 1;
   process.stdout.write(`::error::${escapeData(message)}\n`);
 };
@@ -36,10 +36,7 @@ try {
     const flags = ['--app', 'actions', '--env', 'codex', '--repo', repo];
     const args = ['secret', 'set', 'CODEX_AUTH_JSON', ...flags];
     const { status: exitCode } = spawnSync('gh', args, {
-      env: {
-        ...process.env,
-        GH_TOKEN: getState('github-token'),
-      },
+      env: { ...process.env, GH_TOKEN: getState('github-token') },
       /* global Buffer */
       input: Buffer.from(authJsonBase64),
       stdio: ['pipe', 'ignore', 'ignore'],

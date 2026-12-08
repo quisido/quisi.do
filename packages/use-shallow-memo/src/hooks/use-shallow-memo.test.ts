@@ -2,11 +2,7 @@ import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import useShallowMemo from '../index.js';
 
-const INITIAL_OBJECT = {
-  boolean: true,
-  number: 1234,
-  string: 'string',
-};
+const INITIAL_OBJECT = { boolean: true, number: 1234, string: 'string' };
 
 describe('useShallowMemo', (): void => {
   it('should memoize shallow objects', (): void => {
@@ -20,11 +16,7 @@ describe('useShallowMemo', (): void => {
 
     expect(result.current).toBe(INITIAL_OBJECT);
 
-    const CHANGED_OBJECT = {
-      boolean: false,
-      number: 6789,
-      string: 'gnirts',
-    };
+    const CHANGED_OBJECT = { boolean: false, number: 6789, string: 'gnirts' };
 
     rerender(CHANGED_OBJECT);
 
@@ -47,12 +39,8 @@ describe('useShallowMemo', (): void => {
   });
 
   it('should update when object keys change but values remain equal', (): void => {
-    const INITIAL_KEY_OBJECT: object = {
-      first: 'shared value',
-    };
-    const CHANGED_KEY_OBJECT: object = {
-      second: 'shared value',
-    };
+    const INITIAL_KEY_OBJECT: object = { first: 'shared value' };
+    const CHANGED_KEY_OBJECT: object = { second: 'shared value' };
     const { rerender, result } = renderHook(useShallowMemo, {
       initialProps: INITIAL_KEY_OBJECT,
     });

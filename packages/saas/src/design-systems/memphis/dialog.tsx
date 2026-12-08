@@ -27,11 +27,7 @@ export default function Dialog({
   onDismiss,
 }: DialogProps): ReactElement {
   const { descriptionId, handleDismiss, headingId, labelledBy, ref } =
-    useDialog({
-      labelledBy: labelledByProp,
-      modal,
-      onDismiss,
-    });
+    useDialog({ labelledBy: labelledByProp, modal, onDismiss });
 
   const open = ((): true | undefined => {
     if (modal) {

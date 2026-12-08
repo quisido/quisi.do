@@ -90,9 +90,7 @@ export default function Scrollbar({
   };
 
   const progress: number = max === min ? 0 : (value - min) / (max - min);
-  const artStyle = {
-    '--scroll-progress': progress,
-  } as CSSProperties;
+  const artStyle = { '--scroll-progress': progress } as CSSProperties;
 
   return (
     <div

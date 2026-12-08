@@ -13,10 +13,7 @@ export const attw: ReportingTool = new ReportingTool(
   async (): Promise<ReportingToolResult> => {
     const { private: isPrivate } = await getPackageJson();
     if (isPrivate === true) {
-      return {
-        message: 'The package is private.',
-        status: 'skipped',
-      };
+      return { message: 'The package is private.', status: 'skipped' };
     }
 
     const { exitCode, stdout: json } = await npx(
@@ -30,10 +27,7 @@ export const attw: ReportingTool = new ReportingTool(
     const testsPath: string = await writeTestsFile('attw.json', json);
 
     if (exitCode === 0) {
-      return {
-        path: testsPath,
-        status: 'success',
-      };
+      return { path: testsPath, status: 'success' };
     }
 
     const { stdout: tableFlipped } = await npx(

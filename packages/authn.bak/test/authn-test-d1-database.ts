@@ -23,19 +23,13 @@ export default class AuthnTestD1Database extends TestD1Database {
     usersRowId,
   }: Options) {
     super({
-      [INSERT_INTO_EMAILS_QUERY]: {
-        error: insertIntoEmailsError,
-      },
+      [INSERT_INTO_EMAILS_QUERY]: { error: insertIntoEmailsError },
       [INSERT_INTO_OAUTH_QUERY]: {
         error: insertIntoOAuthError,
         lastRowId: oAuthRowId,
       },
-      [INSERT_INTO_USERS_QUERY]: {
-        lastRowId: usersRowId,
-      },
-      [SELECT_USERID_FROM_OAUTH_QUERY]: {
-        results: oAuthUserIdResults,
-      },
+      [INSERT_INTO_USERS_QUERY]: { lastRowId: usersRowId },
+      [SELECT_USERID_FROM_OAUTH_QUERY]: { results: oAuthUserIdResults },
     });
   }
 }

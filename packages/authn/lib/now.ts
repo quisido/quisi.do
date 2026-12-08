@@ -1,5 +1,3 @@
-export default function now (): number {
-
+export default function now(): number {
   return Date.now();
-
 }

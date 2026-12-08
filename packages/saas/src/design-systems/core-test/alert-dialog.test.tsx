@@ -33,9 +33,7 @@ describe('AlertDialog', (): void => {
   });
 
   it('should be described', (): void => {
-    const { getByDescription } = renderAlertDialog({
-      children: 'Description',
-    });
+    const { getByDescription } = renderAlertDialog({ children: 'Description' });
     getByDescription('alertdialog', 'Description');
   });
 

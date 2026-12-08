@@ -10,9 +10,7 @@ describe('handleFetchRequest', (): void => {
       new TestCspExportedHandler();
 
     // Act
-    const { expectStatusCodeToBe } = await fetch('/abc/', {
-      method: 'TEST',
-    });
+    const { expectStatusCodeToBe } = await fetch('/abc/', { method: 'TEST' });
 
     // Assert
     expectStatusCodeToBe(StatusCode.MethodNotAllowed);

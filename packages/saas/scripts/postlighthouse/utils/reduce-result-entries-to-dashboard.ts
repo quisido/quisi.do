@@ -27,8 +27,5 @@ export default function reduceResultEntriesToDashboard(
     return dashboard;
   }
 
-  return {
-    ...dashboard,
-    [key]: value,
-  };
+  return { ...dashboard, [key]: value };
 }

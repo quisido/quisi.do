@@ -1,5 +1,5 @@
 import { type MetricDimensions } from '@quisido/worker';
-import type { DimensionType } from '../constants/worker-metric-dimension-specs.js';
+import { type DimensionType } from '../constants/worker-metric-dimension-specs.js';
 
 export default function hasValidDimensionTypes(
   dimensions: MetricDimensions,

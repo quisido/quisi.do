@@ -71,9 +71,6 @@ export const eslint: ReportingTool = new ReportingTool(
       };
     }
 
-    return {
-      path: '.tests/eslint.json',
-      status: 'success',
-    };
+    return { path: '.tests/eslint.json', status: 'success' };
   },
 );

@@ -8,8 +8,5 @@ interface RegionState {
 export default function useRegion(): RegionState {
   const headingId: string = useId();
 
-  return {
-    headingId,
-    labelledBy: headingId,
-  };
+  return { headingId, labelledBy: headingId };
 }

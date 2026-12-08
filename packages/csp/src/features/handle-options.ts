@@ -26,9 +26,7 @@ export default async function handleOptions(
   // Not found
   if (typeof firstResult === 'undefined') {
     const projectIdStr: string = projectId.toString();
-    this.emitPublicMetric(MetricName.InvalidOptionsProjectId, {
-      projectId,
-    });
+    this.emitPublicMetric(MetricName.InvalidOptionsProjectId, { projectId });
 
     return new CspResponse(
       StatusCode.NotFound,
@@ -55,9 +53,7 @@ export default async function handleOptions(
   const originsSet: Set<string> = new Set<string>(originsArr);
   if (!originsSet.has(this.origin)) {
     this.emitPublicMetric(MetricName.InvalidOrigin);
-    this.emitPrivateMetric(MetricName.InvalidOrigin, {
-      origin: this.origin,
-    });
+    this.emitPrivateMetric(MetricName.InvalidOrigin, { origin: this.origin });
 
     return new InvalidOriginResponse(this.origin);
   }

@@ -58,16 +58,11 @@ export default class OnlineOrNot {
     this.#fetch = fetch;
     this.#id = id;
 
-    this.#headers = new Headers({
-      Authorization: `Bearer ${token}`,
-    });
+    this.#headers = new Headers({ Authorization: `Bearer ${token}` });
   }
 
   private get requestInit(): RequestInit {
-    return {
-      headers: this.#headers,
-      method: 'GET',
-    };
+    return { headers: this.#headers, method: 'GET' };
   }
 
   private get url(): string {

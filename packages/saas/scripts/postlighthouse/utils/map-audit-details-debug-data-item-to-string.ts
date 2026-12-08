@@ -17,9 +17,7 @@ export default function mapAuditDetailsDebugDataItemToString(
   }
 
   if (!failures.every(isString)) {
-    throw new Error('Expected failures to be strings.', {
-      cause: failures,
-    });
+    throw new Error('Expected failures to be strings.', { cause: failures });
   }
 
   return failures.join('\n');

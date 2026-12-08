@@ -44,7 +44,7 @@ const mapMultiValueToString = (value: unknown): string => {
   }
 
   return value
-    .map(item => {
+    .map((item) => {
       if (isNodeValue(item)) {
         return mapNodeToString(item);
       }
@@ -113,12 +113,6 @@ export default class AuditDetailsTableHeadingsToRowReducer {
       return row;
     }
 
-    return {
-      ...row,
-      [key]: this.#mapHeadingToValue({
-        ...heading,
-        key,
-      }),
-    };
+    return { ...row, [key]: this.#mapHeadingToValue({ ...heading, key }) };
   };
 }

@@ -120,10 +120,7 @@ export default class ReportingTool<
           break;
       }
 
-      return {
-        ...result,
-        tool: this.#toolName,
-      };
+      return { ...result, tool: this.#toolName };
     } catch (err: unknown) {
       this.#progress('❌');
       return {

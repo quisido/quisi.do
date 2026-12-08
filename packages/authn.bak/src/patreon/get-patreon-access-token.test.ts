@@ -11,11 +11,7 @@ describe('getPatreonAccessToken', (): void => {
       expectToHaveEmitPrivateMetric,
       expectToHaveEmitPublicMetric,
       fetchPatreon,
-    } = new TestAuthnExportedHandler({
-      env: {
-        PATREON_OAUTH_HOST: true,
-      },
-    });
+    } = new TestAuthnExportedHandler({ env: { PATREON_OAUTH_HOST: true } });
 
     // Act
     const { expectOAuthErrorResponse } = await fetchPatreon('host');
@@ -46,9 +42,7 @@ describe('getPatreonAccessToken', (): void => {
       expectToHaveEmitPublicMetric,
       fetchPatreon,
     } = new TestAuthnExportedHandler({
-      env: {
-        PATREON_OAUTH_CLIENT_ID: true,
-      },
+      env: { PATREON_OAUTH_CLIENT_ID: true },
     });
 
     // Act
@@ -80,9 +74,7 @@ describe('getPatreonAccessToken', (): void => {
       expectToHaveEmitPublicMetric,
       fetchPatreon,
     } = new TestAuthnExportedHandler({
-      env: {
-        PATREON_OAUTH_CLIENT_SECRET: true,
-      },
+      env: { PATREON_OAUTH_CLIENT_SECRET: true },
     });
 
     // Act
@@ -114,9 +106,7 @@ describe('getPatreonAccessToken', (): void => {
       expectToHaveEmitPublicMetric,
       fetchPatreon,
     } = new TestAuthnExportedHandler({
-      env: {
-        PATREON_OAUTH_REDIRECT_URI: true,
-      },
+      env: { PATREON_OAUTH_REDIRECT_URI: true },
     });
 
     // Act

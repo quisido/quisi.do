@@ -103,8 +103,6 @@ export const SENTRY_EVENT: Event = {
   platform: 'javascript',
   release: `quisi.do@${VERSION}`,
   start_timestamp: START_TIMESTAMP,
-  transaction_info: {
-    source: 'route',
-  },
+  transaction_info: { source: 'route' },
   type: 'transaction',
 };

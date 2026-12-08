@@ -1,102 +1,95 @@
-import { env, exports as worker } from "cloudflare:workers";
-import { assert, expect } from "vitest";
-import { REQUEST_QUEUE } from "./mock-fetch.js";
-import type { ExpectedRequest } from "./mock-fetch.js";
-import type { ReadonlyDeep } from "#lib/readonly-deep.js";
-import { StatusCode } from "#lib/status-code.js";
-import type { ErrorCode } from "#lib/error-code.js";
+import { env, exports as worker } from 'cloudflare:workers';
+import { assert, expect } from 'vitest';
+import { REQUEST_QUEUE } from './mock-fetch.js';
+import type { ExpectedRequest } from './mock-fetch.js';
+import type { ReadonlyDeep } from '#lib/readonly-deep.js';
+import { StatusCode } from '#lib/status-code.js';
+import type { ErrorCode } from '#lib/error-code.js';
 
 export interface FetchOptions {
-  readonly "expectedRequests"?: readonly ExpectedRequest[] | undefined;
-  readonly "headers"?: Record<string, string> | undefined;
-  readonly "method"?: string | undefined;
+  readonly expectedRequests?: readonly ExpectedRequest[] | undefined;
+  readonly headers?: Record<string, string> | undefined;
+  readonly method?: string | undefined;
 }
 
 interface TestUtils {
-  readonly "expectContentType": (type: string) => void;
-  readonly "expectErrorRedirect": (code: ErrorCode, returnPath?: string | undefined) => Promise<void>;
-  readonly "expectHeaders": (headers: Readonly<Record<string, string>>) => void;
-  readonly "expectNoBody": () => Promise<void>;
-  readonly "expectPermanentCache": () => void;
-  readonly "expectRedirect": (to: string) => Promise<void>;
-  readonly "expectStatus": (code: StatusCode) => void;
-  readonly "expectUncacheable": () => void;
-  readonly "response": ReadonlyDeep<Response>;
+  readonly expectContentType: (type: string) => void;
+  readonly expectErrorRedirect: (
+    code: ErrorCode,
+    returnPath?: string | undefined,
+  ) => Promise<void>;
+  readonly expectHeaders: (headers: Readonly<Record<string, string>>) => void;
+  readonly expectNoBody: () => Promise<void>;
+  readonly expectPermanentCache: () => void;
+  readonly expectRedirect: (to: string) => Promise<void>;
+  readonly expectStatus: (code: StatusCode) => void;
+  readonly expectUncacheable: () => void;
+  readonly response: ReadonlyDeep<Response>;
 }
 
-const entryToString = ([key, value]: readonly [string, string]): string => `${key}: ${value}`;
-const headersToString = (headers: Readonly<Headers>): string => [...headers.entries()]
-  .map(entryToString)
-  .join("\n");
+const entryToString = ([key, value]: readonly [string, string]): string =>
+  `${key}: ${value}`;
+const headersToString = (headers: Readonly<Headers>): string =>
+  [...headers.entries()].map(entryToString).join('\n');
 
-export async function fetch (
+export async function fetch(
   url: string,
-  { headers = {}, method = "GET", expectedRequests = [] }: FetchOptions = {},
+  { headers = {}, method = 'GET', expectedRequests = [] }: FetchOptions = {},
 ): Promise<TestUtils> {
-
   for (const expectedRequest of expectedRequests) {
-
     REQUEST_QUEUE.add(expectedRequest);
-
   }
 
-  const response: ReadonlyDeep<Response> = await worker.default.fetch(`${env.ORIGIN}${url}`, {
-    headers,
-    method,
-    "redirect": "manual",
-  });
+  const response: ReadonlyDeep<Response> = await worker.default.fetch(
+    `${env.ORIGIN}${url}`,
+    { headers, method, redirect: 'manual' },
+  );
 
   for (const expectedRequest of expectedRequests) {
-
-    assert(!REQUEST_QUEUE.has(expectedRequest), `Expected to have made fetch request with ${JSON.stringify(expectedRequest[1])}`);
-
+    assert(
+      !REQUEST_QUEUE.has(expectedRequest),
+      `Expected to have made fetch request with ${JSON.stringify(expectedRequest[1])}`,
+    );
   }
 
-  const responseHeaders: Readonly<Record<string, string>> =
-    Object.fromEntries(response.headers.entries());
+  const responseHeaders: Readonly<Record<string, string>> = Object.fromEntries(
+    response.headers.entries(),
+  );
 
-  expect(responseHeaders).toHaveProperty("access-control-allow-origin");
-  expect(responseHeaders).toHaveProperty("cross-origin-resource-policy");
+  expect(responseHeaders).toHaveProperty('access-control-allow-origin');
+  expect(responseHeaders).toHaveProperty('cross-origin-resource-policy');
 
   // Universal headers
   expect(responseHeaders).toMatchObject({
-    "allow": "GET, OPTIONS",
-    "access-control-allow-credentials": "true",
-    "access-control-allow-headers": "Baggage, Sentry-Trace",
-    "access-control-allow-methods": "GET, OPTIONS",
-    "access-control-expose-headers": "allow",
-    "content-security-policy": "frame-ancestors 'none';",
-    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    allow: 'GET, OPTIONS',
+    'access-control-allow-credentials': 'true',
+    'access-control-allow-headers': 'Baggage, Sentry-Trace',
+    'access-control-allow-methods': 'GET, OPTIONS',
+    'access-control-expose-headers': 'allow',
+    'content-security-policy': "frame-ancestors 'none';",
+    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
   });
 
   switch (method) {
-
     // Universal GET headers
-    case "GET":
-    case "HEAD": {
-
-      expect(responseHeaders).toMatchObject({
-        "x-frame-options": "DENY",
-      });
+    case 'GET':
+    case 'HEAD': {
+      expect(responseHeaders).toMatchObject({ 'x-frame-options': 'DENY' });
 
       break;
-
     }
 
     // Universal OPTIONS headers
-    case "OPTIONS": {
-
+    case 'OPTIONS': {
       expect(responseHeaders).toMatchObject({
-        "access-control-max-age": "31536000",
+        'access-control-max-age': '31536000',
       });
-      expect(responseHeaders).not.toHaveProperty("cache-control");
-      expect(responseHeaders).not.toHaveProperty("content-type");
-      expect(responseHeaders).not.toHaveProperty("x-content-type-options");
+      expect(responseHeaders).not.toHaveProperty('cache-control');
+      expect(responseHeaders).not.toHaveProperty('content-type');
+      expect(responseHeaders).not.toHaveProperty('x-content-type-options');
 
       break;
-
     }
-
   }
 
   const headersStr: string = headersToString(response.headers);
@@ -107,72 +100,58 @@ export async function fetch (
   const expectHeaders = (
     expectedHeaders: Readonly<Record<string, string>>,
   ): void => {
-
     expect(responseHeaders).toMatchObject(expectedHeaders);
-
   };
 
   const expectNoBody = async (): Promise<void> => {
-
     const responseText: string = await response.text();
 
-    expect(responseText).toBe("");
-
+    expect(responseText).toBe('');
   };
 
   const expectStatus = (code: StatusCode): void => {
-
     expect(response.status).toBe(code);
-
   };
 
   const expectUncacheable = (): void => {
-
     expect(responseHeaders).toMatchObject({
-      "cache-control": "no-store",
-      "vary": "*",
+      'cache-control': 'no-store',
+      vary: '*',
     });
-
   };
 
   const expectRedirect = async (to: string): Promise<void> => {
-
     expectStatus(StatusCode.SeeOther);
     expectUncacheable();
-    expectHeaders({ "content-location": to, "location": to });
+    expectHeaders({ 'content-location': to, location: to });
     await expectNoBody();
-
   };
 
   return {
-    "expectContentType": (contentType: string): void => {
-
+    expectContentType: (contentType: string): void => {
       expect(responseHeaders).toMatchObject({
-        "content-type": contentType,
-        "x-content-type-options": "nosniff",
+        'content-type': contentType,
+        'x-content-type-options': 'nosniff',
       });
-
     },
-    "expectErrorRedirect": async (code: ErrorCode, returnPath = "/"): Promise<void> => {
-
+    expectErrorRedirect: async (
+      code: ErrorCode,
+      returnPath = '/',
+    ): Promise<void> => {
       const errorUrl = `${env.ORIGIN}${returnPath}#authn:error=${code.toString()}`;
       await expectRedirect(errorUrl);
-
     },
     expectHeaders,
     expectNoBody,
-    "expectPermanentCache": (): void => {
-
+    expectPermanentCache: (): void => {
       expect(responseHeaders).toMatchObject({
-        "cache-control": "immutable, max-age=31536000, public",
+        'cache-control': 'immutable, max-age=31536000, public',
       });
-      expect(responseHeaders).not.toHaveProperty("vary");
-
+      expect(responseHeaders).not.toHaveProperty('vary');
     },
     expectRedirect,
     expectStatus,
     expectUncacheable,
     response,
   };
-
 }

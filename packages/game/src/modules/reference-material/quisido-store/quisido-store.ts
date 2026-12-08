@@ -53,10 +53,6 @@ export default class QuisidoStore<State, Action> {
   }
 
   public toJSON(): Export<State> {
-    return {
-      seed: this.#seed,
-      state: this.#state,
-      timestamp: this.#timestamp,
-    };
+    return { seed: this.#seed, state: this.#state, timestamp: this.#timestamp };
   }
 }

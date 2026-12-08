@@ -14,10 +14,7 @@ const validateContextsBrowser = (
 ): BrowserContext =>
   validateObject(
     browser,
-    {
-      name: validateString,
-      version: validateString,
-    },
+    { name: validateString, version: validateString },
     browserContext,
   );
 

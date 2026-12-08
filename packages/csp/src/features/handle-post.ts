@@ -143,9 +143,7 @@ export default async function handlePost(
     const error: Error = toError(err);
     this.emitPublicMetric(MetricName.UnknownError);
     this.logError(error);
-    this.emitPrivateMetric(MetricName.UnknownError, {
-      message: toString(err),
-    });
+    this.emitPrivateMetric(MetricName.UnknownError, { message: toString(err) });
 
     return new CspResponse(StatusCode.BadRequest);
   }

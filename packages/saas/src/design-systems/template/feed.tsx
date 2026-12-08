@@ -163,10 +163,7 @@ export default function Feed({
     handleAppend,
     handlePrepend,
     prepending,
-  } = useFeed({
-    onAppend,
-    onPrepend,
-  });
+  } = useFeed({ onAppend, onPrepend });
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>): void => {
     if (!(event.target instanceof Element)) {

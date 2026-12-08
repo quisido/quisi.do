@@ -9,9 +9,6 @@ export default function getSessionId(): string {
   }
 
   const newId: string = createSessionId();
-  setCookie('Session-ID', newId, {
-    partitioned: true,
-    subdomains: true,
-  });
+  setCookie('Session-ID', newId, { partitioned: true, subdomains: true });
   return newId;
 }

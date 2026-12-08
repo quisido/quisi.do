@@ -24,11 +24,7 @@ export default async function cloneTemplate({
       `${join(dir, 'template')}/.`,
       newDir,
     ],
-    {
-      stderr: 'inherit',
-      stdin: 'inherit',
-      stdout: 'inherit',
-    },
+    { stderr: 'inherit', stdin: 'inherit', stdout: 'inherit' },
   );
 
   const exitCode: number = await cp.exited;

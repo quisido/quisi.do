@@ -13,9 +13,7 @@ interface Options {
 const EMPTY_ARR: readonly never[] = [];
 
 const EXPECTED_COMPILER_OPTIONS: Record<PackageType, CompilerOptions> = {
-  application: {
-    tsBuildInfoFile: '.cache/tsconfig.build.tsbuildinfo',
-  },
+  application: { tsBuildInfoFile: '.cache/tsconfig.build.tsbuildinfo' },
   library: {
     noEmit: false,
     rootDir: 'src',

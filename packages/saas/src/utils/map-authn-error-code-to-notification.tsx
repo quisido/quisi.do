@@ -335,9 +335,5 @@ const NOTIFICATIONS_BY_ERROR_CODE: Partial<
 export default function mapAuthnErrorCodeToNotification(
   code: ErrorCode,
 ): NotificationHeaderAndMessage {
-  return (
-    NOTIFICATIONS_BY_ERROR_CODE[code] ?? {
-      Message: UnknownErrorMessage,
-    }
-  );
+  return NOTIFICATIONS_BY_ERROR_CODE[code] ?? { Message: UnknownErrorMessage };
 }

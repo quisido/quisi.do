@@ -13,21 +13,13 @@ describe('mapPatreonIdentityGenderAttributeToGender', (): void => {
       fetchPatreon,
       mockPatreonIdentity,
       mockPatreonToken,
-    } = new TestAuthnExportedHandler({
-      lastUsersRowId: 1,
-      oAuthResults: [],
-    });
+    } = new TestAuthnExportedHandler({ lastUsersRowId: 1, oAuthResults: [] });
 
     mockPatreonToken();
     mockPatreonIdentity(
       new Response(
         JSON.stringify({
-          data: {
-            attributes: {
-              gender: PatreonGender.Female,
-            },
-            id: 'test-id',
-          },
+          data: { attributes: { gender: PatreonGender.Female }, id: 'test-id' },
         }),
       ),
     );
@@ -52,21 +44,13 @@ describe('mapPatreonIdentityGenderAttributeToGender', (): void => {
       fetchPatreon,
       mockPatreonIdentity,
       mockPatreonToken,
-    } = new TestAuthnExportedHandler({
-      lastUsersRowId: 1,
-      oAuthResults: [],
-    });
+    } = new TestAuthnExportedHandler({ lastUsersRowId: 1, oAuthResults: [] });
 
     mockPatreonToken();
     mockPatreonIdentity(
       new Response(
         JSON.stringify({
-          data: {
-            attributes: {
-              gender: PatreonGender.Male,
-            },
-            id: 'test-id',
-          },
+          data: { attributes: { gender: PatreonGender.Male }, id: 'test-id' },
         }),
       ),
     );
@@ -91,19 +75,14 @@ describe('mapPatreonIdentityGenderAttributeToGender', (): void => {
       fetchPatreon,
       mockPatreonIdentity,
       mockPatreonToken,
-    } = new TestAuthnExportedHandler({
-      lastUsersRowId: 1,
-      oAuthResults: [],
-    });
+    } = new TestAuthnExportedHandler({ lastUsersRowId: 1, oAuthResults: [] });
 
     mockPatreonToken();
     mockPatreonIdentity(
       new Response(
         JSON.stringify({
           data: {
-            attributes: {
-              gender: PatreonGender.Neutral,
-            },
+            attributes: { gender: PatreonGender.Neutral },
             id: 'test-id',
           },
         }),

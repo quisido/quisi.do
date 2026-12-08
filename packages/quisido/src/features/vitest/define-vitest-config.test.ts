@@ -27,9 +27,7 @@ describe('defineVitestConfig', (): void => {
   });
 
   it('imports VS Code workspace files', async (): Promise<void> => {
-    const config = await defineVitestConfig({
-      disableReports: true,
-    });
+    const config = await defineVitestConfig({ disableReports: true });
     const [plugin] = config.plugins ?? [];
 
     assert(

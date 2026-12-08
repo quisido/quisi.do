@@ -89,10 +89,7 @@ describe('handlePatreonTokenErrorResponseCode', (): void => {
 
     expectToHaveEmitPrivateMetric(
       MetricName.UnknownPatreonTokenErrorResponseCode,
-      {
-        code: 'unknown',
-        value: '{"message":"test"}',
-      },
+      { code: 'unknown', value: '{"message":"test"}' },
     );
   });
 });

@@ -26,10 +26,5 @@ export default function mapPatreonIdentityToUserRow(
     return email;
   };
 
-  return {
-    email: getEmail(),
-    firstName,
-    fullName,
-    gender,
-  };
+  return { email: getEmail(), firstName, fullName, gender };
 }

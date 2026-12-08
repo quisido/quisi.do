@@ -28,11 +28,7 @@ switch (command) {
   }
 
   case 'build': {
-    eventualReports.push(
-      tsc.run({
-        build: true,
-      }),
-    );
+    eventualReports.push(tsc.run({ build: true }));
     break;
   }
 

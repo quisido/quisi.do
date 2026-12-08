@@ -4,9 +4,7 @@ import { DEFAULT_CONFIGS, defineESLintConfig } from './index.js';
 
 describe('ESLint config', (): void => {
   it('should be a valid ESLint configuration', async (): Promise<void> => {
-    const linter = new ESLint({
-      overrideConfig: DEFAULT_CONFIGS,
-    });
+    const linter = new ESLint({ overrideConfig: DEFAULT_CONFIGS });
     await linter.lintText('{}');
   });
 
@@ -18,9 +16,7 @@ describe('ESLint config', (): void => {
    * @see {@link ./github-workflows.ts}
    */
   it.skip('should use the Schema Store catalog', async (): Promise<void> => {
-    const linter = new ESLint({
-      overrideConfig: DEFAULT_CONFIGS,
-    });
+    const linter = new ESLint({ overrideConfig: DEFAULT_CONFIGS });
     const [firstResult] = await linter.lintText('abcdefg: hijkl\n', {
       filePath: '.github/workflows/test.yml',
     });
@@ -34,9 +30,7 @@ describe('ESLint config', (): void => {
    * @see {@link ./github-workflows.ts}
    */
   it.skip('should lint GitHub workflows', async (): Promise<void> => {
-    const linter = new ESLint({
-      overrideConfig: DEFAULT_CONFIGS,
-    });
+    const linter = new ESLint({ overrideConfig: DEFAULT_CONFIGS });
 
     const configForFile: unknown = await linter.calculateConfigForFile(
       '.github/workflows/main.yml',
@@ -50,11 +44,7 @@ describe('ESLint config', (): void => {
 
   it('should extend the default configuration', async (): Promise<void> => {
     const linter = new ESLint({
-      overrideConfig: defineESLintConfig({
-        rules: {
-          'no-alert': 'error',
-        },
-      }),
+      overrideConfig: defineESLintConfig({ rules: { 'no-alert': 'error' } }),
     });
 
     const [firstResult] = await linter.lintText('alert();');

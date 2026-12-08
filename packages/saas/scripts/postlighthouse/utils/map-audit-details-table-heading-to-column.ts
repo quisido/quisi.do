@@ -20,10 +20,5 @@ export default function mapAuditDetailsTableHeadingToColumn({
 }: AuditDetails.TableColumnHeading): ColumnOptionsRaw {
   const title = mapIcuMessageToString(label);
 
-  return {
-    alignment: 'left',
-    maxLen: MAX_LENGTH,
-    name: key ?? title,
-    title,
-  };
+  return { alignment: 'left', maxLen: MAX_LENGTH, name: key ?? title, title };
 }

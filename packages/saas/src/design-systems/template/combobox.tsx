@@ -132,9 +132,7 @@ export default function Combobox({
       return;
     }
 
-    option.scrollIntoView({
-      block: 'nearest',
-    });
+    option.scrollIntoView({ block: 'nearest' });
   }, [activeOption, activeOptionIndex, listboxVisible]);
 
   useEffect((): VoidFunction => {

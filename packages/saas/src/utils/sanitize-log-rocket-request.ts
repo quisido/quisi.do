@@ -9,8 +9,5 @@ export default function sanitizeLogRocketRequest(
   delete headers['Cookie'];
   delete headers['cookie'];
 
-  return {
-    ...request,
-    headers,
-  };
+  return { ...request, headers };
 }

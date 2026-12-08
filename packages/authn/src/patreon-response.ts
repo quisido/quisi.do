@@ -3,6 +3,7 @@ import { ErrorCode } from "#lib/error-code.js";
 import type { ReadonlyDeep } from "#lib/readonly-deep.js";
 import { getUserId } from "#lib/get-user-id.js";
 import getBaseHeaders from "./base-headers.js";
+import { SAME_ORIGIN_POLICY } from "./cross-origin-resource-policy.js";
 import getPatreonIdentityId from "./patreon-identity.js";
 import createPatreonRedirectResponse from "./patreon-redirect-response.js";
 import {
@@ -20,7 +21,7 @@ function getPatreonPreflightResponse(
 ): ReadonlyDeep<Response> {
 	return new Response(null, {
 		"headers": {
-			...getBaseHeaders(true),
+			...getBaseHeaders(true, SAME_ORIGIN_POLICY),
 			"access-control-allow-origin": env.ORIGIN,
 			"access-control-max-age": "31536000",
 		},

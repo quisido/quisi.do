@@ -5,21 +5,12 @@ import { defineESLintConfig, type ESLintConfig } from 'quisido';
 
 const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
   // Configuration files
-  {
-    files: ['*.config.ts'],
-    rules: {
-      'import-x/no-nodejs-modules': 'off',
-    },
-  },
+  { files: ['*.config.ts'], rules: { 'import-x/no-nodejs-modules': 'off' } },
 
   // NodeJS
   {
     files: ['scripts/**/*.js'],
-    languageOptions: {
-      globals: {
-        process: 'readonly',
-      },
-    },
+    languageOptions: { globals: { process: 'readonly' } },
   },
 
   // Plugins: react-compiler, react-hooks, react-refresh
@@ -27,10 +18,7 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
     files: ['**/*.ts', '**/*.tsx'],
     plugins: {
       'react-compiler': reactCompiler,
-      'react-hooks': {
-        ...reactHooks,
-        configs: {},
-      },
+      'react-hooks': { ...reactHooks, configs: {} },
       'react-refresh': reactRefreshPlugin,
     },
     rules: {
@@ -53,12 +41,7 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
   },
 
   // Scripts
-  {
-    files: ['scripts/**'],
-    rules: {
-      'import-x/no-nodejs-modules': 'off',
-    },
-  },
+  { files: ['scripts/**'], rules: { 'import-x/no-nodejs-modules': 'off' } },
 
   // Design Systems
   {
@@ -77,11 +60,7 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
   },
 
   // Temporary rules
-  {
-    rules: {
-      'no-warning-comments': 'warn',
-    },
-  },
+  { rules: { 'no-warning-comments': 'warn' } },
 );
 
 export default CONFIG;

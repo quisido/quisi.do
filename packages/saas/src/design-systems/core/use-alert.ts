@@ -10,9 +10,5 @@ export default function useAlert(): AlertState {
   const descriptionId: string = useId();
   const headingId: string = useId();
 
-  return {
-    descriptionId,
-    headingId,
-    labelledBy: headingId,
-  };
+  return { descriptionId, headingId, labelledBy: headingId };
 }

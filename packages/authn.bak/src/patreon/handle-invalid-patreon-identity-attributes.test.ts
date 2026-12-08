@@ -40,12 +40,8 @@ describe('handleInvalidPatreonIdentityAttributes', (): void => {
       `provider-${OAuthProvider.Patreon.toString()}/test-id.json`,
       '{"data":{"id":"test-id"}}',
       {
-        customMetadata: {
-          timestamp: TEST_NOW.toString(),
-        },
-        httpMetadata: {
-          contentType: 'application/json',
-        },
+        customMetadata: { timestamp: TEST_NOW.toString() },
+        httpMetadata: { contentType: 'application/json' },
       },
     );
   });
@@ -89,12 +85,8 @@ describe('handleInvalidPatreonIdentityAttributes', (): void => {
       `provider-${OAuthProvider.Patreon.toString()}/test-id.json`,
       '{"data":{"attributes":1234,"id":"test-id"}}',
       {
-        customMetadata: {
-          timestamp: TEST_NOW.toString(),
-        },
-        httpMetadata: {
-          contentType: 'application/json',
-        },
+        customMetadata: { timestamp: TEST_NOW.toString() },
+        httpMetadata: { contentType: 'application/json' },
       },
     );
   });

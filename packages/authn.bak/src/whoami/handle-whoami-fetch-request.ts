@@ -75,9 +75,7 @@ export default async function handleWhoAmIFetchRequest(
     if (err instanceof FatalError) {
       this.logError(err);
       return new Response(
-        JSON.stringify({
-          error: err.cause,
-        }),
+        JSON.stringify({ error: err.cause }),
 
         new WhoAmIResponseInit(StatusCode.InternalServerError, {
           accessControlAllowOrigin: this.accessControlAllowOrigin,
@@ -88,9 +86,7 @@ export default async function handleWhoAmIFetchRequest(
     const error = new Error('Authentication request failed');
     this.logError(error);
     return new Response(
-      JSON.stringify({
-        error: ErrorCode.Unknown,
-      }),
+      JSON.stringify({ error: ErrorCode.Unknown }),
 
       new WhoAmIResponseInit(StatusCode.InternalServerError, {
         accessControlAllowOrigin: this.accessControlAllowOrigin,

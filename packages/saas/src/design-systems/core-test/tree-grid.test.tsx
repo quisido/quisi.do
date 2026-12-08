@@ -358,10 +358,7 @@ describe('TreeGrid', (): void => {
             expanded: true,
             key: 'parent',
           },
-          {
-            cells: [{ content: 'Child package', key: 'name' }],
-            key: 'child',
-          },
+          { cells: [{ content: 'Child package', key: 'name' }], key: 'child' },
           {
             cells: [{ content: 'Collapsed package', key: 'name' }],
             expanded: false,

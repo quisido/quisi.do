@@ -1,3 +1,3 @@
 export enum OAuthProvider {
-  "Patreon" = 0,
+  Patreon = 0,
 }

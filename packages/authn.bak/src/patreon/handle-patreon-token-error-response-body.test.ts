@@ -14,11 +14,7 @@ describe('handlePatreonTokenErrorResponseBody', (): void => {
       mockPatreonToken,
     } = new TestAuthnExportedHandler();
 
-    mockPatreonToken(
-      new Response('true', {
-        status: StatusCode.BadRequest,
-      }),
-    );
+    mockPatreonToken(new Response('true', { status: StatusCode.BadRequest }));
 
     // Act
     const { expectOAuthErrorResponse } = await fetchPatreon('object');
@@ -47,11 +43,7 @@ describe('handlePatreonTokenErrorResponseBody', (): void => {
       mockPatreonToken,
     } = new TestAuthnExportedHandler();
 
-    mockPatreonToken(
-      new Response('{}', {
-        status: StatusCode.BadRequest,
-      }),
-    );
+    mockPatreonToken(new Response('{}', { status: StatusCode.BadRequest }));
 
     // Act
     const { expectOAuthErrorResponse } = await fetchPatreon('error');
@@ -64,16 +56,12 @@ describe('handlePatreonTokenErrorResponseBody', (): void => {
 
     expectToHaveEmitPrivateMetric(
       MetricName.MissingPatreonTokenErrorResponseCode,
-      {
-        value: '{}',
-      },
+      { value: '{}' },
     );
 
     expectToHaveEmitPublicMetric(
       MetricName.MissingPatreonTokenErrorResponseCode,
-      {
-        keys: '',
-      },
+      { keys: '' },
     );
   });
 });

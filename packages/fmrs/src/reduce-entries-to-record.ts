@@ -14,8 +14,5 @@ export default function reduceEntriesToRecord<
   // _currentIndex: number,
   // _arr: readonly (readonly [K, V])[],
 ): Record<K, V> {
-  return {
-    ...record,
-    [key]: value,
-  };
+  return { ...record, [key]: value };
 }

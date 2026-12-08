@@ -21,9 +21,7 @@ describe('handleInvalidPatreonTokenRequest', (): void => {
           error_description: 'test',
           key: 'value',
         }),
-        {
-          status: StatusCode.BadRequest,
-        },
+        { status: StatusCode.BadRequest },
       ),
     );
 
@@ -54,15 +52,9 @@ describe('handleInvalidPatreonTokenRequest', (): void => {
     } = new TestAuthnExportedHandler();
 
     mockPatreonToken(
-      new Response(
-        JSON.stringify({
-          error: 'invalid_request',
-          key: 'value',
-        }),
-        {
-          status: StatusCode.BadRequest,
-        },
-      ),
+      new Response(JSON.stringify({ error: 'invalid_request', key: 'value' }), {
+        status: StatusCode.BadRequest,
+      }),
     );
 
     // Act
@@ -80,9 +72,7 @@ describe('handleInvalidPatreonTokenRequest', (): void => {
 
     expectToHaveEmitPrivateMetric(
       MetricName.MissingInvalidPatreonTokenRequestDescription,
-      {
-        value: '{"key":"value"}',
-      },
+      { value: '{"key":"value"}' },
     );
   });
 
@@ -102,9 +92,7 @@ describe('handleInvalidPatreonTokenRequest', (): void => {
           error_description: true,
           key: 'value',
         }),
-        {
-          status: StatusCode.BadRequest,
-        },
+        { status: StatusCode.BadRequest },
       ),
     );
 
@@ -119,16 +107,12 @@ describe('handleInvalidPatreonTokenRequest', (): void => {
 
     expectToHaveEmitPrivateMetric(
       MetricName.InvalidInvalidPatreonTokenRequestDescription,
-      {
-        value: '{"error_description":true,"key":"value"}',
-      },
+      { value: '{"error_description":true,"key":"value"}' },
     );
 
     expectToHaveEmitPublicMetric(
       MetricName.InvalidInvalidPatreonTokenRequestDescription,
-      {
-        type: 'boolean',
-      },
+      { type: 'boolean' },
     );
   });
 });

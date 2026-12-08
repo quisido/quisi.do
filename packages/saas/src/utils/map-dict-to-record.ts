@@ -6,10 +6,7 @@ const reduceDictEntriesToRecord = <T>(
     return record;
   }
 
-  return {
-    ...record,
-    [key]: value,
-  };
+  return { ...record, [key]: value };
 };
 
 export default function mapDictToRecord<T>(

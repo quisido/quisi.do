@@ -6,8 +6,5 @@ const TRACKING_ID: string = validateString(
 );
 
 export default function useGoogleAnalytics(): void {
-  useGoogleAnalyticsModule({
-    trackingId: TRACKING_ID,
-    userData: undefined,
-  });
+  useGoogleAnalyticsModule({ trackingId: TRACKING_ID, userData: undefined });
 }
