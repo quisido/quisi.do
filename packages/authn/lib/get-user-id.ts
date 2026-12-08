@@ -1,3 +1,4 @@
+import { env } from "cloudflare:workers";
 import assert from "./assert.js";
 import type { OAuthProvider } from "./oauth-provider.js";
 
@@ -10,7 +11,6 @@ LIMIT 1;
 `;
 
 export async function getUserId (
-  env: Readonly<Env>,
   oAuthProvider: OAuthProvider,
   oAuthId: string,
 ): Promise<number | null> {

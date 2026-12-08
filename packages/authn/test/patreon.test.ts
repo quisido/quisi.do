@@ -35,7 +35,7 @@ describe("Patreon OAuth", (): void => {
     const sessionId: number = random(1, 9999);
     const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ "returnPath": `/return-path-${returnPath.toString()}/`, "sessionId": `test-session-id-${sessionId.toString()}` }))}`;
 
-    const { expectRedirect, expectUncacheable, response } =
+    const { expectHeaders, expectRedirect, expectUncacheable, response } =
       await fetch(PATH, {
         "headers": {
           "Cookie": `__Secure-Session-ID=test-session-id-${sessionId.toString()}`,
@@ -63,6 +63,9 @@ describe("Patreon OAuth", (): void => {
 
     expectUncacheable();
     await expectRedirect(`${env.ORIGIN}/return-path-${returnPath.toString()}/`);
+    expectHeaders({
+      "cross-origin-resource-policy": "same-origin",
+    });
 
     const setCookie: string | null = response.headers.get("set-cookie");
     assert(setCookie !== null, "Expected a `set-cookie` header.");

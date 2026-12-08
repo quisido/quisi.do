@@ -24,6 +24,11 @@ interface TestUtils {
   readonly "response": ReadonlyDeep<Response>;
 }
 
+const entryToString = ([key, value]: readonly [string, string]): string => `${key}: ${value}`;
+const headersToString = (headers: Readonly<Headers>): string => [...headers.entries()]
+  .map(entryToString)
+  .join("\n");
+
 export async function fetch (
   url: string,
   { headers = {}, method = "GET", expectedRequests = [] }: FetchOptions = {},
@@ -47,24 +52,11 @@ export async function fetch (
 
   }
 
-  /**
-   * TODO:
-   * Assert status code is expected
-   * Assert security headers
-   * Assert CORS
-   * Assert body matches schema for given route (recommended: OpenAPI or JSON)
-   * Assert no stack traces
-   * Assert no secrets (e.g. `JWT_ENCRYPTION_SECRET` or
-   * `PATREON_OAUTH_CLIENT_SECRET`) are present in the body, headers (e.g.
-   * Set-Cookie), analytics write calls, or console output.
-   * Assert expected D1/KV call counts.
-   * Assert all fetch requests are to allowlisted hosts.
-   */
-
   const responseHeaders: Readonly<Record<string, string>> =
     Object.fromEntries(response.headers.entries());
 
   expect(responseHeaders).toHaveProperty("access-control-allow-origin");
+  expect(responseHeaders).toHaveProperty("cross-origin-resource-policy");
 
   // Universal headers
   expect(responseHeaders).toMatchObject({
@@ -74,12 +66,14 @@ export async function fetch (
     "access-control-allow-methods": "GET, OPTIONS",
     "access-control-expose-headers": "allow",
     "content-security-policy": "frame-ancestors 'none';",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
   });
 
   switch (method) {
 
     // Universal GET headers
-    case "GET": {
+    case "GET":
+    case "HEAD": {
 
       expect(responseHeaders).toMatchObject({
         "x-frame-options": "DENY",
@@ -104,6 +98,11 @@ export async function fetch (
     }
 
   }
+
+  const headersStr: string = headersToString(response.headers);
+
+  expect(headersStr).not.toContain(env.JWT_ENCRYPTION_SECRET);
+  expect(headersStr).not.toContain(env.PATREON_OAUTH_CLIENT_SECRET);
 
   const expectHeaders = (
     expectedHeaders: Readonly<Record<string, string>>,

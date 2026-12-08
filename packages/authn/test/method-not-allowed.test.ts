@@ -8,9 +8,12 @@ describe("Method Not Allowed", (): void => {
 
     it.each(["DELETE", "HEAD", "PATCH", "POST", "PUT", "QUERY", "TRACE"])("rejects %s", async (method: string): Promise<void> => {
 
-      const { expectStatus } = await fetch(pathname, { method });
+      const { expectHeaders, expectStatus } = await fetch(pathname, { method });
 
       expectStatus(StatusCode.MethodNotAllowed);
+      expectHeaders({
+        "cross-origin-resource-policy": "same-origin",
+      });
 
     });
 

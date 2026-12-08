@@ -7,18 +7,24 @@ describe("Who Am I?", (): void => {
 
   it("supports OPTIONS", async (): Promise<void> => {
 
-    const { expectStatus } = await fetch("/whoami/", { "method": "OPTIONS" });
+    const { expectHeaders, expectStatus } = await fetch("/whoami/", { "method": "OPTIONS" });
     expectStatus(StatusCode.OK);
+    expectHeaders({
+      "cross-origin-resource-policy": "same-site",
+    });
 
   });
 
   it("identifies unauthenticated users", async (): Promise<void> => {
 
-    const { expectContentType, expectStatus, expectUncacheable, response } = await fetch("/whoami/");
+    const { expectContentType, expectHeaders, expectStatus, expectUncacheable, response } = await fetch("/whoami/");
 
     expectStatus(StatusCode.OK);
     expectContentType("application/json");
     expectUncacheable();
+    expectHeaders({
+      "cross-origin-resource-policy": "same-site",
+    });
 
     await expect(response.json()).resolves.toStrictEqual({ "code": ErrorCode.Unauthenticated });
 

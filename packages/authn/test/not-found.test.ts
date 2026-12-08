@@ -8,9 +8,13 @@ describe("Not Found", (): void => {
 
     it.each(["/wp-admin", "/wp-content", "/wp-includes", "/wp-login.php", "/xmlrpc.php", "/wp-signup.php", "/wp-activate.php", "/register.php", "/wp-register.php"])("%s", async (pathname: string): Promise<void> => {
 
-      const { expectStatus, response } = await fetch(pathname, { method });
+      const { expectHeaders, expectStatus, response } =
+        await fetch(pathname, { method });
 
       expectStatus(StatusCode.NotFound);
+      expectHeaders({
+        "cross-origin-resource-policy": "same-origin",
+      });
 
       await expect(response.text()).resolves.toBe("Not Found");
 

@@ -50,8 +50,8 @@
       "vars": {
         "COOKIE_DOMAIN": "localhost",
         "ENVIRONMENT_NAME": "development",
-        "JWT_AUDIENCE": "urn:quisi.do:saas:development",
-        "JWT_ISSUER": "urn:quisi.do:authn:development",
+        "JWT_AUDIENCE": "https://localhost:5882",
+        "JWT_ISSUER": "https://localhost:5882",
         "ORIGIN": "https://localhost:3000",
         "PATREON_OAUTH_CLIENT_ID": "4kCae2AHZdKyyuonaPzhGillxJ2HyyLQEDu8StvMtixBHmWmN4KVG0QVP6R45tjG",
         "PATREON_OAUTH_HOST": "www.patreon.com",
@@ -103,8 +103,8 @@
       "vars": {
         "COOKIE_DOMAIN": "quisi.do",
         "ENVIRONMENT_NAME": "production",
-        "JWT_AUDIENCE": "urn:quisi.do:saas:production",
-        "JWT_ISSUER": "urn:quisi.do:authn:production",
+        "JWT_AUDIENCE": "https://a.quisi.do",
+        "JWT_ISSUER": "https://a.quisi.do",
         "ORIGIN": "https://www.quisi.do",
         "PATREON_OAUTH_CLIENT_ID": "J_6jrNJZNibHylSF83UVl9I4OHZYf67RAsU0s7_LnH1N5BKF-vgOyweF3KQLOKm1",
         "PATREON_OAUTH_HOST": "www.patreon.com",
@@ -158,8 +158,8 @@
       "vars": {
         "COOKIE_DOMAIN": "staging.quisi.do",
         "ENVIRONMENT_NAME": "staging",
-        "JWT_AUDIENCE": "urn:quisi.do:saas:staging",
-        "JWT_ISSUER": "urn:quisi.do:authn:staging",
+        "JWT_AUDIENCE": "https://a.staging.quisi.do",
+        "JWT_ISSUER": "https://a.staging.quisi.do",
         "ORIGIN": "https://www.staging.quisi.do",
         "PATREON_OAUTH_CLIENT_ID": "4kCae2AHZdKyyuonaPzhGillxJ2HyyLQEDu8StvMtixBHmWmN4KVG0QVP6R45tjG",
         "PATREON_OAUTH_HOST": "www.patreon.com",
@@ -183,15 +183,15 @@
       "vars": {
         "COOKIE_DOMAIN": "cookie.domain",
         "ENVIRONMENT_NAME": "test",
-        "JWT_AUDIENCE": "urn:quisi.do:saas:test",
+        "JWT_AUDIENCE": "https://test.jwt.audience",
         "JWT_ENCRYPTION_SECRET": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-        "JWT_ISSUER": "urn:quisi.do:authn:test",
+        "JWT_ISSUER": "https://test.jwt.issuer",
         "ORIGIN": "https://test.origin:3000",
         "PATREON_OAUTH_CLIENT_ID": "4kCae2AHZdKyyuonaPzhGillxJ2HyyLQEDu8StvMtixBHmWmN4KVG0QVP6R45tjG",
         "PATREON_OAUTH_CLIENT_SECRET": "test-patreon-oauth-client-secret",
         "PATREON_OAUTH_HOST": "patreon.oauth.host",
         "PATREON_OAUTH_REDIRECT_URI": "https://localhost:5882/patreon/",
-        "VERSION": "unknown",
+        "VERSION": "test-version",
       },
     },
   },
@@ -220,8 +220,8 @@
   "vars": {
     "COOKIE_DOMAIN": "localhost",
     "ENVIRONMENT_NAME": "unknown",
-    "JWT_AUDIENCE": "urn:quisi.do:saas:development",
-    "JWT_ISSUER": "urn:quisi.do:authn:development",
+    "JWT_AUDIENCE": "http://localhost:5882",
+    "JWT_ISSUER": "http://localhost:5882",
     "ORIGIN": "http://localhost:3000",
     "PATREON_OAUTH_CLIENT_ID": "4kCae2AHZdKyyuonaPzhGillxJ2HyyLQEDu8StvMtixBHmWmN4KVG0QVP6R45tjG",
     "PATREON_OAUTH_HOST": "www.patreon.com",
@@ -229,4 +229,3 @@
     "VERSION": "unknown",
   },
 }
-

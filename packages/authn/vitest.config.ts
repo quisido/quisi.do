@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 import type { InlineConfig } from "vitest/node";
 import type { UserConfig } from "vite";
 import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
+import random from "./lib/random.js";
 
 const CPU_COUNT: number = cpus().length;
 const REPORTERS: InlineConfig["reporters"] = [["agent", { "summary": false }]];
@@ -45,7 +46,21 @@ const CONFIG: UserConfig = defineConfig({
           cloudflareTest({
             "miniflare": {
               "bindings": {
+
+                /*
+                 * Insert randomness into the test environment's variables to
+                 * ensure the source does not use hard-coded values.
+                 */
+                "COOKIE_DOMAIN": `cookie.${random(1, 9999).toString()}.domain`,
+                "JWT_AUDIENCE": `https://test.${random(1, 9999).toString()}.jwt.${random(1, 9999).toString()}.audience`,
+                "JWT_ISSUER": `https://test.${random(1, 9999).toString()}.jwt.${random(1, 9999).toString()}.issuer`,
+                "ORIGIN": `https://test.${random(1, 9999).toString()}.origin:${random(1, 9999).toString()}`,
+                "PATREON_OAUTH_CLIENT_ID": "4kCae2AHZdKyyuonaPzhGillxJ2HyyLQEDu8StvMtixBHmWmN4KVG0QVP6R45tjG",
+                "PATREON_OAUTH_CLIENT_SECRET": `test-${random(1, 9999).toString()}-patreon-oauth-client-secret`,
+                "PATREON_OAUTH_HOST": `patreon.${random(1, 9999).toString()}.oauth.${random(1, 9999).toString()}.host`,
+                "PATREON_OAUTH_REDIRECT_URI": `https://localhost:${random(1, 9999).toString()}/patreon/${random(1, 9999).toString()}/`,
                 "TEST_MIGRATIONS": await readD1Migrations("migrations"),
+                "VERSION": random(1, 9999).toString(),
               },
             },
             "wrangler": {

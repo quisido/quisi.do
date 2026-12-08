@@ -6,21 +6,28 @@ describe("robots.txt", (): void => {
 
   it("supports OPTIONS", async (): Promise<void> => {
 
-    const { expectStatus } = await fetch("/robots.txt", { "method": "OPTIONS" });
+    const { expectHeaders, expectStatus } = await fetch("/robots.txt", { "method": "OPTIONS" });
 
     expectStatus(StatusCode.OK);
+    expectHeaders({
+      "cross-origin-resource-policy": "cross-origin",
+    });
 
   });
 
   it("disallows all user agents", async (): Promise<void> => {
 
-    const { expectContentType, expectPermanentCache, expectStatus, response } = await fetch("/robots.txt");
+    const { expectContentType, expectHeaders, expectPermanentCache, expectStatus, response } = await fetch("/robots.txt");
 
     expectStatus(StatusCode.OK);
     expectContentType("text/plain; charset=utf-8");
     expectPermanentCache();
 
     await expect(response.text()).resolves.toBe("User-agent: *\nDisallow: /\n");
+
+    expectHeaders({
+      "cross-origin-resource-policy": "cross-origin",
+    });
 
   });
 

@@ -31,7 +31,7 @@ function resolveUserId(
 	env: ReadonlyDeep<Env>,
 	identityId: string,
 ): ReadonlyDeep<Promise<number>> {
-	return getUserId(env, OAuthProvider.Patreon, identityId).then(
+	return getUserId(OAuthProvider.Patreon, identityId).then(
 		(userId: number | null): ReadonlyDeep<Promise<number>> | number =>
 			userId ?? createUserId(env, identityId),
 	);
@@ -46,7 +46,7 @@ function createPatreonAuthenticatedResponse(
 		(identityId: string): ReadonlyDeep<Promise<ReadonlyDeep<Response>>> =>
 			resolveUserId(env, identityId)
 				.then((userId: number): ReadonlyDeep<Promise<string>> =>
-					createToken(env, userId),
+					createToken(userId),
 				)
 				.then((token: string): ReadonlyDeep<Response> =>
 					createPatreonRedirectResponse(env, returnPath, {

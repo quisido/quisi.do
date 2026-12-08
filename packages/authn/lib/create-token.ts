@@ -1,15 +1,14 @@
+import { env } from "cloudflare:workers";
 import { EncryptJWT, base64url } from "jose";
 import assert from "./assert.js";
 import now from "./now.js";
-import type { ReadonlyDeep } from "./readonly-deep.js";
 
 const KEY_BYTES = 32;
 const KEY_PATTERN = /^[A-Za-z0-9_-]{43}$/u;
 
-export async function createToken (
-  { JWT_AUDIENCE, JWT_ENCRYPTION_SECRET, JWT_ISSUER }: ReadonlyDeep<Env>,
-  userId: number,
-): Promise<string> {
+export async function createToken (userId: number): Promise<string> {
+
+  const { JWT_AUDIENCE, JWT_ENCRYPTION_SECRET, JWT_ISSUER } = env;
 
   assert(JWT_ENCRYPTION_SECRET !== undefined, "Missing JWT encryption secret.");
   assert(KEY_PATTERN.test(JWT_ENCRYPTION_SECRET), "Invalid JWT encryption secret format.");

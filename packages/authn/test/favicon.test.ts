@@ -10,19 +10,25 @@ describe("favicon.ico", (): void => {
 
   it("supports OPTIONS", async (): Promise<void> => {
 
-    const { expectStatus } = await fetch("/favicon.ico", { "method": "OPTIONS" });
+    const { expectHeaders, expectStatus } = await fetch("/favicon.ico", { "method": "OPTIONS" });
 
     expectStatus(StatusCode.OK);
+    expectHeaders({
+      "cross-origin-resource-policy": "same-site",
+    });
 
   });
 
   it("is a transparent icon", async (): Promise<void> => {
 
-    const { expectContentType, expectPermanentCache, expectStatus, response } = await fetch("/favicon.ico");
+    const { expectContentType, expectHeaders, expectPermanentCache, expectStatus, response } = await fetch("/favicon.ico");
 
     expectContentType("image/vnd.microsoft.icon");
     expectPermanentCache();
     expectStatus(StatusCode.OK);
+    expectHeaders({
+      "cross-origin-resource-policy": "same-site",
+    });
 
     const responseBuffer: ReadonlyDeep<Buffer> =
       Buffer.from(await response.arrayBuffer());
