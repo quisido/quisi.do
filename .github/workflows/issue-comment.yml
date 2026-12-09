@@ -71,6 +71,7 @@ jobs:
         with:
           continue-on-error: true
           environment: development
+          install-test-dependencies: true
           upload: false
 
       - name: Sanitize
@@ -208,6 +209,7 @@ jobs:
         with:
           continue-on-error: true
           environment: development
+          install-test-dependencies: true
           upload: false
 
       - name: Sanitize

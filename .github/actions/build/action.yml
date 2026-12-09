@@ -9,10 +9,14 @@ inputs:
     required: false
   environment:
     default: development
-    description: The environment being built (e.g. production, staging)
+    description: the environment being built (e.g. production, staging)
     required: true
+  install-test-dependencies:
+    default: 'false'
+    description: Install test dependencies?
+    required: false
   upload:
-    description: Upload the build artifacts?
+    description: Upload build artifacts?
     required: true
 
 runs:
@@ -24,6 +28,7 @@ runs:
       with:
         continue-on-error: ${{ inputs.continue-on-error != 'false' }}
         download-build: false
+        test: ${{ inputs.install-test-dependencies }}
 
     - name: Build
       continue-on-error: ${{ inputs.continue-on-error != 'false' }}

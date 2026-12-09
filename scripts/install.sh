@@ -36,3 +36,5 @@ npm ci;
 
 sudo npx playwright install-deps;
 sudo npx playwright install;
+
+pipx install semgrep;

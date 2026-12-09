@@ -9,7 +9,11 @@ inputs:
     required: false
   download-build:
     default: 'true'
-    description: Whether to download the build artifact
+    description: Download build artifacts?
+    required: false
+  test:
+    default: 'false'
+    description: Install test dependencies?
     required: false
 
 runs:
@@ -152,3 +156,9 @@ runs:
           playwright-
           ${{ runner.os }}-
           ${{ steps.playwright-version.outputs.value }}
+
+    - name: Install test dependencies
+      continue-on-error: ${{ inputs.continue-on-error == 'true' }}
+      if: inputs.test == 'true'
+      shell: bash
+      run: pipx install semgrep
