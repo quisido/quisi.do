@@ -20,6 +20,8 @@ interface FeedControlArticleProps {
 
 const FOCUSABLE_SELECTOR: string = [...FOCUSABLE_SELECTORS].join(', ');
 const UNKNOWN_SET_SIZE = -1;
+/** How close to the end of the feed an article must be to request more. */
+const APPEND_TRIGGER_DISTANCE = 2;
 
 const getFeedBoundaryIndex = (
   feedElementIndexes: readonly number[],
@@ -241,7 +243,10 @@ export default function Feed({
 
             // At the second-to-last article, append more.
 
-            if (index >= articles.length - 2 && handleAppend) {
+            if (
+              index >= articles.length - APPEND_TRIGGER_DISTANCE &&
+              handleAppend
+            ) {
               handleAppend();
             }
           };

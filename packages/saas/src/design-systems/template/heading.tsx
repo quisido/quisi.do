@@ -5,6 +5,11 @@ import useHeading from '../core/use-heading.js';
 import classes from './heading.module.scss';
 import isRequiredReactNode from './is-required-react-node.js';
 
+/** The elements which render each supported heading level, in order. */
+const HEADING_COMPONENTS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
+
+type HeadingComponent = (typeof HEADING_COMPONENTS)[number];
+
 /**
  * A heading is a heading for a section of the page.
  * To ensure headings are organized into a logical outline, use the `level`
@@ -27,23 +32,13 @@ export default function Heading({
     return null;
   }
 
-  const Component = ((): 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' => {
-    switch (level) {
-      case 1:
-        return 'h1';
-      case 2:
-        return 'h2';
-      case 3:
-        return 'h3';
-      case 4:
-        return 'h4';
-      case 5:
-        return 'h5';
-      case 6:
-        return 'h6';
-      default:
-        return 'div';
+  const Component = ((): 'div' | HeadingComponent => {
+    if (level === undefined || level < 1) {
+      return 'div';
     }
+
+    // Levels beyond the supported headings have no element of their own.
+    return HEADING_COMPONENTS.at(level - 1) ?? 'div';
   })();
 
   return (
