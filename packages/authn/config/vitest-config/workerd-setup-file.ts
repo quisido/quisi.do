@@ -3,8 +3,8 @@ import { applyD1Migrations } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
 import { beforeEach, vi } from 'vitest';
 import type { D1Migration } from '@cloudflare/vitest-plugin';
-import { mockFetch } from '../../test/mock-fetch.js';
 import { setup } from 'quactory/vitest-config';
+import { mockFetch } from '../../test/utils/mock-fetch.js';
 
 declare global {
   // no-dd-sa:typescript-best-practices/no-namespace

@@ -3,11 +3,12 @@ import { assert, describe, expect, it } from 'vitest';
 import { env } from 'cloudflare:workers';
 import formUrlEncoded from 'form-urlencoded';
 import { OAuthProvider } from '../lib/oauth-provider.js';
-import { expectPatreonOAuthIdentity } from './expect-patreon-oauth-identity.js';
-import { expectToContainExactly } from './expect-to-contain-exactly.js';
-import { fetch } from './index.js';
+import { expectPatreonOAuthIdentity } from './utils/expect-patreon-oauth-identity.js';
+import { expectToContainExactly } from './utils/expect-to-contain-exactly.js';
+import { fetch } from './utils/fetch.js';
+import { createPatreonPath } from './utils/create-patreon-path.js';
+import { randomString } from './utils/random-string.js';
 import { StatusCode } from '#lib/status-code.js';
-import random from '#lib/random.js';
 
 const {
   AUTHN_DB,
@@ -21,14 +22,6 @@ const {
   PATREON_OAUTH_HOST,
   PATREON_OAUTH_REDIRECT_URI,
 } = env;
-
-const PATREON_OAUTH_TOKEN_BODY: string = formUrlEncoded({
-  client_id: PATREON_OAUTH_CLIENT_ID,
-  client_secret: PATREON_OAUTH_CLIENT_SECRET,
-  code: 'test-code',
-  grant_type: 'authorization_code',
-  redirect_uri: PATREON_OAUTH_REDIRECT_URI,
-});
 
 const PATREON_OAUTH_TOKEN_HEADERS: Readonly<Record<string, string>> = {
   'content-type': 'application/x-www-form-urlencoded; charset=UTF-8',
@@ -47,12 +40,11 @@ describe('Patreon OAuth', (): void => {
   });
 
   it('succeeds', async (): Promise<void> => {
+    const testAccessToken = randomString(16, 32);
     const testOAuthId = 'test-id';
     const testUserId = 1;
 
-    const returnPath: number = random(1, 9999);
-    const sessionId: number = random(1, 9999);
-    const PATH = `/patreon/?code=test-code&state=${encodeURIComponent(JSON.stringify({ returnPath: `/return-path-${returnPath.toString()}/`, sessionId: `test-session-id-${sessionId.toString()}` }))}`;
+    const { code, returnPath, sessionId, url } = createPatreonPath({});
 
     await AUTHN_DB.prepare(
       `
@@ -73,26 +65,30 @@ VALUES (?, ?, ?);
       .run();
 
     const { expectHeaders, expectRedirect, expectUncacheable, response } =
-      await fetch(PATH, {
-        headers: {
-          Cookie: `__Secure-Session-ID=test-session-id-${sessionId.toString()}`,
-        },
+      await fetch(url, {
+        headers: { Cookie: `__Secure-Session-ID=${sessionId}` },
         expectedRequests: [
           [
             `https://${PATREON_OAUTH_HOST}/api/oauth2/token`,
             {
-              body: PATREON_OAUTH_TOKEN_BODY,
+              body: formUrlEncoded({
+                client_id: PATREON_OAUTH_CLIENT_ID,
+                client_secret: PATREON_OAUTH_CLIENT_SECRET,
+                code,
+                grant_type: 'authorization_code',
+                redirect_uri: PATREON_OAUTH_REDIRECT_URI,
+              }),
               headers: PATREON_OAUTH_TOKEN_HEADERS,
               method: 'POST',
             },
-            '{"access_token": "test-access-token"}',
+            JSON.stringify({ access_token: testAccessToken }),
             { status: StatusCode.OK },
           ],
           [
             expectPatreonOAuthIdentity,
             {
               headers: {
-                authorization: 'Bearer test-access-token',
+                authorization: `Bearer ${testAccessToken}`,
                 'user-agent': 'quisido.dev',
               },
               method: 'GET',
@@ -104,7 +100,7 @@ VALUES (?, ?, ?);
       });
 
     expectUncacheable();
-    await expectRedirect(`${ORIGIN}/return-path-${returnPath.toString()}/`);
+    await expectRedirect(`${ORIGIN}${returnPath}`);
     expectHeaders({ 'cross-origin-resource-policy': 'same-origin' });
 
     const setCookie: string | null = response.headers.get('set-cookie');

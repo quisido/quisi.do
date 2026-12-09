@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
 import { env } from 'cloudflare:workers';
-import { fetch } from './index.js';
+import { fetch } from './utils/fetch.js';
 
 describe('Access-Control-Allow-Origin', (): void => {
   describe.each(['GET', 'OPTIONS'])('%s', (method: string): void => {
