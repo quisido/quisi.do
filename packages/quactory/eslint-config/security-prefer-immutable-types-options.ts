@@ -1,4 +1,4 @@
-import type { ReadonlyDeep } from '../../lib/readonly-deep.js';
+import type { ReadonlyDeep } from '../readonly-deep.js';
 
 interface Matcher<F extends string> {
   readonly from: F;

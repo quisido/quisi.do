@@ -1,7 +1,21 @@
+import { type Plugin } from '@eslint/core';
 import reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
+import { assert } from 'quactory/assert';
+import { AGENT_TYPESCRIPT_CONFIG } from 'quactory/eslint-config';
 import { defineESLintConfig, type ESLintConfig } from 'quisido';
+
+const AGENT_TYPESCRIPT_PLUGINS: Record<string, Plugin> | undefined =
+  AGENT_TYPESCRIPT_CONFIG.plugins;
+
+assert(
+  AGENT_TYPESCRIPT_PLUGINS !== undefined,
+  'Missing TypeScript plugins from agent configuration.',
+);
+
+// This plugin is already defined by `quisido`.
+delete AGENT_TYPESCRIPT_PLUGINS['@typescript-eslint'];
 
 const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
   // Configuration files
@@ -45,17 +59,22 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
 
   // Design Systems
   {
-    files: ['src/design-systems/**'],
+    ...AGENT_TYPESCRIPT_CONFIG,
+    files: ['src/design-systems/**/*.ts', 'src/design-systems/**/*.tsx'],
+    ignores: [
+      'src/design-systems/core/**',
+      'src/design-systems/core-test/**',
+      'src/design-systems/template/**',
+    ],
+    plugins: AGENT_TYPESCRIPT_PLUGINS,
     rules: {
-      complexity: 'off',
+      ...AGENT_TYPESCRIPT_CONFIG.rules,
       'import-x/exports-last': 'off',
       'import-x/no-relative-parent-imports': 'off',
-      'max-lines': 'off',
-      'max-lines-per-function': 'off',
-      'max-statements': 'off',
-      'no-magic-numbers': 'off',
-      'no-nested-ternary': 'off',
-      'no-ternary': 'off',
+      'react-compiler/react-compiler': 'error',
+      'react-hooks/exhaustive-deps': 'error',
+      'react-hooks/rules-of-hooks': 'error',
+      'react-refresh/only-export-components': 'error',
     },
   },
 

@@ -1,0 +1,24 @@
+{
+  "files.exclude": {
+    "**/*.d.ts": true,
+    "**/*.d.ts.map": true,
+    "**/*.js": true,
+    "**/*.js.map": true,
+    "eslint-config/eslint-plugin-no-comments.d.ts": false,
+  },
+  "files.watcherExclude": {
+    "**/*.d.ts": true,
+    "**/*.d.ts.map": true,
+    "**/*.js": true,
+    "**/*.js.map": true,
+    "eslint-config/eslint-plugin-no-comments.d.ts": false,
+  },
+  "search.exclude": {
+    "**/*.d.ts": true,
+    "**/*.d.ts.map": true,
+    "**/*.js": true,
+    "**/*.js.map": true,
+    "eslint-config/eslint-plugin-no-comments.d.ts": false,
+    "node_modules/": true,
+  },
+}
