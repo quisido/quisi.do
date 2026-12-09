@@ -7,8 +7,9 @@ import { StatusCode } from '#lib/status-code.js';
 import type { ErrorCode } from '#lib/error-code.js';
 
 export interface FetchOptions {
-  readonly expectedRequests?: readonly ExpectedRequest[] | undefined;
-  readonly headers?: Record<string, string> | undefined;
+  readonly expectedRequests?:
+    ReadonlyArray<Readonly<ExpectedRequest>> | undefined;
+  readonly headers?: Readonly<Record<string, string>> | undefined;
   readonly method?: string | undefined;
 }
 

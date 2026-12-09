@@ -13,7 +13,7 @@ if (process.env['GITHUB_ACTIONS'] === 'true') {
   REPORTERS.push('github-actions');
 }
 
-const CONFIG: UserConfig = defineConfig({
+const CONFIG: Readonly<UserConfig> = defineConfig({
   plugins: [],
   test: {
     coverage: {

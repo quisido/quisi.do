@@ -1,6 +1,8 @@
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 
-type ImportXResolver = ReturnType<typeof createTypeScriptImportResolver>;
+type ImportXResolver = Readonly<
+  ReturnType<typeof createTypeScriptImportResolver>
+>;
 
 export const TYPESCRIPT_IMPORT_RESOLVER: ImportXResolver =
   createTypeScriptImportResolver({

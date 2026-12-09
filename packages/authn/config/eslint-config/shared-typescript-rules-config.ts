@@ -1,6 +1,6 @@
 import type { RulesConfig } from '@eslint/core';
 
-export const SHARED_TYPESCRIPT_RULES_CONFIG: RulesConfig = {
+export const SHARED_TYPESCRIPT_RULES_CONFIG: Readonly<RulesConfig> = {
   // "array" (default) is incompatible with `@stylistic/no-extra-parens`.
   '@typescript-eslint/array-type': ['error', { default: 'array-simple' }],
   '@typescript-eslint/consistent-type-assertions': [

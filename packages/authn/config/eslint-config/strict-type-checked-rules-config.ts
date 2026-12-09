@@ -9,7 +9,7 @@ type TypeScriptConfig = Exclude<
 >;
 
 const toRulesConfig = (
-  rules: RulesConfig,
+  rules: Readonly<RulesConfig>,
   config: TypeScriptConfig,
 ): Readonly<RulesConfig> => {
   Object.assign(rules, config.rules);

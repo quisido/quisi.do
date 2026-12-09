@@ -8,7 +8,7 @@ vi.mock('@cloudflare/vitest-plugin', () => ({
   cloudflareTest: (): Readonly<Record<'name', string>> => ({
     name: 'mock-cloudflare-vitest-plugin',
   }),
-  readD1Migrations: async (): Promise<readonly D1Migration[]> =>
+  readD1Migrations: async (): Promise<ReadonlyArray<Readonly<D1Migration>>> =>
     Promise.resolve([]),
 }));
 

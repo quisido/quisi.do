@@ -25,6 +25,7 @@ import { STRICT_TYPE_CHECKED_RULES_CONFIG } from './strict-type-checked-rules-co
 import { NO_UNSAFE_TYPESCRIPT_RULES_CONFIG } from './no-unsafe-typescript-rules-config.js';
 import { SHARED_TYPESCRIPT_RULES_CONFIG } from './shared-typescript-rules-config.js';
 import { SHARED_BUILTIN_RULES_CONFIG } from './shared-builtin-rules-config.js';
+import { preferImmutableTypesOptions } from './security-prefer-immutable-types-options.js';
 import assert from '#lib/assert.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
@@ -62,7 +63,7 @@ const JSON_RULES: ReadonlyDeep<RulesConfig> = {
  * The "human config" is an ESLint configuration for files owned by humans. It
  * should optimize for readability above all else.
  */
-export const HUMAN_CONFIG: readonly ConfigObject[] = [
+export const HUMAN_CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   // JSON for humans
   {
     files: ['*.json'],
@@ -79,10 +80,8 @@ export const HUMAN_CONFIG: readonly ConfigObject[] = [
     rules: {
       ...JSON_RULES,
 
-      // Universal rules
-      ...SHARED_BUILTIN_RULES_CONFIG,
-
       // Custom rules
+      ...SHARED_BUILTIN_RULES_CONFIG,
       '@stylistic/indent': ['error', 2],
       'max-lines-per-function': 'off',
     },
@@ -108,13 +107,9 @@ export const HUMAN_CONFIG: readonly ConfigObject[] = [
       ...toFixable(jsoncPlugin.rules, 'jsonc'),
       ...JSON_RULES,
 
-      // Universal rules
+      // Custom rules
       ...SHARED_BUILTIN_RULES_CONFIG,
-
-      /*
-       * Custom rules
-       * Replaced by `jsonc/indent`.
-       */
+      // Replaced by `jsonc/indent`.
       '@stylistic/indent': 'off',
       'jsonc/comma-dangle': ['error', 'always-multiline'],
       'jsonc/indent': ['error', 2],
@@ -178,11 +173,9 @@ export const HUMAN_CONFIG: readonly ConfigObject[] = [
       ...toFixable(TYPESCRIPT_PLUGIN_RULES, '@typescript-eslint'),
       ...toFixable(vitestPlugin.rules, 'vitest'),
 
-      // Universal rules
+      // Custom rules
       ...SHARED_BUILTIN_RULES_CONFIG,
       ...SHARED_TYPESCRIPT_RULES_CONFIG,
-
-      // Custom rules
       '@stylistic/comma-dangle': ['error', 'always-multiline'],
       '@stylistic/indent': ['error', 2],
       '@stylistic/max-len': [
@@ -212,6 +205,10 @@ export const HUMAN_CONFIG: readonly ConfigObject[] = [
       ],
       '@typescript-eslint/prefer-readonly': 'error',
       'eslint-comments/require-description': ['error', { ignore: [] }],
+      'functional/prefer-immutable-types': [
+        'warn',
+        preferImmutableTypesOptions('ReadonlyDeep'),
+      ],
       'functional/prefer-property-signatures': 'error',
       'import-x/group-exports': 'error',
       'import-x/no-anonymous-default-export': 'error',
@@ -223,7 +220,6 @@ export const HUMAN_CONFIG: readonly ConfigObject[] = [
       'promise/prefer-catch': 'error',
       'vitest/no-importing-vitest-globals': 'off',
       'vitest/no-test-return-statement': 'error',
-
       /**
        * This rule is unnecessary since this package does not import Vitest
        * types globally. It also prevents similarly-named functions, like
@@ -233,7 +229,6 @@ export const HUMAN_CONFIG: readonly ConfigObject[] = [
       'vitest/prefer-lowercase-title': 'off',
       'vitest/require-to-throw-message': 'error',
     },
-
     settings: {
       'es-x': { aggressive: true },
       'import-x/extensions': ['.js', '.json', '.jsonc'],
@@ -263,9 +258,7 @@ export const HUMAN_CONFIG: readonly ConfigObject[] = [
     languageOptions: TYPESCRIPT_LANGUAGE_OPTIONS,
     linterOptions: LINTER_OPTIONS,
     name: '@quisido/d-ts',
-
-    plugins: { 'import-x': importX },
-
+    plugins: { 'import-x': importX, prettier: prettierPlugin },
     rules: {
       // Universal rules
       ...SHARED_BUILTIN_RULES_CONFIG,
@@ -273,8 +266,8 @@ export const HUMAN_CONFIG: readonly ConfigObject[] = [
       // Custom rules
       'import-x/unambiguous': 'off',
       'init-declarations': 'off',
+      'prettier/prettier': 'error',
     },
-
     settings: {
       'import-x/extensions': ['.js', '.json', '.jsonc'],
       'import-x/resolver-next': [TYPESCRIPT_IMPORT_RESOLVER],

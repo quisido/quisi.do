@@ -2,6 +2,7 @@ import type { ConfigObject } from 'eslint/config';
 import ecmaScriptSyntaxPlugin from 'eslint-plugin-es-x';
 import eslintCommentsPlugin from '@eslint-community/eslint-plugin-eslint-comments';
 import noCommentsPlugin from 'eslint-plugin-no-comments';
+import prettierPlugin from 'eslint-plugin-prettier';
 import promisePlugin from 'eslint-plugin-promise';
 import functionalPlugin from 'eslint-plugin-functional';
 import securityPlugin from 'eslint-plugin-security';
@@ -19,12 +20,13 @@ import { STRICT_TYPE_CHECKED_RULES_CONFIG } from './strict-type-checked-rules-co
 import { NO_UNSAFE_TYPESCRIPT_RULES_CONFIG } from './no-unsafe-typescript-rules-config.js';
 import { SHARED_TYPESCRIPT_RULES_CONFIG } from './shared-typescript-rules-config.js';
 import { SHARED_BUILTIN_RULES_CONFIG } from './shared-builtin-rules-config.js';
+import { preferImmutableTypesOptions } from './security-prefer-immutable-types-options.js';
 
 /**
  * The "agent config" is an ESLint configuration for files owned by coding
  * agents. It should optimize for code accuracy, maintainability, and security.
  */
-export const AGENT_CONFIG: readonly ConfigObject[] = [
+export const AGENT_CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   // TypeScript files
   {
     files: ['src/**/*.ts', 'src/*.ts'],
@@ -41,6 +43,7 @@ export const AGENT_CONFIG: readonly ConfigObject[] = [
       functional: functionalPlugin,
       'import-x': importX,
       'no-comments': noCommentsPlugin,
+      prettier: prettierPlugin,
       sonarjs: sonarjsPlugin,
     },
     rules: {
@@ -51,10 +54,9 @@ export const AGENT_CONFIG: readonly ConfigObject[] = [
       ...sonarjsPluginConfigs.recommended.rules,
       ...STRICT_TYPE_CHECKED_RULES_CONFIG,
 
-      // Universal rules
+      // Custom rules
       ...SHARED_BUILTIN_RULES_CONFIG,
       ...SHARED_TYPESCRIPT_RULES_CONFIG,
-
       // This is only a warning, because it is fixable but should not block.
       '@stylistic/padded-blocks': ['warn', 'never'],
       '@typescript-eslint/no-unused-vars': 'off',
@@ -65,7 +67,10 @@ export const AGENT_CONFIG: readonly ConfigObject[] = [
       'eslint-comments/no-use': 'error',
       'functional/immutable-data': 'error',
       'functional/no-let': 'error',
-      'functional/prefer-immutable-types': 'error',
+      'functional/prefer-immutable-types': [
+        'error',
+        preferImmutableTypesOptions('Immutable'),
+      ],
       'functional/readonly-type': 'error',
       'functional/type-declaration-immutability': 'error',
       'import-x/no-extraneous-dependencies': [
@@ -146,12 +151,13 @@ export const AGENT_CONFIG: readonly ConfigObject[] = [
           message: 'Import `random` from `#lib/random.js` instead.',
           property: 'random',
         },
+        { object: 'Object', property: 'assign' },
         { object: 'Object', property: 'defineProperties' },
         { object: 'Object', property: 'defineProperty' },
+        { object: 'Reflect', property: 'set' },
       ],
       'no-restricted-syntax': [
         'error',
-
         {
           message: 'No prototype assignment.',
           selector:
@@ -162,19 +168,26 @@ export const AGENT_CONFIG: readonly ConfigObject[] = [
           selector:
             "CallExpression[callee.property.name='prepare'][arguments.0.type!='Literal']",
         },
-
-        /*
-         * {
-         *   "message": "Use lib/respond.",
-         *   "selector": "NewExpression[callee.name='Response']",
-         * },
-         */
         {
           message: 'No cross-request state.',
           selector: "Program > VariableDeclaration[kind='let']",
         },
       ],
+      'prettier/prettier': 'error',
+      'security/detect-bidi-characters': 'error',
+      'security/detect-buffer-noassert': 'error',
+      'security/detect-child-process': 'error',
+      'security/detect-disable-mustache-escape': 'error',
       'security/detect-eval-with-expression': 'error',
+      'security/detect-invisible-characters': 'error',
+      'security/detect-new-buffer': 'error',
+      'security/detect-no-csrf-before-method-override': 'error',
+      'security/detect-non-literal-fs-filename': 'error',
+      'security/detect-non-literal-regexp': 'error',
+      'security/detect-non-literal-require': 'error',
+      'security/detect-object-injection': 'error',
+      'security/detect-possible-timing-attacks': 'error',
+      'security/detect-pseudoRandomBytes': 'error',
       'security/detect-unsafe-regex': 'error',
       'sonarjs/cyclomatic-complexity': 'error',
       'sonarjs/declarations-in-global-scope': 'error',
@@ -187,7 +200,6 @@ export const AGENT_CONFIG: readonly ConfigObject[] = [
       'sonarjs/no-collapsible-if': 'error',
       'sonarjs/no-commented-code': 'error',
       'sonarjs/no-for-in-iterable': 'error',
-
       /**
        * `package.json`'s `imports` prefixed with `#` are erroneously identified
        * as "" by SonarJS.
@@ -203,7 +215,6 @@ export const AGENT_CONFIG: readonly ConfigObject[] = [
       'sonarjs/prefer-object-literal': 'error',
       'sonarjs/unicode-aware-regex': 'error',
     },
-
     settings: {
       'es-x': { aggressive: true },
       'import-x/extensions': ['.js', '.json', '.jsonc'],
@@ -223,18 +234,13 @@ export const AGENT_CONFIG: readonly ConfigObject[] = [
     languageOptions: TYPESCRIPT_LANGUAGE_OPTIONS,
     linterOptions: { ...LINTER_OPTIONS, noInlineConfig: true },
     name: '@quisido/agents-d-ts',
-
-    plugins: { 'import-x': importX },
-
+    plugins: { 'import-x': importX, prettier: prettierPlugin },
     rules: {
-      // Universal rules
       ...SHARED_BUILTIN_RULES_CONFIG,
-
-      // Custom rules
       'import-x/unambiguous': 'off',
       'init-declarations': 'off',
+      'prettier/prettier': 'error',
     },
-
     settings: {
       'import-x/extensions': ['.js', '.json', '.jsonc'],
       'import-x/resolver-next': [TYPESCRIPT_IMPORT_RESOLVER],
