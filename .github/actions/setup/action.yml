@@ -84,6 +84,7 @@ runs:
           librsvg2-dev;
 
     - name: Cache NPM dependencies
+      continue-on-error: ${{ inputs.continue-on-error == 'true' }}
       id: cache-node-modules
       uses: actions/cache@v6
       with:
@@ -98,7 +99,6 @@ runs:
 
     - name: Link NPM dependencies
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
-      if: steps.cache-node-modules.outputs.cache-hit != 'true'
       run: npm --workspace=packages/quisido link
       shell: bash
 
