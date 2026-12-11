@@ -6,7 +6,7 @@ npx eslint --quiet .;
 npx tsc --skipLibCheck;
 npx vitest run;
 
-if [[ -n "$SEMGREP_APP_TOKEN" ]]; then
+if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
   semgrep scan --pro --strict;
 else
   semgrep ci;

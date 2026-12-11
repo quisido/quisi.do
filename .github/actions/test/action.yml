@@ -15,6 +15,7 @@ runs:
       run: npm test
       shell: bash
       env:
+        SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
         VITE_TESTED_DESIGN_SYSTEM: template
 
     - name: Save cache
