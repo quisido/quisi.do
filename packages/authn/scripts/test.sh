@@ -5,4 +5,9 @@ set -Eeuo pipefail;
 npx eslint --quiet .;
 npx tsc --skipLibCheck;
 npx vitest run;
-semgrep scan --pro --strict;
+
+if [[ -n "$SEMGREP_APP_TOKEN" ]]; then
+  semgrep scan --pro --strict;
+else
+  semgrep ci;
+fi;
