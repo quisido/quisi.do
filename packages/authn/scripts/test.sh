@@ -7,7 +7,7 @@ npx tsc --skipLibCheck;
 npx vitest run;
 
 if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
-  semgrep scan --pro --strict;
+  semgrep scan --metrics=off --pro --strict;
 else
-  semgrep ci;
+  semgrep ci --metrics=off;
 fi;

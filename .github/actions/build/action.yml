@@ -60,11 +60,8 @@ runs:
         path: |-
           .cache/*.tsbuildinfo
           packages/*/.cache/*.tsbuildinfo
-          dist/
-          packages/*/dist/
-          packages/*/tsconfig.tsbuildinfo
           packages/*/tsconfig.build.tsbuildinfo
-          packages/*/worker-configuration.d.ts
+          packages/*/tsconfig.tsbuildinfo
 
     - name: Upload
       if: inputs.upload == 'true' && steps.build.outcome == 'success'

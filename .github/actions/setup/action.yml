@@ -35,9 +35,7 @@ runs:
           ${{ runner.os }}-
           ${{ hashFiles('package-lock.json') }}-
           ${{ github.sha }}
-        path: |
-          .cache/eslint.json
-          packages/*/.cache/eslint.json
+        path: .
         restore-keys: >-
           test-
           ${{ runner.os }}-
@@ -46,6 +44,7 @@ runs:
     - name: Restore build cache
       uses: actions/cache/restore@v6
       with:
+        path: .
         key: >-
           build-
           ${{ runner.os }}-
@@ -54,14 +53,6 @@ runs:
           ${{ hashFiles('tsconfig.build.json', 'packages/*/tsconfig.build.json') }}-
           ${{ hashFiles('packages/*/wrangler.jsonc') }}-
           ${{ github.sha }}
-        path: |
-          .cache/*.tsbuildinfo
-          packages/*/.cache/*.tsbuildinfo
-          dist/
-          packages/*/dist/
-          packages/*/tsconfig.build.tsbuildinfo
-          packages/*/tsconfig.tsbuildinfo
-          packages/*/worker-configuration.d.ts
         restore-keys: >-
           build-
           ${{ runner.os }}-
@@ -103,6 +94,12 @@ runs:
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
       if: steps.cache-node-modules.outputs.cache-hit != 'true'
       run: npm ci --include dev --no-audit --no-fund
+      shell: bash
+
+    - name: Link NPM dependencies
+      continue-on-error: ${{ inputs.continue-on-error == 'true' }}
+      if: steps.cache-node-modules.outputs.cache-hit != 'true'
+      run: npm --workspace=packages/quisido link
       shell: bash
 
     - name: Get Playwright version
@@ -165,6 +162,7 @@ runs:
           playwright-
           ${{ runner.os }}-
           ${{ steps.playwright-version.outputs.value }}
+
     - name: Cache Semgrep
       id: cache-semgrep
       if: inputs.test == 'true'
@@ -174,6 +172,7 @@ runs:
         path: |
           ~/.local/bin/semgrep
           ~/.local/pipx
+
     - name: Install test dependencies
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
       if: inputs.test == 'true' && steps.cache-semgrep.outputs.cache-hit != 'true'
