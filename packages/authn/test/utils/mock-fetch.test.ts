@@ -20,7 +20,7 @@ afterEach((): void => {
 describe(mockFetch, (): void => {
   it('throws for unexpected inputs', async (): Promise<void> => {
     await expect(mockFetch('https://unexpected.request/', {})).rejects.toThrow(
-      'Unexpected fetch call with "https://unexpected.request/" and {}\n\nExpected one of:\n"https://expected.request/" {}',
+      'Unexpected fetch call:\nURL:  "https://unexpected.request/"\nInit: {}\n\nExpected one of:\n\nURL:  "https://expected.request/"\nInit: {}',
     );
   });
 });
