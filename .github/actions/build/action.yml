@@ -64,6 +64,7 @@ runs:
           dist/
           packages/*/dist/
           packages/*/tsconfig.tsbuildinfo
+          packages/*/tsconfig.build.tsbuildinfo
           packages/*/worker-configuration.d.ts
 
     - name: Upload
@@ -77,3 +78,11 @@ runs:
           packages/*/_site/
           packages/*/dist/
           packages/*/worker-configuration.d.ts
+          packages/quactory/**/*.d.ts
+          packages/quactory/**/*.d.ts.map
+          packages/quactory/**/*.js
+          packages/quactory/**/*.js.map
+          packages/quactory/*.d.ts
+          packages/quactory/*.d.ts.map
+          packages/quactory/*.js
+          packages/quactory/*.js.map
