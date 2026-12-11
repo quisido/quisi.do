@@ -1,7 +1,6 @@
 import { base64url, jwtDecrypt } from 'jose';
 import { assert, describe, expect, it } from 'vitest';
 import { env } from 'cloudflare:workers';
-import formUrlEncoded from 'form-urlencoded';
 import { OAuthProvider } from '../lib/oauth-provider.js';
 import { expectPatreonOAuthIdentity } from './utils/expect-patreon-oauth-identity.js';
 import { expectToContainExactly } from './utils/expect-to-contain-exactly.js';
@@ -17,16 +16,8 @@ const {
   JWT_ENCRYPTION_SECRET,
   JWT_ISSUER,
   ORIGIN,
-  PATREON_OAUTH_CLIENT_ID,
-  PATREON_OAUTH_CLIENT_SECRET,
   PATREON_OAUTH_HOST,
-  PATREON_OAUTH_REDIRECT_URI,
 } = env;
-
-const PATREON_OAUTH_TOKEN_HEADERS: Readonly<Record<string, string>> = {
-  'content-type': 'application/x-www-form-urlencoded; charset=UTF-8',
-  'user-agent': 'quisido.dev',
-};
 
 assert(
   JWT_ENCRYPTION_SECRET !== undefined,
@@ -44,7 +35,8 @@ describe('Patreon OAuth', (): void => {
     const testOAuthId = 'test-id';
     const testUserId = 1;
 
-    const { code, returnPath, sessionId, url } = createPatreonPath({});
+    const { cookieHeader, returnPath, tokenRequestInit, url } =
+      createPatreonPath({});
 
     await AUTHN_DB.prepare(
       `
@@ -66,21 +58,11 @@ VALUES (?, ?, ?);
 
     const { expectHeaders, expectRedirect, expectUncacheable, response } =
       await fetch(url, {
-        headers: { Cookie: `__Secure-Session-ID=${sessionId}` },
+        headers: { Cookie: cookieHeader },
         expectedRequests: [
           [
             `https://${PATREON_OAUTH_HOST}/api/oauth2/token`,
-            {
-              body: formUrlEncoded({
-                client_id: PATREON_OAUTH_CLIENT_ID,
-                client_secret: PATREON_OAUTH_CLIENT_SECRET,
-                code,
-                grant_type: 'authorization_code',
-                redirect_uri: PATREON_OAUTH_REDIRECT_URI,
-              }),
-              headers: PATREON_OAUTH_TOKEN_HEADERS,
-              method: 'POST',
-            },
+            tokenRequestInit,
             JSON.stringify({ access_token: testAccessToken }),
             { status: StatusCode.OK },
           ],

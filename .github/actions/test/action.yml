@@ -1,6 +1,10 @@
 # yaml-language-server: $schema=../../../schemas/github-action.jsonc
 name: Test
 description: Tests the repository
+inputs:
+  semgrep-app-token:
+    description: Semgrep app token
+    required: false
 
 runs:
   using: composite
@@ -15,7 +19,7 @@ runs:
       run: npm test
       shell: bash
       env:
-        SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+        SEMGREP_APP_TOKEN: ${{ inputs.semgrep-app-token }}
         VITE_TESTED_DESIGN_SYSTEM: template
 
     - name: Save cache
