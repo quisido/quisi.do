@@ -10,11 +10,6 @@ interface FigureCaptionProps {
   readonly nameId: string;
 }
 
-/**
- * A `FigureCaption` component exposes the `caption` role as visible content
- * that names or describes its containing `Figure`. It can also serve as the
- * accessible name for the containing element when referenced.
- */
 const FigureCaption = ({
   description,
   descriptionId,
@@ -33,14 +28,6 @@ const FigureCaption = ({
   );
 };
 
-/**
- * A figure is a perceivable section of content that typically contains a
- * graphical document, images, media player, code snippets, or example text. The
- * parts of a figure may be user-navigable.
- * A figure should be referenced by the main text, but does not have to be
- * displayed at the same location.
- * @see {@link https://w3c.github.io/aria/#figure | WAI-ARIA `figure` role}
- */
 export default function Figure({
   caption,
   captionPosition = 'start',

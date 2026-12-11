@@ -2,22 +2,73 @@ import { type KeyboardEvent, type ReactElement } from 'react';
 import { type SeparatorWidgetProps } from '../core/separator-widget-props.js';
 import classes from './separator-widget.module.scss';
 
+type Orientation = 'horizontal' | 'vertical';
+
 const DEFAULT_MAX = 100;
 const STEP = 1;
 
-/**
- * A separator widget is interactive widget that separates and distinguishes
- * sections of content or groups of menu items. It is also moveable.
- * A separator widget both provides a visible boundary between two sections of
- * content and enables the user to change the relative size of the sections by
- * changing the position of the separator. A variable separator widget can be
- * moved continuously within a range, whereas a fixed separator widget supports
- * only two discrete positions. Typically, a fixed separator widget is used to
- * toggle one of the sections between expanded and collapsed states.
- * Set a separator's `value` prop to a number reflecting the current position
- * of the separator.
- *@see {@link https://w3c.github.io/aria/#separator | WAI-ARIA `separator` role}
- */
+const KEY_OFFSETS: ReadonlyMap<string, number> = new Map([
+  ['ArrowDown', STEP],
+  ['ArrowLeft', -STEP],
+  ['ArrowRight', STEP],
+  ['ArrowUp', -STEP],
+]);
+
+const KEY_ORIENTATIONS: ReadonlyMap<string, Orientation> = new Map([
+  ['ArrowDown', 'vertical'],
+  ['ArrowLeft', 'horizontal'],
+  ['ArrowRight', 'horizontal'],
+  ['ArrowUp', 'vertical'],
+]);
+
+interface ValueChange {
+  readonly disabled: boolean;
+  readonly max: number;
+  readonly min: number;
+  readonly offset: number;
+  readonly onChange: ((value: number) => void) | undefined;
+  readonly value: number;
+}
+
+const assertValueRange = (max: number, min: number, value: number): void => {
+  if (value < min) {
+    throw new Error(
+      `A separator's value cannot be less than its minimum: ${String(
+        value,
+      )} < ${String(min)}`,
+    );
+  }
+
+  if (value > max) {
+    throw new Error(
+      `A separator's value cannot be greater than its maximum: ${String(
+        value,
+      )} > ${String(max)}`,
+    );
+  }
+};
+
+const changeValue = (change: ValueChange): void => {
+  if (change.disabled || change.onChange === undefined) {
+    return;
+  }
+
+  const nextValue: number = Math.min(
+    change.max,
+    Math.max(change.min, change.value + change.offset),
+  );
+
+  change.onChange(nextValue);
+};
+
+const getTabIndex = (disabled: boolean): -1 | 0 => {
+  if (disabled) {
+    return -1;
+  }
+
+  return 0;
+};
+
 export default function SeparatorWidget({
   disabled = false,
   label,
@@ -29,61 +80,20 @@ export default function SeparatorWidget({
   value,
   valueText,
 }: SeparatorWidgetProps): ReactElement {
-  if (value < min) {
-    throw new Error(
-      `A separator's value cannot be less than its minimum: ${value} < ${min}`,
-    );
-  }
+  assertValueRange(max, min, value);
 
-  if (value > max) {
-    throw new Error(
-      `A separator's value cannot be greater than its maximum: ${value} > ${max}`,
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+    const offset: number | undefined = KEY_OFFSETS.get(event.key);
+    const keyOrientation: Orientation | undefined = KEY_ORIENTATIONS.get(
+      event.key,
     );
-  }
 
-  const changeValue = (offset: number): void => {
-    if (disabled || onChange === undefined) {
+    if (offset === undefined || keyOrientation !== orientation) {
       return;
     }
 
-    const nextValue: number = Math.min(max, Math.max(min, value + offset));
-    onChange(nextValue);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
-    switch (event.key) {
-      case 'ArrowDown': {
-        if (orientation === 'vertical') {
-          event.preventDefault();
-          changeValue(STEP);
-        }
-        break;
-      }
-
-      case 'ArrowLeft': {
-        if (orientation === 'horizontal') {
-          event.preventDefault();
-          changeValue(-STEP);
-        }
-        break;
-      }
-
-      case 'ArrowRight': {
-        if (orientation === 'horizontal') {
-          event.preventDefault();
-          changeValue(STEP);
-        }
-        break;
-      }
-
-      case 'ArrowUp': {
-        if (orientation === 'vertical') {
-          event.preventDefault();
-          changeValue(-STEP);
-        }
-        break;
-      }
-    }
+    event.preventDefault();
+    changeValue({ disabled, max, min, offset, onChange, value });
   };
 
   return (
@@ -99,12 +109,7 @@ export default function SeparatorWidget({
       className={classes['separator-widget']}
       onKeyDown={handleKeyDown}
       role="separator"
-      tabIndex={((): -1 | 0 => {
-        if (disabled) {
-          return -1;
-        }
-        return 0;
-      })()}
+      tabIndex={getTabIndex(disabled)}
     >
       <span aria-hidden="true" className={classes['zigzag']} />
       <span aria-hidden="true" className={classes['orb']} />

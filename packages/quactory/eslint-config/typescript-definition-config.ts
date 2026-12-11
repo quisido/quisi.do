@@ -6,7 +6,7 @@ import { LINTER_OPTIONS } from './linter-options.js';
 import { SHARED_BUILTIN_RULES_CONFIG } from './shared-builtin-rules-config.js';
 import { TYPESCRIPT_IMPORT_RESOLVER } from './typescript-import-resolver.js';
 
-export const TYPESCRIPT_DEFINITION_CONFIG: ConfigObject = {
+export const TYPESCRIPT_DEFINITION_CONFIG: Readonly<ConfigObject> = {
   files: ['**/*.d.ts', '*.d.ts'],
   ignores: ['node_modules/'],
   languageOptions: TYPESCRIPT_LANGUAGE_OPTIONS,

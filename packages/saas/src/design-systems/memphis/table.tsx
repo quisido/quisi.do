@@ -7,16 +7,8 @@ import {
 import useTable from '../core/use-table.js';
 import classes from './table.module.scss';
 
-/**
- * A table is a section containing data arranged in rows and columns. See
- * related grid.
- * A table is intended for tabular containers which are not interactive. If
- * the tabular container maintains a selection state, provides its own
- * two-dimensional navigation, or allows the user to rearrange or otherwise
- * manipulate its contents or the display thereof, use grid or tree grid
- * instead.
- * @see {@link https://w3c.github.io/aria/#table | WAI-ARIA `table` role}
- */
+const SHAPE_VARIANTS = 4;
+
 export default function Table({ caption, rows }: TableProps): ReactElement {
   const { captionId } = useTable();
 
@@ -45,7 +37,7 @@ export default function Table({ caption, rows }: TableProps): ReactElement {
                       <span
                         aria-hidden="true"
                         className={classes['row-mark']}
-                        data-shape={rowIndex % 4}
+                        data-shape={rowIndex % SHAPE_VARIANTS}
                       />
                     )}
                   </td>

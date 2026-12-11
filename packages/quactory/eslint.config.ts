@@ -17,13 +17,36 @@ assert(
   'Expected JSONC config files to be an array.',
 );
 
-const CONFIG: readonly ConfigObject[] = [
+const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   { ...JSON_CONFIG, ignores: [...JSON_CONFIG.ignores, 'tsconfig.build.json'] },
   { ...JSONC_CONFIG, files: [...JSONC_CONFIG.files, 'tsconfig.build.json'] },
   HUMAN_TYPESCRIPT_CONFIG,
-  TYPESCRIPT_DEFINITION_CONFIG,
-  { ignores: ['**/*.d.ts', '**/*.d.ts.map', '**/*.js', '**/*.js.map'] },
-  { files: ['**/*.ts'], rules: { 'import-x/avoid-barrel-files': 'off' } },
+  {
+    ...TYPESCRIPT_DEFINITION_CONFIG,
+    settings: {
+      immutability: {
+        overrides: [
+          {
+            to: 'Immutable',
+            type: { from: 'lib', name: ['Promise', 'ReadonlyArray', 'RegExp'] },
+          },
+        ],
+      },
+    },
+  },
+  {
+    ignores: [
+      '**/*.d.ts',
+      '!eslint-config/eslint-plugin-no-comments.d.ts',
+      '**/*.d.ts.map',
+      '**/*.js',
+      '**/*.js.map',
+    ],
+  },
+  {
+    files: ['eslint-config/index.ts'],
+    rules: { 'import-x/avoid-barrel-files': 'off' },
+  },
 ];
 
 export default CONFIG;

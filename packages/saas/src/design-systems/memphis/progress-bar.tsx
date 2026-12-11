@@ -1,11 +1,47 @@
-import { type CSSProperties, type ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import { type ProgressBarProps } from '../core/progress-bar-props.js';
 import useProgressBar from '../core/use-progress-bar.js';
+import { type CssVars } from './css-vars.js';
 import classes from './progress-bar.module.scss';
 
 const DEFAULT_MAX = 100;
 const INDETERMINATE_PERCENTAGE = 42;
 const PERCENTAGE_MAX = 100;
+
+interface ProgressBarElementProps {
+  readonly id: string;
+  readonly max: number;
+  readonly min: number;
+  readonly value: number | undefined;
+  readonly valueText: string | undefined;
+}
+
+const Machine = ({
+  id,
+  max,
+  min,
+  value,
+  valueText,
+}: ProgressBarElementProps): ReactElement => (
+  <span className={classes['machine']}>
+    <span aria-hidden className={classes['track']}>
+      <span className={classes['fill']} />
+      <span className={classes['comet']} />
+    </span>
+    <progress
+      aria-readonly
+      aria-valuemax={max}
+      aria-valuemin={min}
+      aria-valuenow={value}
+      aria-valuetext={valueText}
+      className={classes['progress-bar']}
+      id={id}
+      max={max}
+      role="progressbar"
+      value={value}
+    />
+  </span>
+);
 
 const getPercentage = (
   value: number | undefined,
@@ -35,21 +71,9 @@ const getReadout = (
   if (value === undefined) {
     return 'IN MOTION';
   }
-  return `${Math.round(percentage)}%`;
+  return `${String(Math.round(percentage))}%`;
 };
 
-/**
- * A progress bar displays the progress status for tasks that take a long
- * time.
- * A progress bar indicates that the user's request has been received and the
- * application is making progress toward completing the requested action.
- * Set `min` and `max` props to indicate the minimum and maximum progress indicator values.
- * If the progress bar is describing the loading progress of a particular
- * region of a page, set the `describes` prop to that region's ID. It is not
- * possible for the user to alter the value of a progressbar because it is
- * always read-only.
- * @see {@link https://w3c.github.io/aria/#progressbar | WAI-ARIA `progressbar` role}
- */
 export default function ProgressBar({
   busy,
   describes,
@@ -69,8 +93,8 @@ export default function ProgressBar({
     value,
   });
 
-  const percentage = getPercentage(value, min, max);
-  const rootStyle = { '--progress-value': `${percentage}%` } as CSSProperties;
+  const percentage: number = getPercentage(value, min, max);
+  const rootStyle: CssVars = { '--progress-value': `${String(percentage)}%` };
 
   return (
     <label
@@ -86,24 +110,13 @@ export default function ProgressBar({
           {getReadout(value, valueText, percentage)}
         </span>
       </span>
-      <span className={classes['machine']}>
-        <span aria-hidden className={classes['track']}>
-          <span className={classes['fill']} />
-          <span className={classes['comet']} />
-        </span>
-        <progress
-          aria-readonly
-          aria-valuemax={max}
-          aria-valuemin={min}
-          aria-valuenow={value}
-          aria-valuetext={valueText}
-          className={classes['progress-bar']}
-          id={id}
-          max={max}
-          role="progressbar"
-          value={value}
-        />
-      </span>
+      <Machine
+        id={id}
+        max={max}
+        min={min}
+        value={value}
+        valueText={valueText}
+      />
       <span aria-hidden className={classes['zigzag']} />
       <span aria-hidden className={classes['dots']} />
     </label>

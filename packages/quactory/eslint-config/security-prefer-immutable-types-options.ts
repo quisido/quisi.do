@@ -3,9 +3,9 @@ import type { ReadonlyDeep } from '../readonly-deep.js';
 interface Matcher<F extends string> {
   readonly from: F;
   readonly ignoreName?: string | readonly string[];
-  readonly ignorePattern?: RegExp | readonly RegExp[];
+  readonly ignorePattern?: Readonly<RegExp> | ReadonlyArray<Readonly<RegExp>>;
   readonly name?: string | readonly string[];
-  readonly pattern?: RegExp | readonly RegExp[];
+  readonly pattern?: Readonly<RegExp> | ReadonlyArray<Readonly<RegExp>>;
 }
 
 interface FileMatcher extends Matcher<'file'> {
@@ -76,7 +76,7 @@ interface Options {
 
   readonly overrides?: ReadonlyArray<
     Readonly<{
-      match: ReadonlyArray<FileMatcher | Matcher<'lib'> | PackageMatcher>;
+      specifiers: ReadonlyArray<FileMatcher | Matcher<'lib'> | PackageMatcher>;
       options: Omit<Options, 'overrides'>;
       inherit?: boolean;
       disable: boolean;

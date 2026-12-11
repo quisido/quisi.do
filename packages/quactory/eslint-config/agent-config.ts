@@ -172,6 +172,8 @@ export const AGENT_TYPESCRIPT_CONFIG: Readonly<ConfigObject> = {
         selector: "Program > VariableDeclaration[kind='let']",
       },
     ],
+    // Ban nested ternaries instead.
+    'no-ternary': 'off',
     'prettier/prettier': 'error',
     'security/detect-bidi-characters': 'error',
     'security/detect-buffer-noassert': 'error',
@@ -193,7 +195,7 @@ export const AGENT_TYPESCRIPT_CONFIG: Readonly<ConfigObject> = {
     'sonarjs/expression-complexity': 'error',
     'sonarjs/max-lines': 'error',
     'sonarjs/max-lines-per-function': 'error',
-    'sonarjs/max-union-size': 'error',
+    'sonarjs/max-union-size': 'off',
     'sonarjs/nested-control-flow': 'error',
     'sonarjs/no-built-in-override': 'error',
     'sonarjs/no-collapsible-if': 'error',

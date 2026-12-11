@@ -118,6 +118,8 @@ export const HUMAN_TYPESCRIPT_CONFIG: Readonly<ConfigObject> = {
     'import-x/no-anonymous-default-export': 'error',
     'import-x/no-extraneous-dependencies': 'error',
     'import-x/no-nodejs-modules': 'warn',
+    // Ban nested ternaries instead.
+    'no-ternary': 'off',
     'one-var': 'off',
     'promise/prefer-await-to-callbacks': 'error',
     'promise/prefer-await-to-then': 'error',

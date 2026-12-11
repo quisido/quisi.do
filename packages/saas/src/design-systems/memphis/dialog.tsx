@@ -6,18 +6,24 @@ import classes from './dialog.module.scss';
 import Heading from './heading.js';
 import Paragraph from './paragraph.js';
 
-/**
- * A dialog is a descendant window of the primary window of a web application.
- * Dialogs are often used to prompt the user to enter or respond to
- * information, or can represent content related to understanding or modifying
- * the content of the primary application window. A dialog that is designed to
- * interrupt workflow and prevent users from interacting with the primary web
- * application is usually modal. A dialog that allows for the user to switch
- * between interacting with the content of the primary web application and the
- * content the dialog is usually modeless (i.e., non-modal).
- * Dialogs must have at least one focusable descendant element.
- * @see {@link https://w3c.github.io/aria/#dialog | WAI-ARIA `dialog` role}
- */
+const ArtWork = (): ReactElement => (
+  <div aria-hidden="true" className={classes['artwork']}>
+    <span className={classes['sun']} />
+    <span className={classes['triangle']} />
+    <span className={classes['orbit']} />
+    <span className={classes['confetti']} />
+    <span className={classes['squiggle']} />
+  </div>
+);
+
+const getNonModalOpen = (modal: boolean): true | undefined => {
+  if (modal) {
+    return undefined;
+  }
+
+  return true;
+};
+
 export default function Dialog({
   children,
   description,
@@ -29,31 +35,17 @@ export default function Dialog({
   const { descriptionId, handleDismiss, headingId, labelledBy, ref } =
     useDialog({ labelledBy: labelledByProp, modal, onDismiss });
 
-  const open = ((): true | undefined => {
-    if (modal) {
-      return;
-    }
-
-    return true;
-  })();
-
   return (
     <dialog
       aria-describedby={descriptionId}
       aria-labelledby={labelledBy}
       aria-modal={modal}
       className={classes['dialog']}
-      open={open}
+      open={getNonModalOpen(modal)}
       ref={ref}
     >
       <FocusScope autoFocus={modal} contain={modal} restoreFocus>
-        <div aria-hidden="true" className={classes['artwork']}>
-          <span className={classes['sun']} />
-          <span className={classes['triangle']} />
-          <span className={classes['orbit']} />
-          <span className={classes['confetti']} />
-          <span className={classes['squiggle']} />
-        </div>
+        <ArtWork />
         <div className={classes['content']}>
           <span aria-hidden="true" className={classes['eyebrow']}>
             Open channel

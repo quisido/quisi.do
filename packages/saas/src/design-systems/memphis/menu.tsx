@@ -8,173 +8,271 @@ import {
 import { type MenuItem, type MenuProps } from '../core/menu-props.js';
 import classes from './menu.module.scss';
 
-/**
- * A menu is a type of widget that offers a list of choices to the user.
- * A menu is a container, generally rendered as a popup or overlay, for a set
- * of menu items that can be invoked to perform an action or function. The
- * function is almost always closely related or directly related to the element
- * that the user activated to invoke the menu. Activating a menu item both
- * performs the associated function of the menu item, and results in the
- * automatic dismissal of the menu.
- * A menu is appropriate when a set of menu items is presented in a manner
- * similar to a popup menu. For instance, a menu could be used to represent a
- * context menu for its invoking element, or it would be used to render
- * sub-menus for items of a menubar or another menu popup.
- * @see {@link https://w3c.github.io/aria/#menu | WAI-ARIA `menu` role}
- */
+const ACTIVATION_KEYS: ReadonlySet<string> = new Set([' ', 'Enter']);
+const KEY_OFFSETS: ReadonlyMap<string, number> = new Map([
+  ['ArrowDown', 1],
+  ['ArrowUp', -1],
+]);
+const HORIZONTAL_KEY_OFFSETS: ReadonlyMap<string, number> = new Map([
+  ['ArrowLeft', -1],
+  ['ArrowRight', 1],
+]);
+
+const getKeyOffset = (
+  key: string,
+  orientation: 'horizontal' | 'vertical',
+): number | undefined => {
+  if (orientation === 'horizontal') {
+    const horizontalOffset: number | undefined =
+      HORIZONTAL_KEY_OFFSETS.get(key);
+    if (horizontalOffset !== undefined) {
+      return horizontalOffset;
+    }
+  }
+
+  return KEY_OFFSETS.get(key);
+};
+
+const getTabIndex = (
+  active: boolean,
+  disabled: boolean | undefined,
+): number => {
+  if (active && disabled !== true) {
+    return 0;
+  }
+
+  return -1;
+};
+
+const getNextEnabledKey = (
+  enabledItems: readonly MenuItem[],
+  key: MenuItem['key'],
+  offset: number,
+): MenuItem['key'] | undefined => {
+  const index: number = enabledItems.findIndex(
+    ({ key: itemKey }: MenuItem): boolean => itemKey === key,
+  );
+  const nextIndex: number =
+    (index + offset + enabledItems.length) % enabledItems.length;
+
+  return enabledItems.at(nextIndex)?.key;
+};
+
+const activateItem = (
+  item: MenuItem,
+  onDismiss: VoidFunction | undefined,
+): void => {
+  if (item.disabled !== true) {
+    item.onSelect?.();
+    onDismiss?.();
+  }
+};
+
+const getEdgeKey = (
+  eventKey: string,
+  firstEnabledKey: MenuItem['key'] | undefined,
+  lastEnabledKey: MenuItem['key'] | undefined,
+): MenuItem['key'] | undefined => {
+  if (eventKey === 'End') {
+    return lastEnabledKey;
+  }
+
+  if (eventKey === 'Home') {
+    return firstEnabledKey;
+  }
+
+  return undefined;
+};
+
+interface MenuKeyHandlerContext {
+  readonly firstEnabledKey: MenuItem['key'] | undefined;
+  readonly item: MenuItem;
+  readonly lastEnabledKey: MenuItem['key'] | undefined;
+  readonly onDismiss: VoidFunction | undefined;
+  readonly onFocusKey: (key: MenuItem['key']) => void;
+  readonly onFocusRelative: (key: MenuItem['key'], offset: number) => void;
+  readonly orientation: 'horizontal' | 'vertical';
+}
+
+const handleArrowKey = (
+  event: KeyboardEvent<HTMLLIElement>,
+  context: MenuKeyHandlerContext,
+): boolean => {
+  const offset: number | undefined = getKeyOffset(
+    event.key,
+    context.orientation,
+  );
+  if (offset === undefined) {
+    return false;
+  }
+
+  event.preventDefault();
+  context.onFocusRelative(context.item.key, offset);
+  return true;
+};
+
+const handleActivationKey = (
+  event: KeyboardEvent<HTMLLIElement>,
+  context: MenuKeyHandlerContext,
+): boolean => {
+  if (ACTIVATION_KEYS.has(event.key)) {
+    event.preventDefault();
+    activateItem(context.item, context.onDismiss);
+    return true;
+  }
+
+  if (event.key !== 'Escape') {
+    return false;
+  }
+
+  event.preventDefault();
+  context.onDismiss?.();
+  return true;
+};
+
+const handleMenuKeyDown = (
+  event: KeyboardEvent<HTMLLIElement>,
+  context: MenuKeyHandlerContext,
+): void => {
+  if (handleArrowKey(event, context) || handleActivationKey(event, context)) {
+    return;
+  }
+
+  const edgeKey: MenuItem['key'] | undefined = getEdgeKey(
+    event.key,
+    context.firstEnabledKey,
+    context.lastEnabledKey,
+  );
+  if (edgeKey !== undefined) {
+    event.preventDefault();
+    context.onFocusKey(edgeKey);
+  }
+};
+
+const SubmenuMark = (): ReactElement => (
+  <span aria-hidden="true" className={classes['submenu-mark']}>
+    ›
+  </span>
+);
+
+interface MenuItemComponentProps {
+  readonly active: boolean;
+  readonly firstEnabledKey: MenuItem['key'] | undefined;
+  readonly item: MenuItem;
+  readonly lastEnabledKey: MenuItem['key'] | undefined;
+  readonly onDismiss: VoidFunction | undefined;
+  readonly onFocusKey: (key: MenuItem['key']) => void;
+  readonly onFocusRelative: (key: MenuItem['key'], offset: number) => void;
+  readonly orientation: 'horizontal' | 'vertical';
+}
+
+const MenuItemComponent = ({
+  active,
+  firstEnabledKey,
+  item,
+  lastEnabledKey,
+  onDismiss,
+  onFocusKey,
+  onFocusRelative,
+  orientation,
+}: MenuItemComponentProps): ReactElement => {
+  const { children, disabled, items: submenuItems, key } = item;
+
+  const handleClick = (event: MouseEvent<HTMLLIElement>): void => {
+    event.preventDefault();
+    activateItem(item, onDismiss);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLLIElement>): void => {
+    handleMenuKeyDown(event, {
+      firstEnabledKey,
+      item,
+      lastEnabledKey,
+      onDismiss,
+      onFocusKey,
+      onFocusRelative,
+      orientation,
+    });
+  };
+
+  return (
+    <li
+      aria-disabled={disabled}
+      aria-haspopup={submenuItems !== undefined}
+      className={classes['menu-item']}
+      data-key={String(key)}
+      key={key}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role="menuitem"
+      tabIndex={getTabIndex(active, disabled)}
+    >
+      <span aria-hidden="true" className={classes['item-mark']} />
+      <span className={classes['item-label']}>{children}</span>
+      {submenuItems !== undefined && <SubmenuMark />}
+    </li>
+  );
+};
+
+const isItemEnabled = ({ disabled }: MenuItem): boolean => disabled !== true;
+
+const Decor = (): ReactElement => (
+  <>
+    <span aria-hidden="true" className={classes['sun']} />
+    <span aria-hidden="true" className={classes['spark']} />
+    <span aria-hidden="true" className={classes['squiggle']} />
+  </>
+);
+
 export default function Menu({
   items: menuItems,
   onDismiss,
   orientation = 'vertical',
 }: MenuProps): ReactElement {
-  const enabledItems: readonly MenuItem[] = menuItems.filter(
-    ({ disabled }: MenuItem): boolean => disabled !== true,
+  const enabledItems: readonly MenuItem[] = menuItems.filter(isItemEnabled);
+  const [activeKey, setActiveKey] = useState<MenuItem['key'] | undefined>(
+    enabledItems.at(0)?.key,
   );
-  const [activeKey, setActiveKey] = useState<number | string | undefined>(
-    enabledItems[0]?.key,
-  );
-  const itemRefs = useRef(new Map<MenuItem['key'], HTMLLIElement>());
-
-  const activateItem = ({ disabled, onSelect }: MenuItem): void => {
-    if (disabled === true) {
-      return;
-    }
-
-    onSelect?.();
-    onDismiss?.();
-  };
+  const menuRef = useRef<HTMLUListElement>(null);
 
   const focusItem = (key: MenuItem['key']): void => {
     setActiveKey(key);
-    itemRefs.current.get(key)?.focus();
+    const selector: string = `[data-key="${String(key)}"]`;
+    menuRef.current?.querySelector<HTMLElement>(selector)?.focus();
   };
 
-  const focusRelativeItem = (key: MenuItem['key'], offset: number): void => {
-    const index: number = enabledItems.findIndex(
-      ({ key: itemKey }: MenuItem): boolean => itemKey === key,
+  const focusRelative = (key: MenuItem['key'], offset: number): void => {
+    const nextKey: MenuItem['key'] | undefined = getNextEnabledKey(
+      enabledItems,
+      key,
+      offset,
     );
-    const nextItem: MenuItem | undefined =
-      enabledItems[
-        (index + offset + enabledItems.length) % enabledItems.length
-      ];
-
-    if (nextItem !== undefined) {
-      focusItem(nextItem.key);
+    if (nextKey !== undefined) {
+      focusItem(nextKey);
     }
   };
 
-  const firstEnabledKey: MenuItem['key'] | undefined = enabledItems[0]?.key;
-  const lastEnabledKey: MenuItem['key'] | undefined =
-    enabledItems[enabledItems.length - 1]?.key;
-
   return (
-    <ul aria-orientation={orientation} className={classes['menu']} role="menu">
-      <span aria-hidden="true" className={classes['sun']} />
-      <span aria-hidden="true" className={classes['spark']} />
-      <span aria-hidden="true" className={classes['squiggle']} />
-      {menuItems.map((item: MenuItem): ReactElement => {
-        const { children, disabled, items: menuItemItems, key } = item;
-        const tabIndex = ((): number => {
-          if (disabled) {
-            return -1;
-          }
-
-          if (key === activeKey) {
-            return 0;
-          }
-
-          return -1;
-        })();
-
-        const handleClick = (ev: MouseEvent<HTMLLIElement>): void => {
-          ev.preventDefault();
-          activateItem(item);
-        };
-
-        const handleKeyDown = (ev: KeyboardEvent<HTMLLIElement>): void => {
-          switch (ev.key) {
-            case 'ArrowRight': {
-              if (orientation === 'horizontal') {
-                ev.preventDefault();
-                focusRelativeItem(key, 1);
-              }
-              break;
-            }
-            case 'ArrowLeft': {
-              if (orientation === 'horizontal') {
-                ev.preventDefault();
-                focusRelativeItem(key, -1);
-              }
-              break;
-            }
-            case 'ArrowDown': {
-              ev.preventDefault();
-              focusRelativeItem(key, 1);
-              break;
-            }
-            case 'Home': {
-              ev.preventDefault();
-              if (firstEnabledKey !== undefined) {
-                focusItem(firstEnabledKey);
-              }
-              break;
-            }
-            case 'End': {
-              ev.preventDefault();
-              if (lastEnabledKey !== undefined) {
-                focusItem(lastEnabledKey);
-              }
-              break;
-            }
-            case 'Escape': {
-              ev.preventDefault();
-              onDismiss?.();
-              break;
-            }
-
-            case 'ArrowUp': {
-              ev.preventDefault();
-              focusRelativeItem(key, -1);
-              break;
-            }
-
-            case 'Enter':
-            case ' ': {
-              ev.preventDefault();
-              activateItem(item);
-              break;
-            }
-          }
-        };
-
-        return (
-          <li
-            aria-disabled={disabled}
-            aria-haspopup={menuItemItems !== undefined}
-            className={classes['menu-item']}
-            key={key}
-            onClick={handleClick}
-            onKeyDown={handleKeyDown}
-            ref={(element: HTMLLIElement | null): void => {
-              if (element === null) {
-                itemRefs.current.delete(key);
-              } else {
-                itemRefs.current.set(key, element);
-              }
-            }}
-            role="menuitem"
-            tabIndex={tabIndex}
-          >
-            <span aria-hidden="true" className={classes['item-mark']} />
-            <span className={classes['item-label']}>{children}</span>
-            {menuItemItems === undefined ? null : (
-              <span aria-hidden="true" className={classes['submenu-mark']}>
-                ›
-              </span>
-            )}
-          </li>
-        );
-      })}
+    <ul
+      aria-orientation={orientation}
+      className={classes['menu']}
+      ref={menuRef}
+      role="menu"
+    >
+      <Decor />
+      {menuItems.map((item: MenuItem): ReactElement => (
+        <MenuItemComponent
+          active={item.key === activeKey}
+          firstEnabledKey={enabledItems.at(0)?.key}
+          item={item}
+          key={item.key}
+          lastEnabledKey={enabledItems.at(-1)?.key}
+          onDismiss={onDismiss}
+          onFocusKey={focusItem}
+          onFocusRelative={focusRelative}
+          orientation={orientation}
+        />
+      ))}
     </ul>
   );
 }
