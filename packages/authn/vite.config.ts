@@ -3,7 +3,7 @@ import { sentryCloudflareVitePlugin } from '@sentry/cloudflare/vite';
 import { defineConfig } from 'vite';
 import type { UserConfig } from 'vite';
 
-const CONFIG: UserConfig = defineConfig({
+const CONFIG: Readonly<UserConfig> = defineConfig({
   plugins: [cloudflare(), sentryCloudflareVitePlugin()],
 });
 

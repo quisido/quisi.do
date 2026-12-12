@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "declaration": true,
+    "declarationMap": true,
+    "noEmit": false,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "sourceRoot": "https://github.com/quisido/quisi.do/raw/main/packages/quactory/",
+  },
+  "exclude": [ "eslint.config.ts","node_modules/"],
+  "extends": "./tsconfig.json",
+  "include": ["**/*.ts"],
+}

@@ -1,11 +1,14 @@
 import type { ConfigObject } from 'eslint/config';
 import vitestPlugin from '@vitest/eslint-plugin';
-import { AGENT_CONFIG } from './config/eslint-config/agent-config.js';
-import { HUMAN_CONFIG } from './config/eslint-config/human-config.js';
-import { TYPESCRIPT_LANGUAGE_OPTIONS } from './config/eslint-config/typescript-language-option.js';
-import { LINTER_OPTIONS } from './config/eslint-config/linter-options.js';
+import {
+  AGENT_TYPESCRIPT_CONFIG,
+  JSON_CONFIG,
+  JSONC_CONFIG,
+  HUMAN_TYPESCRIPT_CONFIG,
+  TYPESCRIPT_DEFINITION_CONFIG,
+} from 'quactory/eslint-config';
 
-const CONFIG: readonly ConfigObject[] = [
+const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   {
     ignores: [
       '.wrangler/',
@@ -16,14 +19,26 @@ const CONFIG: readonly ConfigObject[] = [
     ],
   },
 
-  ...HUMAN_CONFIG,
-  ...AGENT_CONFIG,
+  JSON_CONFIG,
+  JSONC_CONFIG,
+  { ...AGENT_TYPESCRIPT_CONFIG, files: ['src/**/*.ts', 'src/*.ts'] },
+  {
+    ...HUMAN_TYPESCRIPT_CONFIG,
+    files: [
+      'config/**/*.ts',
+      'config/*.ts',
+      'lib/**/*.ts',
+      'lib/*.ts',
+      'test/**/*.ts',
+      'test/*.ts',
+      '*.ts',
+    ],
+  },
+  TYPESCRIPT_DEFINITION_CONFIG,
 
   // Package-specific rules
   {
     files: ['test/**/*.test.ts'],
-    languageOptions: TYPESCRIPT_LANGUAGE_OPTIONS,
-    linterOptions: LINTER_OPTIONS,
     name: '@quisido/authn',
     plugins: { vitest: vitestPlugin },
     rules: {

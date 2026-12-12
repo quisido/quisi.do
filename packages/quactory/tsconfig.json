@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "lib": ["ESNext"],
+    "module": "esnext",
+    "noEmit": true,
+    "skipLibCheck": true,
+  },
+  "exclude": ["node_modules/"],
+  "include": ["**/*.ts"],
+  "references": [
+    {
+      "path": "./tsconfig.build.json",
+    },
+  ],
+}

@@ -6,7 +6,7 @@ export interface ListItem {
 }
 
 export interface ListProps {
-  readonly items: readonly ListItem[];
+  readonly items: readonly Readonly<ListItem>[];
   readonly label?: string | undefined;
   readonly labelledBy?: string | undefined;
   readonly ordered?: boolean | undefined;

@@ -9,7 +9,11 @@ inputs:
     required: false
   download-build:
     default: 'true'
-    description: Whether to download the build artifact
+    description: Download build artifacts?
+    required: false
+  test:
+    default: 'false'
+    description: Install test dependencies?
     required: false
 
 runs:
@@ -30,20 +34,17 @@ runs:
           test-
           ${{ runner.os }}-
           ${{ hashFiles('package-lock.json') }}-
-          ${{ github.event.repository.default_branch }}-
           ${{ github.sha }}
-        path: |
-          .cache/eslint.json
-          packages/*/.cache/eslint.json
+        path: .
         restore-keys: >-
           test-
           ${{ runner.os }}-
           ${{ hashFiles('package-lock.json') }}-
-          ${{ github.event.repository.default_branch }}-
 
     - name: Restore build cache
       uses: actions/cache/restore@v6
       with:
+        path: .
         key: >-
           build-
           ${{ runner.os }}-
@@ -51,15 +52,7 @@ runs:
           ${{ hashFiles('tsconfig.json', 'packages/*/tsconfig.json') }}-
           ${{ hashFiles('tsconfig.build.json', 'packages/*/tsconfig.build.json') }}-
           ${{ hashFiles('packages/*/wrangler.jsonc') }}-
-          ${{ github.event.repository.default_branch }}-
           ${{ github.sha }}
-        path: |
-          .cache/*.tsbuildinfo
-          packages/*/.cache/*.tsbuildinfo
-          dist/
-          packages/*/dist/
-          packages/*/tsconfig.tsbuildinfo
-          packages/*/worker-configuration.d.ts
         restore-keys: >-
           build-
           ${{ runner.os }}-
@@ -67,7 +60,6 @@ runs:
           ${{ hashFiles('tsconfig.json', 'packages/*/tsconfig.json') }}-
           ${{ hashFiles('tsconfig.build.json', 'packages/*/tsconfig.build.json') }}-
           ${{ hashFiles('packages/*/wrangler.jsonc') }}-
-          ${{ github.event.repository.default_branch }}-
 
     - name: Download build
       if: inputs.download-build == 'true'
@@ -78,6 +70,9 @@ runs:
     - name: Install canvas dependencies
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
       shell: bash
+      env:
+        DEBIAN_FRONTEND: noninteractive
+        NEEDRESTART_MODE: l
       run: |-
         sudo apt-get update;
         sudo apt-get install --yes \
@@ -88,9 +83,23 @@ runs:
           libpango1.0-dev \
           librsvg2-dev;
 
+    - name: Cache NPM dependencies
+      continue-on-error: ${{ inputs.continue-on-error == 'true' }}
+      id: cache-node-modules
+      uses: actions/cache@v6
+      with:
+        key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+        path: node_modules
+
     - name: Install NPM dependencies
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
-      run: npm install --include dev
+      if: steps.cache-node-modules.outputs.cache-hit != 'true'
+      run: npm ci --include dev --no-audit --no-fund
+      shell: bash
+
+    - name: Link NPM dependencies
+      continue-on-error: ${{ inputs.continue-on-error == 'true' }}
+      run: npm --workspace=packages/quisido link
       shell: bash
 
     - name: Get Playwright version
@@ -115,6 +124,9 @@ runs:
     - name: Install Playwright dependencies
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
       shell: bash
+      env:
+        DEBIAN_FRONTEND: noninteractive
+        NEEDRESTART_MODE: l
       run: |-
         sudo apt-get install --yes \
           libicu-dev \
@@ -133,9 +145,7 @@ runs:
         DEBIAN_FRONTEND: noninteractive
       run: |-
         npx playwright install --only-shell \
-          chromium-headless-shell \
-          firefox \
-          webkit;
+          chromium-headless-shell;
 
     - name: Save Playwright cache
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
@@ -152,3 +162,19 @@ runs:
           playwright-
           ${{ runner.os }}-
           ${{ steps.playwright-version.outputs.value }}
+
+    - name: Cache Semgrep
+      id: cache-semgrep
+      if: inputs.test == 'true'
+      uses: actions/cache@v6
+      with:
+        key: semgrep-${{ runner.os }}
+        path: |
+          ~/.local/bin/semgrep
+          ~/.local/pipx
+
+    - name: Install test dependencies
+      continue-on-error: ${{ inputs.continue-on-error == 'true' }}
+      if: inputs.test == 'true' && steps.cache-semgrep.outputs.cache-hit != 'true'
+      shell: bash
+      run: pipx install semgrep

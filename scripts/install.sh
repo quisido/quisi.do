@@ -32,7 +32,9 @@ sudo apt-get install --yes \
   libicu-dev \
   xvfb;
 
-npm ci;
+npm ci --no-audit --no-fund;
 
 sudo npx playwright install-deps;
 sudo npx playwright install;
+
+pipx install semgrep;

@@ -1,18 +1,53 @@
-import { type ChangeEvent, type CSSProperties, type ReactElement } from 'react';
+import { type ChangeEvent, type ReactElement } from 'react';
 import { type SliderProps } from '../core/slider-props.js';
+import { type CssVars } from './css-vars.js';
 import classes from './slider.module.scss';
 
 const DEFAULT_MAX = 100;
+const PERCENT_FULL = 100;
 
-/**
- * A slider is an input where the user selects a value from within a given
- * range.
- * A slider represents the current value and range of possible values via the
- * size of the slider and position of the thumb. It is typically possible to add
- * to or subtract from the current value by using directional keys such as arrow
- * keys.
- * @see {@link https://w3c.github.io/aria/#slider | WAI-ARIA `slider` role}
- */
+const clampPercent = (percent: number): number =>
+  Math.min(PERCENT_FULL, Math.max(0, percent));
+
+const getProgress = (max: number, min: number, value: number): number => {
+  const range: number = max - min;
+  if (range === 0) {
+    return 0;
+  }
+
+  return clampPercent(((value - min) / range) * PERCENT_FULL);
+};
+
+interface SliderInputProps {
+  readonly handleChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  readonly max: number;
+  readonly min: number;
+  readonly orientation: 'horizontal' | 'vertical';
+  readonly value: number;
+}
+
+const SliderInput = ({
+  handleChange,
+  max,
+  min,
+  orientation,
+  value,
+}: SliderInputProps): ReactElement => (
+  <input
+    aria-orientation={orientation}
+    aria-valuemax={max}
+    aria-valuemin={min}
+    aria-valuenow={value}
+    className={classes['slider']}
+    max={max}
+    min={min}
+    onChange={handleChange}
+    role="slider"
+    type="range"
+    value={value}
+  />
+);
+
 export default function Slider({
   label,
   max = DEFAULT_MAX,
@@ -21,11 +56,9 @@ export default function Slider({
   orientation = 'horizontal',
   value,
 }: SliderProps): ReactElement {
-  const range: number = max - min;
-  const progress: number = range === 0 ? 0 : ((value - min) / range) * 100;
-  const sliderStyle = {
-    '--slider-progress': `${Math.min(100, Math.max(0, progress))}%`,
-  } as CSSProperties;
+  const sliderStyle: CssVars = {
+    '--slider-progress': `${String(getProgress(max, min, value))}%`,
+  };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const nextValue: number = parseFloat(event.currentTarget.value);
@@ -53,17 +86,11 @@ export default function Slider({
       </span>
       <span className={classes['stage']}>
         <span aria-hidden="true" className={classes['squiggle']} />
-        <input
-          aria-orientation={orientation}
-          aria-valuemax={max}
-          aria-valuemin={min}
-          aria-valuenow={value}
-          className={classes['slider']}
+        <SliderInput
+          handleChange={handleChange}
           max={max}
           min={min}
-          onChange={handleChange}
-          role="slider"
-          type="range"
+          orientation={orientation}
           value={value}
         />
         <span aria-hidden="true" className={classes['ticks']} />

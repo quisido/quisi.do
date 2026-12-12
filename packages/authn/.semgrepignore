@@ -1,0 +1,5 @@
+/.wrangler/
+/coverage/
+/node_modules/
+/tsconfig.tsbuildinfo
+/worker-configuration.d.ts

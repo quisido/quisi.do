@@ -5,7 +5,6 @@ import { attw } from './features/attw/attw.js';
 import { eslint } from './features/eslint/eslint.js';
 import { knip } from './features/knip/knip.js';
 import { publint } from './features/publint/publint.js';
-import { quisidoTest } from './features/quisido-test/quisido-test.js';
 import { tsc } from './features/tsc/tsc.js';
 import { vitest } from './features/vitest/vitest.js';
 import { type Report } from './types/report.js';
@@ -64,7 +63,6 @@ switch (command) {
     eventualReports.push(attw.run());
     eventualReports.push(eslint.run());
     eventualReports.push(publint.run());
-    eventualReports.push(quisidoTest.run());
     eventualReports.push(vitest.run());
     break;
   }

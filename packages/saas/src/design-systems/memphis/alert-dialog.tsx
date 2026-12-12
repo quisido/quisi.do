@@ -1,12 +1,23 @@
-import { type ReactElement } from 'react';
+import { type ReactElement, type ReactNode } from 'react';
 import { FocusScope } from 'react-aria';
 import {
   type AlertDialogProps,
   type AlertDialogType,
 } from '../core/alert-dialog-props.js';
-import useAlertDialog from '../core/use-alert-dialog.js';
+import useAlertDialog, {
+  type AlertDialogState,
+} from '../core/use-alert-dialog.js';
 import classes from './alert-dialog.module.scss';
 import Heading from './heading.js';
+
+interface MessageProps {
+  readonly children: ReactNode;
+  readonly descriptionId: string;
+  readonly heading: ReactNode;
+  readonly headingId: string;
+  readonly icon: ReactNode | undefined;
+  readonly type: AlertDialogType;
+}
 
 const toIcon = (type: AlertDialogType): string => {
   switch (type) {
@@ -21,19 +32,51 @@ const toIcon = (type: AlertDialogType): string => {
   }
 };
 
-/**
- * An alert dialog is a type of dialog that contains an alert message, where
- * initial focus goes to an element within the dialog.
- * Alert dialogs are used to convey messages to alert the user. The alert
- * dialog contains both the alert message and the rest of the dialog.
- * An alert dialog is a special type of dialog that is intended to cause an
- * immediate, alert-level notification.
- * Unlike alerts, alert dialogs can receive a response from the user. For
- * example, to confirm that the user understands the alert being generated. When
- * the alert dialog is displayed, an active element within the alert dialog,
- * such as a form control or confirmation button, should receive focus.
- * @see {@link https://w3c.github.io/aria/#alertdialog | WAI-ARIA `alertdialog` role}
- */
+const Confetti = (): ReactElement => (
+  <div aria-hidden="true" className={classes['confetti']}>
+    <span />
+    <span />
+    <span />
+    <span />
+  </div>
+);
+
+const Message = ({
+  children,
+  descriptionId,
+  heading,
+  headingId,
+  icon,
+  type,
+}: MessageProps): ReactElement => (
+  <div className={classes['message']}>
+    <span className={classes['icon']} data-type={type}>
+      <span className={classes['icon-content']}>{icon ?? toIcon(type)}</span>
+    </span>
+    <Heading className={classes['heading']} id={headingId}>
+      {heading}
+    </Heading>
+    <div className={classes['description']} id={descriptionId}>
+      {children}
+    </div>
+  </div>
+);
+
+const DismissButton = ({
+  onClick,
+}: Readonly<{ onClick: VoidFunction }>): ReactElement => (
+  <button
+    aria-label="Dismiss"
+    className={classes['dismiss-button']}
+    onClick={(): void => {
+      onClick();
+    }}
+    type="button"
+  >
+    Got it
+  </button>
+);
+
 export default function AlertDialog({
   children,
   heading,
@@ -41,6 +84,8 @@ export default function AlertDialog({
   onDismiss,
   type = 'info',
 }: AlertDialogProps): ReactElement {
+  const state: AlertDialogState<HTMLDivElement> =
+    useAlertDialog<HTMLDivElement>({ onDismiss });
   const {
     descriptionId,
     headingId,
@@ -48,11 +93,7 @@ export default function AlertDialog({
     overlayProps,
     ref,
     underlayProps,
-  } = useAlertDialog<HTMLDivElement>({ onDismiss });
-
-  const handleDismissClick = (): void => {
-    onDismiss();
-  };
+  } = state;
 
   return (
     <>
@@ -67,33 +108,17 @@ export default function AlertDialog({
         role="alertdialog"
       >
         <FocusScope autoFocus contain restoreFocus>
-          <div aria-hidden="true" className={classes['confetti']}>
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className={classes['message']}>
-            <span className={classes['icon']} data-type={type}>
-              <span className={classes['icon-content']}>
-                {icon ?? toIcon(type)}
-              </span>
-            </span>
-            <Heading className={classes['heading']} id={headingId}>
-              {heading}
-            </Heading>
-            <div className={classes['description']} id={descriptionId}>
-              {children}
-            </div>
-          </div>
-          <button
-            aria-label="Dismiss"
-            className={classes['dismiss-button']}
-            onClick={handleDismissClick}
-            type="button"
+          <Confetti />
+          <Message
+            descriptionId={descriptionId}
+            heading={heading}
+            headingId={headingId}
+            icon={icon}
+            type={type}
           >
-            Got it
-          </button>
+            {children}
+          </Message>
+          <DismissButton onClick={onDismiss} />
           <span aria-hidden="true" className={classes['squiggle']} />
         </FocusScope>
       </div>

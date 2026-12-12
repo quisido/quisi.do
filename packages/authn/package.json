@@ -37,6 +37,7 @@
     "jsonc-eslint-parser": "^3.3.0",
     "oxlint": "^1.95.0",
     "prettier": "^3.10.2",
+    "quactory": "^0.0.1",
     "tsrs": "^7.1.0-beta.tsrs5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.74.0",

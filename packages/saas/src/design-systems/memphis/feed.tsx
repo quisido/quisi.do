@@ -3,12 +3,21 @@ import { type FeedArticle, type FeedProps } from '../core/feed-props.js';
 import useFeed from '../core/use-feed.js';
 import useId from '../core/use-id.js';
 import classes from './feed.module.scss';
+import { handleSectionKeyDown } from './feed-key-nav.js';
 import Heading from './heading.js';
 
 interface FeedArticleProps {
   readonly onFocus: VoidFunction;
   readonly positionInSet: number;
   readonly setSize?: number | undefined;
+}
+
+interface FeedArticlesProps {
+  readonly articles: readonly FeedArticle[];
+  readonly articlesOffset: number;
+  readonly onNearEnd: VoidFunction | undefined;
+  readonly onNearStart: VoidFunction | undefined;
+  readonly setSize: number;
 }
 
 interface FeedControlArticleProps {
@@ -18,6 +27,9 @@ interface FeedControlArticleProps {
 }
 
 const UNKNOWN_SET_SIZE = -1;
+const ARTICLE_NUMBER_WIDTH = 2;
+const START_THRESHOLD_INDEX = 1;
+const END_THRESHOLD_COUNT = 2;
 
 const FeedArticleComponent = ({
   children,
@@ -46,7 +58,7 @@ const FeedArticleComponent = ({
       tabIndex={0}
     >
       <span aria-hidden="true" className={classes['article-number']}>
-        {String(positionInSet).padStart(2, '0')}
+        {String(positionInSet).padStart(ARTICLE_NUMBER_WIDTH, '0')}
       </span>
       <span aria-hidden="true" className={classes['shape']} />
       <div className={classes['article-content']}>
@@ -56,6 +68,41 @@ const FeedArticleComponent = ({
     </article>
   );
 };
+
+const FeedArticles = ({
+  articles,
+  articlesOffset,
+  onNearEnd,
+  onNearStart,
+  setSize,
+}: FeedArticlesProps): ReactElement => (
+  <>
+    {articles.map((article: FeedArticle, index: number): ReactElement => {
+      const handleFocus = (): void => {
+        if (index <= START_THRESHOLD_INDEX && onNearStart !== undefined) {
+          onNearStart();
+        }
+
+        if (
+          index >= articles.length - END_THRESHOLD_COUNT &&
+          onNearEnd !== undefined
+        ) {
+          onNearEnd();
+        }
+      };
+
+      return (
+        <FeedArticleComponent
+          {...article}
+          key={article.key}
+          onFocus={handleFocus}
+          positionInSet={articlesOffset + index + 1}
+          setSize={setSize}
+        />
+      );
+    })}
+  </>
+);
 
 const FeedControlArticle = ({
   buttonText,
@@ -91,27 +138,6 @@ const FeedControlArticle = ({
   );
 };
 
-/**
- * A feed is a scrollable list of articles where scrolling might cause
- * articles to be added to or removed from either end of the list.
- * A feed enables users to both read and scroll through a stream of rich
- * content that might continue scrolling infinitely by loading more content as
- * the user reads. In a feed, assistive technologies provide a web application
- * with signals of the user's reading cursor movement by moving user agent
- * focus, enabling the application to both add new content and visually position
- * content as the user browses the page.
- * For example, a feed could be used to present a stream of news stories where
- * each article contains a story with text, links, images, and comments as well
- * as widgets for sharing and commenting. As a user reads and interacts with
- * each story and moves the reading cursor from story to story, each story
- * scrolls into view and, as needed, new stories are loaded.
- * A feed is a container element whose children are articles.
- * Avoid inserting or removing articles in the middle of a feed. These
- * requirements help assistive technologies gracefully respond to changes in the
- * feed content that occur simultaneously with user commands to move the reading
- * cursor within the feed.
- * @see {@link https://w3c.github.io/aria/#feed | WAI-ARIA `feed` role}
- */
 export default function Feed({
   articles,
   articlesOffset = 0,
@@ -120,68 +146,39 @@ export default function Feed({
   onPrepend,
   setSize = UNKNOWN_SET_SIZE,
 }: FeedProps): ReactElement {
-  const {
-    appending,
-    busy,
-    errorMessage,
-    errorMessageId,
-    handleAppend,
-    handlePrepend,
-    prepending,
-  } = useFeed({ onAppend, onPrepend });
+  const feed: ReturnType<typeof useFeed> = useFeed({ onAppend, onPrepend });
 
   return (
     <section
-      aria-busy={busy}
-      aria-errormessage={errorMessageId}
+      aria-busy={feed.busy}
+      aria-errormessage={feed.errorMessageId}
       aria-labelledby={labelledBy}
       className={classes['feed']}
+      onKeyDown={handleSectionKeyDown}
       role="feed"
     >
-      {errorMessage !== undefined && (
-        <div id={errorMessageId}>{errorMessage}</div>
+      {feed.errorMessage !== undefined && (
+        <div id={feed.errorMessageId}>{feed.errorMessage}</div>
       )}
-      {handlePrepend !== undefined && (
+      {feed.handlePrepend !== undefined && (
         <FeedControlArticle
           buttonText="Prepend articles"
-          disabled={prepending}
-          onClick={handlePrepend}
+          disabled={feed.prepending}
+          onClick={feed.handlePrepend}
         />
       )}
-      {articles.map(
-        (
-          { key, ...articleProps }: FeedArticle,
-          index: number,
-        ): ReactElement => {
-          const handleFocus = (): void => {
-            // At the second article, prepend more.
-            if (index <= 1 && handlePrepend) {
-              handlePrepend();
-            }
-
-            // At the second-to-last article, append more.
-
-            if (index >= articles.length - 2 && handleAppend) {
-              handleAppend();
-            }
-          };
-
-          return (
-            <FeedArticleComponent
-              {...articleProps}
-              key={key}
-              onFocus={handleFocus}
-              positionInSet={articlesOffset + index + 1}
-              setSize={setSize}
-            />
-          );
-        },
-      )}
-      {handleAppend !== undefined && (
+      <FeedArticles
+        articles={articles}
+        articlesOffset={articlesOffset}
+        onNearEnd={feed.handleAppend}
+        onNearStart={feed.handlePrepend}
+        setSize={setSize}
+      />
+      {feed.handleAppend !== undefined && (
         <FeedControlArticle
           buttonText="Append articles"
-          disabled={appending}
-          onClick={handleAppend}
+          disabled={feed.appending}
+          onClick={feed.handleAppend}
         />
       )}
     </section>

@@ -1,5 +1,5 @@
 import { describe, it } from 'vitest';
-import { fetch } from './index.js';
+import { fetch } from './utils/fetch.js';
 import { StatusCode } from '#lib/status-code.js';
 
 describe('Method Not Allowed', (): void => {

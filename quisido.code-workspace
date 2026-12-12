@@ -41,6 +41,10 @@
       "path": "packages/number-format-react",
     },
     {
+      "name": "📦 quactory",
+      "path": "packages/quactory",
+    },
+    {
       "name": "📦 quisido (CLI)",
       "path": "packages/quisido",
     },

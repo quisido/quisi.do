@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fetch } from './index.js';
+import { fetch } from './utils/fetch.js';
 import { ErrorCode } from '#lib/error-code.js';
 import { StatusCode } from '#lib/status-code.js';
 

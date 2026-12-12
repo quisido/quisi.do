@@ -2,7 +2,17 @@ import { type ReactElement } from 'react';
 import { type ApplicationProps } from '../core/application-props.js';
 import classes from './application.module.scss';
 
-/** A deliberately expressive surface for custom, application-like interactions. */
+const getAriaLabel = (
+  label: string | undefined,
+  labelledBy: string | undefined,
+): string | undefined => {
+  if (labelledBy === undefined) {
+    return label;
+  }
+
+  return undefined;
+};
+
 export default function Application({
   children,
   describedBy,
@@ -13,7 +23,7 @@ export default function Application({
   return (
     <div
       aria-describedby={describedBy}
-      aria-label={labelledBy ? undefined : label}
+      aria-label={getAriaLabel(label, labelledBy)}
       aria-labelledby={labelledBy}
       aria-roledescription={roleDescription}
       className={classes['application']}

@@ -4,7 +4,7 @@ import assert from './assert.js';
 import now from './now.js';
 
 const KEY_BYTES = 32;
-const KEY_PATTERN = /^[A-Za-z0-9_-]{43}$/u;
+const KEY_PATTERN: Readonly<RegExp> = /^[A-Za-z0-9_-]{43}$/u;
 
 export async function createToken(userId: number): Promise<string> {
   const { JWT_AUDIENCE, JWT_ENCRYPTION_SECRET, JWT_ISSUER } = env;
@@ -14,7 +14,7 @@ export async function createToken(userId: number): Promise<string> {
     KEY_PATTERN.test(JWT_ENCRYPTION_SECRET),
     'Invalid JWT encryption secret format.',
   );
-  const key: Uint8Array = base64url.decode(JWT_ENCRYPTION_SECRET);
+  const key: Readonly<Uint8Array> = base64url.decode(JWT_ENCRYPTION_SECRET);
   assert(
     key.length === KEY_BYTES && base64url.encode(key) === JWT_ENCRYPTION_SECRET,
     'Invalid JWT encryption secret.',

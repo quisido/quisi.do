@@ -44,19 +44,10 @@
   aspect-ratio: 1;
 }
 
-.stage {
-  background: var(--main-cream);
-  box-shadow: 0.75rem 0.75rem 0 var(--main-pink), -0.38rem -0.38rem 0 var(--main-acid);
-  box-sizing: border-box;
-  color: var(--main-ink);
-  padding: clamp(1.25rem, 2vw, 2rem) clamp(0.5rem, 1.5vw, 1rem);
+.main > :not([aria-hidden]) {
   position: relative;
-  transform: rotate(-1deg);
   z-index: 3;
 }
-
-.stage > :first-child { margin-block-start: 0; }
-.stage > :last-child { margin-block-end: 0; }
 
 .halo,
 .triangle,

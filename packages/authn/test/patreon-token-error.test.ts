@@ -1,8 +1,8 @@
 import { describe, it } from 'vitest';
 import { env } from 'cloudflare:workers';
 import formUrlEncoded from 'form-urlencoded';
-import { fetch } from './index.js';
-import type { FetchOptions } from './index.js';
+import { fetch } from './utils/fetch.js';
+import type { FetchOptions } from './utils/fetch.js';
 import { ErrorCode } from '#lib/error-code.js';
 import { StatusCode } from '#lib/status-code.js';
 

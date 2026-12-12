@@ -75,8 +75,9 @@
   text-shadow: 0.07em 0 var(--pink), -0.04em 0 var(--cyan);
 }
 
-.prompt {
+.code::before {
   color: var(--cyan);
+  content: '< ';
   font-size: 1.15em;
   line-height: 1.2;
 }

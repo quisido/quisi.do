@@ -4,12 +4,6 @@ import toChecked from '../core/to-checked.js';
 import useIndeterminate from '../core/use-indeterminate.js';
 import classes from './checkbox.module.scss';
 
-/**
- * A checkbox is a checkable input that has three possible values: true,
- * false, or 'mixed'. If the checkbox controls a group of elements have a
- * mixture of checked and unchecked values, use 'mixed'.
- * @see {@link https://w3c.github.io/aria/#checkbox | WAI-ARIA `checkbox` role}
- */
 export default function Checkbox({
   disabled = false,
   label,
@@ -34,11 +28,6 @@ export default function Checkbox({
   return (
     <label className={classes['root']}>
       <input
-        /**
-         * Due to the strong native semantics of HTML's native checkbox, use
-         * its `checked` attribute and `indeterminate` IDL attribute to specify
-         * its checked and mixed states, respectively.
-         */
         aria-checked={undefined}
         aria-disabled={disabled}
         aria-readonly={readOnly}

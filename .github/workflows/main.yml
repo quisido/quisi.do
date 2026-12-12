@@ -131,6 +131,8 @@ jobs:
           show-progress: false
       - name: Test
         uses: ./.github/actions/test
+        with:
+          semgrep-app-token: ${{ secrets.SEMGREP_APP_TOKEN }}
 
   webhint-ci:
     name: Webhint (continuous integration)

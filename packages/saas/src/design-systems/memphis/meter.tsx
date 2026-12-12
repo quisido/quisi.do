@@ -1,19 +1,12 @@
-import { type CSSProperties, type ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import { type MeterProps } from '../core/meter-props.js';
 import useMeter from '../core/use-meter.js';
+import { type CssVars } from './css-vars.js';
 import classes from './meter.module.scss';
 
 const DEFAULT_MAX = 100;
+const PERCENT_SCALE = 100;
 
-/**
- * Meter represents a scalar measurement within a known range, or a fractional
- * value.
- * Set `min` and `max` to indicate the minimum and maximum values for the
- * meter.
- * DO NOT use a meter to indicate progress; progress bars exist to address
- * that need.
- * @see {@link https://w3c.github.io/aria/#meter | WAI-ARIA `meter` role}
- */
 export default function Meter({
   high,
   labelledBy,
@@ -25,8 +18,8 @@ export default function Meter({
 }: MeterProps): ReactElement {
   useMeter({ high, low, max, min, optimum, value });
 
-  const percentage = ((value - min) / (max - min)) * 100;
-  const meterStyle = { '--meter-value': `${percentage}%` } as CSSProperties;
+  const percentage: number = ((value - min) / (max - min)) * PERCENT_SCALE;
+  const meterStyle: CssVars = { '--meter-value': `${String(percentage)}%` };
 
   return (
     <span className={classes['root']} style={meterStyle}>
