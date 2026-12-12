@@ -15,7 +15,6 @@ import { toFixable } from './to-fixable.js';
 import { TYPESCRIPT_ESLINT_STRICT_TYPE_CHECKED_RULES } from './typescript-eslint-strict-type-checked-rules.js';
 import { ES_X_NO_NONSTANDARD_RULES } from './es-x-no-nonstandard-rules.js';
 import { TYPESCRIPT_ESLINT_NO_UNSAFE_RULES } from './typescript-eslint-no-unsafe-rules.js';
-import { securityPreferImmutableTypesOptions } from './security-prefer-immutable-types-options.js';
 
 assert(
   prettierPlugin.rules !== undefined,
@@ -202,8 +201,28 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'eslint-comments/require-description': ['error', { ignore: [] }],
 
   'functional/prefer-immutable-types': [
-    'warn',
-    securityPreferImmutableTypesOptions('ReadonlyDeep'),
+    'error',
+    {
+      enforcement: 'ReadonlyShallow',
+      ignoreClasses: false,
+      ignoreInferredTypes: false,
+      parameters: {
+        enforcement: 'ReadonlyShallow',
+        ignoreClasses: false,
+        ignoreInferredTypes: false,
+      },
+      returnTypes: {
+        enforcement: 'ReadonlyShallow',
+        ignoreClasses: false,
+        ignoreInferredTypes: false,
+      },
+      variables: {
+        enforcement: 'ReadonlyShallow',
+        ignoreClasses: false,
+        ignoreInFunctions: false,
+        ignoreInferredTypes: false,
+      },
+    },
   ],
 
   'functional/type-declaration-immutability': [
@@ -212,7 +231,7 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
       rules: [
         {
           identifiers: '.+',
-          immutability: 'ReadonlyDeep',
+          immutability: 'ReadonlyShallow',
           comparator: 'AtLeast',
         },
       ],

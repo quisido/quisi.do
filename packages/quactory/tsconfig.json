@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "composite": true,
+    "isolatedDeclarations": true,
+    "isolatedModules": true,
     "lib": ["ESNext"],
     "module": "esnext",
     "noEmit": true,

@@ -1,5 +1,4 @@
 import type { RulesConfig } from '@eslint/core';
-import { securityPreferImmutableTypesOptions } from './security-prefer-immutable-types-options.js';
 
 /**
  * The "agent config" is an ESLint configuration for files owned by coding
@@ -32,7 +31,27 @@ export const AGENT_TYPESCRIPT_RULES: Readonly<RulesConfig> = {
 
   'functional/prefer-immutable-types': [
     'error',
-    securityPreferImmutableTypesOptions('ReadonlyDeep'),
+    {
+      enforcement: 'ReadonlyDeep',
+      ignoreClasses: false,
+      ignoreInferredTypes: false,
+      parameters: {
+        enforcement: 'ReadonlyDeep',
+        ignoreClasses: false,
+        ignoreInferredTypes: false,
+      },
+      returnTypes: {
+        enforcement: 'ReadonlyShallow',
+        ignoreClasses: false,
+        ignoreInferredTypes: false,
+      },
+      variables: {
+        enforcement: 'ReadonlyDeep',
+        ignoreClasses: false,
+        ignoreInFunctions: false,
+        ignoreInferredTypes: false,
+      },
+    },
   ],
 
   'import-x/no-extraneous-dependencies': ['error', { devDependencies: false }],

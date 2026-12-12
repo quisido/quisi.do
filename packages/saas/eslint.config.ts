@@ -1,26 +1,17 @@
-import { type Plugin } from '@eslint/core';
 import reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
-import { assert } from 'quactory/assert';
 import {
-  AGENT_TYPESCRIPT_CONFIG,
-  preferImmutableTypesOptions,
+  AGENT_LINTER_OPTIONS,
+  AGENT_TYPESCRIPT_RULES,
+  CONFIG as DEFAULT_CONFIG,
 } from 'quactory/eslint-config';
 import { defineESLintConfig, type ESLintConfig } from 'quisido';
 
-const AGENT_TYPESCRIPT_PLUGINS: Record<string, Plugin> | undefined =
-  AGENT_TYPESCRIPT_CONFIG.plugins;
+const CONFIG: readonly ESLintConfig[] = [
+  ...DEFAULT_CONFIG,
 
-assert(
-  AGENT_TYPESCRIPT_PLUGINS !== undefined,
-  'Missing TypeScript plugins from agent configuration.',
-);
-
-// This plugin is already defined by `quisido`.
-delete AGENT_TYPESCRIPT_PLUGINS['@typescript-eslint'];
-
-const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
+  ...defineESLintConfig(
   // TypeScript
   { files: ['**/*.ts', '**/*.tsx'], rules: { 'no-ternary': 'off' } },
 
@@ -65,27 +56,15 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
 
   // Design Systems
   {
-    ...AGENT_TYPESCRIPT_CONFIG,
     files: ['src/design-systems/**/*.ts', 'src/design-systems/**/*.tsx'],
     ignores: [
       'src/design-systems/core/**',
       'src/design-systems/core-test/**',
       'src/design-systems/template/**',
     ],
-    plugins: AGENT_TYPESCRIPT_PLUGINS,
+    linterOptions: AGENT_LINTER_OPTIONS,
     rules: {
-      ...AGENT_TYPESCRIPT_CONFIG.rules,
-      'functional/prefer-immutable-types': [
-        'error',
-        {
-          ...preferImmutableTypesOptions('Immutable'),
-          ignoreTypePattern: [
-            'Props(<|$)',
-            '(FeedArticle|GridCell|GridRow|ListItem|ListBoxOption|MenuItem|TableCell|TableRow|TreeGridCell|TreeGridRow|TreeGroup|TreeItem)(<|$|[,)>])',
-            "(GridRef|Radio|TreeGridBounds|TreeGridTarget|selected)(<|\\[|')",
-          ],
-        },
-      ],
+      ...AGENT_TYPESCRIPT_RULES,
       'import-x/avoid-barrel-files': 'off',
       'import-x/exports-last': 'off',
       'import-x/no-relative-parent-imports': 'off',
@@ -161,6 +140,7 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
       },
     },
   },
-);
+)
+];
 
 export default CONFIG;
