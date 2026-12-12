@@ -1,5 +1,5 @@
-import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 import { ALLOW_HEADER_VALUE } from './allowed-methods.js';
+import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
 export const CREDENTIALS_HEADERS: ReadonlyDeep<Record<string, string>> = {
   'access-control-allow-credentials': 'true',

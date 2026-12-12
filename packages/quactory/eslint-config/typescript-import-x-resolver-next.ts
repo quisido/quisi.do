@@ -4,7 +4,7 @@ type ImportXResolver = Readonly<
   ReturnType<typeof createTypeScriptImportResolver>
 >;
 
-export const TYPESCRIPT_IMPORT_RESOLVER: ImportXResolver =
+export const TYPESCRIPT_IMPORT_X_RESOLVER_NEXT: ImportXResolver =
   createTypeScriptImportResolver({
     alwaysTryTypes: false,
     bun: false,

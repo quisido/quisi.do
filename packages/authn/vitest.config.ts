@@ -1,4 +1,3 @@
-// eslint-disable-next-line import-x/no-nodejs-modules -- `@cloudflare/vitest-plugin` already depends on `node:os`.
 import { cpus } from 'node:os';
 import { defineConfig } from 'vitest/config';
 import type { InlineConfig } from 'vitest/node';
@@ -60,6 +59,7 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
                 JWT_ISSUER: `https://test.${random(1, 9999).toString()}.jwt.${random(1, 9999).toString()}.issuer`,
                 ORIGIN: `https://test.${random(1, 9999).toString()}.origin:${random(1, 9999).toString()}`,
                 PATREON_OAUTH_CLIENT_ID:
+                  // eslint-disable-next-line sonarjs/no-hardcoded-secrets -- Client ID
                   '4kCae2AHZdKyyuonaPzhGillxJ2HyyLQEDu8StvMtixBHmWmN4KVG0QVP6R45tjG',
                 PATREON_OAUTH_CLIENT_SECRET: `test-${random(1, 9999).toString()}-patreon-oauth-client-secret`,
                 PATREON_OAUTH_HOST: `patreon.${random(1, 9999).toString()}.oauth.${random(1, 9999).toString()}.host`,

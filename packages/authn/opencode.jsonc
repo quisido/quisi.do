@@ -15,6 +15,16 @@
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp",
       },
+      "mdn": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://mcp.mdn.mozilla.net/",
+      },
+      "playwright": {
+        "command": [ "@playwright/mcp","npx"],
+        "disabled": false,
+        "type": "local",
+      },
     },
   },
   "permissions": [

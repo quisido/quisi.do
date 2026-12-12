@@ -1,7 +1,7 @@
+import isObjectRecord from './is-object-record.js';
 import assert from '#lib/assert.js';
 import { ErrorCode } from '#lib/error-code.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
-import isObjectRecord from './is-object-record.js';
 
 interface PatreonState {
   readonly returnPath?: unknown;
@@ -79,14 +79,14 @@ function getPatreonStateFieldErrorCode(
 ): ErrorCode | null {
   const errorCodes: ReadonlyDeep<Record<'missing' | 'invalid', ErrorCode>> =
     field === 'returnPath'
-      ? PATREON_STATE_FIELD_ERROR_CODES['returnPath']
-      : PATREON_STATE_FIELD_ERROR_CODES['sessionId'];
+      ? PATREON_STATE_FIELD_ERROR_CODES.returnPath
+      : PATREON_STATE_FIELD_ERROR_CODES.sessionId;
 
   if (value === undefined) {
-    return errorCodes['missing'];
+    return errorCodes.missing;
   }
 
-  return isPatreonStateFieldString(field, value) ? null : errorCodes['invalid'];
+  return isPatreonStateFieldString(field, value) ? null : errorCodes.invalid;
 }
 
 function parsePatreonState(state: string): ReadonlyDeep<PatreonStateParse> {
@@ -102,19 +102,19 @@ function validatePatreonState(
 ): ReadonlyDeep<PatreonStateValidation> {
   const returnPath: string = isPatreonStateFieldString(
     'returnPath',
-    stateValue['returnPath'],
+    stateValue.returnPath,
   )
-    ? stateValue['returnPath']
+    ? stateValue.returnPath
     : DEFAULT_RETURN_PATH;
 
   const returnPathErrorCode: ErrorCode | null = getPatreonStateFieldErrorCode(
     'returnPath',
-    stateValue['returnPath'],
+    stateValue.returnPath,
   );
 
   const sessionIdErrorCode: ErrorCode | null = getPatreonStateFieldErrorCode(
     'sessionId',
-    stateValue['sessionId'],
+    stateValue.sessionId,
   );
 
   const errorCode: ErrorCode | null = returnPathErrorCode ?? sessionIdErrorCode;
@@ -123,9 +123,9 @@ function validatePatreonState(
     return { errorCode, returnPath };
   }
 
-  assert(isPatreonStateFieldString('sessionId', stateValue['sessionId']));
+  assert(isPatreonStateFieldString('sessionId', stateValue.sessionId));
 
-  return { returnPath, sessionId: stateValue['sessionId'] };
+  return { returnPath, sessionId: stateValue.sessionId };
 }
 
 export function getPatreonStateValidation(

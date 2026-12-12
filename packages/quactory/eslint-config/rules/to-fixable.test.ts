@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { throwy } from '../test/throwy.js';
+import { throwy } from '../../test/throwy.js';
 import { toFixable } from './to-fixable.js';
 
 describe(toFixable, (): void => {

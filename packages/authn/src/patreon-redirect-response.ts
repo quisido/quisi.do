@@ -1,9 +1,9 @@
-import type { ErrorCode } from '#lib/error-code.js';
-import type { ReadonlyDeep } from '#lib/readonly-deep.js';
-import { StatusCode } from '#lib/status-code.js';
 import createAuthenticationCookie from './authentication-cookie.js';
 import getBaseHeaders from './base-headers.js';
 import { SAME_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
+import type { ErrorCode } from '#lib/error-code.js';
+import type { ReadonlyDeep } from '#lib/readonly-deep.js';
+import { StatusCode } from '#lib/status-code.js';
 
 export interface PatreonRedirectOptions {
   readonly errorCode: ErrorCode | null;
@@ -27,7 +27,7 @@ export default function createPatreonRedirectResponse(
       'access-control-allow-origin': env.ORIGIN,
       'cache-control': 'no-store',
       'content-location': location,
-      location: location,
+      location,
       ...(token === undefined
         ? {}
         : { 'set-cookie': createAuthenticationCookie(env, token) }),

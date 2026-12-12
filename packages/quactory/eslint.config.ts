@@ -1,28 +1,53 @@
 import type { ConfigObject } from 'eslint/config';
-import {
-  JSON_CONFIG,
-  JSONC_CONFIG,
-  HUMAN_TYPESCRIPT_CONFIG,
-  TYPESCRIPT_DEFINITION_CONFIG,
-} from './eslint-config/index.js';
+import { CONFIG as DEFAULT_CONFIG } from './eslint-config/index.js';
 import { assert } from './assert.js';
 
-assert(
-  Array.isArray(JSON_CONFIG.ignores),
-  'Expected JSON config ignores to be an array.',
-);
-
-assert(
-  Array.isArray(JSONC_CONFIG.files),
-  'Expected JSONC config files to be an array.',
-);
-
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
-  { ...JSON_CONFIG, ignores: [...JSON_CONFIG.ignores, 'tsconfig.build.json'] },
-  { ...JSONC_CONFIG, files: [...JSONC_CONFIG.files, 'tsconfig.build.json'] },
-  HUMAN_TYPESCRIPT_CONFIG,
+  // Build artifacts
   {
-    ...TYPESCRIPT_DEFINITION_CONFIG,
+    ignores: [
+      '**/*.d.ts',
+      '!eslint-config/eslint-plugin-no-comments.d.ts',
+      '**/*.d.ts.map',
+      '**/*.js',
+      '**/*.js.map',
+    ],
+  },
+
+  ...DEFAULT_CONFIG.map(
+    (config: Readonly<ConfigObject>): Readonly<ConfigObject> => {
+      switch (config.language) {
+        case 'json/json': {
+          assert(
+            Array.isArray(config.ignores),
+            'Expected JSON config to ignore an array.',
+          );
+
+          return {
+            ...config,
+            ignores: [...config.ignores, 'tsconfig.build.json'],
+          };
+        }
+
+        case 'json/jsonc': {
+          assert(
+            Array.isArray(config.files),
+            'Expected JSONC config to include a file array.',
+          );
+
+          return { ...config, files: [...config.files, 'tsconfig.build.json'] };
+        }
+
+        case undefined:
+        default:
+          return config;
+      }
+    },
+  ),
+
+  // Loosen immutability constraints
+  {
+    files: ['**/*.ts'],
     settings: {
       immutability: {
         overrides: [
@@ -34,15 +59,8 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
       },
     },
   },
-  {
-    ignores: [
-      '**/*.d.ts',
-      '!eslint-config/eslint-plugin-no-comments.d.ts',
-      '**/*.d.ts.map',
-      '**/*.js',
-      '**/*.js.map',
-    ],
-  },
+
+  // ESLint config
   {
     files: ['eslint-config/index.ts'],
     rules: { 'import-x/avoid-barrel-files': 'off' },

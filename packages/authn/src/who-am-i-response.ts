@@ -1,12 +1,11 @@
-import { ErrorCode } from '#lib/error-code.js';
-import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 import getBaseHeaders from './base-headers.js';
 import { SAME_SITE_POLICY } from './cross-origin-resource-policy.js';
+import { ErrorCode } from '#lib/error-code.js';
 
 export default function getWhoAmIResponse(
   origin: Env['ORIGIN'],
   isPreflight: boolean,
-): ReadonlyDeep<Response> {
+): Response {
   return new Response(
     isPreflight ? null : JSON.stringify({ code: ErrorCode.Unauthenticated }),
     {

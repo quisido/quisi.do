@@ -1,8 +1,8 @@
+import isObjectRecord from './is-object-record.js';
+import PATREON_USER_AGENT from './patreon-user-agent.js';
 import assert from '#lib/assert.js';
 import { fetch } from '#lib/fetch.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
-import isObjectRecord from './is-object-record.js';
-import PATREON_USER_AGENT from './patreon-user-agent.js';
 
 const PATREON_CAMPAIGN_FIELDS: string = ['summary', 'is_monthly'].join(',');
 

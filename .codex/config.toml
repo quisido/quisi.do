@@ -1,6 +1,7 @@
 #:schema https://developers.openai.com/codex/config-schema.json
 
 # Codex config for the `quisi.do` repository
+approval_policy = "never"
 hide_agent_reasoning = true
 model_reasoning_effort = "high"
 model_reasoning_summary = "concise"
@@ -10,17 +11,11 @@ plan_mode_reasoning_effort = "high"
 sandbox_mode = "workspace-write"
 web_search = "live"
 
-[approval_policy.granular]
-mcp_elicitations = true
-request_permissions = false # TODO: Is this safe to enable?
-rules = false # TODO: Is this safe to enable?
-sandbox_approval = false # TODO: Is this safe to enable?
-skill_approval = true
-
 [features]
 js_repl = true
 multi_agent_v2 = true
 prevent_idle_sleep = true
+request_permissions_tool = true
 
 [feedback]
 enabled = false
@@ -46,6 +41,7 @@ enabled = true
 
 [sandbox_workspace_write]
 network_access = true
+writable_roots = ["/tmp"]
 writable_roots = ["~/.local/share/opencode/log"]
 
 [shell_environment_policy]

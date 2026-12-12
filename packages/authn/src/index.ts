@@ -1,4 +1,3 @@
-import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 import ALLOWED_METHODS from './allowed-methods.js';
 import getFaviconIcoResponse from './favicon-ico-response.js';
 import getMethodNotAllowedResponse from './method-not-allowed-response.js';
@@ -7,6 +6,7 @@ import getPatreonResponse from './patreon-response.js';
 import getRobotsTxtResponse from './robots-txt-response.js';
 import getRootResponse from './root-response.js';
 import getWhoAmIResponse from './who-am-i-response.js';
+import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
 type Route = (
   env: ReadonlyDeep<Env>,

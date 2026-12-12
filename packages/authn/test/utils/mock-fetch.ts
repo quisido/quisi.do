@@ -9,7 +9,7 @@ export type ExpectedRequest = readonly [
 
 const REQUEST_QUEUE: Set<ExpectedRequest> = new Set<ExpectedRequest>();
 
-const toString = ([expectedInput, expectedInit]: ExpectedRequest): string =>
+const toLine = ([expectedInput, expectedInit]: ExpectedRequest): string =>
   `URL:  ${JSON.stringify(expectedInput)}\nInit: ${JSON.stringify(expectedInit)}`;
 
 async function mockFetch(
@@ -43,7 +43,7 @@ async function mockFetch(
   }
 
   throw new Error(
-    `Unexpected fetch call:\nURL:  ${JSON.stringify(input)}\nInit: ${JSON.stringify(init)}\n\nExpected one of:\n\n${[...REQUEST_QUEUE].map(toString).join('\n\n')}`,
+    `Unexpected fetch call:\nURL:  ${JSON.stringify(input)}\nInit: ${JSON.stringify(init)}\n\nExpected one of:\n\n${[...REQUEST_QUEUE].map(toLine).join('\n\n')}`,
   );
 }
 

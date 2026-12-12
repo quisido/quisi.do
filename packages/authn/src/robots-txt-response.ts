@@ -1,11 +1,10 @@
-import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 import getBaseHeaders from './base-headers.js';
 import { CROSS_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
 
 export default function getRobotsTxtResponse(
   origin: Env['ORIGIN'],
   isPreflight: boolean,
-): ReadonlyDeep<Response> {
+): Response {
   return new Response(isPreflight ? null : 'User-agent: *\nDisallow: /\n', {
     headers: {
       ...getBaseHeaders(isPreflight, CROSS_ORIGIN_POLICY),

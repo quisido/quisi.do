@@ -1,10 +1,10 @@
+import isObjectRecord from './is-object-record.js';
+import PATREON_USER_AGENT from './patreon-user-agent.js';
 import assert from '#lib/assert.js';
 import { ErrorCode } from '#lib/error-code.js';
 import { fetch } from '#lib/fetch.js';
 import { formUrlEncoded } from '#lib/form-urlencoded.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
-import isObjectRecord from './is-object-record.js';
-import PATREON_USER_AGENT from './patreon-user-agent.js';
 
 interface PatreonAccessTokenError {
   readonly errorCode: ErrorCode;
@@ -46,7 +46,7 @@ function getPatreonTokenRequestBody(
   return formUrlEncoded({
     client_id: env.PATREON_OAUTH_CLIENT_ID,
     client_secret: env.PATREON_OAUTH_CLIENT_SECRET,
-    code: code,
+    code,
     grant_type: 'authorization_code',
     redirect_uri: env.PATREON_OAUTH_REDIRECT_URI,
   });
@@ -93,7 +93,7 @@ function getPatreonAccessTokenFromResponse(
   if (response.status >= HTTP_REDIRECTION) {
     return getPatreonTokenErrorCode(response).then(
       (errorCode: ErrorCode): ReadonlyDeep<PatreonAccessToken> => ({
-        errorCode: errorCode,
+        errorCode,
       }),
     );
   }

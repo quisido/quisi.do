@@ -68,10 +68,9 @@
   },
   "scripts": {
     "build": "tsc --build",
-    "eslint": "eslint .",
     "fix": "eslint . --fix",
     "start": "exit 0",
-    "test": "vitest run"
+    "test": "eslint . && vitest run"
   },
   "type": "module",
   "version": "0.0.1"

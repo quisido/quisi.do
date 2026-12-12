@@ -14,7 +14,7 @@ const toRulesConfig = (
  * `es-x` preset.
  * @see https://eslint-community.github.io/eslint-plugin-es-x/rules/#non-standards
  */
-export const ES_X_NONSTANDARD_RULES_CONFIG: Readonly<RulesConfig> = Object.keys(
+export const ES_X_NO_NONSTANDARD_RULES: Readonly<RulesConfig> = Object.keys(
   ecmaScriptSyntaxPlugin.rules,
 )
   .filter(isNonStandardRule)
