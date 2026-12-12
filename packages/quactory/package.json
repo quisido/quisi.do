@@ -42,6 +42,10 @@
       "default": "./eslint-config/index.js",
       "types": "./eslint-config/index.d.ts"
     },
+    "./prettier-config": {
+      "default": "./prettier.config.js",
+      "types": "./prettier.config.d.ts"
+    },
     "./readonly-deep": {
       "default": "./readonly-deep.js",
       "types": "./readonly-deep.d.ts"
@@ -68,6 +72,7 @@
   },
   "scripts": {
     "build": "tsc --build",
+    "clean": "rm -rf **/*.js **/*.js.map **/*.d.ts.map eslint-config/**/*.d.ts test/**/*.d.ts vitest-config/**/*.d.ts *.d.ts",
     "fix": "eslint . --fix",
     "start": "exit 0",
     "test": "eslint . && vitest run"

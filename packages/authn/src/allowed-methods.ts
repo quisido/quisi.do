@@ -7,7 +7,6 @@ const ALLOWED_METHODS: ReadonlyDeep<Record<AllowedMethod, true>> = {
   OPTIONS: true,
 };
 
-export const ALLOW_HEADER_VALUE: string =
-  Object.keys(ALLOWED_METHODS).join(', ');
+const ALLOW_HEADER_VALUE: string = Object.keys(ALLOWED_METHODS).join(', ');
 
-export default ALLOWED_METHODS;
+export { ALLOW_HEADER_VALUE, ALLOWED_METHODS };

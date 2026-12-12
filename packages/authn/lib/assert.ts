@@ -1,8 +1,8 @@
-export default function assert(
+export function assert(
   condition: boolean,
-  message?: string | undefined,
+  message: string | undefined,
 ): asserts condition {
   if (!condition) {
-    throw new Error(message ?? 'Assertion failed');
+    throw new Error(message);
   }
 }

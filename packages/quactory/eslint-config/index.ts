@@ -120,8 +120,8 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   },
 
   {
-    files: ['eslint.config.{cjs,js,ms,ts}'],
-    name: 'quisido/eslint-config',
+    files: ['{eslint,oxlint,prettier,vite,vitest}.config.{cjs,js,ms,ts}'],
+    name: 'quisido/x-config',
     rules: { 'import-x/no-default-export': 'off' },
   },
 ];

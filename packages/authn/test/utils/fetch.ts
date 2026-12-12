@@ -15,6 +15,9 @@ export interface FetchOptions {
 
 interface TestUtils {
   readonly expectContentType: (type: string) => void;
+  readonly expectCrossOriginResourcePolicy: (
+    policy: 'cross-origin' | 'same-origin' | 'same-site',
+  ) => void;
   readonly expectErrorRedirect: (
     code: ErrorCode,
     returnPath?: string | undefined,
@@ -134,6 +137,11 @@ export async function fetch(
         'content-type': contentType,
         'x-content-type-options': 'nosniff',
       });
+    },
+    expectCrossOriginResourcePolicy: (
+      policy: 'cross-origin' | 'same-origin' | 'same-site',
+    ): void => {
+      expectHeaders({ 'cross-origin-resource-policy': policy });
     },
     expectErrorRedirect: async (
       code: ErrorCode,

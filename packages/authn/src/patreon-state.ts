@@ -1,4 +1,4 @@
-import isObjectRecord from './is-object-record.js';
+import { isObjectRecord } from './is-object-record.js';
 import assert from '#lib/assert.js';
 import { ErrorCode } from '#lib/error-code.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
@@ -128,7 +128,7 @@ function validatePatreonState(
   return { returnPath, sessionId: stateValue.sessionId };
 }
 
-export function getPatreonStateValidation(
+function getPatreonStateValidation(
   state: null | string,
 ): ReadonlyDeep<PatreonStateValidation> {
   if (state === null) {
@@ -154,7 +154,7 @@ export function getPatreonStateValidation(
   return validatePatreonState(parse.state);
 }
 
-export function getCsrfErrorCode(
+function getCsrfErrorCode(
   sessionId: string,
   cookieHeader: null | string,
 ): ErrorCode | null {
@@ -188,3 +188,5 @@ export function getCsrfErrorCode(
 
   return csrfErrorCode;
 }
+
+export { getCsrfErrorCode, getPatreonStateValidation };

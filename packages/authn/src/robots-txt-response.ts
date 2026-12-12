@@ -1,7 +1,7 @@
-import getBaseHeaders from './base-headers.js';
+import { getBaseHeaders } from './base-headers.js';
 import { CROSS_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
 
-export default function getRobotsTxtResponse(
+export function getRobotsTxtResponse(
   origin: Env['ORIGIN'],
   isPreflight: boolean,
 ): Response {

@@ -5,8 +5,7 @@ import { OAuthProvider } from '../lib/oauth-provider.js';
 import { expectPatreonOAuthIdentity } from './utils/expect-patreon-oauth-identity.js';
 import { expectToContainExactly } from './utils/expect-to-contain-exactly.js';
 import { fetch } from './utils/fetch.js';
-import { createPatreonPath } from './utils/create-patreon-path.js';
-import { randomString } from './utils/random-string.js';
+import { createPatreonRequest } from './utils/create-patreon-request.js';
 import { StatusCode } from '#lib/status-code.js';
 
 const {
@@ -31,12 +30,8 @@ describe('Patreon OAuth', (): void => {
   });
 
   it('succeeds', async (): Promise<void> => {
-    const testAccessToken = randomString(16, 32);
     const testOAuthId = 'test-id';
     const testUserId = 1;
-
-    const { cookieHeader, returnPath, tokenRequestInit, url } =
-      createPatreonPath({});
 
     await AUTHN_DB.prepare(
       `
@@ -56,34 +51,40 @@ VALUES (?, ?, ?);
       .bind(testUserId, OAuthProvider.Patreon, testOAuthId)
       .run();
 
-    const { expectHeaders, expectRedirect, expectUncacheable, response } =
-      await fetch(url, {
-        headers: { Cookie: cookieHeader },
-        expectedRequests: [
-          [
-            `https://${PATREON_OAUTH_HOST}/api/oauth2/token`,
-            tokenRequestInit,
-            JSON.stringify({ access_token: testAccessToken }),
-            { status: StatusCode.OK },
-          ],
-          [
-            expectPatreonOAuthIdentity,
-            {
-              headers: {
-                authorization: `Bearer ${testAccessToken}`,
-                'user-agent': 'quisido.dev',
-              },
-              method: 'GET',
-            },
-            JSON.stringify({ data: { attributes: {}, id: testOAuthId } }),
-            { status: StatusCode.OK },
-          ],
+    const {
+      cookieHeader,
+      identityRequestInit,
+      returnPath,
+      tokenRequestInit,
+      tokenResponseBody,
+      url,
+    } = createPatreonRequest();
+    const {
+      expectCrossOriginResourcePolicy,
+      expectRedirect,
+      expectUncacheable,
+      response,
+    } = await fetch(url, {
+      headers: { Cookie: cookieHeader },
+      expectedRequests: [
+        [
+          `https://${PATREON_OAUTH_HOST}/api/oauth2/token`,
+          tokenRequestInit,
+          tokenResponseBody,
+          { status: StatusCode.OK },
         ],
-      });
+        [
+          expectPatreonOAuthIdentity,
+          identityRequestInit,
+          JSON.stringify({ data: { attributes: {}, id: testOAuthId } }),
+          { status: StatusCode.OK },
+        ],
+      ],
+    });
 
     expectUncacheable();
     await expectRedirect(`${ORIGIN}${returnPath}`);
-    expectHeaders({ 'cross-origin-resource-policy': 'same-origin' });
+    expectCrossOriginResourcePolicy('same-origin');
 
     const setCookie: string | null = response.headers.get('set-cookie');
     assert(setCookie !== null, 'Expected a `set-cookie` header.');

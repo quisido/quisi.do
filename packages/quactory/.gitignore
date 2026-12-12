@@ -1,8 +1,10 @@
-/**/*.d.ts
-!/eslint-config/eslint-plugin-no-comments.d.ts
 /**/*.d.ts.map
 /**/*.js
 /**/*.js.map
+/eslint-config/**/*.d.ts
 /node_modules/
+/test/**/*.d.ts
+/vitest-config/**/*.d.ts
+/*.d.ts
 /tsconfig.build.tsbuildinfo
 /tsconfig.tsbuildinfo

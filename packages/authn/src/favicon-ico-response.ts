@@ -1,9 +1,9 @@
-import getBaseHeaders from './base-headers.js';
+import { getBaseHeaders } from './base-headers.js';
 import { SAME_SITE_POLICY } from './cross-origin-resource-policy.js';
 import { FAVICON } from '#lib/favicon.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
-export default function getFaviconIcoResponse(
+export function getFaviconIcoResponse(
   origin: Env['ORIGIN'],
   isPreflight: boolean,
 ): ReadonlyDeep<Response> {

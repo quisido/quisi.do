@@ -4,8 +4,8 @@ const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   'x-frame-options': 'DENY',
 };
 
-export const NOSNIFF_HEADERS: Readonly<Record<string, string>> = {
+const NOSNIFF_HEADERS: Readonly<Record<string, string>> = {
   'x-content-type-options': 'nosniff',
 };
 
-export default SECURITY_HEADERS;
+export { NOSNIFF_HEADERS, SECURITY_HEADERS };

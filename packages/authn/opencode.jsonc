@@ -21,7 +21,10 @@
         "url": "https://mcp.mdn.mozilla.net/",
       },
       "playwright": {
-        "command": [ "@playwright/mcp","npx"],
+        "command": [
+          "@playwright/mcp",
+          "npx",
+        ],
         "disabled": false,
         "type": "local",
       },

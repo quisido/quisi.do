@@ -1,11 +1,11 @@
-import ALLOWED_METHODS from './allowed-methods.js';
-import getFaviconIcoResponse from './favicon-ico-response.js';
-import getMethodNotAllowedResponse from './method-not-allowed-response.js';
-import getNotFoundResponse from './not-found-response.js';
-import getPatreonResponse from './patreon-response.js';
-import getRobotsTxtResponse from './robots-txt-response.js';
-import getRootResponse from './root-response.js';
-import getWhoAmIResponse from './who-am-i-response.js';
+import { ALLOWED_METHODS } from './allowed-methods.js';
+import { getFaviconIcoResponse } from './favicon-ico-response.js';
+import { getMethodNotAllowedResponse } from './method-not-allowed-response.js';
+import { getNotFoundResponse } from './not-found-response.js';
+import { getPatreonResponse } from './patreon-response.js';
+import { getRobotsTxtResponse } from './robots-txt-response.js';
+import { getRootResponse } from './root-response.js';
+import { getWhoAmIResponse } from './who-am-i-response.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
 type Route = (
@@ -50,25 +50,30 @@ function getRoute(pathname: string): ReadonlyDeep<Route | undefined> {
   }
 }
 
-export default {
-  fetch(
+const WORKER: ReadonlyDeep<{
+  fetch: (
     request: ReadonlyDeep<Request>,
     env: ReadonlyDeep<Env>,
-  ): ReadonlyDeep<Promise<Response>> {
+  ) => ReadonlyDeep<Promise<Response>>;
+}> = {
+  async fetch(
+    request: ReadonlyDeep<Request>,
+    env: ReadonlyDeep<Env>,
+  ): Promise<ReadonlyDeep<Response>> {
     const url: ReadonlyDeep<URL> = new URL(request.url);
     const isPreflight: boolean = request.method === 'OPTIONS';
     const route: ReadonlyDeep<Route | undefined> = getRoute(url.pathname);
 
     if (route === undefined) {
-      return Promise.resolve(getNotFoundResponse(env.ORIGIN, isPreflight));
+      return getNotFoundResponse(env.ORIGIN, isPreflight);
     }
 
     if (!Object.hasOwn(ALLOWED_METHODS, request.method)) {
-      return Promise.resolve(
-        getMethodNotAllowedResponse(env.ORIGIN, request.method),
-      );
+      return getMethodNotAllowedResponse(env.ORIGIN, request.method);
     }
 
-    return Promise.resolve().then(() => route(env, isPreflight, request));
+    return await route(env, isPreflight, request);
   },
 };
+
+export default WORKER;

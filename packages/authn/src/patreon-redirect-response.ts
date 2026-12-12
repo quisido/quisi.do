@@ -1,5 +1,5 @@
-import createAuthenticationCookie from './authentication-cookie.js';
-import getBaseHeaders from './base-headers.js';
+import { createAuthenticationCookie } from './authentication-cookie.js';
+import { getBaseHeaders } from './base-headers.js';
 import { SAME_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
 import type { ErrorCode } from '#lib/error-code.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
@@ -10,7 +10,7 @@ export interface PatreonRedirectOptions {
   readonly token?: string;
 }
 
-export default function createPatreonRedirectResponse(
+export function createPatreonRedirectResponse(
   env: ReadonlyDeep<Env>,
   returnPath: string,
   options: ReadonlyDeep<PatreonRedirectOptions>,

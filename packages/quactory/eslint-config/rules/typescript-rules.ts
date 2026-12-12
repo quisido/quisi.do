@@ -282,13 +282,25 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
    */
   'prefer-destructuring': 'off',
 
-  /**
-   * `package.json`'s `imports` prefixed with `#` are erroneously identified
-   * as "" by SonarJS.
-   */
   'sonarjs/no-implicit-dependencies': [
     'error',
-    { whitelist: ['', 'cloudflare:test', 'cloudflare:workers'] },
+    {
+      whitelist: [
+        /**
+         * `package.json`'s `imports` prefixed with `#` are erroneously
+         * identified as "" by SonarJS.
+         */
+        '',
+        'cloudflare:durable-objects',
+        'cloudflare:email',
+        'cloudflare:node',
+        'cloudflare:pipelines',
+        'cloudflare:sockets',
+        'cloudflare:test',
+        'cloudflare:workers',
+        'cloudflare:workflows',
+      ],
+    },
   ],
 
   // This rule is incorrect and incompatible with `exactOptionalPropertyTypes`.

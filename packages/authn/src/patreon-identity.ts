@@ -1,6 +1,6 @@
-import isObjectRecord from './is-object-record.js';
-import PATREON_USER_AGENT from './patreon-user-agent.js';
-import assert from '#lib/assert.js';
+import { isObjectRecord } from './is-object-record.js';
+import { PATREON_USER_AGENT } from './patreon-user-agent.js';
+import { assert } from '#lib/assert.js';
 import { fetch } from '#lib/fetch.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
@@ -35,28 +35,34 @@ function getPatreonIdentityUrl(env: ReadonlyDeep<Env>): string {
 
 function parsePatreonIdentityId(body: string): string {
   const json: unknown = JSON.parse(body);
-  assert(isObjectRecord(json));
+  assert(isObjectRecord(json), 'Expected a Patreon identity JSON record.');
 
   const { data } = json;
-  assert(isObjectRecord(data));
+  assert(
+    isObjectRecord(data),
+    'Expected Patreon identity data to be a record.',
+  );
 
   const { id } = data;
-  assert(typeof id === 'string');
+  assert(typeof id === 'string', 'Expected a Patreon identity ID string.');
 
   return id;
 }
 
-export default function getPatreonIdentityId(
+export async function getPatreonIdentityId(
   env: ReadonlyDeep<Env>,
   accessToken: string,
-): ReadonlyDeep<Promise<string>> {
-  return fetch(getPatreonIdentityUrl(env), {
-    headers: {
-      authorization: `Bearer ${accessToken}`,
-      'user-agent': PATREON_USER_AGENT,
+): Promise<string> {
+  const response: ReadonlyDeep<Response> = await fetch(
+    getPatreonIdentityUrl(env),
+    {
+      headers: {
+        authorization: `Bearer ${accessToken}`,
+        'user-agent': PATREON_USER_AGENT,
+      },
+      method: 'GET',
     },
-    method: 'GET',
-  }).then((response: ReadonlyDeep<Response>): ReadonlyDeep<Promise<string>> =>
-    response.text().then(parsePatreonIdentityId),
   );
+
+  return parsePatreonIdentityId(await response.text());
 }

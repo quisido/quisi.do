@@ -1,9 +1,9 @@
-import getBaseHeaders from './base-headers.js';
+import { getBaseHeaders } from './base-headers.js';
 import { SAME_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 import { StatusCode } from '#lib/status-code.js';
 
-export default function getNotFoundResponse(
+export function getNotFoundResponse(
   origin: Env['ORIGIN'],
   isPreflight: boolean,
 ): ReadonlyDeep<Response> {

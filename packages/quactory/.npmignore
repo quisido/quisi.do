@@ -1,6 +1,5 @@
 /**/*.test.ts
 /.vscode/
-/eslint-config/eslint-plugin-no-comments.d.ts
 /node_modules/
 /test/
 /.gitignore

@@ -1,8 +1,8 @@
-import getBaseHeaders from './base-headers.js';
+import { getBaseHeaders } from './base-headers.js';
 import { SAME_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
 import { StatusCode } from '#lib/status-code.js';
 
-export default function getRootResponse(
+export function getRootResponse(
   origin: Env['ORIGIN'],
   isPreflight: boolean,
 ): Response {

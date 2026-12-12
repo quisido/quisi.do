@@ -4,18 +4,19 @@ import { StatusCode } from '#lib/status-code.js';
 
 describe('robots.txt', (): void => {
   it('supports OPTIONS', async (): Promise<void> => {
-    const { expectHeaders, expectStatus } = await fetch('/robots.txt', {
-      method: 'OPTIONS',
-    });
+    const { expectCrossOriginResourcePolicy, expectStatus } = await fetch(
+      '/robots.txt',
+      { method: 'OPTIONS' },
+    );
 
     expectStatus(StatusCode.OK);
-    expectHeaders({ 'cross-origin-resource-policy': 'cross-origin' });
+    expectCrossOriginResourcePolicy('cross-origin');
   });
 
   it('disallows all user agents', async (): Promise<void> => {
     const {
       expectContentType,
-      expectHeaders,
+      expectCrossOriginResourcePolicy,
       expectPermanentCache,
       expectStatus,
       response,
@@ -23,10 +24,9 @@ describe('robots.txt', (): void => {
 
     expectStatus(StatusCode.OK);
     expectContentType('text/plain; charset=utf-8');
+    expectCrossOriginResourcePolicy('cross-origin');
     expectPermanentCache();
 
     await expect(response.text()).resolves.toBe('User-agent: *\nDisallow: /\n');
-
-    expectHeaders({ 'cross-origin-resource-policy': 'cross-origin' });
   });
 });

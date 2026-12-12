@@ -37,15 +37,6 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
               ],
             },
           },
-          // package
-          {
-            to: 'Immutable',
-            type: {
-              from: 'package',
-              name: ['InlineConfig'],
-              package: 'vitest/node',
-            },
-          },
         ],
       },
     },
@@ -119,12 +110,18 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   { files: ['src/index.ts'], rules: { 'import-x/no-default-export': 'off' } },
 
   {
-    files: ['src/instrument.server.ts'],
+    files: ['lib/sentry.ts', 'src/instrument.server.ts'],
     rules: { 'import-x/no-default-export': 'off' },
   },
 
   {
-    files: ['test/**/*.ts', 'vitest.config.ts'],
+    files: [
+      'test/**/*.ts',
+      'oxlint.config.ts',
+      'prettier.config.ts',
+      'vite.config.ts',
+      'vitest.config.ts',
+    ],
     rules: {
       'functional/immutable-data': 'off',
       'functional/prefer-immutable-types': 'off',

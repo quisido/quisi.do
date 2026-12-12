@@ -1,8 +1,8 @@
-import getBaseHeaders from './base-headers.js';
+import { getBaseHeaders } from './base-headers.js';
 import { SAME_SITE_POLICY } from './cross-origin-resource-policy.js';
 import { ErrorCode } from '#lib/error-code.js';
 
-export default function getWhoAmIResponse(
+export function getWhoAmIResponse(
   origin: Env['ORIGIN'],
   isPreflight: boolean,
 ): Response {
