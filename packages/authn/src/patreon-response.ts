@@ -1,4 +1,3 @@
-import { assert } from '#lib/assert.js';
 import { getBaseHeaders } from './base-headers.js';
 import { SAME_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
 import { getPatreonIdentityId } from './patreon-identity.js';
@@ -10,6 +9,7 @@ import {
 import type { PatreonStateValidation } from './patreon-state.js';
 import { getPatreonAccessToken } from './patreon-token.js';
 import type { PatreonAccessToken } from './patreon-token.js';
+import { assert } from '#lib/assert.js';
 import { createToken } from '#lib/create-token.js';
 import { ErrorCode } from '#lib/error-code.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';

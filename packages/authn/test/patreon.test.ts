@@ -82,9 +82,9 @@ VALUES (?, ?, ?);
       ],
     });
 
+    expectCrossOriginResourcePolicy('same-origin');
     expectUncacheable();
     await expectRedirect(`${ORIGIN}${returnPath}`);
-    expectCrossOriginResourcePolicy('same-origin');
 
     const setCookie: string | null = response.headers.get('set-cookie');
     assert(setCookie !== null, 'Expected a `set-cookie` header.');

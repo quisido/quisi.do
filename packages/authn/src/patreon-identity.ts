@@ -1,5 +1,5 @@
 import { isObjectRecord } from './is-object-record.js';
-import { PATREON_USER_AGENT } from './patreon-user-agent.js';
+import { getPatreonUserAgent } from './patreon-user-agent.js';
 import { assert } from '#lib/assert.js';
 import { fetch } from '#lib/fetch.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
@@ -58,7 +58,7 @@ export async function getPatreonIdentityId(
     {
       headers: {
         authorization: `Bearer ${accessToken}`,
-        'user-agent': PATREON_USER_AGENT,
+        'user-agent': getPatreonUserAgent(env),
       },
       method: 'GET',
     },

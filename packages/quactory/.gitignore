@@ -7,4 +7,3 @@
 /vitest-config/**/*.d.ts
 /*.d.ts
 /tsconfig.build.tsbuildinfo
-/tsconfig.tsbuildinfo

@@ -126,7 +126,6 @@ export async function fetch(
 
   const expectRedirect = async (to: string): Promise<void> => {
     expectStatus(StatusCode.SeeOther);
-    expectUncacheable();
     expectHeaders({ 'content-location': to, location: to });
     await expectNoBody();
   };
@@ -147,6 +146,7 @@ export async function fetch(
       code: ErrorCode,
       returnPath = '/',
     ): Promise<void> => {
+      expectUncacheable();
       const errorUrl = `${env.ORIGIN}${returnPath}#authn:error=${code.toString()}`;
       await expectRedirect(errorUrl);
     },

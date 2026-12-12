@@ -1,5 +1,5 @@
 import { isObjectRecord } from './is-object-record.js';
-import assert from '#lib/assert.js';
+import { assert } from '#lib/assert.js';
 import { ErrorCode } from '#lib/error-code.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
@@ -123,7 +123,10 @@ function validatePatreonState(
     return { errorCode, returnPath };
   }
 
-  assert(isPatreonStateFieldString('sessionId', stateValue.sessionId));
+  assert(
+    isPatreonStateFieldString('sessionId', stateValue.sessionId),
+    'Expected a valid Patreon state session ID.',
+  );
 
   return { returnPath, sessionId: stateValue.sessionId };
 }
@@ -184,7 +187,7 @@ function getCsrfErrorCode(
       )
     ];
 
-  assert(csrfErrorCode !== undefined);
+  assert(csrfErrorCode !== undefined, 'Expected a Patreon CSRF error code.');
 
   return csrfErrorCode;
 }

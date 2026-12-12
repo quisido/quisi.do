@@ -1,9 +1,10 @@
 /**/*.test.ts
 /.vscode/
 /node_modules/
+/scripts/
 /test/
 /.gitignore
 /.npmignore
+/.semgrepignore
 /eslint.config.ts
 /tsconfig.build.tsbuildinfo
-/tsconfig.tsbuildinfo

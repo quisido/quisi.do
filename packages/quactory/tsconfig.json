@@ -8,9 +8,4 @@
   },
   "exclude": ["node_modules/"],
   "include": ["**/*.ts"],
-  "references": [
-    {
-      "path": "./tsconfig.build.json",
-    },
-  ],
 }

@@ -1,6 +1,6 @@
 import { isObjectRecord } from './is-object-record.js';
 import { PATREON_USER_AGENT } from './patreon-user-agent.js';
-import assert from '#lib/assert.js';
+import { assert } from '#lib/assert.js';
 import { ErrorCode } from '#lib/error-code.js';
 import { fetch } from '#lib/fetch.js';
 import { formUrlEncoded } from '#lib/form-urlencoded.js';
@@ -70,7 +70,7 @@ async function getPatreonTokenErrorCode(
   const errorCode: ErrorCode | undefined =
     PATREON_TOKEN_ERROR_CODES[String(isObjectRecord(parse.value))];
 
-  assert(errorCode !== undefined);
+  assert(errorCode !== undefined, 'Expected a Patreon token error code.');
 
   return errorCode;
 }
@@ -79,10 +79,10 @@ function parsePatreonAccessToken(
   body: string,
 ): ReadonlyDeep<PatreonAccessToken> {
   const json: unknown = JSON.parse(body);
-  assert(isObjectRecord(json));
+  assert(isObjectRecord(json), 'Expected a Patreon token JSON record.');
 
   const { access_token: accessToken } = json;
-  assert(typeof accessToken === 'string');
+  assert(typeof accessToken === 'string', 'Expected a Patreon access token.');
 
   return { accessToken };
 }

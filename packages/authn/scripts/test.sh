@@ -6,8 +6,11 @@ npx eslint --quiet .;
 npx tsc --skipLibCheck;
 npx vitest run;
 
-if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
-  semgrep scan --pro --strict;
-else
-  semgrep ci;
-fi;
+(
+  cd "$(git rev-parse --show-toplevel)";
+  if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
+    semgrep scan --pro --strict --subdir packages/authn;
+  else
+    semgrep ci --subdir packages/authn;
+  fi;
+)
