@@ -72,10 +72,10 @@
   },
   "scripts": {
     "build": "tsc --build tsconfig.build.json",
-    "clean": "./scripts/clean.sh",
+    "clean": "bash ./scripts/clean.sh",
     "fix": "eslint . --fix",
     "start": "tsc --build tsconfig.build.json --watch",
-    "test": "./scripts/test.sh"
+    "test": "bash ./scripts/test.sh"
   },
   "type": "module",
   "version": "0.0.1"

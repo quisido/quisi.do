@@ -12,9 +12,7 @@ runs:
       shell: bash
       working-directory: packages/saas
       run: >-
-        chmod +x ./scripts/lighthouse-serve.sh;
         ./scripts/lighthouse-serve.sh;
-        chmod +x ./scripts/postlighthouse.sh;
         ./scripts/postlighthouse.sh;
 
     - name: Upload
