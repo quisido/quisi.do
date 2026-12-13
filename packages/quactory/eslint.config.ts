@@ -45,21 +45,6 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
     },
   ),
 
-  // Loosen immutability constraints
-  {
-    files: ['**/*.ts'],
-    settings: {
-      immutability: {
-        overrides: [
-          {
-            to: 'Immutable',
-            type: { from: 'lib', name: ['Promise', 'ReadonlyArray', 'RegExp'] },
-          },
-        ],
-      },
-    },
-  },
-
   // ESLint config
   {
     files: ['eslint-config/index.ts'],

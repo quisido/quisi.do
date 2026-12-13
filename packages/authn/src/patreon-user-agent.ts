@@ -1,8 +1,6 @@
-import type { ReadonlyDeep } from '#lib/readonly-deep.js';
-
 const PATREON_USER_AGENT: string = 'quisido.dev';
 
-function getPatreonUserAgent(env: ReadonlyDeep<Env>): string {
+function getPatreonUserAgent(env: Env): string {
   return `${PATREON_USER_AGENT} ${env.VERSION}`;
 }
 

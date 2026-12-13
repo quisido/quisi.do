@@ -3,6 +3,7 @@ import {
   AGENT_LINTER_OPTIONS,
   AGENT_TYPESCRIPT_RULES,
   CONFIG as DEFAULT_CONFIG,
+  SETTINGS,
 } from 'quactory/eslint-config';
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
@@ -14,15 +15,27 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
     settings: {
       immutability: {
         overrides: [
+          ...SETTINGS.immutability.overrides,
+
+          {
+            to: 'ReadonlyDeep',
+            type: {
+              from: 'file',
+              name: 'ReadonlyDeep',
+              path: './lib/readonly-deep.ts',
+            },
+          },
+
           // file
           {
             to: 'Immutable',
             type: {
               from: 'file',
-              name: ['Response'],
+              name: ['Cloudflare.Env', 'Env', 'Response'],
               path: './worker-configuration.d.ts',
             },
           },
+
           // lib
           {
             to: 'Immutable',
