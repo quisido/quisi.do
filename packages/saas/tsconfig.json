@@ -29,6 +29,7 @@
     "src/",
     "src/**/*.json",
     "test/",
+    "types/",
   ],
   "references": [
     {
