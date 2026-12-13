@@ -22,8 +22,15 @@
       },
       "playwright": {
         "command": [
-          "@playwright/mcp",
           "npx",
+          "@playwright/mcp",
+          "--caps",
+          "devtools,vision",
+          "--console-level",
+          "warning",
+          "--headless",
+          "--isolated",
+          "--sandbox",
         ],
         "disabled": false,
         "type": "local",

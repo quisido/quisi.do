@@ -21,8 +21,8 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
             to: 'ReadonlyDeep',
             type: {
               from: 'file',
-              name: 'ReadonlyDeep',
               path: './lib/readonly-deep.ts',
+              pattern: /^ReadonlyDeep<.+>$/su,
             },
           },
 
