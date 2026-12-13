@@ -1,7 +1,7 @@
-import {
-  type BrowserContext,
-  type Contexts,
-  type default as SentryProjectEvent,
+import type {
+  BrowserContext,
+  Contexts,
+  default as SentryProjectEvent,
 } from '../types/sentry-project-event.js';
 import assert from './assert.js';
 import validateNumber from './validate-number.js';

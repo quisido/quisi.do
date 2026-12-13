@@ -15,6 +15,7 @@ export const AGENT_TYPESCRIPT_RULES: Readonly<RulesConfig> = {
   'no-await-in-loop': 'error',
   'no-console': 'error',
   'no-inline-comments': 'error',
+  'sonarjs/cognitive-complexity': 'error',
   'sonarjs/cyclomatic-complexity': 'error',
   'sonarjs/expression-complexity': 'error',
   'sonarjs/max-lines': 'error',

@@ -14,9 +14,12 @@ describe('Term', (): void => {
     );
 
     const term: HTMLElement = getByRole('term');
+
     expect(term).toHaveTextContent('Test term');
+
     const { ariaDetailsElements } = term;
     assert(ariaDetailsElements !== null);
+
     expect(ariaDetailsElements[0]).toHaveTextContent('Test definition');
   });
 });

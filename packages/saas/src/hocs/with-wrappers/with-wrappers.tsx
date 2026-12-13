@@ -1,13 +1,9 @@
-import {
-  type ComponentType,
-  Fragment,
-  type PropsWithChildren,
-  type ReactElement,
-} from 'react';
+import { Fragment } from 'react';
+import type { ComponentType, PropsWithChildren, ReactElement } from 'react';
 import reduceWrappersToWrapper from './utils/reduce-wrappers-to-wrapper.js';
 
 export default function withWrappers(
-  ...Wrappers: readonly ComponentType<Required<PropsWithChildren>>[]
+  ...Wrappers: ReadonlyArray<ComponentType<Required<PropsWithChildren>>>
 ): <Props>(Component: ComponentType<Props>) => ComponentType<Props> {
   const Wrapper: ComponentType<Required<PropsWithChildren>> = Wrappers.reduce(
     reduceWrappersToWrapper,

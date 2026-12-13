@@ -11,6 +11,25 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
 
   ...DEFAULT_CONFIG,
 
+  // Bust `is-immutable-type`'s stale cache.
+  {
+    files: ['lib/readonly-deep.ts'],
+    rules: {
+      'functional/type-declaration-immutability': [
+        'error',
+        {
+          rules: [
+            {
+              identifiers: '.+',
+              immutability: 'Immutable',
+              comparator: 'AtLeast',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   {
     settings: {
       immutability: {

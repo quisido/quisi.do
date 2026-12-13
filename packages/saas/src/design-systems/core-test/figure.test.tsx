@@ -27,6 +27,7 @@ describe('Figure', (): void => {
 
       const figure: HTMLElement = getByName('figure', 'Test caption');
       const figureCaption: HTMLElement = getFigureCaption(figure);
+
       expect(figureCaption).toBe(getByRole('caption'));
       expect(figureCaption).toMatchTextContent('Test caption');
     });
@@ -41,6 +42,7 @@ describe('Figure', (): void => {
       const [captionLabel]: HTMLCollectionOf<HTMLElement> =
         figureCaption.getElementsByTagName('div');
       assert(captionLabel !== undefined);
+
       expect(figure).toHaveAttribute('aria-labelledby', captionLabel.id);
       expect(figure).not.toHaveAttribute('aria-label');
     });
@@ -54,6 +56,7 @@ describe('Figure', (): void => {
 
       const figure: HTMLElement = getByName('figure', 'Accessible label');
       const figureCaption: HTMLElement = getFigureCaption(figure);
+
       expect(figureCaption).toMatchTextContent('Visible supporting caption');
       expect(figure).toHaveAttribute('aria-label', 'Accessible label');
       expect(figure).not.toHaveAttribute('aria-labelledby');
@@ -77,6 +80,7 @@ describe('Figure', (): void => {
 
         const firstChild: Element | undefined = nonGenericChildren.shift();
         const lastChild: Element | undefined = nonGenericChildren.pop();
+
         expect([firstChild, lastChild]).toContain(figureCaption);
       });
 
@@ -93,6 +97,7 @@ describe('Figure', (): void => {
         );
 
         const figureCaption: HTMLElement = getFigureCaption(figure);
+
         expect(figureCaption).toBe([...figure.children].find(isNonGenericRole));
       });
 
@@ -109,6 +114,7 @@ describe('Figure', (): void => {
         );
 
         const figureCaption: HTMLElement = getFigureCaption(figure);
+
         expect(figureCaption).toBe(
           [...figure.children].findLast(isNonGenericRole),
         );
@@ -214,6 +220,7 @@ describe('Figure', (): void => {
 
     const figure: HTMLElement = getByName('figure', 'Architecture figure');
     const link: HTMLElement = getByName('link', 'the architecture figure');
+
     expect(figure).toHaveAttribute('id', 'test-figure-id');
     expect(link).toHaveAttribute('href', '#test-figure-id');
   });
@@ -230,10 +237,12 @@ describe('Figure', (): void => {
 
     const figure: HTMLElement = getByName('figure', 'Interactive example');
     const button: HTMLElement = getByName('button', 'Run example');
+
     expect(figure).toContainElement(getByRole('code'));
     expect(figure).toContainElement(button);
 
     await tab();
+
     expect(button).toHaveFocus();
   });
 });

@@ -1,20 +1,11 @@
 import { isNot } from 'fmrs';
-import {
-  type PropsWithChildren,
-  type ReactElement,
-  type RefObject,
-  useCallback,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import {
-  type NotificationProps,
-  NotificationsProvider,
-} from '../contexts/notifications.js';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import type { PropsWithChildren, ReactElement, RefObject } from 'react';
+import { NotificationsProvider } from '../contexts/notifications.js';
+import type { NotificationProps } from '../contexts/notifications.js';
 import useHash from '../hooks/use-hash.js';
 import type Notification from '../types/notification.js';
-import { type WithKey } from '../types/with-key.js';
+import type { WithKey } from '../types/with-key.js';
 import append from '../utils/append.js';
 import filter from '../utils/filter.js';
 import mapErrorToNotification from '../utils/map-error-to-notification.js';
@@ -28,14 +19,14 @@ const loadAuthnErrorNotificationModule = async (): Promise<{
 
 export default function NotificationsProviderFeature({
   children,
-}: PropsWithChildren): ReactElement {
+}: Readonly<PropsWithChildren>): ReactElement {
   // Contexts
   const [hash, setHash] = useHash();
 
   // States
   const key: RefObject<number> = useRef(0);
   const [notifications, setNotifications] = useState<
-    readonly WithKey<NotificationProps>[]
+    ReadonlyArray<WithKey<NotificationProps>>
   >(INITIAL_NOTIFICATIONS);
 
   // Callbacks
@@ -65,41 +56,50 @@ export default function NotificationsProviderFeature({
   return (
     <NotificationsProvider
       value={useMemo((): readonly [
-        readonly (
+        ReadonlyArray<
           Promise<WithKey<NotificationProps>> | WithKey<NotificationProps>
-        )[],
+        >,
         (notification: Notification) => VoidFunction,
       ] => {
-        const newNotifications: (
+        const newNotifications: Array<
           Promise<WithKey<NotificationProps>> | WithKey<NotificationProps>
-        )[] = [...notifications];
+        > = [...notifications];
 
         if (/^#authn:error=\d+$/u.test(hash)) {
           const handleDismiss = (): void => {
             setHash('replace', '');
           };
 
-          newNotifications.push(
-            loadAuthnErrorNotificationModule()
-              .then(({ default: AuthnErrorNotification }): Notification =>
-                AuthnErrorNotification.fromHash(hash),
-              )
-              .catch(mapErrorToNotification)
-              .then(
-                (notification: Notification): WithKey<NotificationProps> => ({
-                  ...notification,
-                  key: 'authn:error',
-                  onDismiss: handleDismiss,
-                }),
-              ),
-          );
+          const loadNotification = async (): Promise<
+            WithKey<NotificationProps>
+          > => {
+            let notification: Notification;
+            try {
+              const { default: AuthnErrorNotification } =
+                await loadAuthnErrorNotificationModule();
+              notification = AuthnErrorNotification.fromHash(hash);
+            } catch (err: unknown) {
+              notification = mapErrorToNotification(err);
+            }
+
+            return {
+              ...notification,
+              key: 'authn:error',
+              onDismiss: handleDismiss,
+            };
+          };
+
+          newNotifications.push(loadNotification());
         }
 
         const mapToDismissable = (
           notification: Promise<WithKey<Notification>> | WithKey<Notification>,
         ): Promise<WithKey<NotificationProps>> | WithKey<NotificationProps> => {
           if (notification instanceof Promise) {
-            return notification.then(mapToDismissable);
+            const resolveNotification = async (): Promise<
+              WithKey<NotificationProps>
+            > => mapToDismissable(await notification);
+            return resolveNotification();
           }
 
           const newNotification: WithKey<NotificationProps> = {

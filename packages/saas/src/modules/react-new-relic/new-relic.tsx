@@ -1,12 +1,8 @@
 'use client';
 
 import { BrowserAgent } from '@newrelic/browser-agent/loaders/browser-agent';
-import {
-  type PropsWithChildren,
-  type ReactElement,
-  useEffect,
-  useState,
-} from 'react';
+import { useEffect, useState } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 import { BrowserAgentContext } from './browser-agent-context.js';
 
 interface Props {

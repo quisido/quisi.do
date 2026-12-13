@@ -1,16 +1,18 @@
 import { useEffect } from 'react';
 import useForceUpdate from 'use-force-update';
-import { type LogRocket as ILogRocket } from '../types/log-rocket.js';
-import getDefault from '../utils/get-default.js';
+import type { LogRocket as ILogRocket } from '../types/log-rocket.js';
 import noop from '../utils/noop.js';
 
 /**
  * When ran server-side, importing `logrocket` results in the error:
  * TypeError: Cannot create property '_interopRequireDefault' on number '0'
  */
-const importLogRocket = () => import('logrocket').then(getDefault);
+const importLogRocket = async (): Promise<Readonly<ILogRocket>> => {
+  const { default: logRocket } = await import('logrocket');
+  return logRocket;
+};
 
-const DEFAULT_LOG_ROCKET: ILogRocket = {
+const DEFAULT_LOG_ROCKET: Readonly<ILogRocket> = {
   captureException: noop,
   captureMessage: noop,
   debug: noop,
@@ -28,9 +30,9 @@ const DEFAULT_LOG_ROCKET: ILogRocket = {
   warn: noop,
 };
 
-let LogRocket: ILogRocket = DEFAULT_LOG_ROCKET;
+let LogRocket: Readonly<ILogRocket> = DEFAULT_LOG_ROCKET;
 
-export default function useLogRocket(): ILogRocket {
+export default function useLogRocket(): Readonly<ILogRocket> {
   const forceUpdate: VoidFunction = useForceUpdate();
 
   useEffect((): void => {
@@ -38,12 +40,16 @@ export default function useLogRocket(): ILogRocket {
       return;
     }
 
-    importLogRocket()
-      .then((logRocket: ILogRocket): void => {
-        LogRocket = logRocket;
+    const loadLogRocket = async (): Promise<void> => {
+      try {
+        LogRocket = await importLogRocket();
         forceUpdate();
-      })
-      .catch(noop);
+      } catch {
+        // Keep the no-op implementation when LogRocket cannot load.
+      }
+    };
+
+    void loadLogRocket();
   }, [forceUpdate]);
 
   return LogRocket;

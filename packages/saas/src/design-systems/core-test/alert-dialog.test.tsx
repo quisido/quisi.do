@@ -2,10 +2,11 @@ import { within } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 import { assert, describe, expect, it, vi } from 'vitest';
 import noop from '../../utils/noop.js';
-import { type AlertDialogProps } from '../core/alert-dialog-props.js';
+import type { AlertDialogProps } from '../core/alert-dialog-props.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import itShouldBeModal from './modal-test-suite.js';
-import render, { type RenderTest } from './render.js';
+import render from './render.js';
+import type { RenderTest } from './render.js';
 
 const { AlertDialog } = await importTestedDesignSystem();
 
@@ -29,6 +30,7 @@ describe('AlertDialog', (): void => {
     const { activeElement } = window.document;
     const alertDialog: HTMLElement = getByName('alertdialog', 'Focus');
     assert(activeElement instanceof HTMLElement);
+
     expect(alertDialog).toContainElement(activeElement);
   });
 
@@ -41,6 +43,7 @@ describe('AlertDialog', (): void => {
     const handleDismiss = vi.fn();
     const { clickButton } = renderAlertDialog({ onDismiss: handleDismiss });
     await clickButton('Dismiss');
+
     expect(handleDismiss).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -49,6 +52,7 @@ describe('AlertDialog', (): void => {
     renderAlertDialog({ onDismiss: handleDismiss });
 
     await userEvent.keyboard('{Escape}');
+
     expect(handleDismiss).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -73,21 +77,37 @@ describe('AlertDialog', (): void => {
     const dismissButton: HTMLElement = getByName('button', 'Dismiss');
 
     expect(childButton).toHaveFocus();
+
     await tab();
+
     expect(dismissButton).toHaveFocus();
+
     await tab();
+
     expect(childButton).toHaveFocus();
+
     await tab();
+
     expect(dismissButton).toHaveFocus();
+
     await tab();
+
     expect(childButton).toHaveFocus();
+
     await shiftTab();
+
     expect(dismissButton).toHaveFocus();
+
     await shiftTab();
+
     expect(childButton).toHaveFocus();
+
     await shiftTab();
+
     expect(dismissButton).toHaveFocus();
+
     await shiftTab();
+
     expect(childButton).toHaveFocus();
   });
 

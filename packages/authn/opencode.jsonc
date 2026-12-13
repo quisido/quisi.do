@@ -89,17 +89,17 @@
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "~/.config/opencode",
+      "resource": "~/.config/opencode/*",
     },
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "~/.local/share/opencode/log",
+      "resource": "~/.local/share/opencode/log/*",
     },
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "/tmp",
+      "resource": "/tmp/*",
     },
     // Glob/Grep
     {
@@ -126,7 +126,22 @@
     {
       "action": "read",
       "effect": "allow",
+      "resource": ".vscode/*",
+    },
+    {
+      "action": "read",
+      "effect": "allow",
       "resource": "lib/*",
+    },
+    {
+      "action": "read",
+      "effect": "allow",
+      "resource": "migrations/*",
+    },
+    {
+      "action": "read",
+      "effect": "allow",
+      "resource": "node_modules/*",
     },
     {
       "action": "read",

@@ -1,11 +1,21 @@
-import { type ReactElement } from 'react';
-import { type MeterProps } from '../core/meter-props.js';
+import type { ReactElement } from 'react';
+import type { MeterProps } from '../core/meter-props.js';
 import useMeter from '../core/use-meter.js';
-import { type CssVars } from './css-vars.js';
+import type { CssVars } from './css-vars.js';
 import classes from './meter.module.scss';
 
 const DEFAULT_MAX = 100;
 const PERCENT_SCALE = 100;
+
+function Decor(): ReactElement {
+  return (
+    <>
+      <span aria-hidden className={classes['triangle']} />
+      <span aria-hidden className={classes['bolt']} />
+      <span aria-hidden className={classes['squiggle']} />
+    </>
+  );
+}
 
 export default function Meter({
   high,
@@ -23,9 +33,7 @@ export default function Meter({
 
   return (
     <span className={classes['root']} style={meterStyle}>
-      <span aria-hidden className={classes['triangle']} />
-      <span aria-hidden className={classes['bolt']} />
-      <span aria-hidden className={classes['squiggle']} />
+      <Decor />
       <span className={classes['panel']}>
         <span aria-hidden className={classes['ticks']} />
         <span aria-hidden className={classes['low']}>

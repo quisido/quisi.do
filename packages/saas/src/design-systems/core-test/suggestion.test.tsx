@@ -8,31 +8,37 @@ describe('Suggestion', (): void => {
   describe('insertion-only suggestion', (): void => {
     it('should expose a suggestion role', (): void => {
       const { getByRole } = render(<Suggestion insertion="dog" />);
+
       expect(getByRole('suggestion')).toBeInTheDocument();
     });
 
     it('should expose an insertion role', (): void => {
       const { getByRole } = render(<Suggestion insertion="dog" />);
+
       expect(getByRole('insertion')).toBeInTheDocument();
     });
 
     it('should contain the inserted text within the insertion', (): void => {
       const { getByRole } = render(<Suggestion insertion="dog" />);
+
       expect(getByRole('insertion')).toMatchTextContent('dog');
     });
 
     it('should contain the inserted text within the suggestion', (): void => {
       const { getByRole } = render(<Suggestion insertion="dog" />);
+
       expect(getByRole('suggestion')).toMatchTextContent('dog');
     });
 
     it('should use a semantic ins element for the insertion', (): void => {
       const { getByRole } = render(<Suggestion insertion="dog" />);
+
       expect(getByRole('insertion').tagName).toBe('INS');
     });
 
     it('should contain only the insertion child', (): void => {
       const { getByRole } = render(<Suggestion insertion="dog" />);
+
       expect(getByRole('suggestion').childNodes).toHaveLength(1);
     });
   });
@@ -40,31 +46,37 @@ describe('Suggestion', (): void => {
   describe('deletion-only suggestion', (): void => {
     it('should expose a suggestion role', (): void => {
       const { getByRole } = render(<Suggestion deletion="cat" />);
+
       expect(getByRole('suggestion')).toBeInTheDocument();
     });
 
     it('should expose a deletion role', (): void => {
       const { getByRole } = render(<Suggestion deletion="cat" />);
+
       expect(getByRole('deletion')).toBeInTheDocument();
     });
 
     it('should contain the deleted text within the deletion', (): void => {
       const { getByRole } = render(<Suggestion deletion="cat" />);
+
       expect(getByRole('deletion')).toMatchTextContent('cat');
     });
 
     it('should contain the deleted text within the suggestion', (): void => {
       const { getByRole } = render(<Suggestion deletion="cat" />);
+
       expect(getByRole('suggestion')).toMatchTextContent('cat');
     });
 
     it('should use a semantic del element for the deletion', (): void => {
       const { getByRole } = render(<Suggestion deletion="cat" />);
+
       expect(getByRole('deletion').tagName).toBe('DEL');
     });
 
     it('should contain only the deletion child', (): void => {
       const { getByRole } = render(<Suggestion deletion="cat" />);
+
       expect(getByRole('suggestion').childNodes).toHaveLength(1);
     });
   });
@@ -74,6 +86,7 @@ describe('Suggestion', (): void => {
       const { getByRole } = render(
         <Suggestion deletion="cat" insertion="dog" />,
       );
+
       expect(getByRole('suggestion')).toBeInTheDocument();
     });
 
@@ -81,6 +94,7 @@ describe('Suggestion', (): void => {
       const { getByRole } = render(
         <Suggestion deletion="cat" insertion="dog" />,
       );
+
       expect(getByRole('insertion')).toBeInTheDocument();
     });
 
@@ -88,6 +102,7 @@ describe('Suggestion', (): void => {
       const { getByRole } = render(
         <Suggestion deletion="cat" insertion="dog" />,
       );
+
       expect(getByRole('deletion')).toBeInTheDocument();
     });
 
@@ -95,6 +110,7 @@ describe('Suggestion', (): void => {
       const { getByRole } = render(
         <Suggestion deletion="cat" insertion="dog" />,
       );
+
       expect(getByRole('insertion')).toMatchTextContent('dog');
     });
 
@@ -102,6 +118,7 @@ describe('Suggestion', (): void => {
       const { getByRole } = render(
         <Suggestion deletion="cat" insertion="dog" />,
       );
+
       expect(getByRole('deletion')).toMatchTextContent('cat');
     });
 
@@ -110,6 +127,7 @@ describe('Suggestion', (): void => {
         <Suggestion deletion="cat" insertion="dog" />,
       );
       const suggestion: HTMLElement = getByRole('suggestion');
+
       expect(suggestion).toMatchTextContent('dog');
       expect(suggestion).toMatchTextContent('cat');
     });
@@ -118,6 +136,7 @@ describe('Suggestion', (): void => {
       const { getByRole } = render(
         <Suggestion deletion="cat" insertion="dog" />,
       );
+
       expect(getByRole('insertion').tagName).toBe('INS');
     });
 
@@ -125,6 +144,7 @@ describe('Suggestion', (): void => {
       const { getByRole } = render(
         <Suggestion deletion="cat" insertion="dog" />,
       );
+
       expect(getByRole('deletion').tagName).toBe('DEL');
     });
 
@@ -132,6 +152,7 @@ describe('Suggestion', (): void => {
       const { getByRole } = render(
         <Suggestion deletion="cat" insertion="dog" />,
       );
+
       expect(getByRole('suggestion').childNodes).toHaveLength(2);
     });
   });
@@ -147,6 +168,7 @@ describe('Suggestion', (): void => {
     const suggestion: HTMLElement = getByRole('suggestion');
     const { ariaDetailsElements } = suggestion;
     assert(ariaDetailsElements !== null);
+
     expect(ariaDetailsElements[0]).toHaveTextContent('Suggested by Alex today');
   });
 

@@ -31,6 +31,7 @@ describe('Article', (): void => {
 
     const article: HTMLElement = getByName('article', 'Tabbable');
     await tab();
+
     expect(article).toHaveFocus();
   });
 

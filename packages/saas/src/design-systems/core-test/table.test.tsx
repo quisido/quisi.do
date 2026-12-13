@@ -64,6 +64,7 @@ describe('Table', (): void => {
 
     for (const name of ['First cell', 'Second cell', 'Third cell']) {
       const cell: HTMLElement = getByName('cell', name);
+
       expect(cell.parentElement).toHaveAttribute('role', 'row');
       expect(cell.parentElement?.parentElement?.tagName).toBe('TBODY');
     }

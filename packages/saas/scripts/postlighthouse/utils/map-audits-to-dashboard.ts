@@ -1,7 +1,6 @@
-import { type AuditResult } from './audit-result.js';
-import reduceAuditsToDashboard, {
-  type DashboardAudits,
-} from './reduce-audits-to-dashboard.js';
+import type { AuditResult } from './audit-result.js';
+import reduceAuditsToDashboard from './reduce-audits-to-dashboard.js';
+import type { DashboardAudits } from './reduce-audits-to-dashboard.js';
 
 export default function mapAuditsToDashboard(
   auditsRecord: Record<string, AuditResult>,

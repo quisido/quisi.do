@@ -9,6 +9,7 @@ describe('Marquee', (): void => {
     const { getByRole } = render(<Marquee>Test content</Marquee>);
 
     const marquee: HTMLElement = getByRole('marquee');
+
     expect(marquee).toMatchTextContent('Test content');
   });
 });

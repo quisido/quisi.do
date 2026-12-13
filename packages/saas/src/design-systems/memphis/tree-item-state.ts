@@ -1,8 +1,4 @@
-import {
-  type TreeGroup,
-  type TreeItem,
-  type TreeItemKey,
-} from '../core/index.js';
+import type { TreeGroup, TreeItem, TreeItemKey } from '../core/index.js';
 
 export interface VisibleTreeItem {
   readonly item: TreeGroup | TreeItem;

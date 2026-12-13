@@ -15,6 +15,7 @@ describe('Scrollbar', (): void => {
     );
 
     const scrollbar: HTMLElement = getByRole('scrollbar');
+
     expect(scrollbar).toHaveAttribute(
       'aria-controls',
       'test-scrollbar-controls-id',
@@ -34,6 +35,7 @@ describe('Scrollbar', (): void => {
     const { getByRole } = render(<Scrollbar value={1} />);
 
     const scrollbar: HTMLElement = getByRole('scrollbar');
+
     expect(scrollbar).toHaveAttribute('aria-disabled', 'false');
     expect(scrollbar).toHaveAttribute('aria-orientation', 'vertical');
     expect(scrollbar).toHaveAttribute('aria-valuemax', '100');
@@ -47,6 +49,7 @@ describe('Scrollbar', (): void => {
     );
 
     const scrollbar: HTMLElement = getByRole('scrollbar');
+
     expect(scrollbar).toHaveAttribute('aria-orientation', 'horizontal');
     expect(scrollbar).toHaveAttribute('aria-valuemax', '3');
     expect(scrollbar).toHaveAttribute('aria-valuemin', '1');
@@ -88,9 +91,12 @@ describe('Scrollbar', (): void => {
 
     const scrollbar: HTMLElement = getByRole('scrollbar');
     await tab();
+
     expect(scrollbar).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
     await userEvent.keyboard('{ArrowUp}');
+
     expect(handleChange).toHaveBeenNthCalledWith(1, 51);
     expect(handleChange).toHaveBeenNthCalledWith(2, 49);
   });
@@ -103,9 +109,12 @@ describe('Scrollbar', (): void => {
 
     const scrollbar: HTMLElement = getByRole('scrollbar');
     await tab();
+
     expect(scrollbar).toHaveFocus();
+
     await userEvent.keyboard('{ArrowRight}');
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(handleChange).toHaveBeenNthCalledWith(1, 51);
     expect(handleChange).toHaveBeenNthCalledWith(2, 49);
   });
@@ -118,8 +127,11 @@ describe('Scrollbar', (): void => {
 
     const scrollbar: HTMLElement = getByRole('scrollbar');
     await tab();
+
     expect(scrollbar).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith(10);
   });
 
@@ -130,10 +142,13 @@ describe('Scrollbar', (): void => {
     );
 
     const scrollbar: HTMLElement = getByRole('scrollbar');
+
     expect(scrollbar).toHaveAttribute('aria-disabled', 'true');
     expect(scrollbar).toHaveAttribute('tabindex', '-1');
+
     scrollbar.focus();
     await userEvent.keyboard('{ArrowDown}');
+
     expect(handleChange).not.toHaveBeenCalled();
   });
 });

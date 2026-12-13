@@ -1,14 +1,11 @@
-import {
-  captureEvent,
-  type Event as SentryEvent,
-  type EventHint,
-} from '@sentry/core';
+import { captureEvent } from '@sentry/core';
+import type { Event as SentryEvent, EventHint } from '@sentry/core';
 import { mapObjectToEntries } from 'fmrs';
 import { usePostHog } from 'posthog-js/react';
 import { useCallback } from 'react';
 import EMPTY_OBJECT from '../../modules/react-google-analytics/constants/empty-object.js';
 import { useNewRelicBrowserAgent } from '../../modules/react-new-relic/index.js';
-import { type Dimensions } from '../../types/dimensions.js';
+import type { Dimensions } from '../../types/dimensions.js';
 import zarazTrack from '../../utils/zaraz-track.js';
 import useHostname from '../use-hostname.js';
 import useLogRocket from '../use-log-rocket.js';
@@ -26,7 +23,11 @@ type EventEmitter = (name: string, dimensions?: Readonly<Dimensions>) => void;
 const captureSentryEvent = (
   name: string,
   dimensions: Readonly<Dimensions>,
-  { captureEvent, hostname, pathname }: CaptureSentryEventOptions,
+  {
+    captureEvent: captureEventImpl,
+    hostname,
+    pathname,
+  }: CaptureSentryEventOptions,
 ): void => {
   const sentryEvent: SentryEvent = createSentryEvent({
     dimensions,
@@ -35,7 +36,7 @@ const captureSentryEvent = (
     pathname,
   });
 
-  captureEvent(sentryEvent, { mechanism: { type: 'generic' } });
+  captureEventImpl(sentryEvent, { mechanism: { type: 'generic' } });
 };
 
 const removeNullValues = <K extends number | string | symbol, V>(
@@ -87,16 +88,18 @@ export default function useEmit(): EventEmitter {
   // States
   return useCallback(
     (name: string, dimensions: Readonly<Dimensions> = EMPTY_OBJECT): void => {
-      // Datadog
-      // addAction(name, dimensions);
+      /*
+       * Datadog
+       * addAction(name, dimensions);
+       */
 
       // Fullstory
       /*
-      fullstory('trackEvent', {
-        name,
-        properties: dimensions,
-      });
-      */
+       * fullstory('trackEvent', {
+       *   name,
+       *   properties: dimensions,
+       * });
+       */
 
       // LogRocket
       LogRocket.track(name, removeNullValues(dimensions));

@@ -1,17 +1,12 @@
 import { join } from 'node:path';
 
-import {
-  file,
-  resolveSync,
-  type Spawn,
-  spawn,
-  stdout,
-  type Subprocess,
-  write,
-} from 'bun';
+import { file, resolveSync, spawn, stdout, write } from 'bun';
+import type { Spawn, Subprocess } from 'bun';
 import cloneTemplate from './clone-template.js';
-import { type Component, COMPONENTS } from './components.js';
-import { type Model, MODEL_OPTIONS } from './models/index.js';
+import { COMPONENTS } from './components.js';
+import type { Component } from './components.js';
+import { MODEL_OPTIONS } from './models/index.js';
+import type { Model } from './models/index.js';
 
 interface Options {
   readonly description: string;
@@ -81,7 +76,6 @@ export default async function createDesignSystem({
     slug: componentSlug,
   }: Component): Promise<void> => {
     if (await shouldSkip(componentSlug)) {
-      // eslint-disable-next-line no-console
       console.log(`---------- Skipping component: ${componentSlug} ----------`);
       return;
     }
@@ -97,7 +91,7 @@ export default async function createDesignSystem({
 
     const componentDescription: string = (
       await file(componentDescriptionPath).text()
-    ).replaceAll(/\[(?<name>[^\]]+)\]\((?<path>[^)]+)\)/gu, toAbsoluteLink);
+    ).replaceAll(/\[(?<name>[^\[\]]+)\]\((?<path>[^\[)]+)\)/gu, toAbsoluteLink);
 
     const componentScreenshotPath: string = join(
       designSystemDir,
@@ -127,7 +121,6 @@ Implement the JSX and SCSS to match the image variant.
           : '',
       );
 
-    // eslint-disable-next-line no-console
     console.log(`---------- Generating component: ${componentSlug} ----------`);
 
     const execution: Subprocess<'pipe', 'pipe', 'pipe'> = spawn(
@@ -180,7 +173,7 @@ Implement the JSX and SCSS to match the image variant.
        * sequential generation can prevent throttling and token waste if a fatal
        * error occurs.
        */
-      // eslint-disable-next-line no-await-in-loop
+
       await toSubprocess(component);
     }
   }

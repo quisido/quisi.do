@@ -2,15 +2,14 @@ import {
   browserProfilingIntegration,
   init,
   replayIntegration,
-  type User,
 } from '@sentry/browser';
-import { type DataCollection, setUser } from '@sentry/core';
+import type { User } from '@sentry/browser';
+import { setUser } from '@sentry/core';
+import type { DataCollection } from '@sentry/core';
 import { useEffect, useMemo } from 'react';
 import { GITHUB_SHA } from '../constants/github-sha.js';
-import {
-  type AuthenticationState,
-  useAuthentication,
-} from '../contexts/authentication.js';
+import { useAuthentication } from '../contexts/authentication.js';
+import type { AuthenticationState } from '../contexts/authentication.js';
 import validateString from '../utils/validate-string.js';
 
 const BROWSER_PROFILING_INTEGRATION = browserProfilingIntegration();

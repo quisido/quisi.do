@@ -1,37 +1,8 @@
 {
-  "name": "@quisido/saas",
-  "version": "1.0.0",
   "author": "quisi.do <saas@quisi.do>",
-  "description": "quisi.do",
-  "homepage": "https://quisi.do/",
-  "license": "UNLICENSED",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "tsc --build tsconfig.build.json --generateCpuProfile .cache/tsc-output.build.cpuprofile && vite build",
-    "start": "vite",
-    "test": "bash scripts/test.sh",
-    "attw": "quisido attw",
-    "clean": "rimraf _site .cache .tests .wrangler graphify-out node_modules",
-    "eslint": "eslint . --cache --cache-location ./.cache/",
-    "playwright": "playwright test --config playwright.config.ts",
-    "vite:build": "vite build",
-    "vitest": "vitest",
-    "vitest:run": "vitest run",
-    "vitest:watch": "vitest watch"
-  },
   "bugs": {
     "email": "saas@quisi.do",
     "url": "https://github.com/quisido/quisi.do/issues"
-  },
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/quisido"
-  },
-  "repository": {
-    "directory": "packages/saas",
-    "type": "git",
-    "url": "git+https://github.com/quisido/quisi.do.git"
   },
   "dependencies": {
     "@datadog/browser-rum": "^7.19.0",
@@ -60,6 +31,7 @@
     "use-force-update": "^2.0.0",
     "use-shallow-memo": "^1.1.0"
   },
+  "description": "quisi.do",
   "devDependencies": {
     "@builder.io/partytown": "^0.10.3",
     "@datadog/datadog-ci": "^5.29.0",
@@ -132,6 +104,13 @@
     "vitest": "^5.0.1",
     "wait-on": "^9.5.1"
   },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/quisido"
+  },
+  "homepage": "https://quisi.do/",
+  "license": "UNLICENSED",
+  "name": "@quisido/saas",
   "overrides": {
     "@hint/connector-puppeteer": {
       "puppeteer-core": ">=22.11.1"
@@ -139,5 +118,26 @@
     "eslint-plugin-react-hooks": {
       "zod-validation-error": "^4.0.2"
     }
-  }
+  },
+  "private": true,
+  "repository": {
+    "directory": "packages/saas",
+    "type": "git",
+    "url": "git+https://github.com/quisido/quisi.do.git"
+  },
+  "scripts": {
+    "attw": "quisido attw",
+    "build": "tsc --build tsconfig.build.json --generateCpuProfile .cache/tsc-output.build.cpuprofile && vite build",
+    "clean": "rimraf _site .cache .tests .wrangler graphify-out node_modules",
+    "eslint": "eslint . --cache --cache-location ./.cache/",
+    "playwright": "playwright test --config playwright.config.ts",
+    "start": "vite",
+    "test": "bash scripts/test.sh",
+    "vite:build": "vite build",
+    "vitest": "vitest",
+    "vitest:run": "vitest run",
+    "vitest:watch": "vitest watch"
+  },
+  "type": "module",
+  "version": "1.0.0"
 }

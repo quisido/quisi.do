@@ -1,5 +1,5 @@
-import { type ReactElement } from 'react';
-import { type DocumentProps } from '../core/document-props.js';
+import type { ReactElement } from 'react';
+import type { DocumentProps } from '../core/document-props.js';
 import { useDocument } from '../core/index.js';
 import Banner from './banner.js';
 import ContentInfo from './content-info.js';

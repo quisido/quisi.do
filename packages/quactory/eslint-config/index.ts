@@ -28,6 +28,7 @@ const IGNORES: readonly string[] = [
   '**/_site/',
   '**/.wrangler/',
   '**/coverage/',
+  '**/graphify-out/',
   '**/node_modules/',
   '**/*.tsbuildinfo',
 ];
@@ -55,7 +56,7 @@ const TYPESCRIPT_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = {
   parserOptions: {
     allowReserved: false,
     ecmaVersion: 'latest',
-    projectService: { allowDefaultProject: [] },
+    projectService: true,
     sourceType: 'module',
   },
   sourceType: 'module',
@@ -93,7 +94,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
 
   // JSONC
   {
-    files: ['**/*.jsonc', ...JSONC_JSON_FILES],
+    files: ['**/.hintrc', '**/*.jsonc', ...JSONC_JSON_FILES],
     language: 'json/jsonc',
     languageOptions: JSONC_LANGUAGE_OPTIONS,
     name: 'quisido/jsonc',

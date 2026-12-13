@@ -1,5 +1,5 @@
-import { type ReactElement } from 'react';
-import { type ToolbarProps } from '../core/toolbar-props.js';
+import type { ReactElement } from 'react';
+import type { ToolbarProps } from '../core/toolbar-props.js';
 import classes from './toolbar.module.scss';
 
 export default function Toolbar({
@@ -7,7 +7,7 @@ export default function Toolbar({
   label,
   labelledBy,
   orientation = 'horizontal',
-}: ToolbarProps): ReactElement {
+}: Readonly<ToolbarProps>): ReactElement {
   return (
     <div
       aria-label={label}

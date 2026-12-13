@@ -44,6 +44,7 @@ describe('Alert', (): void => {
 
     const focused: HTMLElement = getByName('button', 'Focused');
     focus(focused);
+
     expect(focused).toHaveFocus();
 
     rerender(
@@ -56,6 +57,7 @@ describe('Alert', (): void => {
     );
 
     const unfocused: HTMLElement = getByName('button', 'Unfocused');
+
     expect(focused).toHaveFocus();
     expect(unfocused).not.toHaveFocus();
   });
@@ -69,6 +71,7 @@ describe('Alert', (): void => {
       );
 
       const alertDialog: HTMLElement = getByName('alert', 'Atomic');
+
       expect(alertDialog).toHaveAttribute('aria-atomic', 'true');
     });
 
@@ -80,6 +83,7 @@ describe('Alert', (): void => {
       );
 
       const alertDialog: HTMLElement = getByName('alert', 'Non-atomic');
+
       expect(alertDialog).toHaveAttribute('aria-atomic', 'false');
     });
   });
@@ -93,6 +97,7 @@ describe('Alert', (): void => {
       );
 
       const alertDialog: HTMLElement = getByName('alert', 'Assertive');
+
       expect(alertDialog).toHaveAttribute('aria-live', 'assertive');
     });
 
@@ -104,6 +109,7 @@ describe('Alert', (): void => {
       );
 
       const alertDialog: HTMLElement = getByName('alert', 'Off');
+
       expect(alertDialog).toHaveAttribute('aria-live', 'off');
     });
 
@@ -115,6 +121,7 @@ describe('Alert', (): void => {
       );
 
       const alertDialog: HTMLElement = getByName('alert', 'Polite');
+
       expect(alertDialog).toHaveAttribute('aria-live', 'polite');
     });
   });

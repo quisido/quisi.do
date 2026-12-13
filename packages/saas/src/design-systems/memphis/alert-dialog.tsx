@@ -1,12 +1,11 @@
-import { type ReactElement, type ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { FocusScope } from 'react-aria';
-import {
-  type AlertDialogProps,
-  type AlertDialogType,
+import type {
+  AlertDialogProps,
+  AlertDialogType,
 } from '../core/alert-dialog-props.js';
-import useAlertDialog, {
-  type AlertDialogState,
-} from '../core/use-alert-dialog.js';
+import useAlertDialog from '../core/use-alert-dialog.js';
+import type { AlertDialogState } from '../core/use-alert-dialog.js';
 import classes from './alert-dialog.module.scss';
 import Heading from './heading.js';
 

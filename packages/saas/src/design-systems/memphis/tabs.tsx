@@ -1,14 +1,9 @@
-import {
-  type ReactElement,
-  type RefObject,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import { type Tab, type TabsProps } from '../core/tabs-props.js';
+import { useEffect, useRef, useState } from 'react';
+import type { ReactElement, RefObject } from 'react';
+import type { Tab, TabsProps } from '../core/tabs-props.js';
 import useTabs from '../core/use-tabs.js';
 import classes from './tabs.module.scss';
-import { type TabKey } from './tabs-key-nav.js';
+import type { TabKey } from './tabs-key-nav.js';
 import { TabButton, TabPanel } from './tabs-widget.js';
 
 const getSelectedKey = (tabs: readonly Tab[]): TabKey | undefined =>

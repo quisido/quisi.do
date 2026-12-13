@@ -1,5 +1,5 @@
 import { act } from '@testing-library/react';
-import { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { WHOAMI } from '../constants/whoami.js';
 import { AuthenticationProvider } from '../contexts/authentication.js';
@@ -34,6 +34,7 @@ describe('Unauthenticate', (): void => {
       <TestAuthentication fetch={fetch} />,
     );
     await clickButton('Unauthenticate');
+
     expect(getByName('button', 'Unauthenticate')).toBeDisabled();
     expect(getByName('status', 'Authentication status')).toMatchTextContent(
       'Signed in',
@@ -43,10 +44,12 @@ describe('Unauthenticate', (): void => {
       method: 'DELETE',
       redirect: 'error',
     });
+
     await act(async (): Promise<void> => {
       response.resolve(new Response(null, { status: 204 }));
       await response.promise;
     });
+
     expect(getByName('status', 'Authentication status')).toMatchTextContent(
       'Signed out',
     );
@@ -67,6 +70,7 @@ describe('Unauthenticate', (): void => {
         <TestAuthentication fetch={fetch} />,
       );
       await clickButton('Unauthenticate');
+
       expect(getByRole('alert')).toMatchTextContent(
         'Unable to sign out. Please try again.',
       );
@@ -74,8 +78,10 @@ describe('Unauthenticate', (): void => {
         'Signed in',
       );
       expect(getByName('button', 'Unauthenticate')).not.toBeDisabled();
+
       fetch.mockResolvedValue(new Response(null, { status: 204 }));
       await clickButton('Unauthenticate');
+
       expect(getByName('status', 'Authentication status')).toMatchTextContent(
         'Signed out',
       );

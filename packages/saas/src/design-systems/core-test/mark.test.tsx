@@ -14,6 +14,7 @@ describe('Mark', (): void => {
     );
 
     const mark: HTMLElement = getByDescription('mark', 'Test description');
+
     expect(mark.tagName).toBe('MARK');
     expect(mark).toHaveAttribute(
       'aria-describedby',
@@ -43,6 +44,7 @@ describe('Mark', (): void => {
       'mark',
       'Passage of special interest in the quotation',
     );
+
     expect(mark).toMatchTextContent('relevant source text');
     expect(getByRole('blockquote')).toMatchTextContent(
       'This quotation includes relevant source text for comparison.',
@@ -94,8 +96,11 @@ describe('Mark', (): void => {
     }
 
     await click(before);
+
     expect(before).toHaveFocus();
+
     await tab();
+
     expect(mark).not.toHaveFocus();
     expect(after).toHaveFocus();
   });

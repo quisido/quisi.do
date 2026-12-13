@@ -2,8 +2,10 @@ import { config } from 'dotenv';
 import mapNodeEnvToEnvPath from './map-node-env-to-env-path.js';
 import validateString from './validate-string.js';
 
-// ESLint prefers dot notation, because it is using bun types.
-// TypeScript prefers bracket notation, because it is using Node types.
+/*
+ * ESLint prefers dot notation, because it is using bun types.
+ * TypeScript prefers bracket notation, because it is using Node types.
+ */
 // eslint-disable-next-line @typescript-eslint/dot-notation
 const NODE_ENV: string = validateString(process.env['NODE_ENV']);
 

@@ -90,7 +90,7 @@ export const formatCodex = (jsonl: string): string | undefined => {
               'Expected changes to be an array.',
             );
 
-            const formatted: readonly (string | undefined)[] = item['changes']
+            const formatted: ReadonlyArray<string | undefined> = item['changes']
               .map(formatFileChange)
               .filter(Boolean);
             if (formatted.length === 0) {

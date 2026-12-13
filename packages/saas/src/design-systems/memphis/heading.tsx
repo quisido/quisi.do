@@ -1,6 +1,6 @@
-import { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import isDefined from '../../utils/is-defined.js';
-import { type HeadingProps } from '../core/heading-props.js';
+import type { HeadingProps } from '../core/heading-props.js';
 import useHeading from '../core/use-heading.js';
 import classes from './heading.module.scss';
 import isRequiredReactNode from './is-required-react-node.js';

@@ -24,6 +24,7 @@ describe('TextBox', (): void => {
     );
 
     const textBox: HTMLElement = getByName('textbox', 'Single-line');
+
     expect(textBox.tagName).toBe('INPUT');
     expect(textBox).toHaveAttribute('type', 'text');
     expect(textBox).toHaveAttribute('aria-multiline', 'false');
@@ -72,6 +73,7 @@ describe('TextBox', (): void => {
     );
 
     const textBox: HTMLElement = getByName('textbox', 'Multiline');
+
     expect(textBox.tagName).toBe('TEXTAREA');
     expect(textBox).toHaveAttribute('aria-multiline', 'true');
     expect(textBox).toHaveValue('Line one\nLine two');
@@ -115,8 +117,11 @@ describe('TextBox', (): void => {
 
     const textBox: HTMLElement = getByName('textbox', 'Press Enter');
     await tab();
+
     expect(textBox).toHaveFocus();
+
     await enter();
+
     expect(handleChange).not.toHaveBeenCalled();
     expect(handleSubmit).toHaveBeenCalledExactlyOnceWith();
   });
@@ -135,8 +140,11 @@ describe('TextBox', (): void => {
 
     const textBox: HTMLElement = getByName('textbox', "Press Enter or don't");
     await tab();
+
     expect(textBox).toHaveFocus();
+
     await enter();
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith('\n');
     expect(handleSubmit).not.toHaveBeenCalled();
   });

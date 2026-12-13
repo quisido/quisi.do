@@ -41,8 +41,7 @@ enabled = true
 
 [sandbox_workspace_write]
 network_access = true
-writable_roots = ["/tmp"]
-writable_roots = ["~/.local/share/opencode/log"]
+writable_roots = ["~/.local/share/opencode/log", "/tmp"]
 
 [shell_environment_policy]
 inherit = "core"

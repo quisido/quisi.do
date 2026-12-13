@@ -1,5 +1,5 @@
-import { type ChangeEvent, type ReactElement } from 'react';
-import { type Radio, type RadioGroupProps } from '../core/radio-group-props.js';
+import type { ChangeEvent, ReactElement } from 'react';
+import type { Radio, RadioGroupProps } from '../core/radio-group-props.js';
 import useRadioGroup from '../core/use-radio-group.js';
 import classes from './radio-group.module.scss';
 
@@ -65,7 +65,12 @@ export default function RadioGroup<
       )}
       {radios.map(
         (
-          { key, label, positionInSet: positionInSetProp, value }: Radio<T>,
+          {
+            key,
+            label: buttonLabel,
+            positionInSet: positionInSetProp,
+            value,
+          }: Radio<T>,
           index: number,
         ): ReactElement => {
           const checked: boolean = value === groupValue;
@@ -101,7 +106,7 @@ export default function RadioGroup<
                 type="radio"
                 value={value}
               />
-              {label}
+              {buttonLabel}
             </label>
           );
         },

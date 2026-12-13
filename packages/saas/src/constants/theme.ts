@@ -1,4 +1,3 @@
-/* eslint-disable no-magic-numbers */
 import type Theme from '../types/theme.js';
 import { FontWeight } from './font-weight.js';
 

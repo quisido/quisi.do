@@ -29,11 +29,12 @@ describe('web manifest', async (): Promise<void> => {
 
   /** @see https://developer.chrome.com/docs/lighthouse/pwa/splash-screen/#recommendations */
   it('should support a splash screen', (): void => {
-    expect(typeof backgroundColor).toBe('string');
-    expect(typeof name).toBe('string');
-    expect(typeof themeColor).toBe('string');
+    expect(backgroundColor).toBeTypeOf('string');
+    expect(name).toBeTypeOf('string');
+    expect(themeColor).toBeTypeOf('string');
 
     assert(typeof icons !== 'undefined');
+
     expect(icons.find(findSplashScreenIcon)).toBeDefined();
   });
 });

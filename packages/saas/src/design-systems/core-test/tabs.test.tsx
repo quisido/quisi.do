@@ -184,12 +184,19 @@ describe('Tabs', (): void => {
     );
 
     getByName('button', 'Before').focus();
+
     expect(getByName('button', 'Before')).toHaveFocus();
+
     await tab();
+
     expect(getByName('tab', 'Beta')).toHaveFocus();
+
     await tab();
+
     expect(getByName('tabpanel', 'Beta')).toHaveFocus();
+
     await tab();
+
     expect(getByName('button', 'After')).toHaveFocus();
   });
 
@@ -215,19 +222,32 @@ describe('Tabs', (): void => {
     const third: HTMLElement = getByName('tab', 'Third');
 
     first.focus();
+
     expect(first).toHaveFocus();
+
     await userEvent.keyboard('{ArrowRight}');
+
     expect(second).toHaveFocus();
     expect(second).toHaveAttribute('aria-selected', 'true');
+
     await userEvent.keyboard('{ArrowRight}');
+
     expect(third).toHaveFocus();
+
     await userEvent.keyboard('{ArrowRight}');
+
     expect(first).toHaveFocus();
+
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(third).toHaveFocus();
+
     await userEvent.keyboard('{Home}');
+
     expect(first).toHaveFocus();
+
     await userEvent.keyboard('{End}');
+
     expect(third).toHaveFocus();
     expect(getByName('tabpanel', 'Third')).toBeVisible();
   });
@@ -248,6 +268,7 @@ describe('Tabs', (): void => {
 
     one.focus();
     await userEvent.keyboard('{ArrowDown}');
+
     expect(one).toHaveFocus();
     expect(one).toHaveAttribute('aria-selected', 'true');
     expect(two).toHaveAttribute('aria-selected', 'false');
@@ -269,11 +290,13 @@ describe('Tabs', (): void => {
 
     write.focus();
     await enter();
+
     expect(write).toHaveAttribute('aria-selected', 'true');
     expect(getByName('tabpanel', 'Write')).toBeVisible();
 
     read.focus();
     await space();
+
     expect(read).toHaveAttribute('aria-selected', 'true');
     expect(getByName('tabpanel', 'Read')).toBeVisible();
   });
@@ -297,14 +320,22 @@ describe('Tabs', (): void => {
     const south: HTMLElement = getByName('tab', 'South');
 
     expect(tabList).toHaveAttribute('aria-orientation', 'vertical');
+
     north.focus();
+
     expect(north).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(east).toHaveFocus();
     expect(east).toHaveAttribute('aria-selected', 'true');
+
     await userEvent.keyboard('{ArrowUp}');
+
     expect(north).toHaveFocus();
+
     await userEvent.keyboard('{ArrowUp}');
+
     expect(south).toHaveFocus();
     expect(getByName('tabpanel', 'South')).toBeVisible();
   });

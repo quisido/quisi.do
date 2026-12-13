@@ -18,6 +18,7 @@ describe('Menu', (): void => {
     );
 
     const menu: HTMLElement = getByRole('menu');
+
     expect(menu).toMatchTextContent('CutCopyPaste');
     expect(getRoleCount('menu')).toBe(1);
     expect(getRoleCount('menuitem')).toBe(3);
@@ -84,14 +85,23 @@ describe('Menu', (): void => {
     expect(second).toHaveAttribute('tabindex', '-1');
 
     await tab();
+
     expect(first).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(second).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(third).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(first).toHaveFocus();
+
     await userEvent.keyboard('{ArrowUp}');
+
     expect(third).toHaveFocus();
   });
 
@@ -108,6 +118,7 @@ describe('Menu', (): void => {
     );
 
     await click(getByName('menuitem', 'Archive'));
+
     expect(handleSelect).toHaveBeenCalledExactlyOnceWith();
     expect(handleDismiss).toHaveBeenCalledExactlyOnceWith();
   });
@@ -127,10 +138,15 @@ describe('Menu', (): void => {
     );
 
     await tab();
+
     expect(getByName('menuitem', 'Rename')).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(getByName('menuitem', 'Delete')).toHaveFocus();
+
     await enter();
+
     expect(handleFirstSelect).not.toHaveBeenCalled();
     expect(handleSecondSelect).toHaveBeenCalledExactlyOnceWith();
     expect(handleDismiss).toHaveBeenCalledExactlyOnceWith();
@@ -154,6 +170,7 @@ describe('Menu', (): void => {
     );
 
     await click(getByName('menuitem', 'Disabled action'));
+
     expect(handleSelect).not.toHaveBeenCalled();
     expect(handleDismiss).not.toHaveBeenCalled();
   });

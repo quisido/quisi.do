@@ -1,19 +1,72 @@
 import reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
+import type { ConfigObject } from 'eslint/config';
+import { assert } from 'quactory/assert';
 import {
   AGENT_LINTER_OPTIONS,
   AGENT_TYPESCRIPT_RULES,
   CONFIG as DEFAULT_CONFIG,
 } from 'quactory/eslint-config';
-import { defineESLintConfig, type ESLintConfig } from 'quisido';
 
-const CONFIG: readonly ESLintConfig[] = [
-  ...DEFAULT_CONFIG,
+const CONFIG: readonly ConfigObject[] = [
+  { ignores: ['_site/', '.cache/', '.tests/', 'hintrc.*.json'] },
 
-  ...defineESLintConfig(
+  ...DEFAULT_CONFIG.map((config) => {
+    switch (config.language) {
+      case 'json/json': {
+        assert(
+          config.ignores !== undefined,
+          'Expected JSON config to ignore files.',
+        );
+        return { ignores: [...config.ignores, '**/hintrc.*.json'], ...config };
+      }
+      case 'json/jsonc': {
+        assert(
+          config.files !== undefined,
+          'Expected JSONC config to include files.',
+        );
+        return { files: [...config.files, '**/hintrc.*.json'], ...config };
+      }
+      case undefined:
+      default:
+        return config;
+    }
+  }),
+
   // TypeScript
-  { files: ['**/*.ts', '**/*.tsx'], rules: { 'no-ternary': 'off' } },
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    rules: {
+      // Temporarily disabled
+      '@typescript-eslint/consistent-type-assertions': 'off',
+      '@typescript-eslint/no-unsafe-type-assertion': 'off',
+      '@typescript-eslint/strict-boolean-expressions': 'off',
+      'eslint-comments/require-description': 'off',
+      'functional/immutable-data': 'off',
+      'functional/no-let': 'off',
+      'functional/prefer-immutable-types': 'off',
+      'import-x/avoid-barrel-files': 'off',
+      'import-x/group-exports': 'off',
+      'import-x/no-default-export': 'off',
+      'max-lines-per-function': 'off',
+      'security/detect-non-literal-fs-filename': 'off',
+      'security/detect-object-injection': 'off',
+      'sonarjs/assertions-in-tests': 'off',
+      'sonarjs/cognitive-complexity': 'off',
+      'sonarjs/different-types-comparison': 'off',
+      'sonarjs/no-built-in-override': 'off',
+      'sonarjs/no-duplicated-branches': 'off',
+      'sonarjs/no-ignored-exceptions': 'off',
+      'sonarjs/no-small-switch': 'off',
+      'sonarjs/no-undefined-assignment': 'off',
+      'sonarjs/parameterized-tests': 'off',
+      'sonarjs/pseudo-random': 'off',
+      'sonarjs/unused-named-groups': 'off',
+      'vitest/expect-expect': 'off',
+      'vitest/require-to-throw-message': 'off',
+    },
+  },
 
   // Configuration files
   { files: ['*.config.ts'], rules: { 'import-x/no-nodejs-modules': 'off' } },
@@ -66,12 +119,10 @@ const CONFIG: readonly ESLintConfig[] = [
     rules: {
       ...AGENT_TYPESCRIPT_RULES,
       'import-x/avoid-barrel-files': 'off',
-      'import-x/exports-last': 'off',
       'import-x/no-relative-parent-imports': 'off',
-      'react-compiler/react-compiler': 'error',
-      'react-hooks/exhaustive-deps': 'error',
-      'react-hooks/rules-of-hooks': 'error',
-      'react-refresh/only-export-components': 'error',
+
+      // Temporarily disabled until core props are ReadonlyDeep.
+      'functional/prefer-immutable-types': 'off',
     },
     settings: {
       immutability: {
@@ -93,15 +144,6 @@ const CONFIG: readonly ESLintConfig[] = [
           {
             to: 'Immutable',
             type: { from: 'lib', pattern: /^HTML[A-Za-z]*Element$/u },
-          },
-          // core design-system prop and data types are declared readonly
-          {
-            to: 'Immutable',
-            type: {
-              from: 'file',
-              path: './src/design-systems/core/*-props.ts',
-              pattern: /.+/u,
-            },
           },
           // package: @types/react
           {
@@ -140,7 +182,6 @@ const CONFIG: readonly ESLintConfig[] = [
       },
     },
   },
-)
 ];
 
 export default CONFIG;

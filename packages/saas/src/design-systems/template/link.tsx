@@ -1,11 +1,11 @@
-import {
-  type HTMLAttributeAnchorTarget,
-  type MouseEvent,
-  type MouseEventHandler,
-  type ReactElement,
+import type {
+  HTMLAttributeAnchorTarget,
+  MouseEvent,
+  MouseEventHandler,
+  ReactElement,
 } from 'react';
 import validateString from '../../utils/validate-string.js';
-import { type LinkProps } from '../core/link-props.js';
+import type { LinkProps } from '../core/link-props.js';
 import classes from './link.module.scss';
 
 const linkClassName: string = validateString(classes['link']);
@@ -23,7 +23,10 @@ export default function Link({
   preventDefault = false,
   title,
 }: LinkProps): ReactElement {
-  const isExternal: boolean = /^(?:https?:)?\/\//u.test(href);
+  const isExternal: boolean =
+    href.startsWith('http://') ||
+    href.startsWith('https://') ||
+    href.startsWith('//');
 
   const handleClick = ((): MouseEventHandler<HTMLAnchorElement> | undefined => {
     if (onClick === undefined) {

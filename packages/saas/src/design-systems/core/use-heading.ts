@@ -1,4 +1,5 @@
-import { type RefCallback, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
+import type { RefCallback } from 'react';
 import mapElementToLevel from './map-element-to-level.js';
 
 interface Props {
@@ -18,7 +19,6 @@ export default function useHeading<T extends HTMLElement>({
   const [implicitLevel, setImplicitLevel] = useState<number>();
 
   useLayoutEffect((): void => {
-    // eslint-disable-next-line init-declarations
     let calculate: VoidFunction | undefined;
     while ((calculate = FIFO_REF_LAYOUT_EFFECTS.shift())) {
       calculate();

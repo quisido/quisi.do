@@ -1,8 +1,8 @@
-import {
-  type ComboboxAction,
-  type ComboboxState,
-  INITIAL_ACTIVE_OPTION_INDEX,
-  type SelectionRange,
+import { INITIAL_ACTIVE_OPTION_INDEX } from './combobox-state.js';
+import type {
+  ComboboxAction,
+  ComboboxState,
+  SelectionRange,
 } from './combobox-state.js';
 
 const isExactMatch = (filterValue: string, activeOption: string): boolean =>

@@ -1,4 +1,4 @@
-import { type DisabledOrReadOnlyProps } from './disabled-or-readonly-props.js';
+import type { DisabledOrReadOnlyProps } from './disabled-or-readonly-props.js';
 
 interface Props {
   readonly label: string;

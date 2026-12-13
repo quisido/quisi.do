@@ -1,17 +1,7 @@
-import {
-  type Key,
-  type KeyboardEvent,
-  type ReactElement,
-  useCallback,
-  useMemo,
-  useRef,
-} from 'react';
+import { useCallback, useMemo, useRef } from 'react';
+import type { Key, KeyboardEvent, ReactElement } from 'react';
 import useElementId from '../../hooks/use-element-id.js';
-import {
-  type GridCell,
-  type GridProps,
-  type GridRow,
-} from '../core/grid-props.js';
+import type { GridCell, GridProps, GridRow } from '../core/grid-props.js';
 import classes from './grid.module.scss';
 
 const EMPTY_MAP: ReadonlyMap<Key, never> = new Map<Key, never>();

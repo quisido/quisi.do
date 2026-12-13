@@ -181,6 +181,12 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
     },
   ],
 
+  // Allow URLSearchParams and numbers in template expressions.
+  '@typescript-eslint/restrict-template-expressions': [
+    'error',
+    { allow: [{ from: 'lib', name: ['URLSearchParams'] }], allowNumber: true },
+  ],
+
   // Commented out code may be lowercase.
   'capitalized-comments': 'off',
 
@@ -197,6 +203,9 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
 
   // This rule is incompatible with numeric TypeScript enums.
   'es-x/no-nonstandard-number-prototype-properties': 'off',
+
+  // This rule is incompatible with string TypeScript enums.
+  'es-x/no-nonstandard-string-prototype-properties': 'off',
 
   'eslint-comments/require-description': ['error', { ignore: [] }],
 
@@ -225,18 +234,14 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
     },
   ],
 
-  'functional/type-declaration-immutability': [
-    'warn',
-    {
-      rules: [
-        {
-          identifiers: '.+',
-          immutability: 'ReadonlyShallow',
-          comparator: 'AtLeast',
-        },
-      ],
-    },
-  ],
+  /**
+   * This rule triggers a bug in `is-immutable-type`. Linted files will be
+   * cached at their minimum immutability level, e.g. "This file's types must
+   * be at least ReadonlyShallow" will result in the file being cached as
+   * ReadonlyShallow and failing any subsequent rules' use of
+   * `is-immutable-type` when using the cached file as a dependency.
+   */
+  'functional/type-declaration-immutability': 'off',
 
   // Some dependencies are vended as namespaces.
   'import-x/avoid-namespace-import': 'off',

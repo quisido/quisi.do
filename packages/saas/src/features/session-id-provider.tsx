@@ -1,15 +1,11 @@
-import {
-  type PropsWithChildren,
-  type ReactElement,
-  useLayoutEffect,
-  useState,
-} from 'react';
+import { useLayoutEffect, useState } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 import { SessionIdProvider } from '../contexts/session-id.js';
 import getSessionId from '../utils/get-session-id.js';
 
 export default function SessionIdProviderFeature({
   children,
-}: PropsWithChildren): ReactElement {
+}: Readonly<PropsWithChildren>): ReactElement {
   // States
   const [sessionId, setSessionId] = useState<string>();
 

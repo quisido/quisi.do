@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import mapGitHubShaToVersion from './map-github-sha-to-version.js';
 
-describe('mapGitHubShaToVersion', (): void => {
+describe(mapGitHubShaToVersion, (): void => {
   it('should convert to base 36 and strip trailing zeros', (): void => {
     expect(
       mapGitHubShaToVersion('000f3f5e6cc58f5106e5deb9e8caf3be1e1727fe'),

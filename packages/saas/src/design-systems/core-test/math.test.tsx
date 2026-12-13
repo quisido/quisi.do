@@ -1,9 +1,10 @@
-import { createElement, type ReactElement, type ReactNode } from 'react';
+import { createElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
-const { Math } = await importTestedDesignSystem();
+const { Math: MathComponent } = await importTestedDesignSystem();
 
 const QUADRATIC_FORMULA_TEX = String.raw`x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`;
 const SPOKEN_QUADRATIC_FORMULA =
@@ -24,16 +25,17 @@ const createMathElement = (
 describe('Math', (): void => {
   it('should expose native MathML as math', (): void => {
     const { getByRole, getRoleCount } = render(
-      <Math>
+      <MathComponent>
         {createMathElement('mrow', [
           createMathElement('mi', 'x'),
           createMathElement('mo', '='),
           createMathElement('mn', '2'),
         ])}
-      </Math>,
+      </MathComponent>,
     );
 
     const math: HTMLElement = getByRole('math');
+
     expect(math.namespaceURI).toBe('http://www.w3.org/1998/Math/MathML');
     expect(math).toMatchTextContent('x=2');
     expect(getRoleCount('math')).toBe(1);
@@ -41,7 +43,7 @@ describe('Math', (): void => {
 
   it('should support embedded TeX annotations for polyfills', (): void => {
     const { getByRole } = render(
-      <Math>
+      <MathComponent>
         {createMathElement('semantics', [
           createMathElement('mrow', [
             createMathElement('mi', 'x'),
@@ -72,23 +74,27 @@ describe('Math', (): void => {
             encoding: 'TeX',
           }),
         ])}
-      </Math>,
+      </MathComponent>,
     );
 
     const math: HTMLElement = getByRole('math');
     const annotation: Element | null = math.querySelector(
       'annotation[encoding="TeX"]',
     );
+
     expect(annotation).not.toBeNull();
     expect(annotation).toMatchTextContent(QUADRATIC_FORMULA_TEX);
   });
 
   it('should support textual representations such as TeX', (): void => {
     const { getByName } = render(
-      <Math label="Quadratic formula">{QUADRATIC_FORMULA_TEX}</Math>,
+      <MathComponent label="Quadratic formula">
+        {QUADRATIC_FORMULA_TEX}
+      </MathComponent>,
     );
 
     const math: HTMLElement = getByName('math', 'Quadratic formula');
+
     expect(math).toMatchTextContent(QUADRATIC_FORMULA_TEX);
   });
 
@@ -96,28 +102,30 @@ describe('Math', (): void => {
     const { getByName } = render(
       <>
         <span id="spoken-quadratic-formula">{SPOKEN_QUADRATIC_FORMULA}</span>
-        <Math labelledBy="spoken-quadratic-formula">
+        <MathComponent labelledBy="spoken-quadratic-formula">
           {QUADRATIC_FORMULA_TEX}
-        </Math>
+        </MathComponent>
       </>,
     );
 
     const math: HTMLElement = getByName('math', SPOKEN_QUADRATIC_FORMULA);
+
     expect(math).toHaveAttribute('aria-labelledby', 'spoken-quadratic-formula');
   });
 
   it('should support image fallbacks with text alternatives', (): void => {
     const { getByName } = render(
-      <Math label={SPOKEN_QUADRATIC_FORMULA}>
+      <MathComponent label={SPOKEN_QUADRATIC_FORMULA}>
         <img
           alt=""
           aria-hidden="true"
           src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
         />
-      </Math>,
+      </MathComponent>,
     );
 
     const math: HTMLElement = getByName('math', SPOKEN_QUADRATIC_FORMULA);
+
     expect(math).toHaveAttribute('aria-label', SPOKEN_QUADRATIC_FORMULA);
     expect(math.querySelector('img')).toHaveAttribute('aria-hidden', 'true');
   });

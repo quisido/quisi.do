@@ -9,8 +9,8 @@
         "aria-dialog-name",
         "aria-text",
         "aria-treeitem-name",
-        "presentation-role-conflict"
-      ]
+        "presentation-role-conflict",
+      ],
     ],
     "axe/keyboard": [
       "error",
@@ -20,15 +20,15 @@
         "focus-order-semantics": "error",
         "region": "error",
         "skip-link": "error",
-        "tabindex": "error"
-      }
+        "tabindex": "error",
+      },
     ],
     "doctype": "error",
     "html-checker": [
       "error",
       {
-        "details": true
-      }
-    ]
-  }
+        "details": true,
+      },
+    ],
+  },
 }

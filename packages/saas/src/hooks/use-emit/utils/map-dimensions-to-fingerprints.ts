@@ -5,7 +5,7 @@ export default function mapDimensionsToFingerprints(
 ): readonly string[] {
   const fingerprints: string[] = [];
 
-  const entries: [string, unknown][] = mapObjectToEntries(dimensions);
+  const entries: Array<[string, unknown]> = mapObjectToEntries(dimensions);
   entries.sort(sortEntriesByKey);
   for (const [key, value] of entries) {
     fingerprints.push(key);

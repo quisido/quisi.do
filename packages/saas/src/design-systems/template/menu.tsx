@@ -1,11 +1,6 @@
-import {
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactElement,
-  useRef,
-  useState,
-} from 'react';
-import { type MenuItem, type MenuProps } from '../core/menu-props.js';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent, MouseEvent, ReactElement } from 'react';
+import type { MenuItem, MenuProps } from '../core/menu-props.js';
 import classes from './menu.module.scss';
 
 /**

@@ -65,8 +65,10 @@ const formatLine = (jsonl: string): string | undefined => {
       }
 
       default:
-        // Events such as `step_start`, `step_finish`, and `reasoning` carry
-        // no information worth surfacing.
+        /*
+         * Events such as `step_start`, `step_finish`, and `reasoning` carry
+         * no information worth surfacing.
+         */
         return undefined;
     }
   } catch (err: unknown) {

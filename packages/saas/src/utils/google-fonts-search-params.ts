@@ -22,7 +22,7 @@ export default class GoogleFontsSearchParams extends URLSearchParams {
   ) {
     super({ display: 'swap' });
 
-    const entries: readonly [string, number | readonly number[]][] =
+    const entries: ReadonlyArray<[string, number | readonly number[]]> =
       Object.entries(fonts).sort(sortEntryByFamily);
     for (const entry of entries) {
       const family: string = mapEntryToFamily(entry);

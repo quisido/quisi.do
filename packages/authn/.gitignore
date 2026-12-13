@@ -2,4 +2,5 @@
 /coverage/
 /node_modules/
 /.dev.vars
+/tsconfig.tsbuildinfo
 /worker-configuration.d.ts

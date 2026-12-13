@@ -1,5 +1,6 @@
 import { toString } from 'fmrs';
-import { expect, type MatcherResult } from 'vitest';
+import { expect } from 'vitest';
+import type { MatcherResult } from 'vitest';
 
 /**
  * Provides missing `@testing-library/jest-dom` matchers without installing
@@ -36,12 +37,7 @@ expect.extend({
         pass: true,
       };
     } catch (err: unknown) {
-      return {
-        message: (): string => {
-          return toString(err);
-        },
-        pass: false,
-      };
+      return { message: (): string => toString(err), pass: false };
     }
   },
 });

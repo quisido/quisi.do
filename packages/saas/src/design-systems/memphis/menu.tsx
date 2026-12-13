@@ -1,11 +1,6 @@
-import {
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactElement,
-  useRef,
-  useState,
-} from 'react';
-import { type MenuItem, type MenuProps } from '../core/menu-props.js';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent, MouseEvent, ReactElement, RefObject } from 'react';
+import type { MenuItem, MenuProps } from '../core/menu-props.js';
 import classes from './menu.module.scss';
 
 const ACTIVATION_KEYS: ReadonlySet<string> = new Set([' ', 'Enter']);
@@ -224,11 +219,15 @@ const Decor = (): ReactElement => (
   </>
 );
 
-export default function Menu({
-  items: menuItems,
-  onDismiss,
-  orientation = 'vertical',
-}: MenuProps): ReactElement {
+interface MenuNavigation {
+  readonly activeKey: MenuItem['key'] | undefined;
+  readonly enabledItems: readonly MenuItem[];
+  readonly focusItem: (key: MenuItem['key']) => void;
+  readonly focusRelative: (key: MenuItem['key'], offset: number) => void;
+  readonly menuRef: RefObject<HTMLUListElement | null>;
+}
+
+function useMenuNavigation(menuItems: readonly MenuItem[]): MenuNavigation {
   const enabledItems: readonly MenuItem[] = menuItems.filter(isItemEnabled);
   const [activeKey, setActiveKey] = useState<MenuItem['key'] | undefined>(
     enabledItems.at(0)?.key,
@@ -251,6 +250,17 @@ export default function Menu({
       focusItem(nextKey);
     }
   };
+
+  return { activeKey, enabledItems, focusItem, focusRelative, menuRef };
+}
+
+export default function Menu({
+  items: menuItems,
+  onDismiss,
+  orientation = 'vertical',
+}: MenuProps): ReactElement {
+  const { activeKey, enabledItems, focusItem, focusRelative, menuRef } =
+    useMenuNavigation(menuItems);
 
   return (
     <ul

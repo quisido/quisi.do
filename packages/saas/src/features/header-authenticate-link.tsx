@@ -1,4 +1,5 @@
-import { type ReactElement, useMemo } from 'react';
+import { useMemo } from 'react';
+import type { ReactElement } from 'react';
 import { Link } from '../components/design-system.js';
 import I18n from '../components/i18n.js';
 import {
@@ -19,11 +20,13 @@ interface State {
 const CLASS_NAME: string = validateString(styles['link']);
 
 const SCOPES: readonly string[] = [
-  // 'campaigns',
-  // 'campaigns.members',
-  // 'campaigns.members[email]',
-  // 'campaigns.members.address',
-  // 'campaigns.posts',
+  /*
+   * 'campaigns',
+   * 'campaigns.members',
+   * 'campaigns.members[email]',
+   * 'campaigns.members.address',
+   * 'campaigns.posts',
+   */
   'identity',
   'identity[email]',
   // 'identity.memberships',

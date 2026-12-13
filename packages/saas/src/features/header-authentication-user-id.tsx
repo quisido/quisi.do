@@ -1,4 +1,5 @@
-import { type ReactElement, useState } from 'react';
+import { useState } from 'react';
+import type { ReactElement } from 'react';
 import { Button } from '../components/design-system.js';
 import { WHOAMI } from '../constants/whoami.js';
 import { useAuthentication } from '../contexts/authentication.js';

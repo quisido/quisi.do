@@ -1,5 +1,7 @@
-import i18next, { type i18n, type ResourceLanguage } from 'i18next';
-import { type PropsWithChildren, type ReactElement, useEffect } from 'react';
+import i18next from 'i18next';
+import type { i18n, ResourceLanguage } from 'i18next';
+import { useEffect } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import Locale from '../constants/locale.js';
 import useLocale from '../hooks/use-locale.js';
@@ -47,11 +49,19 @@ export default function I18nProvider({
       setLocale(Locale.English);
     };
 
-    if (REACT_I18N.isInitialized || REACT_I18N.isInitializing) {
-      void REACT_I18N.changeLanguage(locale).catch(handleError);
-    } else {
-      void initReactI18n(locale).catch(handleError);
-    }
+    const updateLanguage = async (): Promise<void> => {
+      try {
+        if (REACT_I18N.isInitialized || REACT_I18N.isInitializing) {
+          await REACT_I18N.changeLanguage(locale);
+        } else {
+          await initReactI18n(locale);
+        }
+      } catch (err: unknown) {
+        handleError(err);
+      }
+    };
+
+    void updateLanguage();
   }, [locale, setLocale]);
 
   return <I18nextProvider i18n={REACT_I18N}>{children}</I18nextProvider>;

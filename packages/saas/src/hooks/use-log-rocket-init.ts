@@ -1,10 +1,10 @@
 import { identity } from 'fmrs';
 import { useEffect } from 'react';
-import { type Compulsory } from '../types/compulsory.js';
-import {
-  type LogRocketOptions,
-  type LogRocketRequest,
-  type LogRocketResponse,
+import type { Compulsory } from '../types/compulsory.js';
+import type {
+  LogRocketOptions,
+  LogRocketRequest,
+  LogRocketResponse,
 } from '../types/log-rocket.js';
 import useLogRocket from './use-log-rocket.js';
 
@@ -70,9 +70,9 @@ const OPTIONS: Required<
 };
 
 const defaultResponseSanitizer = (
-  _request: LogRocketRequest | undefined,
-  response: LogRocketResponse,
-): LogRocketResponse => response;
+  _request: Readonly<LogRocketRequest> | undefined,
+  response: Readonly<LogRocketResponse>,
+): Readonly<LogRocketResponse> => response;
 
 export interface User extends Record<string, number | string> {
   readonly id: string;
@@ -83,12 +83,15 @@ export interface Props {
   readonly release?: string | undefined;
   readonly rootHostname?: string | undefined;
   readonly sanitizeRequest?:
-    ((request: LogRocketRequest) => LogRocketRequest | null) | undefined;
+    | ((
+        request: Readonly<LogRocketRequest>,
+      ) => Readonly<LogRocketRequest> | null)
+    | undefined;
   readonly sanitizeResponse?:
     | ((
-        request: LogRocketRequest | undefined,
-        response: LogRocketResponse,
-      ) => LogRocketResponse | null)
+        request: Readonly<LogRocketRequest> | undefined,
+        response: Readonly<LogRocketResponse>,
+      ) => Readonly<LogRocketResponse> | null)
     | undefined;
   readonly user?: User | undefined;
 }
@@ -117,16 +120,17 @@ export default function useLogRocketInit({
       dom: { ...OPTIONS.dom, baseHref: `${window.location.origin}/` },
       network: {
         isEnabled: true,
-        requestSanitizer(request: LogRocketRequest): LogRocketRequest | null {
+        requestSanitizer(
+          request: Readonly<LogRocketRequest>,
+        ): Readonly<LogRocketRequest> | null {
           NETWORK_REQUESTS.set(request.reqId, request);
           return sanitizeRequest(request);
         },
         responseSanitizer(
-          response: LogRocketResponse,
-        ): LogRocketResponse | null {
-          const request: LogRocketRequest | undefined = NETWORK_REQUESTS.get(
-            response.reqId,
-          );
+          response: Readonly<LogRocketResponse>,
+        ): Readonly<LogRocketResponse> | null {
+          const request: Readonly<LogRocketRequest> | undefined =
+            NETWORK_REQUESTS.get(response.reqId);
           return sanitizeResponse(request, response);
         },
       },

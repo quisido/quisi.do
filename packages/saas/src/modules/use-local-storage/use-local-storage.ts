@@ -1,12 +1,6 @@
 import { identity } from 'fmrs';
-import {
-  type Dispatch,
-  type SetStateAction,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import SetMap from './set-map.js';
 import useLocalStorageWindow from './use-local-storage-window.js';
 

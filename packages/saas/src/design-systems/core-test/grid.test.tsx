@@ -65,6 +65,7 @@ describe('Grid', (): void => {
 
     for (const name of ['First cell', 'Second cell', 'Third cell']) {
       const gridCell: HTMLElement = getByName('gridcell', name);
+
       expect(gridCell.parentElement).toHaveAttribute('role', 'row');
       expect(gridCell.parentElement?.parentElement).toHaveAttribute(
         'role',
@@ -125,24 +126,29 @@ describe('Grid', (): void => {
     expect(delta.tabIndex).toBe(-1);
 
     await tab();
+
     expect(alpha).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');
+
     expect(bravo).toHaveFocus();
     expect(alpha.tabIndex).toBe(-1);
     expect(bravo.tabIndex).toBe(0);
 
     await userEvent.keyboard('{ArrowDown}');
+
     expect(delta).toHaveFocus();
     expect(bravo.tabIndex).toBe(-1);
     expect(delta.tabIndex).toBe(0);
 
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(charlie).toHaveFocus();
     expect(delta.tabIndex).toBe(-1);
     expect(charlie.tabIndex).toBe(0);
 
     await userEvent.keyboard('{ArrowUp}');
+
     expect(alpha).toHaveFocus();
     expect(charlie.tabIndex).toBe(-1);
     expect(alpha.tabIndex).toBe(0);
@@ -159,18 +165,23 @@ describe('Grid', (): void => {
     const gridCell: HTMLElement = getByName('gridcell', 'Only cell');
 
     await tab();
+
     expect(gridCell).toHaveFocus();
 
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(gridCell).toHaveFocus();
 
     await userEvent.keyboard('{ArrowUp}');
+
     expect(gridCell).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');
+
     expect(gridCell).toHaveFocus();
 
     await userEvent.keyboard('{ArrowDown}');
+
     expect(gridCell).toHaveFocus();
   });
 

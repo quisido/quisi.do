@@ -1,9 +1,6 @@
-import { type ChangeEvent, type ReactElement } from 'react';
+import type { ChangeEvent, ReactElement } from 'react';
 import useElementId from '../../hooks/use-element-id.js';
-import {
-  type ListBoxOption,
-  type ListBoxProps,
-} from '../core/list-box-props.js';
+import type { ListBoxOption, ListBoxProps } from '../core/list-box-props.js';
 import classes from './list-box.module.scss';
 
 const reduceOptionsToValues = (
@@ -58,8 +55,10 @@ export default function ListBox({
           <option
             className={classes['option']}
             key={value}
-            // React does not let you set `selected` on option elements.
-            // selected={values.has(value)}
+            /*
+             * React does not let you set `selected` on option elements.
+             * selected={values.has(value)}
+             */
             value={value}
           >
             {children}

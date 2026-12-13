@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import getContainer from './get-container.js';
 
-describe('getContainer', (): void => {
+describe(getContainer, (): void => {
   it('should throw an error if the container does not exist', (): void => {
     expect((): void => {
       getContainer();

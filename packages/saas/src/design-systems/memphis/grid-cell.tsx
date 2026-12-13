@@ -1,10 +1,10 @@
-import { type Key, type KeyboardEvent, type ReactElement } from 'react';
-import { type GridCell, type GridRow } from '../core/grid-props.js';
-import {
-  type CellCoordinate,
-  type CellCounts,
-  type CellState,
-  getGridCellTabIndex,
+import type { Key, KeyboardEvent, ReactElement } from 'react';
+import type { GridCell, GridRow } from '../core/grid-props.js';
+import { getGridCellTabIndex } from './grid-cell-state.js';
+import type {
+  CellCoordinate,
+  CellCounts,
+  CellState,
 } from './grid-cell-state.js';
 
 type ArrowOffset = readonly number[];

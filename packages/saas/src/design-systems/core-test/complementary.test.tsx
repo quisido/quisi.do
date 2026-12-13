@@ -9,6 +9,7 @@ describe('Complementary', (): void => {
     const { getByRole } = render(<Complementary>Test content</Complementary>);
 
     const complementary: HTMLElement = getByRole('complementary');
+
     expect(complementary).toMatchTextContent('Test content');
   });
 
@@ -22,6 +23,7 @@ describe('Complementary', (): void => {
 
     const main: HTMLElement = getByRole('main');
     const complementary: HTMLElement = getByRole('complementary');
+
     expect(main).toMatchTextContent('Primary portal story');
     expect(main).not.toContainElement(complementary);
     expect(complementary.parentElement).toBe(main.parentElement);
@@ -39,6 +41,7 @@ describe('Complementary', (): void => {
 
     const main: HTMLElement = getByRole('main');
     const complementary: HTMLElement = getByRole('complementary');
+
     expect(main).toContainElement(complementary);
     expect(complementary.parentElement).toBe(main);
   });
@@ -55,6 +58,7 @@ describe('Complementary', (): void => {
     );
 
     const complementary: HTMLElement = getByRole('complementary');
+
     expect(complementary).toMatchTextContent('Stocks to watch');
     expect(complementary).toMatchTextContent('Quisido Futures');
     expect(complementary).toMatchTextContent('Browser Runtime Index');

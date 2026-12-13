@@ -44,13 +44,17 @@ export default function useFeed({ onAppend, onPrepend }: Props): FeedState {
       return (): void => {
         setAppending(true);
 
-        void onAppend()
-          .catch((err: unknown): void => {
+        const loadItems = async (): Promise<void> => {
+          try {
+            await onAppend();
+          } catch (err: unknown) {
             setErrorMessage(toString(err));
-          })
-          .finally((): void => {
+          } finally {
             setAppending(false);
-          });
+          }
+        };
+
+        void loadItems();
       };
     }, [onAppend]),
 
@@ -62,13 +66,17 @@ export default function useFeed({ onAppend, onPrepend }: Props): FeedState {
       return (): void => {
         setPrepending(true);
 
-        void onPrepend()
-          .catch((err: unknown): void => {
+        const loadItems = async (): Promise<void> => {
+          try {
+            await onPrepend();
+          } catch (err: unknown) {
             setErrorMessage(toString(err));
-          })
-          .finally((): void => {
+          } finally {
             setPrepending(false);
-          });
+          }
+        };
+
+        void loadItems();
       };
     }, [onPrepend]),
 

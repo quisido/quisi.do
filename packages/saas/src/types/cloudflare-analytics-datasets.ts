@@ -1,5 +1,5 @@
-import { type CloudflareRumPerformanceEvents } from './cloudflare-rum-performance-events.js';
-import { type CloudflareWorkersInvocations } from './cloudflare-workers-invocations.js';
+import type { CloudflareRumPerformanceEvents } from './cloudflare-rum-performance-events.js';
+import type { CloudflareWorkersInvocations } from './cloudflare-workers-invocations.js';
 
 interface HasKey<K extends number | string> {
   readonly key: K;
@@ -16,10 +16,9 @@ interface HttpRequests1hGroups {
   readonly bytes_sum: number;
   readonly cachedBytes_sum: number;
   readonly cachedRequests_sum: number;
-  readonly clientSSLMap_sum: readonly WithKey<
-    string,
-    Record<'requests', number>
-  >[];
+  readonly clientSSLMap_sum: ReadonlyArray<
+    WithKey<string, Record<'requests', number>>
+  >;
   readonly countryMap_sum: Dimension<string, 'bytes' | 'requests' | 'threats'>;
   readonly encryptedBytes_sum: number;
   readonly encryptedRequests_sum: number;

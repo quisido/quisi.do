@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { type Env as BunEnv } from 'bun';
+import type { Env as BunEnv } from 'bun';
 
 interface ImportMetaEnv {
   readonly CLARITY_TAG?: string | undefined;

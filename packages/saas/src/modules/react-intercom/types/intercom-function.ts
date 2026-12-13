@@ -23,5 +23,5 @@ export default interface IntercomFunction {
 
   // Method `c` and property `q` are defined by Intercom.
   c: (args: readonly unknown[]) => void;
-  q: (readonly unknown[])[];
+  q: Array<readonly unknown[]>;
 }

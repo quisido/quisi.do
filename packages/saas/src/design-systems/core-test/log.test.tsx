@@ -4,15 +4,15 @@ import render from './render.js';
 
 const { Log } = await importTestedDesignSystem();
 
-const mapElementToText = (element: Element): string | null => {
-  return element.textContent;
-};
+const mapElementToText = (element: Element): string | null =>
+  element.textContent;
 
 describe('Log', (): void => {
   it('should expose a log live region', (): void => {
     const { getByRole, getRoleCount } = render(<Log>Test content</Log>);
 
     const log: HTMLElement = getByRole('log');
+
     expect(log).toMatchTextContent('Test content');
     expect(getRoleCount('log')).toBe(1);
   });
@@ -45,6 +45,7 @@ describe('Log', (): void => {
     );
 
     const log: HTMLElement = getByRole('log');
+
     expect(Array.from(log.children).map(mapElementToText)).toStrictEqual([
       'First event',
       'Second event',

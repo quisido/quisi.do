@@ -1,10 +1,7 @@
-import { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { useNavigate } from 'react-router';
-import {
-  Link as DesignSystemLink,
-  type LinkProps,
-} from '../design-systems/memphis/index.js';
-import noop from '../utils/noop.js';
+import { Link as DesignSystemLink } from '../design-systems/memphis/index.js';
+import type { LinkProps } from '../design-systems/memphis/index.js';
 
 export {
   Alert,
@@ -74,16 +71,21 @@ export {
 export const Link = ({ href, ...props }: LinkProps): ReactElement => {
   const navigate = useNavigate();
 
+  const handleClick = async (): Promise<void> => {
+    try {
+      await navigate(href);
+    } catch {
+      // Navigation failures are handled by the router.
+    }
+  };
+
   return (
     <DesignSystemLink
       href={href}
       preventDefault={!href.startsWith('https://')}
       {...props}
       onClick={(): void => {
-        const promise = navigate(href);
-        if (promise instanceof Promise) {
-          void promise.catch(noop);
-        }
+        void handleClick();
       }}
     />
   );

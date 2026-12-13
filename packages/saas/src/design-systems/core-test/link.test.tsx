@@ -11,6 +11,7 @@ describe('Link', (): void => {
     );
 
     const link: HTMLElement = getByName('link', 'Internal resource');
+
     expect(link.tagName).toBe('A');
     expect(link).toHaveAttribute('href', '/vitest');
     expect(getRoleCount('link')).toBe(1);
@@ -22,6 +23,7 @@ describe('Link', (): void => {
     );
 
     const link: HTMLElement = getByName('link', 'External resource');
+
     expect(link.tagName).toBe('A');
     expect(link).toHaveAttribute('href', 'https://quisido.dev/vitest');
     expect(link).toHaveAttribute('rel', 'nofollow noopener noreferrer');
@@ -33,6 +35,7 @@ describe('Link', (): void => {
 
     const link: HTMLElement = getByName('link', 'Tab target');
     await tab();
+
     expect(link).toHaveFocus();
   });
 
@@ -48,8 +51,11 @@ describe('Link', (): void => {
     try {
       const link: HTMLElement = getByName('link', 'Keyboard resource');
       await tab();
+
       expect(link).toHaveFocus();
+
       await enter();
+
       expect(handleClick).toHaveBeenCalledExactlyOnceWith();
       expect(window.location.hash).toBe('#keyboard-link');
     } finally {
@@ -67,8 +73,11 @@ describe('Link', (): void => {
 
     const link: HTMLElement = getByName('link', 'Space resource');
     await tab();
+
     expect(link).toHaveFocus();
+
     await space();
+
     expect(handleClick).not.toHaveBeenCalled();
   });
 
@@ -88,8 +97,8 @@ describe('Link', (): void => {
         cancelable: true,
       });
 
-      expect(link.dispatchEvent(event)).toBe(true);
-      expect(event.defaultPrevented).toBe(false);
+      expect(link.dispatchEvent(event)).toBeTruthy();
+      expect(event.defaultPrevented).toBeFalsy();
       expect(handleClick).toHaveBeenCalledExactlyOnceWith();
       expect(window.location.hash).toBe('#tracked-resource');
     } finally {

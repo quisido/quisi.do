@@ -21,6 +21,7 @@ describe('Time', (): void => {
 
     for (const validTime of validTimes) {
       const { getByRole } = render(<Time>{validTime}</Time>);
+
       expect(getByRole('time')).toHaveTextContent(validTime);
     }
   });

@@ -1,5 +1,5 @@
-import { type KeyboardEvent } from 'react';
-import { type Tab } from '../core/tabs-props.js';
+import type { KeyboardEvent } from 'react';
+import type { Tab } from '../core/tabs-props.js';
 
 type TabKey = Tab['key'];
 

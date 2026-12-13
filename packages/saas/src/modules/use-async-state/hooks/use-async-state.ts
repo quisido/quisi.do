@@ -1,5 +1,6 @@
 import { toString } from 'fmrs';
-import { type RefObject, useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import type { RefObject } from 'react';
 import type AsyncState from '../types/async-state.js';
 import useGetState from './use-get-state.js';
 

@@ -1,12 +1,13 @@
-import { createElement, type ReactElement } from 'react';
-import { type MathProps } from '../core/math-props.js';
+import { createElement } from 'react';
+import type { ReactElement } from 'react';
+import type { MathProps } from '../core/math-props.js';
 import classes from './math.module.scss';
 
 /**
  * Math represents a mathematical expression.
  * @see {@link https://w3c.github.io/aria/#math | WAI-ARIA `math` role}
  */
-export default function Math({
+export default function MathComponent({
   children,
   label,
   labelledBy,

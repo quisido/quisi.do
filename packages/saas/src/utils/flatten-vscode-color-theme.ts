@@ -27,8 +27,10 @@ type FlatTokenColors<T extends VSCodeColorTheme> =
     : Readonly<Record<string, never>>;
 
 type FlatVSCodeColorTheme<T extends VSCodeColorTheme> =
-  // T['colors'] &
-  // T['semanticTokenColors'] &
+  /*
+   * T['colors'] &
+   * T['semanticTokenColors'] &
+   */
   FlatTokenColors<T>;
 
 const EMPTY_OBJECT: Readonly<Record<string, never>> = {};

@@ -3,6 +3,6 @@
     "dbaeumer.vscode-eslint",
     "kravets.vscode-publint",
     "stylelint.vscode-stylelint",
-    "vitest.explorer"
-  ]
+    "vitest.explorer",
+  ],
 }

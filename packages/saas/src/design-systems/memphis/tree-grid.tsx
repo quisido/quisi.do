@@ -1,10 +1,9 @@
-import { type ReactElement, useMemo, useRef } from 'react';
-import {
-  type TreeGridProps,
-  type TreeGridRow,
-} from '../core/tree-grid-props.js';
+import { useMemo, useRef } from 'react';
+import type { ReactElement } from 'react';
+import type { TreeGridProps, TreeGridRow } from '../core/tree-grid-props.js';
 import classes from './tree-grid.module.scss';
-import { type TreeGridBounds, TreeGridRowComponent } from './tree-grid-cell.js';
+import { TreeGridRowComponent } from './tree-grid-cell.js';
+import type { TreeGridBounds } from './tree-grid-cell.js';
 import { useActiveGridCell } from './use-active-grid-cell.js';
 
 export default function TreeGrid({

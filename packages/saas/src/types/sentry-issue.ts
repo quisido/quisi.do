@@ -18,8 +18,10 @@ export interface Metadata {
  */
 
 export default interface SentryIssue {
-  // readonly annotations: [];
-  // readonly assignedTo: null;
+  /*
+   * readonly annotations: [];
+   * readonly assignedTo: null;
+   */
   readonly count: string;
   readonly culprit: string;
   readonly firstSeen: string;
@@ -34,13 +36,17 @@ export default interface SentryIssue {
   readonly metadata: Metadata;
   readonly numComments: number;
   readonly permalink: string;
-  // readonly project: Project;
-  // readonly shareId: null;
+  /*
+   * readonly project: Project;
+   * readonly shareId: null;
+   */
   readonly shortId: string;
-  readonly stats: Record<'24h', readonly (readonly [number, number])[]>;
+  readonly stats: Record<'24h', ReadonlyArray<readonly [number, number]>>;
   readonly status: string; // e.g. 'unresolved'
-  // readonly statusDetails: {};
-  // readonly subscriptionDetails: null;
+  /*
+   * readonly statusDetails: {};
+   * readonly subscriptionDetails: null;
+   */
   readonly title: string;
   readonly type: string; // e.g. 'default'
   readonly userCount: number;

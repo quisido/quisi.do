@@ -1,13 +1,7 @@
-import { type KeyboardEvent, type ReactElement } from 'react';
-import {
-  type TreeGridCell,
-  type TreeGridRow,
-} from '../core/tree-grid-props.js';
-import {
-  type CellCoordinate,
-  type CellState,
-  getGridCellTabIndex,
-} from './grid-cell-state.js';
+import type { KeyboardEvent, ReactElement } from 'react';
+import type { TreeGridCell, TreeGridRow } from '../core/tree-grid-props.js';
+import { getGridCellTabIndex } from './grid-cell-state.js';
+import type { CellCoordinate, CellState } from './grid-cell-state.js';
 import classes from './tree-grid.module.scss';
 
 type ArrowOffset = readonly number[];

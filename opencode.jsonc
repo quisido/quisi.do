@@ -50,17 +50,17 @@
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "~/.config/opencode",
+      "resource": "~/.config/opencode/*",
     },
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "~/.local/share/opencode/log",
+      "resource": "~/.local/share/opencode/log/*",
     },
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "/tmp",
+      "resource": "/tmp/*",
     },
     // Glob/Grep
     {

@@ -13,6 +13,7 @@ describe('Slider', (): void => {
     );
 
     const slider: HTMLElement = getByName('slider', 'Volume');
+
     expect(slider.tagName).toBe('INPUT');
     expect(slider).toHaveAttribute('type', 'range');
     expect(slider).toHaveAttribute('aria-orientation', 'horizontal');
@@ -36,6 +37,7 @@ describe('Slider', (): void => {
     );
 
     const slider: HTMLElement = getByName('slider', 'Zoom');
+
     expect(slider).toHaveAttribute('aria-orientation', 'vertical');
     expect(slider).toHaveAttribute('aria-valuemax', '3');
     expect(slider).toHaveAttribute('aria-valuemin', '1');
@@ -65,6 +67,7 @@ describe('Slider', (): void => {
 
     const slider: HTMLElement = getByName('slider', 'Brightness');
     await tab();
+
     expect(slider).toHaveFocus();
   });
 
@@ -76,12 +79,16 @@ describe('Slider', (): void => {
 
     const slider: HTMLElement = getByName('slider', 'Balance');
     await tab();
+
     expect(slider).toHaveFocus();
+
     await userEvent.keyboard('{ArrowRight}');
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith(51);
 
     rerender(<Slider label="Balance" onChange={handleChange} value={51} />);
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(handleChange).toHaveBeenNthCalledWith(2, 50);
   });
 
@@ -92,6 +99,7 @@ describe('Slider', (): void => {
     );
 
     await userEvent.fill(getByName('slider', 'Threshold'), '65');
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith(65);
   });
 });
