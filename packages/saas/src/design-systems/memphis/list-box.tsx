@@ -1,11 +1,8 @@
-import { type ChangeEvent, type ReactElement } from 'react';
+import type { ChangeEvent, ReactElement } from 'react';
 import useElementId from '../../hooks/use-element-id.js';
 import isDefined from '../../utils/is-defined.js';
-import {
-  type ListBoxOption,
-  type ListBoxProps,
-} from '../core/list-box-props.js';
-import { type RequiredReactNode } from '../core/required-react-node.js';
+import type { ListBoxOption, ListBoxProps } from '../core/list-box-props.js';
+import type { RequiredReactNode } from '../core/required-react-node.js';
 import classes from './list-box.module.scss';
 
 interface StageProps {

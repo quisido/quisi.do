@@ -1,15 +1,10 @@
-import {
-  type KeyboardEvent,
-  type ReactElement,
-  type ReactNode,
-  useRef,
-  useState,
-} from 'react';
-import {
-  type TreeGroup,
-  type TreeItem,
-  type TreeItemKey,
-  type TreeProps,
+import { useRef, useState } from 'react';
+import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
+import type {
+  TreeGroup,
+  TreeItem,
+  TreeItemKey,
+  TreeProps,
 } from '../core/index.js';
 import classes from './tree.module.scss';
 
@@ -34,17 +29,14 @@ const getAccessibleName = ({
 };
 
 const getFirstItemKey = (
-  items: readonly (TreeGroup | TreeItem)[],
-): TreeItemKey | undefined => {
-  return items[0]?.key;
-};
+  items: ReadonlyArray<TreeGroup | TreeItem>,
+): TreeItemKey | undefined => items[0]?.key;
 
-const hasChildItems = (item: TreeGroup | TreeItem): item is TreeGroup => {
-  return 'items' in item && item.items.length > 0;
-};
+const hasChildItems = (item: TreeGroup | TreeItem): item is TreeGroup =>
+  'items' in item && item.items.length > 0;
 
 const reduceItemsToVisibleItems = (
-  items: readonly (TreeGroup | TreeItem)[],
+  items: ReadonlyArray<TreeGroup | TreeItem>,
   parentKey?: TreeItemKey,
 ): VisibleTreeItem[] => {
   const visibleItems: VisibleTreeItem[] = [];
@@ -114,7 +106,8 @@ export default function Tree({
     event.stopPropagation();
 
     switch (event.key) {
-      case ' ': {
+      case ' ':
+      case 'Enter': {
         event.preventDefault();
         onSelect?.(item.key);
         break;
@@ -173,12 +166,6 @@ export default function Tree({
         break;
       }
 
-      case 'Enter': {
-        event.preventDefault();
-        onSelect?.(item.key);
-        break;
-      }
-
       case 'Home': {
         const firstItem: VisibleTreeItem | undefined = visibleItems[0];
 
@@ -196,11 +183,8 @@ export default function Tree({
     parentKey?: TreeItemKey,
   ): ReactElement => {
     const { childItems, isExpanded } = (():
-      | {
-          readonly childItems: readonly TreeItem[];
-          readonly isExpanded: boolean;
-        }
-      | { readonly childItems: undefined; readonly isExpanded: true } => {
+      | Readonly<{ childItems: readonly TreeItem[]; isExpanded: boolean }>
+      | Readonly<{ childItems: undefined; isExpanded: true }> => {
       if (hasChildItems(item)) {
         return { childItems: item.items, isExpanded: item.expanded !== false };
       }

@@ -1,4 +1,3 @@
-/* eslint-disable import-x/no-unassigned-import */
 import { FontWeight } from '../constants/font-weight.js';
 import appendCloudflareInsights from '../utils/append-cloudflare-insights.js';
 import appendGoogleFonts from '../utils/append-google-fonts.js';

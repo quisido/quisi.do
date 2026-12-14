@@ -14,6 +14,7 @@ describe('Meter', (): void => {
     );
 
     const meter: HTMLElement = getByName('meter', 'Storage used');
+
     expect(meter.tagName).toBe('METER');
     expect(meter).toHaveAttribute('aria-labelledby', 'test-meter-label-id');
     expect(meter).toHaveAttribute('aria-valuenow', '50');
@@ -31,6 +32,7 @@ describe('Meter', (): void => {
       );
 
       const meter: HTMLElement = getByMinValue('meter', 'Default minimum', 0);
+
       expect(meter).toHaveAttribute('aria-valuemin', '0');
       expect(meter).toHaveAttribute('min', '0');
     });
@@ -44,6 +46,7 @@ describe('Meter', (): void => {
       );
 
       const meter: HTMLElement = getByMinValue('meter', 'Custom minimum', 20);
+
       expect(meter).toHaveAttribute('aria-valuemin', '20');
       expect(meter).toHaveAttribute('min', '20');
     });
@@ -66,6 +69,7 @@ describe('Meter', (): void => {
       );
 
       const meter: HTMLElement = getByMaxValue('meter', 'Default maximum', 100);
+
       expect(meter).toHaveAttribute('aria-valuemax', '100');
       expect(meter).toHaveAttribute('max', '100');
     });
@@ -79,6 +83,7 @@ describe('Meter', (): void => {
       );
 
       const meter: HTMLElement = getByMaxValue('meter', 'Custom maximum', 80);
+
       expect(meter).toHaveAttribute('aria-valuemax', '80');
       expect(meter).toHaveAttribute('max', '80');
     });
@@ -112,6 +117,7 @@ describe('Meter', (): void => {
       );
 
       const meter: HTMLElement = getByValue('meter', 'Completion ratio', 0.75);
+
       expect(meter).toHaveAttribute('aria-valuenow', '0.75');
       expect(meter).toHaveAttribute('value', '0.75');
     });
@@ -133,6 +139,7 @@ describe('Meter', (): void => {
       );
 
       const meter: HTMLElement = getByName('meter', 'Battery charge');
+
       expect(meter).toHaveAttribute('low', '20');
       expect(meter).toHaveAttribute('high', '80');
       expect(meter).toHaveAttribute('optimum', '90');

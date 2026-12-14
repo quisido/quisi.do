@@ -26,7 +26,7 @@ export default function validateChecked(
   checked: boolean | 'mixed',
 ): void {
   if (!(element instanceof HTMLInputElement) || element.type !== 'checkbox') {
-    if (element.ariaChecked === checked) {
+    if (element.ariaChecked === checked.toString()) {
       return;
     }
 

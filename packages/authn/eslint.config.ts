@@ -1,46 +1,122 @@
 import type { ConfigObject } from 'eslint/config';
-import vitestPlugin from '@vitest/eslint-plugin';
 import {
-  AGENT_TYPESCRIPT_CONFIG,
-  JSON_CONFIG,
-  JSONC_CONFIG,
-  HUMAN_TYPESCRIPT_CONFIG,
-  TYPESCRIPT_DEFINITION_CONFIG,
+  AGENT_LINTER_OPTIONS,
+  AGENT_TYPESCRIPT_RULES,
+  CONFIG as DEFAULT_CONFIG,
+  SETTINGS,
 } from 'quactory/eslint-config';
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
+  { ignores: ['tsconfig.tsbuildinfo', 'worker-configuration.d.ts'] },
+
+  ...DEFAULT_CONFIG,
+
+  // Bust `is-immutable-type`'s stale cache.
   {
-    ignores: [
-      '.wrangler/',
-      'coverage/',
-      'node_modules/',
-      'tsconfig.tsb;uildinfo',
-      'worker-configuration.d.ts',
-    ],
+    files: ['lib/readonly-deep.ts'],
+    rules: {
+      'functional/type-declaration-immutability': [
+        'error',
+        {
+          rules: [
+            {
+              identifiers: '.+',
+              immutability: 'Immutable',
+              comparator: 'AtLeast',
+            },
+          ],
+        },
+      ],
+    },
   },
 
-  JSON_CONFIG,
-  JSONC_CONFIG,
-  { ...AGENT_TYPESCRIPT_CONFIG, files: ['src/**/*.ts', 'src/*.ts'] },
   {
-    ...HUMAN_TYPESCRIPT_CONFIG,
-    files: [
-      'config/**/*.ts',
-      'config/*.ts',
-      'lib/**/*.ts',
-      'lib/*.ts',
-      'test/**/*.ts',
-      'test/*.ts',
-      '*.ts',
-    ],
-  },
-  TYPESCRIPT_DEFINITION_CONFIG,
+    settings: {
+      immutability: {
+        overrides: [
+          ...SETTINGS.immutability.overrides,
 
-  // Package-specific rules
+          {
+            to: 'ReadonlyDeep',
+            type: {
+              from: 'file',
+              path: './lib/readonly-deep.ts',
+              pattern: /^ReadonlyDeep<.+>$/su,
+            },
+          },
+
+          // file
+          {
+            to: 'Immutable',
+            type: {
+              from: 'file',
+              name: ['Cloudflare.Env', 'Env', 'Response'],
+              path: './worker-configuration.d.ts',
+            },
+          },
+
+          // lib
+          {
+            to: 'Immutable',
+            type: {
+              from: 'lib',
+              name: [
+                'Promise',
+                'ReadonlyArray',
+                'ReadonlyMap',
+                'ReadonlySet',
+                'Response',
+              ],
+            },
+          },
+        ],
+      },
+    },
+  },
+
+  // Agent-owned files
+  {
+    files: ['src/**/*.ts', 'src/*.ts'],
+    linterOptions: AGENT_LINTER_OPTIONS,
+    rules: {
+      ...AGENT_TYPESCRIPT_RULES,
+      'import-x/no-restricted-paths': [
+        'error',
+        {
+          zones: [
+            {
+              except: ['./lib/', './src/'],
+              from: '.',
+              message: 'You may only import files from `#lib/` and `src/`.',
+              target: './src/',
+            },
+          ],
+        },
+      ],
+      'no-restricted-globals': [
+        'error',
+        {
+          checkGlobalObject: true,
+          globals: [
+            'crypto',
+            {
+              message:
+                'Import `{ logError, logInfo }` from `#lib/log.js` instead.',
+              name: 'console',
+            },
+            {
+              message: 'Import `fetch` from `#lib/fetch.js` instead.',
+              name: 'fetch',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // Tests
   {
     files: ['test/**/*.test.ts'],
-    name: '@quisido/authn',
-    plugins: { vitest: vitestPlugin },
     rules: {
       'vitest/expect-expect': [
         'error',
@@ -61,7 +137,27 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
         },
       ],
     },
-    settings: { vitest: { typecheck: true } },
+  },
+
+  { files: ['src/index.ts'], rules: { 'import-x/no-default-export': 'off' } },
+
+  {
+    files: ['lib/sentry.ts', 'src/instrument.server.ts'],
+    rules: { 'import-x/no-default-export': 'off' },
+  },
+
+  {
+    files: [
+      'test/**/*.ts',
+      'oxlint.config.ts',
+      'prettier.config.ts',
+      'vite.config.ts',
+      'vitest.config.ts',
+    ],
+    rules: {
+      'functional/immutable-data': 'off',
+      'functional/prefer-immutable-types': 'off',
+    },
   },
 ];
 

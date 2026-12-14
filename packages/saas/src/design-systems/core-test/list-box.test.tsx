@@ -22,6 +22,7 @@ describe('ListBox', (): void => {
     );
 
     const listBox: HTMLElement = getByName('listbox', 'Available colors');
+
     expect(listBox).toHaveAttribute('aria-orientation', 'vertical');
     expect(getRoleCount('option')).toBe(2);
   });
@@ -38,6 +39,7 @@ describe('ListBox', (): void => {
 
     const listBox: HTMLElement = getByName('listbox', 'Focusable choices');
     await tab();
+
     expect(listBox).toHaveFocus();
   });
 
@@ -73,6 +75,7 @@ describe('ListBox', (): void => {
 
     const listBox: HTMLElement = getByName('listbox', 'Changeable');
     await userEvent.selectOptions(listBox, ['1']);
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith(new Set(['1']));
   });
 

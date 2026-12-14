@@ -8,6 +8,7 @@ describe('Document', (): void => {
   it('should be a document', (): void => {
     const { getByRole } = render(<Document>Test content</Document>);
     const doc: HTMLElement = getByRole('document');
+
     expect(doc).toMatchTextContent('Test content');
   });
 
@@ -17,6 +18,7 @@ describe('Document', (): void => {
     );
 
     const banner: HTMLElement = getByRole('banner');
+
     expect(banner).toMatchTextContent('Test banner');
   });
 
@@ -26,6 +28,7 @@ describe('Document', (): void => {
     );
 
     const contentInfo: HTMLElement = getByRole('contentinfo');
+
     expect(contentInfo).toMatchTextContent('Test content info');
   });
 });

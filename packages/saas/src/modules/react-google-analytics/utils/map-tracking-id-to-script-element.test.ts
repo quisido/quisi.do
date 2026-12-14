@@ -3,7 +3,7 @@ import mapTrackingIdToScriptElement from './map-tracking-id-to-script-element.js
 
 const TEST_TRACKING_ID = 'UA-123456789-1';
 
-describe('mapTrackingIdToScriptElement', (): void => {
+describe(mapTrackingIdToScriptElement, (): void => {
   it('should return an async script element', (): void => {
     const script: HTMLScriptElement =
       mapTrackingIdToScriptElement(TEST_TRACKING_ID);

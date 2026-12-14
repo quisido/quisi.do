@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/user-event';
-import { type ChangeEvent, type ReactElement } from 'react';
+import type { ChangeEvent, ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import noop from '../../utils/noop.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
@@ -37,6 +37,7 @@ describe('Form', (): void => {
     );
 
     const form: HTMLElement = getByName('form', 'Account details');
+
     expect(form.tagName).toBe('FORM');
     expect(form).toMatchTextContent('Test content');
   });
@@ -76,6 +77,7 @@ describe('Form', (): void => {
     );
 
     const form: HTMLElement = getByName('form', 'Payment method');
+
     expect(form).toHaveAttribute('aria-label', 'Payment method');
     expect(form).not.toHaveAttribute('aria-labelledby');
     expect(getRoleCount('heading')).toBe(0);
@@ -92,6 +94,7 @@ describe('Form', (): void => {
     );
 
     const form: HTMLElement = getByName('form', 'Test labelled by');
+
     expect(form).toHaveAttribute('aria-labelledby', 'test-form-label-id');
     expect(form).not.toHaveAttribute('aria-label');
   });
@@ -106,6 +109,7 @@ describe('Form', (): void => {
     );
 
     const form: HTMLElement = getByName('form', 'Mixed controls');
+
     expect(form).toContainElement(getByName('textbox', 'Email address'));
     expect(form).toContainElement(getByName('button', 'Validate'));
     expect(form).toContainElement(getByName('link', 'Privacy notice'));
@@ -120,6 +124,7 @@ describe('Form', (): void => {
     );
 
     await click(getByName('button', 'Submit form'));
+
     expect(handleSubmit).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -133,6 +138,7 @@ describe('Form', (): void => {
     );
 
     await click(getByName('button', 'Preview'));
+
     expect(handleClick).toHaveBeenCalledExactlyOnceWith();
     expect(handleSubmit).not.toHaveBeenCalled();
   });
@@ -152,9 +158,11 @@ describe('Form', (): void => {
       'combobox',
       'Changing delivery cadence submits this form.',
     );
+
     expect(getByName('form', 'Notification settings')).toContainElement(select);
 
     await userEvent.selectOptions(select, 'daily');
+
     expect(handleSubmit).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -167,6 +175,7 @@ describe('Form', (): void => {
 
     getByRole('search');
     getByName('searchbox', 'Search criteria');
+
     expect(getOptionalByRole('form')).toBeNull();
   });
 });

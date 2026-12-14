@@ -9,6 +9,7 @@ describe('Note', (): void => {
     const { getByRole, getRoleCount } = render(<Note>Test content</Note>);
 
     const note: HTMLElement = getByRole('note');
+
     expect(note).toMatchTextContent('Test content');
     expect(getRoleCount('note')).toBe(1);
     expect(getRoleCount('comment')).toBe(0);
@@ -34,6 +35,7 @@ describe('Note', (): void => {
     );
 
     const note: HTMLElement = getByRole('note');
+
     expect(note.previousElementSibling).toMatchTextContent(
       'The following results outline support for the tested features.',
     );

@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { EncryptJWT, base64url } from 'jose';
-import assert from './assert.js';
-import now from './now.js';
+import { assert } from './assert.js';
+import { now } from './now.js';
 
 const KEY_BYTES = 32;
 const KEY_PATTERN: Readonly<RegExp> = /^[A-Za-z0-9_-]{43}$/u;

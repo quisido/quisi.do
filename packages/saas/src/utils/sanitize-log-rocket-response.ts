@@ -1,7 +1,7 @@
 import { WHOAMI } from '../constants/whoami.js';
-import {
-  type LogRocketRequest,
-  type LogRocketResponse,
+import type {
+  LogRocketRequest,
+  LogRocketResponse,
 } from '../types/log-rocket.js';
 
 /**

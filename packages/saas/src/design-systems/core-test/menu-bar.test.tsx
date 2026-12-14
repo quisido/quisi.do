@@ -9,11 +9,13 @@ describe('MenuBar', (): void => {
     const { getByRole } = render(<MenuBar>Test content</MenuBar>);
 
     const menuBar: HTMLElement = getByRole('menubar');
+
     expect(menuBar).toMatchTextContent('Test content');
   });
 
   it('should default to horizontal orientation', (): void => {
     const { getByRole } = render(<MenuBar>Commands</MenuBar>);
+
     expect(getByRole('menubar')).toHaveAttribute(
       'aria-orientation',
       'horizontal',
@@ -24,6 +26,7 @@ describe('MenuBar', (): void => {
     const { getByRole } = render(
       <MenuBar orientation="vertical">Commands</MenuBar>,
     );
+
     expect(getByRole('menubar')).toHaveAttribute(
       'aria-orientation',
       'vertical',
@@ -42,7 +45,9 @@ describe('MenuBar', (): void => {
     );
 
     expect(getByName('button', 'First command')).toHaveFocus();
+
     await tab();
+
     expect(getByName('button', 'Second command')).toHaveFocus();
   });
 });

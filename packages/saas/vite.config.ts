@@ -1,12 +1,12 @@
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import react from '@vitejs/plugin-react';
 import ddPlugin from 'dd-trace/esbuild';
-import {
-  type ConfigEnv,
-  defineConfig,
-  type OxcOptions,
-  type UserConfig,
-  type UserConfigFnObject,
+import { defineConfig } from 'vite';
+import type {
+  ConfigEnv,
+  OxcOptions,
+  UserConfig,
+  UserConfigFnObject,
 } from 'vite';
 import reduceEnvironmentVariableNamesToRecord from './src/utils/reduce-environment-variable-names-to-record.js';
 

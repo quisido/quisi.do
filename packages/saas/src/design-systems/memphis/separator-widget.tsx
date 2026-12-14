@@ -1,5 +1,5 @@
-import { type KeyboardEvent, type ReactElement } from 'react';
-import { type SeparatorWidgetProps } from '../core/separator-widget-props.js';
+import type { KeyboardEvent, ReactElement } from 'react';
+import type { SeparatorWidgetProps } from '../core/separator-widget-props.js';
 import classes from './separator-widget.module.scss';
 
 type Orientation = 'horizontal' | 'vertical';
@@ -69,6 +69,20 @@ const getTabIndex = (disabled: boolean): -1 | 0 => {
   return 0;
 };
 
+function Decor(): ReactElement {
+  return (
+    <>
+      <span aria-hidden="true" className={classes['zigzag']} />
+      <span aria-hidden="true" className={classes['orb']} />
+      <span aria-hidden="true" className={classes['handle']}>
+        <span className={classes['handle-dots']} />
+      </span>
+      <span aria-hidden="true" className={classes['triangle']} />
+      <span aria-hidden="true" className={classes['squiggle']} />
+    </>
+  );
+}
+
 export default function SeparatorWidget({
   disabled = false,
   label,
@@ -111,13 +125,7 @@ export default function SeparatorWidget({
       role="separator"
       tabIndex={getTabIndex(disabled)}
     >
-      <span aria-hidden="true" className={classes['zigzag']} />
-      <span aria-hidden="true" className={classes['orb']} />
-      <span aria-hidden="true" className={classes['handle']}>
-        <span className={classes['handle-dots']} />
-      </span>
-      <span aria-hidden="true" className={classes['triangle']} />
-      <span aria-hidden="true" className={classes['squiggle']} />
+      <Decor />
     </div>
   );
 }

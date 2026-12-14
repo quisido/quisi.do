@@ -12,6 +12,7 @@ describe('Button', (): void => {
     );
 
     const button: HTMLElement = getByName('button', 'Command button');
+
     expect(button).not.toHaveAttribute('aria-pressed');
   });
 
@@ -22,6 +23,7 @@ describe('Button', (): void => {
 
     const button: HTMLElement = getByName('button', 'Tab button');
     await tab();
+
     expect(button).toHaveFocus();
   });
 
@@ -32,6 +34,7 @@ describe('Button', (): void => {
     );
 
     await clickButton('Click me');
+
     expect(handleClick).toHaveBeenCalledExactlyOnceWith();
     expect(getByName('button', 'Click me')).toHaveFocus();
   });
@@ -42,6 +45,7 @@ describe('Button', (): void => {
         Disabled
       </Button>,
     );
+
     expect(getByName('button', 'Disabled')).toBeDisabled();
   });
 
@@ -53,8 +57,11 @@ describe('Button', (): void => {
 
     const button: HTMLElement = getByName('button', 'Enter button');
     await tab();
+
     expect(button).toHaveFocus();
+
     await enter();
+
     expect(handleClick).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -66,8 +73,11 @@ describe('Button', (): void => {
 
     const button: HTMLElement = getByName('button', 'Space button');
     await tab();
+
     expect(button).toHaveFocus();
+
     await space();
+
     expect(handleClick).toHaveBeenCalledExactlyOnceWith();
   });
 });

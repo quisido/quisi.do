@@ -15,6 +15,7 @@ describe('ToggleButton', (): void => {
 
     const button: HTMLElement = getByName('button', 'Tabbable');
     await tab();
+
     expect(button).toHaveFocus();
   });
 
@@ -24,6 +25,7 @@ describe('ToggleButton', (): void => {
         Disabled
       </ToggleButton>,
     );
+
     expect(getByName('button', 'Disabled')).toBeDisabled();
   });
 
@@ -36,8 +38,11 @@ describe('ToggleButton', (): void => {
     );
 
     const toggleButton: HTMLElement = getByName('button', 'Press me');
+
     expect(toggleButton).toHaveAttribute('aria-pressed', 'false');
+
     await clickButton('Press me');
+
     expect(handlePress).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -52,6 +57,7 @@ describe('ToggleButton', (): void => {
     const button: HTMLElement = getByName('button', 'Enter button');
     focus(button);
     await enter();
+
     expect(handlePress).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -66,6 +72,7 @@ describe('ToggleButton', (): void => {
     const button: HTMLElement = getByName('button', 'Space button');
     focus(button);
     await space();
+
     expect(handlePress).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -78,8 +85,11 @@ describe('ToggleButton', (): void => {
     );
 
     const toggleButton: HTMLElement = getByName('button', 'Unpress me');
+
     expect(toggleButton).toHaveAttribute('aria-pressed', 'true');
+
     await clickButton('Unpress me');
+
     expect(handleUnpress).toHaveBeenCalledExactlyOnceWith();
   });
 
@@ -91,12 +101,15 @@ describe('ToggleButton', (): void => {
     );
 
     const toggleButton: HTMLElement = getByName('button', 'Pin message');
+
     expect(toggleButton).toHaveAttribute('aria-pressed', 'false');
+
     rerender(
       <ToggleButton onPress={noop} onUnpress={noop} pressed>
         Pin message
       </ToggleButton>,
     );
+
     expect(getByName('button', 'Pin message')).toHaveAttribute(
       'aria-pressed',
       'true',

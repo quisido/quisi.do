@@ -1,5 +1,5 @@
-import { type ReactNode } from 'react';
-import { type RequiredReactNode } from './required-react-node.js';
+import type { ReactNode } from 'react';
+import type { RequiredReactNode } from './required-react-node.js';
 
 interface DeletionProps {
   /**

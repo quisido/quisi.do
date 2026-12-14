@@ -1,5 +1,5 @@
-import { type ReactElement, type ReactNode } from 'react';
-import { type NotificationProps } from '../contexts/notifications.js';
+import type { ReactElement, ReactNode } from 'react';
+import type { NotificationProps } from '../contexts/notifications.js';
 import { Dialog } from './design-system.js';
 
 export default function Notification({
@@ -10,20 +10,10 @@ export default function Notification({
   onDismiss,
   // type,
 }: NotificationProps): ReactElement {
-  const Heading = (): ReactNode => {
-    if (Header === undefined) {
-      return 'Notification';
-    }
-
-    return <Header />;
-  };
+  const heading: ReactNode = Header === undefined ? 'Notification' : <Header />;
 
   return (
-    <Dialog
-      description={description}
-      heading={<Heading />}
-      onDismiss={onDismiss}
-    >
+    <Dialog description={description} heading={heading} onDismiss={onDismiss}>
       {icon}
       <span style={{ fontSize: '0.8em' }}>
         <Message />

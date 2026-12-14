@@ -1,3 +1,3 @@
-export default function now(): number {
+export function now(): number {
   return Date.now();
 }

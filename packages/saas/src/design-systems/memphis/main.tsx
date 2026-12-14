@@ -1,5 +1,5 @@
-import { type ReactElement } from 'react';
-import { type MainProps } from '../core/main-props.js';
+import type { ReactElement } from 'react';
+import type { MainProps } from '../core/main-props.js';
 import classes from './main.module.scss';
 
 export default function Main({ children }: MainProps): ReactElement {

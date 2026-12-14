@@ -13,10 +13,5 @@ export async function fetch(
     throw new Error(`Unexpected host: ${host}`);
   }
 
-  /**
-   * TODO:
-   * - allowlist of hosts
-   * - deny secrets in body, headers, etc.
-   */
   return globalThis.fetch(request, options);
 }

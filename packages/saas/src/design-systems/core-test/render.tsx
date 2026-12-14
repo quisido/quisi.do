@@ -2,13 +2,14 @@ import {
   fireEvent,
   render as testingLibraryRender,
 } from '@testing-library/react';
-import { type UserEvent, userEvent } from '@testing-library/user-event';
-import { type ReactNode } from 'react';
+import { userEvent } from '@testing-library/user-event';
+import type { UserEvent } from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 import { expect } from 'vitest';
 import noop from '../../utils/noop.js';
 import createContainer from './create-container.js';
 import RenderWrapper from './render-wrapper.js';
-import { type DesignSystemRole } from './roles.js';
+import type { DesignSystemRole } from './roles.js';
 
 export interface RenderTest {
   /** clicks on an element */
@@ -124,35 +125,28 @@ export default function render(node: ReactNode): RenderTest {
       fireEvent.focus(element);
     },
 
-    getByAltText: (text: string): HTMLElement => {
-      return getByAltText(text, { exact: true });
-    },
+    getByAltText: (text: string): HTMLElement =>
+      getByAltText(text, { exact: true }),
 
-    getByDescription: (role: string, description: string): HTMLElement => {
-      return getByRole(role, { description });
-    },
+    getByDescription: (role: string, description: string): HTMLElement =>
+      getByRole(role, { description }),
 
-    getByMaxValue: (role: string, name: string, max: number): HTMLElement => {
-      return getByRole(role, { name, value: { max } });
-    },
+    getByMaxValue: (role: string, name: string, max: number): HTMLElement =>
+      getByRole(role, { name, value: { max } }),
 
-    getByMinValue: (role: string, name: string, min: number): HTMLElement => {
-      return getByRole(role, { name, value: { min } });
-    },
+    getByMinValue: (role: string, name: string, min: number): HTMLElement =>
+      getByRole(role, { name, value: { min } }),
 
-    getByName: (role: string, name: string): HTMLElement => {
-      return getByRole(role, { name });
-    },
+    getByName: (role: string, name: string): HTMLElement =>
+      getByRole(role, { name }),
 
     getByRole,
 
-    getByValue: (role: string, name: string, value: number): HTMLElement => {
-      return getByRole(role, { name, value: { now: value } });
-    },
+    getByValue: (role: string, name: string, value: number): HTMLElement =>
+      getByRole(role, { name, value: { now: value } }),
 
-    getHeadingByLevel: (name: string, level: number): HTMLElement => {
-      return getByRole('heading', { level, name });
-    },
+    getHeadingByLevel: (name: string, level: number): HTMLElement =>
+      getByRole('heading', { level, name }),
 
     getOptionalByRole: (role: string): HTMLElement | null => {
       const [element, ...elements] = queryAllByRole(role);
@@ -164,9 +158,7 @@ export default function render(node: ReactNode): RenderTest {
       return element ?? null;
     },
 
-    getRoleCount: (role: string): number => {
-      return queryAllByRole(role).length;
-    },
+    getRoleCount: (role: string): number => queryAllByRole(role).length,
 
     rerender,
 

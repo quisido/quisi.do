@@ -1,6 +1,7 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { expect, it } from 'vitest';
-import render, { type RenderTest } from './render.js';
+import render from './render.js';
+import type { RenderTest } from './render.js';
 
 interface Options {
   readonly getElement: (renderTest: RenderTest) => HTMLElement;
@@ -49,7 +50,6 @@ export default function itShouldBeModal(
     const element: HTMLElement = getElement(renderTest);
 
     for (let ii = 0; ii < KEYBOARD_INTERACTIONS; ii++) {
-      // eslint-disable-next-line no-await-in-loop
       await renderTest.tab();
       expect(element).toContainElement(document.activeElement as HTMLElement);
     }

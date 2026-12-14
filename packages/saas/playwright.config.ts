@@ -1,13 +1,12 @@
 import { cpus } from 'node:os';
 import process from 'node:process';
 
-import {
-  defineConfig,
-  devices,
-  type PlaywrightTestConfig,
-  type ReporterDescription,
+import { defineConfig, devices } from '@playwright/test';
+import type {
+  PlaywrightTestConfig,
+  ReporterDescription,
 } from '@playwright/test';
-import { type TestArgs, type WorkerArgs } from './test/playwright.js';
+import type { TestArgs, WorkerArgs } from './test/playwright.js';
 
 const {
   BASE_URL = 'http://localhost:3000',
@@ -86,7 +85,7 @@ const CONFIG: PlaywrightTestConfig<TestArgs, WorkerArgs> = defineConfig<
   snapshotDir: '.tests/playwright/snapshots',
   tag: [`@${ENVIRONMENT}`],
   testDir: 'src/',
-  testMatch: /.+\.e2e\.ts$/u,
+  testMatch: /.\.e2e\.ts$/u,
   timeout: 30_000,
   use: {
     baseURL: BASE_URL,
@@ -95,14 +94,14 @@ const CONFIG: PlaywrightTestConfig<TestArgs, WorkerArgs> = defineConfig<
     trace: 'on-first-retry',
   },
   /*
-  This is only beneficial for localhost, but we want our configuration to
-  support deployed environments too.
-  webServer: {
-    command: 'npm run start',
-    reuseExistingServer: !IS_CI,
-    url: BASE_URL,
-  },
-  */
+   * This is only beneficial for localhost, but we want our configuration to
+   * support deployed environments too.
+   * webServer: {
+   *   command: 'npm run start',
+   *   reuseExistingServer: !IS_CI,
+   *   url: BASE_URL,
+   * },
+   */
   workers: '50%',
 });
 

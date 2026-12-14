@@ -1,4 +1,4 @@
-import { type Metadata } from '../types/sentry-issue.js';
+import type { Metadata } from '../types/sentry-issue.js';
 import validateObject from './validate-object.js';
 import validateOptional from './validate-optional.js';
 import validateString from './validate-string.js';

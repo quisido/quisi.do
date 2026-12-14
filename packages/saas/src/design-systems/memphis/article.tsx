@@ -1,5 +1,5 @@
-import { type ReactElement } from 'react';
-import { type ArticleProps } from '../core/article-props.js';
+import type { ReactElement } from 'react';
+import type { ArticleProps } from '../core/article-props.js';
 import useId from '../core/use-id.js';
 import classes from './article.module.scss';
 import Heading from './heading.js';

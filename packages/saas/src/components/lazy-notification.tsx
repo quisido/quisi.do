@@ -1,5 +1,6 @@
-import { type ReactElement, type RefObject, useEffect, useState } from 'react';
-import { type NotificationProps } from '../contexts/notifications.js';
+import { useEffect, useState } from 'react';
+import type { ReactElement, RefObject } from 'react';
+import type { NotificationProps } from '../contexts/notifications.js';
 import useMountedRef from '../hooks/use-mounted-ref.js';
 import type NotificationType from '../types/notification.js';
 import mapErrorToNotification from '../utils/map-error-to-notification.js';
@@ -32,19 +33,25 @@ export default function LazyNotification({
 
   // Effects
   useEffect((): void => {
-    void children.then(setNotification).catch((err: unknown): void => {
-      if (!isMountedRef.current) {
-        return;
-      }
+    const loadNotification = async (): Promise<void> => {
+      try {
+        setNotification(await children);
+      } catch (err: unknown) {
+        if (!isMountedRef.current) {
+          return;
+        }
 
-      const errorNotification: NotificationType = mapErrorToNotification(err);
-      setNotification({
-        ...errorNotification,
-        onDismiss: (): void => {
-          setNotification(null);
-        },
-      });
-    });
+        const errorNotification: NotificationType = mapErrorToNotification(err);
+        setNotification({
+          ...errorNotification,
+          onDismiss: (): void => {
+            setNotification(null);
+          },
+        });
+      }
+    };
+
+    void loadNotification();
   }, [children, isMountedRef]);
 
   /**

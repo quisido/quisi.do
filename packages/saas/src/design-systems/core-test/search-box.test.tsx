@@ -13,6 +13,7 @@ describe('SearchBox', (): void => {
     );
 
     const searchBox: HTMLElement = getByName('searchbox', 'Test search box');
+
     expect(searchBox.tagName).toBe('INPUT');
     expect(searchBox).toHaveAttribute('type', 'search');
     expect(searchBox).toHaveValue('');
@@ -63,6 +64,7 @@ describe('SearchBox', (): void => {
     );
 
     const searchBox: HTMLElement = getByName('searchbox', 'Disabled query');
+
     expect(searchBox).toBeDisabled();
     expect(searchBox).toHaveAttribute('aria-disabled', 'true');
   });
@@ -79,6 +81,7 @@ describe('SearchBox', (): void => {
     );
 
     const searchBox: HTMLElement = getByName('searchbox', 'Read-only query');
+
     expect(searchBox).toHaveAttribute('readonly');
     expect(searchBox).toHaveAttribute('aria-readonly', 'true');
     expect(searchBox).toHaveValue('fixed');
@@ -96,6 +99,7 @@ describe('SearchBox', (): void => {
     );
 
     const searchBox: HTMLElement = getByName('searchbox', 'Required query');
+
     expect(searchBox).toBeRequired();
     expect(searchBox).toHaveAttribute('aria-required', 'true');
   });
@@ -110,6 +114,7 @@ describe('SearchBox', (): void => {
 
     const search: HTMLElement = getByRole('search');
     const searchBox: HTMLElement = getByName('searchbox', 'Site search');
+
     expect(search).toContainElement(searchBox);
   });
 });

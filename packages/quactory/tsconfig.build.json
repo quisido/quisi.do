@@ -7,7 +7,15 @@
     "sourceMap": true,
     "sourceRoot": "https://github.com/quisido/quisi.do/raw/main/packages/quactory/",
   },
-  "exclude": [ "eslint.config.ts","node_modules/"],
+  "exclude": [
+    "**/*.test.ts",
+    "eslint.config.ts",
+    "node_modules/",
+    "prettier.config.ts",
+    "test/",
+  ],
   "extends": "./tsconfig.json",
-  "include": ["**/*.ts"],
+  "include": [
+    "**/*.ts",
+  ],
 }

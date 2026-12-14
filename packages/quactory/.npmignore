@@ -1,10 +1,10 @@
 /**/*.test.ts
 /.vscode/
-/eslint-config/eslint-plugin-no-comments.d.ts
 /node_modules/
+/scripts/
 /test/
 /.gitignore
 /.npmignore
+/.semgrepignore
 /eslint.config.ts
 /tsconfig.build.tsbuildinfo
-/tsconfig.tsbuildinfo

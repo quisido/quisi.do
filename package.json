@@ -20,7 +20,6 @@
     "fmrs": "npm --workspace=packages/fmrs start",
     "game": "npm --workspace=packages/game start",
     "knip": "knip",
-    "playwright-mcp": "npx @playwright/mcp --caps devtools,vision --console-level warning --headless --isolated --sandbox --storage-state=.cache/playwright-mcp/storage-state.json",
     "publint": "quisido publint",
     "publish": "bash ./scripts/publish.sh",
     "quisido": "npm --workspace=packages/quisido start",

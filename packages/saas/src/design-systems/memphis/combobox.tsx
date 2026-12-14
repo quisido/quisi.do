@@ -1,5 +1,5 @@
-import { type MouseEvent, type ReactElement } from 'react';
-import { type ComboboxProps } from '../core/combobox-props.js';
+import type { MouseEvent, ReactElement } from 'react';
+import type { ComboboxProps } from '../core/combobox-props.js';
 import classes from './combobox.module.scss';
 import { ComboboxInput, ComboboxListbox } from './combobox-parts.js';
 import { useCombobox } from './use-combobox.js';

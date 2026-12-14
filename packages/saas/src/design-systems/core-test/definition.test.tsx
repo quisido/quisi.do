@@ -11,6 +11,7 @@ describe('Definition', (): void => {
     );
 
     const definition: HTMLElement = getByRole('definition');
+
     expect(definition).toMatchTextContent('Definition content');
   });
 
@@ -24,6 +25,7 @@ describe('Definition', (): void => {
 
     const term: HTMLElement = getByRole('term');
     const definition: HTMLElement = getByRole('definition');
+
     expect(term).toMatchTextContent('Test term');
     expect(term).toHaveAttribute('aria-details', 'test-definition-id');
     expect(definition).toHaveAttribute('id', 'test-definition-id');
@@ -39,9 +41,10 @@ describe('Definition', (): void => {
 
     const definition: HTMLElement = getByRole('definition');
     const button: HTMLElement = getByRole('button');
+
     expect(definition).not.toBe(button);
     expect(definition).not.toHaveAttribute('tabindex');
-    expect(definition.matches('button, input, select, textarea')).toBe(false);
+    expect(definition.matches('button, input, select, textarea')).toBeFalsy();
     expect(button).toMatchTextContent('Interactive control');
   });
 });

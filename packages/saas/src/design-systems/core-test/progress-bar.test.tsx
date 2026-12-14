@@ -14,6 +14,7 @@ describe('ProgressBar', (): void => {
       'progressbar',
       'Uploading files',
     );
+
     expect(progressBar.tagName).toBe('PROGRESS');
     expect(progressBar).toHaveAttribute('aria-readonly', 'true');
     expect(progressBar).toHaveAttribute('aria-valuenow', '25');
@@ -32,7 +33,7 @@ describe('ProgressBar', (): void => {
       );
 
       expectToHaveThrown(
-        /^Progress bar \(#[\d\w-]+\) cannot describe missing element \(#test-non-existent-id\)\.$/u,
+        /^Progress bar \(#[\w-]+\) cannot describe missing element \(#test-non-existent-id\)\.$/u,
       );
     });
 
@@ -112,6 +113,7 @@ describe('ProgressBar', (): void => {
         'Default max',
         100,
       );
+
       expect(progressBar).toHaveAttribute('aria-valuemax', '100');
       expect(progressBar).toHaveAttribute('max', '100');
     });
@@ -122,6 +124,7 @@ describe('ProgressBar', (): void => {
       );
 
       const progressBar: HTMLElement = getByMaxValue('progressbar', 'Max', 50);
+
       expect(progressBar).toHaveAttribute('aria-valuemax', '50');
       expect(progressBar).toHaveAttribute('max', '50');
     });
@@ -148,6 +151,7 @@ describe('ProgressBar', (): void => {
         'Default min',
         0,
       );
+
       expect(progressBar).toHaveAttribute('aria-valuemin', '0');
     });
 
@@ -157,6 +161,7 @@ describe('ProgressBar', (): void => {
       );
 
       const progressBar: HTMLElement = getByMinValue('progressbar', 'Min', 10);
+
       expect(progressBar).toHaveAttribute('aria-valuemin', '10');
     });
 
@@ -189,6 +194,7 @@ describe('ProgressBar', (): void => {
       );
 
       const progressBar: HTMLElement = getByValue('progressbar', 'Value', 50);
+
       expect(progressBar).toHaveAttribute('aria-valuenow', '50');
     });
 

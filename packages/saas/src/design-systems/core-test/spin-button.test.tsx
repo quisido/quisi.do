@@ -23,6 +23,7 @@ describe('SpinButton', (): void => {
     );
 
     const spinButton: HTMLElement = getByName('spinbutton', 'Quantity');
+
     expect(spinButton.tagName).toBe('INPUT');
     expect(spinButton).toHaveAttribute('type', 'number');
     expect(spinButton).toHaveAttribute('name', 'quantity');
@@ -43,6 +44,7 @@ describe('SpinButton', (): void => {
     );
 
     const spinButton: HTMLElement = getByName('spinbutton', 'Bounded quantity');
+
     expect(spinButton).toHaveAttribute('aria-valuemax', '75');
     expect(spinButton).toHaveAttribute('aria-valuemin', '25');
     expect(spinButton).toHaveAttribute('max', '75');
@@ -61,6 +63,7 @@ describe('SpinButton', (): void => {
     );
 
     const spinButton: HTMLElement = getByName('spinbutton', 'Unbounded');
+
     expect(spinButton).not.toHaveAttribute('aria-valuemin');
     expect(spinButton).not.toHaveAttribute('aria-valuemax');
     expect(spinButton).not.toHaveAttribute('min');
@@ -95,6 +98,7 @@ describe('SpinButton', (): void => {
       'Focusable quantity',
     );
     await tab();
+
     expect(spinButton).toHaveFocus();
   });
 
@@ -111,6 +115,7 @@ describe('SpinButton', (): void => {
     const spinButton: HTMLElement = getByName('spinbutton', 'Increment key');
     spinButton.focus();
     await userEvent.keyboard('{ArrowUp}');
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith(3);
   });
 
@@ -126,8 +131,11 @@ describe('SpinButton', (): void => {
 
     const spinButton: HTMLElement = getByName('spinbutton', 'Decrement key');
     spinButton.focus();
+
     expect(spinButton).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith(1);
   });
 
@@ -141,6 +149,7 @@ describe('SpinButton', (): void => {
     );
 
     await userEvent.fill(getByName('spinbutton', 'Editable quantity'), '42');
+
     expect(handleChange).toHaveBeenCalledWith(42);
   });
 
@@ -151,6 +160,7 @@ describe('SpinButton', (): void => {
 
     const spinButton: HTMLElement = getByName('spinbutton', 'Numeric only');
     await type(spinButton, 'abc');
+
     expect(handleChange).not.toHaveBeenCalled();
   });
 });

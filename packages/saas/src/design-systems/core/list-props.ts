@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 export interface ListItem {
   readonly children: ReactNode;
@@ -6,7 +6,7 @@ export interface ListItem {
 }
 
 export interface ListProps {
-  readonly items: readonly Readonly<ListItem>[];
+  readonly items: ReadonlyArray<Readonly<ListItem>>;
   readonly label?: string | undefined;
   readonly labelledBy?: string | undefined;
   readonly ordered?: boolean | undefined;

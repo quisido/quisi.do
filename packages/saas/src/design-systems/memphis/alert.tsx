@@ -1,6 +1,6 @@
-import { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import isDefined from '../../utils/is-defined.js';
-import { type AlertProps } from '../core/alert-props.js';
+import type { AlertProps } from '../core/alert-props.js';
 import useAlert from '../core/use-alert.js';
 import classes from './alert.module.scss';
 import Heading from './heading.js';

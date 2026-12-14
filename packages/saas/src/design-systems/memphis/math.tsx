@@ -1,5 +1,6 @@
-import { createElement, type ReactElement } from 'react';
-import { type MathProps } from '../core/math-props.js';
+import { createElement } from 'react';
+import type { ReactElement } from 'react';
+import type { MathProps } from '../core/math-props.js';
 import classes from './math.module.scss';
 
 export default function MathExpression({

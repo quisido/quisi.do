@@ -1,10 +1,6 @@
-import {
-  type MouseEvent,
-  type MouseEventHandler,
-  type ReactElement,
-} from 'react';
+import type { MouseEvent, MouseEventHandler, ReactElement } from 'react';
 import validateString from '../../utils/validate-string.js';
-import { type LinkProps } from '../core/link-props.js';
+import type { LinkProps } from '../core/link-props.js';
 import classes from './link.module.scss';
 
 const linkClassName: string = validateString(classes['link']);

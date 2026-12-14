@@ -1,14 +1,12 @@
-import {
-  type ChangeEvent,
-  type FocusEvent,
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactElement,
-  useEffect,
-  useRef,
-  useState,
+import { useEffect, useRef, useState } from 'react';
+import type {
+  ChangeEvent,
+  FocusEvent,
+  KeyboardEvent,
+  MouseEvent,
+  ReactElement,
 } from 'react';
-import { type ComboboxProps } from '../core/combobox-props.js';
+import type { ComboboxProps } from '../core/combobox-props.js';
 import useId from '../core/use-id.js';
 import classes from './combobox.module.scss';
 
@@ -40,7 +38,7 @@ export default function Combobox({
   const optionIdPrefix: string = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const optionRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const optionRefs = useRef<Array<HTMLLIElement | null>>([]);
   const selectionRangeRef = useRef<{ end: number; start: number } | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [inputValue, setInputValue] = useState(value);
@@ -137,7 +135,7 @@ export default function Combobox({
 
   useEffect((): VoidFunction => {
     const onDocumentPointerDown = (event: PointerEvent): void => {
-      const target = event.target;
+      const { target } = event;
 
       if (!(target instanceof Node)) {
         return;

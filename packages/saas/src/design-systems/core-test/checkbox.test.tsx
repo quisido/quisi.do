@@ -2,9 +2,10 @@ import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import expectToBeReadOnly from '../../../test/expect-to-be-readonly.js';
 import validateChecked from '../../../test/validate-checked.js';
-import { type CheckboxProps } from '../core/checkbox-props.js';
+import type { CheckboxProps } from '../core/checkbox-props.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
-import render, { type RenderTest } from './render.js';
+import render from './render.js';
+import type { RenderTest } from './render.js';
 
 interface CheckboxTest extends RenderTest {
   readonly checkbox: HTMLInputElement;
@@ -89,6 +90,7 @@ describe('Checkbox', (): void => {
     });
 
     await userEvent.click(checkbox);
+
     expect(handleCheck).not.toHaveBeenCalled();
     expect(handleUncheck).toHaveBeenCalledExactlyOnceWith();
   });
@@ -100,6 +102,7 @@ describe('Checkbox', (): void => {
     });
 
     await userEvent.click(checkbox);
+
     expect(handleCheck).toHaveBeenCalledExactlyOnceWith();
     expect(handleUncheck).not.toHaveBeenCalled();
   });
@@ -111,6 +114,7 @@ describe('Checkbox', (): void => {
     });
 
     await userEvent.click(checkbox);
+
     expect(handleCheck).toHaveBeenCalledExactlyOnceWith();
     expect(handleUncheck).not.toHaveBeenCalled();
   });
@@ -120,9 +124,11 @@ describe('Checkbox', (): void => {
       renderCheckbox({ label: 'Keyboard checkbox', value: false });
 
     focus(checkbox);
+
     expect(checkbox).toHaveFocus();
 
     await space();
+
     expect(handleCheck).toHaveBeenCalledExactlyOnceWith();
     expect(handleUncheck).not.toHaveBeenCalled();
   });
@@ -131,11 +137,13 @@ describe('Checkbox', (): void => {
     const { checkbox, tab } = renderCheckbox({ label: 'Tab checkbox' });
 
     await tab();
+
     expect(checkbox).toHaveFocus();
   });
 
   it('should support required', (): void => {
     const { checkbox } = renderCheckbox({ required: true });
+
     expect(checkbox).toBeRequired();
   });
 
@@ -149,6 +157,7 @@ describe('Checkbox', (): void => {
     expect(checkbox).toBeDisabled();
 
     await userEvent.click(checkbox);
+
     expect(handleCheck).not.toHaveBeenCalled();
     expect(handleUncheck).not.toHaveBeenCalled();
   });

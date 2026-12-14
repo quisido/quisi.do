@@ -1,10 +1,10 @@
-import assert from '#lib/assert.js';
+import { isObjectRecord } from './is-object-record.js';
+import { PATREON_USER_AGENT } from './patreon-user-agent.js';
+import { assert } from '#lib/assert.js';
 import { ErrorCode } from '#lib/error-code.js';
 import { fetch } from '#lib/fetch.js';
 import { formUrlEncoded } from '#lib/form-urlencoded.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
-import isObjectRecord from './is-object-record.js';
-import PATREON_USER_AGENT from './patreon-user-agent.js';
 
 interface PatreonAccessTokenError {
   readonly errorCode: ErrorCode;
@@ -46,71 +46,74 @@ function getPatreonTokenRequestBody(
   return formUrlEncoded({
     client_id: env.PATREON_OAUTH_CLIENT_ID,
     client_secret: env.PATREON_OAUTH_CLIENT_SECRET,
-    code: code,
+    code,
     grant_type: 'authorization_code',
     redirect_uri: env.PATREON_OAUTH_REDIRECT_URI,
   });
 }
 
-function getPatreonTokenErrorCode(
+async function getPatreonTokenErrorCode(
   response: ReadonlyDeep<Response>,
-): ReadonlyDeep<Promise<ErrorCode>> {
-  return response.text().then((body: string): ErrorCode => {
-    if (body.length === 0) {
-      return ErrorCode.PatreonTokenResponseErrorBodyMissing;
-    }
+): Promise<ErrorCode> {
+  const body: string = await response.text();
 
-    const parse: ReadonlyDeep<PatreonTokenBody> = parsePatreonTokenBody(body);
+  if (body.length === 0) {
+    return ErrorCode.PatreonTokenResponseErrorBodyMissing;
+  }
 
-    if (!parse.isJson) {
-      return ErrorCode.PatreonTokenResponseErrorBodyInvalid;
-    }
+  const parse: ReadonlyDeep<PatreonTokenBody> = parsePatreonTokenBody(body);
 
-    const errorCode: ErrorCode | undefined =
-      PATREON_TOKEN_ERROR_CODES[String(isObjectRecord(parse.value))];
+  if (!parse.isJson) {
+    return ErrorCode.PatreonTokenResponseErrorBodyInvalid;
+  }
 
-    assert(errorCode !== undefined);
+  const errorCode: ErrorCode | undefined =
+    PATREON_TOKEN_ERROR_CODES[String(isObjectRecord(parse.value))];
 
-    return errorCode;
-  });
+  assert(errorCode !== undefined, 'Expected a Patreon token error code.');
+
+  return errorCode;
 }
 
 function parsePatreonAccessToken(
   body: string,
 ): ReadonlyDeep<PatreonAccessToken> {
   const json: unknown = JSON.parse(body);
-  assert(isObjectRecord(json));
+  assert(isObjectRecord(json), 'Expected a Patreon token JSON record.');
 
   const { access_token: accessToken } = json;
-  assert(typeof accessToken === 'string');
+  assert(typeof accessToken === 'string', 'Expected a Patreon access token.');
 
   return { accessToken };
 }
 
-function getPatreonAccessTokenFromResponse(
+async function getPatreonAccessTokenFromResponse(
   response: ReadonlyDeep<Response>,
-): ReadonlyDeep<Promise<ReadonlyDeep<PatreonAccessToken>>> {
+): Promise<ReadonlyDeep<PatreonAccessToken>> {
   if (response.status >= HTTP_REDIRECTION) {
-    return getPatreonTokenErrorCode(response).then(
-      (errorCode: ErrorCode): ReadonlyDeep<PatreonAccessToken> => ({
-        errorCode: errorCode,
-      }),
-    );
+    const errorCode: ErrorCode = await getPatreonTokenErrorCode(response);
+
+    return { errorCode };
   }
 
-  return response.text().then(parsePatreonAccessToken);
+  return parsePatreonAccessToken(await response.text());
 }
 
-export default function getPatreonAccessToken(
+export async function getPatreonAccessToken(
   env: ReadonlyDeep<Env>,
   code: string,
-): ReadonlyDeep<Promise<ReadonlyDeep<PatreonAccessToken>>> {
-  return fetch(`https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`, {
-    body: getPatreonTokenRequestBody(env, code),
-    headers: {
-      'content-type': 'application/x-www-form-urlencoded; charset=UTF-8',
-      'user-agent': PATREON_USER_AGENT,
+): Promise<ReadonlyDeep<PatreonAccessToken>> {
+  const response: ReadonlyDeep<Response> = await fetch(
+    `https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`,
+    {
+      body: getPatreonTokenRequestBody(env, code),
+      headers: {
+        'content-type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        'user-agent': PATREON_USER_AGENT,
+      },
+      method: 'POST',
     },
-    method: 'POST',
-  }).then(getPatreonAccessTokenFromResponse);
+  );
+
+  return await getPatreonAccessTokenFromResponse(response);
 }

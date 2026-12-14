@@ -1,3 +1,7 @@
 const PATREON_USER_AGENT: string = 'quisido.dev';
 
-export default PATREON_USER_AGENT;
+function getPatreonUserAgent(env: Env): string {
+  return `${PATREON_USER_AGENT} ${env.VERSION}`;
+}
+
+export { PATREON_USER_AGENT, getPatreonUserAgent };

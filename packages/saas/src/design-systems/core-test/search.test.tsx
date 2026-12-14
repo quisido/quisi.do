@@ -9,6 +9,7 @@ describe('Search', (): void => {
     const { getByRole, getRoleCount } = render(<Search>Test content</Search>);
 
     const search: HTMLElement = getByRole('search');
+
     expect(search.tagName).toBe('SEARCH');
     expect(search).toMatchTextContent('Test content');
     expect(getRoleCount('search')).toBe(1);
@@ -55,6 +56,7 @@ describe('Search', (): void => {
     );
 
     const search: HTMLElement = getByRole('search');
+
     expect(search).toMatchTextContent(
       'CategoryAll resultsDocumentationFilterAdvanced search',
     );
@@ -100,13 +102,20 @@ describe('Search', (): void => {
     }
 
     await click(before);
+
     expect(before).toHaveFocus();
+
     await tab();
+
     expect(search).not.toHaveFocus();
     expect(searchBox).toHaveFocus();
+
     await tab();
+
     expect(button).toHaveFocus();
+
     await tab();
+
     expect(link).toHaveFocus();
   });
 });

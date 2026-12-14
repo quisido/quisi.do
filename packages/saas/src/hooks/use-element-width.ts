@@ -1,11 +1,11 @@
 import {
-  type RefObject,
   useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react';
+import type { RefObject } from 'react';
 
 interface State<T extends HTMLElement> {
   readonly ref: RefObject<T | null>;

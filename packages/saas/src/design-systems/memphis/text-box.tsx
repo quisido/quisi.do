@@ -1,6 +1,6 @@
-import { type ChangeEvent, type ReactElement } from 'react';
+import type { ChangeEvent, ReactElement } from 'react';
 import validateString from '../../utils/validate-string.js';
-import { type TextBoxProps } from '../core/text-box-props.js';
+import type { TextBoxProps } from '../core/text-box-props.js';
 import classes from './text-box.module.scss';
 
 const textBoxClassName: string = validateString(classes['text-box']);

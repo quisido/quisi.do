@@ -42,6 +42,10 @@
       "default": "./eslint-config/index.js",
       "types": "./eslint-config/index.d.ts"
     },
+    "./prettier-config": {
+      "default": "./prettier.config.js",
+      "types": "./prettier.config.d.ts"
+    },
     "./readonly-deep": {
       "default": "./readonly-deep.js",
       "types": "./readonly-deep.d.ts"
@@ -67,11 +71,11 @@
     "url": "git+https://github.com/quisido/quisi.do.git"
   },
   "scripts": {
-    "build": "tsc --build",
-    "eslint": "eslint .",
+    "build": "tsc --build tsconfig.build.json",
+    "clean": "bash ./scripts/clean.sh",
     "fix": "eslint . --fix",
-    "start": "exit 0",
-    "test": "vitest run"
+    "start": "tsc --build tsconfig.build.json --watch",
+    "test": "bash ./scripts/test.sh"
   },
   "type": "module",
   "version": "0.0.1"

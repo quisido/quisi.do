@@ -1,12 +1,12 @@
-import {
-  type PlaywrightTestArgs,
-  type PlaywrightTestOptions,
-  type PlaywrightWorkerArgs,
-  type PlaywrightWorkerOptions,
-  test as base,
-  type TestType,
+import { test as base } from '@playwright/test';
+import type {
+  PlaywrightTestArgs,
+  PlaywrightTestOptions,
+  PlaywrightWorkerArgs,
+  PlaywrightWorkerOptions,
+  TestType,
 } from '@playwright/test';
-import { type TestArgs, type WorkerArgs } from './playwright.js';
+import type { TestArgs, WorkerArgs } from './playwright.js';
 import QuisidoPageObject from './quisido-page-object.js';
 
 export const test: TestType<TestArgs, WorkerArgs> = base.extend<

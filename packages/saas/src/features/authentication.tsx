@@ -1,6 +1,7 @@
 import { WhoAmIResponseCode } from '@quisido/authn-shared';
 import { isObject } from 'fmrs';
-import { type PropsWithChildren, type ReactElement, useEffect } from 'react';
+import { useEffect } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 import { WHOAMI } from '../constants/whoami.js';
 import { AuthenticationProvider } from '../contexts/authentication.js';
 import useEffectEvent from '../hooks/use-effect-event.js';
@@ -14,7 +15,7 @@ const isUnauthenticatedResponseCode = (code: unknown): boolean =>
 
 export default function AuthenticationFeature({
   children,
-}: PropsWithChildren): ReactElement {
+}: Readonly<PropsWithChildren>): ReactElement {
   // States
   const state = useAsyncState<AuthenticationType>();
 

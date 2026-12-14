@@ -21,6 +21,7 @@ runs:
       shell: bash
       env:
         SEMGREP_APP_TOKEN: ${{ inputs.semgrep-app-token }}
+        SEMGREP_REPO_NAME: ${{ github.repository }}
         VITE_TESTED_DESIGN_SYSTEM: template
 
     - name: Save cache

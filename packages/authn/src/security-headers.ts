@@ -1,13 +1,9 @@
-import type { ReadonlyDeep } from '#lib/readonly-deep.js';
-
-const SECURITY_HEADERS: ReadonlyDeep<Record<string, string>> = {
+const SECURITY_HEADERS = {
   'content-security-policy': "frame-ancestors 'none';",
   'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
   'x-frame-options': 'DENY',
-};
+} as const;
 
-export const NOSNIFF_HEADERS: ReadonlyDeep<Record<string, string>> = {
-  'x-content-type-options': 'nosniff',
-};
+const NOSNIFF_HEADERS = { 'x-content-type-options': 'nosniff' } as const;
 
-export default SECURITY_HEADERS;
+export { NOSNIFF_HEADERS, SECURITY_HEADERS };

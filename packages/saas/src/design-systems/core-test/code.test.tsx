@@ -10,6 +10,7 @@ describe('Code', (): void => {
     const { getByRole, getRoleCount } = render(<Code>{source}</Code>);
 
     const code: HTMLElement = getByRole('code');
+
     expect(getRoleCount('code')).toBe(1);
     expect(code).toMatchTextContent(source);
   });
@@ -18,6 +19,7 @@ describe('Code', (): void => {
     const { focus, getByRole } = render(<Code>const value = 1;</Code>);
     const code: HTMLElement = getByRole('code');
     focus(code);
+
     expect(code).not.toHaveFocus();
   });
 
@@ -29,6 +31,7 @@ describe('Code', (): void => {
     );
 
     const code: HTMLElement = getByRole('code');
+
     expect(getRoleCount('code')).toBe(1);
     expect(code).toMatchTextContent('npm run test');
   });
@@ -40,6 +43,7 @@ describe('Code', (): void => {
     const { getByRole } = render(<Code>{source}</Code>);
 
     const code: HTMLElement = getByRole('code');
+
     expect(code.textContent).toBe(source);
   });
 

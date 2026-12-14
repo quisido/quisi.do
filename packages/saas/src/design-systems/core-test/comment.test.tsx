@@ -11,6 +11,7 @@ describe('Comment', (): void => {
     );
 
     const comment: HTMLElement = getByName('comment', 'Test comment');
+
     expect(comment).toMatchTextContent('Test comment content');
   });
 
@@ -24,6 +25,7 @@ describe('Comment', (): void => {
 
     const parentComment: HTMLElement = getByName('comment', 'Parent comment');
     const replyComment: HTMLElement = getByName('comment', 'Reply comment');
+
     expect(parentComment).toContainElement(replyComment);
     expect(getRoleCount('comment')).toBe(2);
   });
@@ -36,6 +38,7 @@ describe('Comment', (): void => {
     );
 
     const comment: HTMLElement = getByName('comment', 'Paginated reply');
+
     expect(comment).toHaveAttribute('aria-level', '3');
     expect(comment).toHaveAttribute('aria-posinset', '2');
     expect(comment).toHaveAttribute('aria-setsize', '5');
@@ -47,6 +50,7 @@ describe('Comment', (): void => {
     );
 
     const comment: HTMLElement = getByName('comment', 'Implicit hierarchy');
+
     expect(comment).not.toHaveAttribute('aria-level');
     expect(comment).not.toHaveAttribute('aria-posinset');
     expect(comment).not.toHaveAttribute('aria-setsize');

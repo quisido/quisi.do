@@ -23,13 +23,13 @@ const validateStat = (
 const validateStatsValue = (
   value: unknown,
   context: readonly string[],
-): readonly (readonly [number, number])[] =>
+): ReadonlyArray<readonly [number, number]> =>
   validateArray(value, validateStat, context);
 
 const validateStats = (
   value: unknown,
   context: readonly string[],
-): Record<'24h', readonly (readonly [number, number])[]> =>
+): Record<'24h', ReadonlyArray<readonly [number, number]>> =>
   validateObject(value, { '24h': validateStatsValue }, context);
 
 export default function validateSentryIssue(

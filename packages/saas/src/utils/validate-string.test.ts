@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import validateString from './validate-string.js';
 
-describe('validateString', (): void => {
+describe(validateString, (): void => {
   it('should throw an error for non-strings', (): void => {
     expect((): void => {
       validateString(true);

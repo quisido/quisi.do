@@ -17,6 +17,7 @@ describe('List', (): void => {
     );
 
     const list: HTMLElement = getByName('list', 'Items');
+
     expect(getRoleCount('listitem')).toBe(2);
     expect(list.firstElementChild).toHaveTextContent('First item');
     expect(list.lastElementChild).toHaveTextContent('Second item');
@@ -25,6 +26,7 @@ describe('List', (): void => {
   it('should default to unordered', (): void => {
     const { getByName } = render(<List items={[]} label="unordered list" />);
     const list: HTMLElement = getByName('list', 'unordered list');
+
     expect(list).toBeInstanceOf(HTMLUListElement);
   });
 
@@ -34,6 +36,7 @@ describe('List', (): void => {
     );
 
     const list: HTMLElement = getByName('list', 'ordered list');
+
     expect(list).toBeInstanceOf(HTMLOListElement);
   });
 });

@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import noop from '../../utils/noop.js';
-import { type DialogProps } from '../core/dialog-props.js';
+import type { DialogProps } from '../core/dialog-props.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import itShouldBeModal from './modal-test-suite.js';
-import render, { type RenderTest } from './render.js';
+import render from './render.js';
+import type { RenderTest } from './render.js';
 
 const { Dialog } = await importTestedDesignSystem();
 
@@ -51,6 +52,7 @@ describe('Dialog', (): void => {
       'dialog',
       'Visible instructions',
     );
+
     expect(dialog).toBe(getByName('dialog', 'Described dialog'));
     expect(dialog).toHaveAttribute('aria-describedby');
     expect(dialog).not.toHaveAttribute('aria-description');
@@ -63,6 +65,7 @@ describe('Dialog', (): void => {
     });
 
     const dialog: HTMLElement = getByName('dialog', 'Related content');
+
     expect(dialog).toMatchTextContent('Content related to the primary window');
   });
 
@@ -71,6 +74,7 @@ describe('Dialog', (): void => {
 
     const dialog: HTMLElement = getByName('dialog', 'Test heading');
     const closeButton: HTMLElement = getByName('button', 'Close');
+
     expect(dialog).toContainElement(closeButton);
   });
 
@@ -78,6 +82,7 @@ describe('Dialog', (): void => {
     const { getByName } = renderDialog({ heading: 'Modeless' });
 
     const dialog: HTMLElement = getByName('dialog', 'Modeless');
+
     expect(dialog).toHaveAttribute('aria-modal', 'false');
   });
 
@@ -97,10 +102,15 @@ describe('Dialog', (): void => {
     const afterButton: HTMLElement = getByName('button', 'After button');
 
     await tab();
+
     expect(childButton).toHaveFocus();
+
     await tab();
+
     expect(closeButton).toHaveFocus();
+
     await tab();
+
     expect(afterButton).toHaveFocus();
   });
 
@@ -128,6 +138,7 @@ describe('Dialog', (): void => {
     });
 
     const childButton: HTMLElement = getByName('button', 'Child button');
+
     expect(childButton).toHaveFocus();
   });
 
@@ -136,6 +147,7 @@ describe('Dialog', (): void => {
     const { clickButton } = renderDialog({ onDismiss: handleDismiss });
 
     await clickButton('Close');
+
     expect(handleDismiss).toHaveBeenCalledExactlyOnceWith();
   });
 });

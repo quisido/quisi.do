@@ -5,7 +5,7 @@
     "lib": [
       "DOM",
       "DOM.Iterable",
-      "ESNext"
+      "ESNext",
     ],
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -13,44 +13,45 @@
     "rootDir": ".",
     "sourceRoot": "src",
     "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo",
-    "types": []
+    "types": [],
   },
   "extends": "quisido/tsconfig.json",
   "include": [
+    "*.cjs",
+    "*.js",
+    "*.json",
+    "*.ts",
+    ".*.json",
+    ".*.ts",
     ".vscode/*.json",
     "public/*.webmanifest",
     "scripts/",
     "src/",
     "src/**/*.json",
     "test/",
-    ".*.json",
-    ".*.ts",
-    "*.cjs",
-    "*.js",
-    "*.json",
-    "*.ts"
+    "types/",
   ],
   "references": [
     {
-      "path": "../authn-shared/tsconfig.build.json"
+      "path": "../authn-shared/tsconfig.build.json",
     },
     {
-      "path": "../csp-shared/tsconfig.build.json"
+      "path": "../csp-shared/tsconfig.build.json",
     },
     {
-      "path": "../fmrs/tsconfig.build.json"
+      "path": "../fmrs/tsconfig.build.json",
     },
     {
-      "path": "../number-format-react/tsconfig.build.json"
+      "path": "../number-format-react/tsconfig.build.json",
     },
     {
-      "path": "../quisido/tsconfig.build.json"
+      "path": "../quisido/tsconfig.build.json",
     },
     {
-      "path": "../use-force-update/tsconfig.build.json"
+      "path": "../use-force-update/tsconfig.build.json",
     },
     {
-      "path": "../use-shallow-memo/tsconfig.build.json"
-    }
-  ]
+      "path": "../use-shallow-memo/tsconfig.build.json",
+    },
+  ],
 }

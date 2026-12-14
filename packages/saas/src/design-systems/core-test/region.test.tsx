@@ -12,6 +12,7 @@ describe('Region', (): void => {
     );
 
     const region: HTMLElement = getByName('region', 'Service health');
+
     expect(region.tagName).toBe('SECTION');
     expect(region).toMatchTextContent('All systems operational.');
     expect(getRoleCount('region')).toBe(1);

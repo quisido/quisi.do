@@ -15,12 +15,11 @@ describe('Not Found', (): void => {
       '/register.php',
       '/wp-register.php',
     ])('%s', async (pathname: string): Promise<void> => {
-      const { expectHeaders, expectStatus, response } = await fetch(pathname, {
-        method,
-      });
+      const { expectCrossOriginResourcePolicy, expectStatus, response } =
+        await fetch(pathname, { method });
 
       expectStatus(StatusCode.NotFound);
-      expectHeaders({ 'cross-origin-resource-policy': 'same-origin' });
+      expectCrossOriginResourcePolicy('same-origin');
 
       await expect(response.text()).resolves.toBe('Not Found');
     });

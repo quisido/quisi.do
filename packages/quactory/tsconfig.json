@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "composite": true,
+    "isolatedDeclarations": true,
+    "isolatedModules": true,
     "lib": ["ESNext"],
     "module": "esnext",
     "noEmit": true,
@@ -8,9 +10,4 @@
   },
   "exclude": ["node_modules/"],
   "include": ["**/*.ts"],
-  "references": [
-    {
-      "path": "./tsconfig.build.json",
-    },
-  ],
 }

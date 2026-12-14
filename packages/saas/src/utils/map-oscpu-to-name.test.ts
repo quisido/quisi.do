@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import mapOscpuToName from './map-oscpu-to-name.js';
 
-describe('mapOscpuToName', (): void => {
+describe(mapOscpuToName, (): void => {
   it('maps known operating systems', (): void => {
     expect(mapOscpuToName('Windows NT 10.0')).toBe('Windows 10');
   });

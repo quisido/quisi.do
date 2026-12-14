@@ -45,15 +45,13 @@ const getActiveDescendant = (combobox: HTMLElement): HTMLElement => {
   return activeDescendant;
 };
 
-const getOptions = (listBox: HTMLElement): readonly HTMLElement[] => {
-  return Array.from(listBox.querySelectorAll('[role="option"]'));
-};
+const getOptions = (listBox: HTMLElement): readonly HTMLElement[] =>
+  Array.from(listBox.querySelectorAll('[role="option"]'));
 
 const toTextContent = ({ textContent }: Element): string => textContent;
 
-const getOptionNames = (listBox: HTMLElement): readonly string[] => {
-  return getOptions(listBox).map(toTextContent);
-};
+const getOptionNames = (listBox: HTMLElement): readonly string[] =>
+  getOptions(listBox).map(toTextContent);
 
 describe('Combobox', (): void => {
   beforeEach((): void => {
@@ -113,18 +111,23 @@ describe('Combobox', (): void => {
 
     const comboBox: HTMLElement = getByName('combobox', 'States');
     await userEvent.type(comboBox, 'A');
+
     expect(comboBox).toHaveValue('Alabama');
     expect(comboBox).toHaveAttribute('aria-expanded', 'true');
     expect(getActiveDescendant(comboBox)).toMatchTextContent('Alabama');
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(comboBox).toHaveValue('Alaska');
     expect(comboBox).toHaveFocus();
 
     const option: HTMLElement = getByName('option', 'Alaska');
+
     expect(option).toHaveAttribute('aria-selected', 'true');
     expect(getActiveDescendant(comboBox)).toBe(option);
 
     await enter();
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith('Alaska');
     expect(comboBox).toHaveAttribute('aria-expanded', 'false');
     expect(comboBox).not.toHaveAttribute('aria-activedescendant');
@@ -252,11 +255,15 @@ describe('Combobox', (): void => {
     expect(button).toHaveAttribute('tabindex', '-1');
 
     await tab();
+
     expect(combobox).toHaveFocus();
+
     await tab();
+
     expect(button).not.toHaveFocus();
 
     button.focus();
+
     expect(button).toHaveFocus();
 
     await userEvent.click(button);
@@ -363,6 +370,7 @@ describe('Combobox', (): void => {
     await userEvent.keyboard('{ArrowDown}');
 
     const activeDescendant: HTMLElement = getActiveDescendant(combobox);
+
     expect(combobox).toHaveFocus();
     expect(combobox).toHaveAttribute('aria-expanded', 'true');
     expect(listBox.contains(activeDescendant)).toBe(true);
@@ -413,6 +421,7 @@ describe('Combobox', (): void => {
     await userEvent.keyboard('{ArrowUp}');
 
     const activeDescendant: HTMLElement = getActiveDescendant(combobox);
+
     expect(combobox).toHaveFocus();
     expect(combobox).toHaveValue('California');
     expect(combobox).toHaveAttribute('aria-expanded', 'true');
@@ -561,6 +570,7 @@ describe('Combobox', (): void => {
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
+
     expect(combobox).toHaveValue('California');
     expect(combobox).toHaveAttribute('aria-expanded', 'false');
     expect(combobox).not.toHaveAttribute('aria-activedescendant');

@@ -1,19 +1,13 @@
-import {
-  type KeyboardEvent,
-  type ReactElement,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import { type Tab, type TabsProps } from '../core/tabs-props.js';
+import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent, ReactElement } from 'react';
+import type { Tab, TabsProps } from '../core/tabs-props.js';
 import useTabs from '../core/use-tabs.js';
 import classes from './tabs.module.scss';
 
 type TabKey = Tab['key'];
 
-const getSelectedKey = (tabs: readonly Tab[]): TabKey | undefined => {
-  return tabs.find(({ active }: Tab): boolean => active)?.key ?? tabs[0]?.key;
-};
+const getSelectedKey = (tabs: readonly Tab[]): TabKey | undefined =>
+  tabs.find(({ active }: Tab): boolean => active)?.key ?? tabs[0]?.key;
 
 const getTabIndex = (isSelected: boolean): -1 | 0 => {
   if (isSelected) {
@@ -73,7 +67,8 @@ export default function Tabs({
     key: TabKey,
   ): void => {
     switch (event.key) {
-      case ' ': {
+      case ' ':
+      case 'Enter': {
         event.preventDefault();
         selectTab(key);
         break;
@@ -132,12 +127,6 @@ export default function Tabs({
         break;
       }
 
-      case 'Enter': {
-        event.preventDefault();
-        selectTab(key);
-        break;
-      }
-
       case 'Home': {
         const firstTab: Tab | undefined = tabs[0];
         if (firstTab !== undefined) {
@@ -151,45 +140,47 @@ export default function Tabs({
 
   return (
     <div className={classes['root']}>
-      {label && <span id={labelId}>{label}</span>}
+      {label !== undefined && label !== '' && <span id={labelId}>{label}</span>}
       <div
         aria-labelledby={labelledBy}
         aria-orientation={orientation}
         className={classes['tab-list']}
         role="tablist"
       >
-        {tabs.map(({ key, label }: Tab, index: number): ReactElement => {
-          const isSelected: boolean = key === selectedKey;
+        {tabs.map(
+          ({ key, label: tabLabel }: Tab, index: number): ReactElement => {
+            const isSelected: boolean = key === selectedKey;
 
-          return (
-            <button
-              aria-controls={`${idPrefix}-panel-${key}`}
-              aria-selected={isSelected}
-              className={classes['tab']}
-              id={`${idPrefix}-tab-${key}`}
-              key={key}
-              onClick={(): void => {
-                selectTab(key);
-              }}
-              onKeyDown={(event: KeyboardEvent<HTMLButtonElement>): void => {
-                handleKeyDown(event, index, key);
-              }}
-              ref={(element: HTMLButtonElement | null): void => {
-                if (element === null) {
-                  tabRefs.current.delete(key);
-                  return;
-                }
+            return (
+              <button
+                aria-controls={`${idPrefix}-panel-${key}`}
+                aria-selected={isSelected}
+                className={classes['tab']}
+                id={`${idPrefix}-tab-${key}`}
+                key={key}
+                onClick={(): void => {
+                  selectTab(key);
+                }}
+                onKeyDown={(event: KeyboardEvent<HTMLButtonElement>): void => {
+                  handleKeyDown(event, index, key);
+                }}
+                ref={(element: HTMLButtonElement | null): void => {
+                  if (element === null) {
+                    tabRefs.current.delete(key);
+                    return;
+                  }
 
-                tabRefs.current.set(key, element);
-              }}
-              role="tab"
-              tabIndex={getTabIndex(isSelected)}
-              type="button"
-            >
-              {label}
-            </button>
-          );
-        })}
+                  tabRefs.current.set(key, element);
+                }}
+                role="tab"
+                tabIndex={getTabIndex(isSelected)}
+                type="button"
+              >
+                {tabLabel}
+              </button>
+            );
+          },
+        )}
       </div>
       {tabs.map(({ key, panel }: Tab): ReactElement => {
         const isSelected: boolean = key === selectedKey;

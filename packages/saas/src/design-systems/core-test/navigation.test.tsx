@@ -19,6 +19,7 @@ describe('Navigation', (): void => {
       'navigation',
       'Primary navigation',
     );
+
     expect(navigation.tagName).toBe('NAV');
     expect(navigation).toHaveAttribute('aria-label', 'Primary navigation');
     expect(getRoleCount('navigation')).toBe(1);
@@ -34,6 +35,7 @@ describe('Navigation', (): void => {
     );
 
     const navigation: HTMLElement = getByName('navigation', 'Documentation');
+
     expect(navigation).toContainElement(getByName('link', 'Overview'));
     expect(navigation).toContainElement(getByName('link', 'API reference'));
     expect(navigation).toContainElement(getByName('link', 'Support'));
@@ -103,11 +105,16 @@ describe('Navigation', (): void => {
     );
 
     await click(before);
+
     expect(before).toHaveFocus();
+
     await tab();
+
     expect(navigation).not.toHaveFocus();
     expect(first).toHaveFocus();
+
     await tab();
+
     expect(second).toHaveFocus();
   });
 });

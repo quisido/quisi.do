@@ -36,6 +36,7 @@ describe('Feed', (): void => {
     const first: HTMLElement = getByName('article', 'First article');
     const second: HTMLElement = getByName('article', 'Second article');
     const third: HTMLElement = getByName('article', 'Third article');
+
     expect(getRoleCount('article')).toBe(3);
     expect(feed).toContainElement(first);
     expect(feed).toContainElement(second);
@@ -50,8 +51,8 @@ describe('Feed', (): void => {
         <Feed
           articles={ARTICLES}
           labelledBy="test-feed-label-id"
-          onAppend={(): Promise<void> => Promise.resolve()}
-          onPrepend={(): Promise<void> => Promise.resolve()}
+          onAppend={async (): Promise<void> => Promise.resolve()}
+          onPrepend={async (): Promise<void> => Promise.resolve()}
         />
       </>,
     );
@@ -86,13 +87,14 @@ describe('Feed', (): void => {
     );
 
     const feed: HTMLElement = getByName('feed', 'News feed');
+
     expect(feed).toHaveAttribute('aria-busy', 'false');
   });
 
   it('should expose when articles are appending', async (): Promise<void> => {
     let resolveAppend!: () => void;
     const handleAppend = vi.fn(
-      (): Promise<void> =>
+      async (): Promise<void> =>
         new Promise((resolve: () => void): void => {
           resolveAppend = resolve;
         }),
@@ -111,6 +113,7 @@ describe('Feed', (): void => {
 
     const feed: HTMLElement = getByName('feed', 'News feed');
     await clickButton('Append articles');
+
     expect(handleAppend).toHaveBeenCalledExactlyOnceWith();
     expect(feed).toHaveAttribute('aria-busy', 'true');
     expect(getByName('button', 'Append articles')).toBeDisabled();
@@ -119,13 +122,14 @@ describe('Feed', (): void => {
     await waitFor((): void => {
       expect(feed).toHaveAttribute('aria-busy', 'false');
     });
+
     expect(getByName('button', 'Append articles')).toBeEnabled();
   });
 
   it('should stay busy while appended articles are rendered', async (): Promise<void> => {
     let resolveAppend!: () => void;
     const handleAppend = vi.fn(
-      (): Promise<void> =>
+      async (): Promise<void> =>
         new Promise((resolve: () => void): void => {
           resolveAppend = resolve;
         }),
@@ -144,6 +148,7 @@ describe('Feed', (): void => {
 
     const feed: HTMLElement = getByName('feed', 'News feed');
     await clickButton('Append articles');
+
     expect(feed).toHaveAttribute('aria-busy', 'true');
 
     rerender(
@@ -166,6 +171,7 @@ describe('Feed', (): void => {
 
     const fourth: HTMLElement = getByName('article', 'Fourth article');
     const append: HTMLElement = getByName('article', 'Append articles');
+
     expect(feed).toHaveAttribute('aria-busy', 'true');
     expect(Array.from(feed.children).slice(-2)).toStrictEqual([fourth, append]);
 
@@ -178,7 +184,7 @@ describe('Feed', (): void => {
   it('should expose when articles are prepending', async (): Promise<void> => {
     let resolvePrepend!: () => void;
     const handlePrepend = vi.fn(
-      (): Promise<void> =>
+      async (): Promise<void> =>
         new Promise((resolve: () => void): void => {
           resolvePrepend = resolve;
         }),
@@ -197,6 +203,7 @@ describe('Feed', (): void => {
 
     const feed: HTMLElement = getByName('feed', 'News feed');
     await clickButton('Prepend articles');
+
     expect(handlePrepend).toHaveBeenCalledExactlyOnceWith();
     expect(feed).toHaveAttribute('aria-busy', 'true');
     expect(getByName('button', 'Prepend articles')).toBeDisabled();
@@ -205,13 +212,14 @@ describe('Feed', (): void => {
     await waitFor((): void => {
       expect(feed).toHaveAttribute('aria-busy', 'false');
     });
+
     expect(getByName('button', 'Prepend articles')).toBeEnabled();
   });
 
   it('should stay busy while prepended articles are rendered', async (): Promise<void> => {
     let resolvePrepend!: () => void;
     const handlePrepend = vi.fn(
-      (): Promise<void> =>
+      async (): Promise<void> =>
         new Promise((resolve: () => void): void => {
           resolvePrepend = resolve;
         }),
@@ -230,6 +238,7 @@ describe('Feed', (): void => {
 
     const feed: HTMLElement = getByName('feed', 'News feed');
     await clickButton('Prepend articles');
+
     expect(feed).toHaveAttribute('aria-busy', 'true');
 
     rerender(
@@ -252,6 +261,7 @@ describe('Feed', (): void => {
 
     const prepend: HTMLElement = getByName('article', 'Prepend articles');
     const intro: HTMLElement = getByName('article', 'Intro article');
+
     expect(feed).toHaveAttribute('aria-busy', 'true');
     expect(Array.from(feed.children).slice(0, 2)).toStrictEqual([
       prepend,
@@ -265,9 +275,9 @@ describe('Feed', (): void => {
   });
 
   it('should expose load failures without staying busy', async (): Promise<void> => {
-    const handleAppend = vi.fn((): Promise<void> => {
-      return Promise.reject(new Error('Unable to append articles'));
-    });
+    const handleAppend = vi.fn(async (): Promise<void> =>
+      Promise.reject(new Error('Unable to append articles')),
+    );
 
     const { clickButton, getByName } = render(
       <>
@@ -315,8 +325,11 @@ describe('Feed', (): void => {
     const second: HTMLElement = getByName('article', 'Second article');
     focus(first);
     await userEvent.keyboard('{PageDown}');
+
     expect(second).toHaveFocus();
+
     await userEvent.keyboard('{PageUp}');
+
     expect(first).toHaveFocus();
   });
 
@@ -332,10 +345,12 @@ describe('Feed', (): void => {
 
     getByName('article', 'Second article').focus();
     await userEvent.keyboard('{Control>}{Home}{/Control}');
+
     expect(getByName('button', 'Before feed')).toHaveFocus();
 
     getByName('article', 'Second article').focus();
     await userEvent.keyboard('{Control>}{End}{/Control}');
+
     expect(getByName('button', 'After feed')).toHaveFocus();
   });
 
@@ -358,13 +373,14 @@ describe('Feed', (): void => {
       );
 
       const article: HTMLElement = getByName('article', 'First article');
+
       expect(article).toHaveAttribute('tabindex', '0');
     });
 
     it('should scroll an article into view when focused', (): void => {
       const scrollIntoView = vi
         .spyOn(HTMLElement.prototype, 'scrollIntoView')
-        .mockImplementation((): void => undefined);
+        .mockReturnValue(undefined);
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
@@ -395,12 +411,19 @@ describe('Feed', (): void => {
       const third: HTMLElement = getByName('article', 'Third article');
 
       await click(first);
+
       expect(first).toHaveFocus();
+
       await tab();
+
       expect(second).toHaveFocus();
+
       await tab();
+
       expect(third).toHaveFocus();
+
       await shiftTab();
+
       expect(second).toHaveFocus();
     });
 
@@ -473,6 +496,7 @@ describe('Feed', (): void => {
 
       const first: HTMLElement = getByName('article', 'First article');
       const second: HTMLElement = getByName('article', 'Second article');
+
       expect(first).toHaveAttribute('aria-posinset', '3');
       expect(first).toHaveAttribute('aria-setsize', '5');
       expect(second).toHaveAttribute('aria-posinset', '4');
@@ -488,11 +512,12 @@ describe('Feed', (): void => {
       );
 
       const first: HTMLElement = getByName('article', 'First article');
+
       expect(first).toHaveAttribute('aria-setsize', '-1');
     });
 
     it('should request prepended articles before focus reaches the start', (): void => {
-      const handlePrepend = vi.fn((): Promise<void> => Promise.resolve());
+      const handlePrepend = vi.fn(async (): Promise<void> => Promise.resolve());
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
@@ -505,11 +530,12 @@ describe('Feed', (): void => {
       );
 
       focus(getByName('article', 'Second article'));
+
       expect(handlePrepend).toHaveBeenCalledExactlyOnceWith();
     });
 
     it('should request appended articles before focus reaches the end', (): void => {
-      const handleAppend = vi.fn((): Promise<void> => Promise.resolve());
+      const handleAppend = vi.fn(async (): Promise<void> => Promise.resolve());
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
@@ -522,15 +548,16 @@ describe('Feed', (): void => {
       );
 
       focus(getByName('article', 'Second article'));
+
       expect(handleAppend).toHaveBeenCalledExactlyOnceWith();
     });
 
     it('should request more articles when focus reaches a descendant', (): void => {
-      const handleAppend = vi.fn((): Promise<void> => Promise.resolve());
-      const handlePrepend = vi.fn((): Promise<void> => Promise.resolve());
+      const handleAppend = vi.fn(async (): Promise<void> => Promise.resolve());
+      const handlePrepend = vi.fn(async (): Promise<void> => Promise.resolve());
       const scrollIntoView = vi
         .spyOn(HTMLElement.prototype, 'scrollIntoView')
-        .mockImplementation((): void => undefined);
+        .mockReturnValue(undefined);
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>

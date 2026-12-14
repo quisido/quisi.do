@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 export type TreeItemKey = number | string;
 
@@ -13,7 +13,7 @@ export interface TreeGroup {
 }
 
 export interface TreeProps {
-  readonly items: readonly (TreeGroup | TreeItem)[];
+  readonly items: ReadonlyArray<TreeGroup | TreeItem>;
   readonly label?: string | undefined;
   readonly labelledBy?: string | undefined;
   readonly multiselectable?: boolean | undefined;

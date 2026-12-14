@@ -28,6 +28,7 @@ describe('Tooltip', (): void => {
     );
 
     const tooltip: HTMLElement = getByRole('tooltip');
+
     expect(tooltip).toMatchTextContent('Test tooltip');
     expect(tooltip).toHaveAttribute('id');
     expect(getRoleCount('tooltip')).toBe(1);
@@ -61,6 +62,7 @@ describe('Tooltip', (): void => {
     button.focus();
 
     expect(button).toHaveFocus();
+
     expectToReferenceTooltip(button, tooltip);
   });
 
@@ -118,6 +120,7 @@ describe('Tooltip', (): void => {
     );
 
     const button: HTMLElement = getByName('button', 'Restore');
+
     expect(button).not.toHaveAttribute(
       'aria-describedby',
       'test-original-description-id',

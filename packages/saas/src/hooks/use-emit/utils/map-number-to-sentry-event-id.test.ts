@@ -5,7 +5,7 @@ const EXPECTED_LENGTH = 32;
 const HEXADECIMAL = /^[0-9a-f]+$/u;
 const TEST_NUMBER: number = Date.now();
 
-describe('mapNumberToSentryEventId', (): void => {
+describe(mapNumberToSentryEventId, (): void => {
   it('should return a hexadecimal value', (): void => {
     expect(mapNumberToSentryEventId(TEST_NUMBER)).toMatch(HEXADECIMAL);
   });

@@ -9,6 +9,7 @@ describe('Timer', (): void => {
     const { getByRole, getRoleCount } = render(<Timer>00:00</Timer>);
 
     const timer: HTMLElement = getByRole('timer');
+
     expect(timer).toMatchTextContent('00:00');
     expect(getRoleCount('timer')).toBe(1);
   });
@@ -19,9 +20,11 @@ describe('Timer', (): void => {
     const timer: HTMLElement = getByRole('timer');
 
     rerender(<Timer>00:01 elapsed</Timer>);
+
     expect(timer).toMatchTextContent('00:01 elapsed');
 
     rerender(<Timer>00:02 elapsed</Timer>);
+
     expect(timer).toMatchTextContent('00:02 elapsed');
   });
 
@@ -31,9 +34,11 @@ describe('Timer', (): void => {
     const timer: HTMLElement = getByRole('timer');
 
     rerender(<Timer>2 seconds remaining</Timer>);
+
     expect(timer).toMatchTextContent('2 seconds remaining');
 
     rerender(<Timer>1 second remaining</Timer>);
+
     expect(timer).toMatchTextContent('1 second remaining');
   });
 
@@ -43,6 +48,7 @@ describe('Timer', (): void => {
     );
 
     const timer: HTMLElement = getByRole('timer');
+
     expect(timer).toMatchTextContent('about 1 minute and 30 seconds remaining');
     expect(timer).not.toHaveAttribute('aria-valuenow');
     expect(timer).not.toHaveAttribute('aria-valuetext');
@@ -56,6 +62,7 @@ describe('Timer', (): void => {
     const timer: HTMLElement = getByRole('timer');
 
     rerender(<Timer>00:10 paused</Timer>);
+
     expect(timer).toMatchTextContent('00:10 paused');
   });
 
@@ -65,6 +72,7 @@ describe('Timer', (): void => {
     const timer: HTMLElement = getByRole('timer');
 
     rerender(<Timer>00:00 remaining</Timer>);
+
     expect(timer).toMatchTextContent('00:00 remaining');
   });
 });

@@ -1,14 +1,16 @@
-import { type Provider } from 'react';
+import type { Provider } from 'react';
 import createContextUtils from '../modules/create-context-utils/index.js';
 import type Notification from '../types/notification.js';
-import { type WithKey } from '../types/with-key.js';
+import type { WithKey } from '../types/with-key.js';
 
 interface BaseNotificationProps {
   readonly onDismiss: VoidFunction;
 }
 
 type Notifications = readonly [
-  readonly (Promise<WithKey<NotificationProps>> | WithKey<NotificationProps>)[],
+  ReadonlyArray<
+    Promise<WithKey<NotificationProps>> | WithKey<NotificationProps>
+  >,
   (notification: Notification) => VoidFunction,
 ];
 

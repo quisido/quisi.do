@@ -9,6 +9,7 @@ describe('Status', (): void => {
     const { getByRole, getRoleCount } = render(<Status>Saving…</Status>);
 
     const status: HTMLElement = getByRole('status');
+
     expect(status).toMatchTextContent('Saving…');
     expect(getRoleCount('status')).toBe(1);
   });
@@ -33,6 +34,7 @@ describe('Status', (): void => {
     );
 
     const status: HTMLElement = getByRole('status');
+
     expect(status).not.toHaveFocus();
     expect(button).toHaveFocus();
   });

@@ -1,15 +1,19 @@
-import { type ErrorCode } from '@quisido/authn-shared';
-import { type ComponentType, type ReactElement } from 'react';
+import type { ErrorCode } from '@quisido/authn-shared';
+import type { ComponentType, ReactElement } from 'react';
 import UnknownErrorMessage from '../components/unknown-error-message.js';
-import { type NoActionNotification } from '../types/notification.js';
+import type { NoActionNotification } from '../types/notification.js';
 import mapAuthnErrorCodeToNotification from '../utils/map-authn-error-code-to-notification.js';
 import mapHashToAuthnErrorCode from '../utils/map-hash-to-authn-error-code.js';
 
 export default class AuthnErrorNotification implements NoActionNotification {
   public readonly description = 'An authentication error occurred.';
+
   public readonly icon = '⚠️';
+
   readonly #Header: ComponentType | undefined;
+
   readonly #Message: ComponentType;
+
   public readonly type = 'error';
 
   public constructor(code: ErrorCode | null) {

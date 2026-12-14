@@ -23,6 +23,7 @@ describe('Application', (): void => {
     );
 
     const application: HTMLElement = getByRole('application');
+
     expect(application).toMatchTextContent('Content');
   });
 
@@ -60,6 +61,7 @@ describe('Application', (): void => {
     );
 
     const application: HTMLElement = getByName('application', 'Described role');
+
     expect(application).toHaveAttribute('aria-roledescription', 'test app');
   });
 
@@ -91,6 +93,7 @@ describe('Application', (): void => {
 
     const article: HTMLElement = getByName('article', 'Tabbable article');
     await tab();
+
     expect(article).toHaveFocus();
   });
 
@@ -107,6 +110,7 @@ describe('Application', (): void => {
 
     const document: HTMLElement = getByRole('document');
     await tab();
+
     expect(document).toHaveFocus();
   });
 });

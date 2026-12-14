@@ -1,4 +1,4 @@
-import { type ARIARole } from 'aria-query';
+import type { ARIARole } from 'aria-query';
 import { mapObjectToKeys } from 'fmrs';
 
 const RECORD: Readonly<Record<DesignSystemRole, boolean>> = {

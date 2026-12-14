@@ -17,6 +17,7 @@ describe('Tree', (): void => {
 
     const tree: HTMLElement = getByName('tree', 'File browser');
     const treeItem: HTMLElement = getByName('treeitem', 'README');
+
     expect(tree).toHaveAttribute('aria-orientation', 'vertical');
     expect(tree).toHaveAttribute('aria-required', 'true');
     expect(tree).toHaveAttribute('aria-multiselectable', 'false');
@@ -62,6 +63,7 @@ describe('Tree', (): void => {
     const parent: HTMLElement = getByName('treeitem', 'Source');
     const group: HTMLElement = getByRole('group');
     const child: HTMLElement = getByName('treeitem', 'index.ts');
+
     expect(tree).toContainElement(parent);
     expect(parent).toHaveAttribute('aria-expanded', 'true');
     expect(parent).toContainElement(group);
@@ -114,22 +116,36 @@ describe('Tree', (): void => {
     const second: HTMLElement = getByName('treeitem', 'Second');
     const secondChild: HTMLElement = getByName('treeitem', 'Second child');
     const third: HTMLElement = getByName('treeitem', 'Third');
+
     expect(first).toHaveAttribute('tabindex', '0');
     expect(second).toHaveAttribute('tabindex', '-1');
 
     first.focus();
+
     expect(first).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(second).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(secondChild).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(third).toHaveFocus();
+
     await userEvent.keyboard('{ArrowUp}');
+
     expect(secondChild).toHaveFocus();
+
     await userEvent.keyboard('{Home}');
+
     expect(first).toHaveFocus();
+
     await userEvent.keyboard('{End}');
+
     expect(third).toHaveFocus();
   });
 
@@ -153,12 +169,19 @@ describe('Tree', (): void => {
     const parent: HTMLElement = getByName('treeitem', 'Parent');
     const child: HTMLElement = getByName('treeitem', 'Child');
     parent.focus();
+
     expect(parent).toHaveFocus();
+
     await userEvent.keyboard('{ArrowRight}');
+
     expect(child).toHaveFocus();
+
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(parent).toHaveFocus();
+
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(handleToggle).toHaveBeenCalledExactlyOnceWith('parent');
   });
 
@@ -181,8 +204,11 @@ describe('Tree', (): void => {
 
     const parent: HTMLElement = getByName('treeitem', 'Parent');
     parent.focus();
+
     expect(parent).toHaveFocus();
+
     await userEvent.keyboard('{ArrowRight}');
+
     expect(handleToggle).toHaveBeenCalledExactlyOnceWith('parent');
   });
 
@@ -201,6 +227,7 @@ describe('Tree', (): void => {
 
     const selected: HTMLElement = getByName('treeitem', 'Selected');
     const available: HTMLElement = getByName('treeitem', 'Available');
+
     expect(selected).toHaveAttribute('aria-selected', 'true');
     expect(selected).not.toHaveAttribute('aria-checked');
     expect(available).toHaveAttribute('aria-selected', 'false');
@@ -208,6 +235,7 @@ describe('Tree', (): void => {
     selected.focus();
     await userEvent.keyboard('{ArrowDown}');
     await userEvent.keyboard('{Enter}');
+
     expect(handleSelect).toHaveBeenCalledExactlyOnceWith('available');
   });
 
@@ -226,6 +254,7 @@ describe('Tree', (): void => {
     const tree: HTMLElement = getByName('tree', 'Multi select tree');
     const checked: HTMLElement = getByName('treeitem', 'Checked');
     const unchecked: HTMLElement = getByName('treeitem', 'Unchecked');
+
     expect(tree).toHaveAttribute('aria-multiselectable', 'true');
     expect(checked).toHaveAttribute('aria-checked', 'true');
     expect(checked).not.toHaveAttribute('aria-selected');

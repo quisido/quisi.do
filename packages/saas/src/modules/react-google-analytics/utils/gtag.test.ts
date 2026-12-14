@@ -13,13 +13,15 @@ const removeDataLayer = (): void => {
   delete googleAnalyticsWindow.dataLayer;
 };
 
-describe('gtag', (): void => {
+describe(gtag, (): void => {
   describe('with `dataLayer`', (): void => {
     beforeEach(addDataLayer);
+
     afterEach(removeDataLayer);
 
     it('should append to `dataLayer`', (): void => {
       gtag('a', true);
+
       expect(googleAnalyticsWindow.dataLayer).toBeInstanceOf(Array);
       expect(googleAnalyticsWindow.dataLayer).toHaveLength(ONE);
     });
@@ -30,6 +32,7 @@ describe('gtag', (): void => {
 
     it('should create `dataLayer`', (): void => {
       gtag('a', true);
+
       expect(googleAnalyticsWindow.dataLayer).toBeInstanceOf(Array);
       expect(googleAnalyticsWindow.dataLayer).toHaveLength(ONE);
     });

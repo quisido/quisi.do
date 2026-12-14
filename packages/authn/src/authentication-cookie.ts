@@ -4,7 +4,7 @@ const AUTHENTICATION_COOKIE_NAME: string = '__Secure-Authentication-Token';
 
 const COOKIE_MAX_AGE: number = 86_400;
 
-export default function createAuthenticationCookie(
+export function createAuthenticationCookie(
   env: ReadonlyDeep<Env>,
   token: string,
 ): string {

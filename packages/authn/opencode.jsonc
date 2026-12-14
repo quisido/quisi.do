@@ -15,6 +15,26 @@
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp",
       },
+      "mdn": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://mcp.mdn.mozilla.net/",
+      },
+      "playwright": {
+        "command": [
+          "npx",
+          "@playwright/mcp",
+          "--caps",
+          "devtools,vision",
+          "--console-level",
+          "warning",
+          "--headless",
+          "--isolated",
+          "--sandbox",
+        ],
+        "disabled": false,
+        "type": "local",
+      },
     },
   },
   "permissions": [
@@ -69,17 +89,17 @@
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "~/.config/opencode",
+      "resource": "~/.config/opencode/*",
     },
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "~/.local/share/opencode/log",
+      "resource": "~/.local/share/opencode/log/*",
     },
     {
       "action": "external_directory",
       "effect": "allow",
-      "resource": "/tmp",
+      "resource": "/tmp/*",
     },
     // Glob/Grep
     {
@@ -106,7 +126,22 @@
     {
       "action": "read",
       "effect": "allow",
+      "resource": ".vscode/*",
+    },
+    {
+      "action": "read",
+      "effect": "allow",
       "resource": "lib/*",
+    },
+    {
+      "action": "read",
+      "effect": "allow",
+      "resource": "migrations/*",
+    },
+    {
+      "action": "read",
+      "effect": "allow",
+      "resource": "node_modules/*",
     },
     {
       "action": "read",

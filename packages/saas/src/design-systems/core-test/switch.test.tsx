@@ -18,10 +18,11 @@ describe('Switch', (): void => {
     );
 
     const switchElement: HTMLElement = getByName('switch', 'Airplane mode');
+
     expect(switchElement.tagName).toBe('INPUT');
     expect(switchElement).toHaveAttribute('type', 'checkbox');
     expect(switchElement).toHaveAttribute('aria-checked', 'true');
-    expect((switchElement as HTMLInputElement).checked).toBe(true);
+    expect((switchElement as HTMLInputElement).checked).toBeTruthy();
     expect(getRoleCount('switch')).toBe(1);
     expect(getRoleCount('checkbox')).toBe(0);
   });
@@ -32,8 +33,9 @@ describe('Switch', (): void => {
     );
 
     const switchElement: HTMLElement = getByName('switch', 'Notifications');
+
     expect(switchElement).toHaveAttribute('aria-checked', 'false');
-    expect((switchElement as HTMLInputElement).checked).toBe(false);
+    expect((switchElement as HTMLInputElement).checked).toBeFalsy();
   });
 
   it('should never expose the invalid mixed switch state', (): void => {
@@ -42,8 +44,11 @@ describe('Switch', (): void => {
     );
 
     const switchElement: HTMLElement = getByName('switch', 'Power');
+
     expect(switchElement).not.toHaveAttribute('aria-checked', 'mixed');
+
     rerender(<Switch label="Power" on onToggle={handleToggle} />);
+
     expect(switchElement).toHaveAttribute('aria-checked', 'true');
     expect(switchElement).not.toHaveAttribute('aria-checked', 'mixed');
   });
@@ -55,6 +60,7 @@ describe('Switch', (): void => {
 
     const switchElement: HTMLElement = getByName('switch', 'Togglable');
     await click(switchElement);
+
     expect(handleToggle).toHaveBeenCalledExactlyOnceWith(false);
   });
 
@@ -64,6 +70,7 @@ describe('Switch', (): void => {
     );
 
     await click(getByName('switch', 'Dark mode'));
+
     expect(handleToggle).toHaveBeenCalledExactlyOnceWith(true);
   });
 
@@ -74,8 +81,11 @@ describe('Switch', (): void => {
 
     const switchElement: HTMLElement = getByName('switch', 'Keyboard switch');
     switchElement.focus();
+
     expect(switchElement).toHaveFocus();
+
     await userEvent.keyboard('[Space]');
+
     expect(handleToggle).toHaveBeenCalledExactlyOnceWith(true);
   });
 
@@ -86,6 +96,7 @@ describe('Switch', (): void => {
 
     const switchElement: HTMLElement = getByName('switch', 'Focusable switch');
     await tab();
+
     expect(switchElement).toHaveFocus();
   });
 });

@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail;
 
-chmod +x ./scripts/lighthouse-localhost.sh &&
+chmod +x ./scripts/lighthouse-localhost.sh;
 
 npx concurrently \
   --hide serve \

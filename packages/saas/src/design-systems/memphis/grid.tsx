@@ -1,6 +1,7 @@
-import { type Key, type ReactElement, useRef } from 'react';
+import { useRef } from 'react';
+import type { Key, ReactElement } from 'react';
 import useElementId from '../../hooks/use-element-id.js';
-import { type GridProps, type GridRow } from '../core/grid-props.js';
+import type { GridProps, GridRow } from '../core/grid-props.js';
 import classes from './grid.module.scss';
 import { GridRowComponent } from './grid-cell.js';
 import { useActiveGridCell } from './use-active-grid-cell.js';

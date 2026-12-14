@@ -29,6 +29,7 @@ describe('Toolbar', (): void => {
     );
 
     const toolbar: HTMLElement = getByName('toolbar', 'Canvas tools');
+
     expect(toolbar).toHaveAttribute('aria-label', 'Canvas tools');
     expect(toolbar).not.toHaveAttribute('aria-labelledby');
   });
@@ -42,6 +43,7 @@ describe('Toolbar', (): void => {
     );
 
     const toolbar: HTMLElement = getByName('toolbar', 'Text tools');
+
     expect(toolbar).toHaveAttribute('aria-labelledby', 'text-tools-heading');
     expect(toolbar).not.toHaveAttribute('aria-label');
   });
@@ -98,9 +100,11 @@ describe('Toolbar', (): void => {
     expect(toolbar).not.toHaveAttribute('tabindex');
 
     bold.focus();
+
     expect(bold).toHaveFocus();
 
     await tab();
+
     expect(italic).toHaveFocus();
   });
 
@@ -114,6 +118,7 @@ describe('Toolbar', (): void => {
         'toolbar',
         'Test default orientation',
       );
+
       expect(toolbar).toHaveAttribute('aria-orientation', 'horizontal');
     });
 
@@ -128,6 +133,7 @@ describe('Toolbar', (): void => {
         'toolbar',
         'Test vertical orientation',
       );
+
       expect(toolbar).toHaveAttribute('aria-orientation', 'vertical');
     });
   });

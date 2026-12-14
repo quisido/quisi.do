@@ -46,6 +46,7 @@ describe('RadioGroup', (): void => {
       );
 
       const radioGroup: HTMLElement = getByName('radiogroup', 'Payment method');
+
       expect(radioGroup).toHaveAttribute(
         'aria-labelledby',
         'test-radio-group-labelled-by-id',
@@ -65,6 +66,7 @@ describe('RadioGroup', (): void => {
         />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
+
       expect(radioGroup).toHaveAttribute('aria-owns', 'first second');
     });
 
@@ -79,6 +81,7 @@ describe('RadioGroup', (): void => {
         />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
+
       expect(radioGroup).toHaveAttribute('aria-owns', 'first second');
     });
 
@@ -93,6 +96,7 @@ describe('RadioGroup', (): void => {
         />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
+
       expect(radioGroup).toHaveAttribute('aria-owns', 'first second');
     });
 
@@ -173,12 +177,14 @@ describe('RadioGroup', (): void => {
 
       const apple: HTMLElement = getByName('radio', 'Apple');
       const banana: HTMLElement = getByName('radio', 'Banana');
+
       expect(apple).toBeChecked();
       expect(apple).toHaveAttribute('aria-checked', 'true');
       expect(banana).not.toBeChecked();
       expect(banana).toHaveAttribute('aria-checked', 'false');
 
       await click(banana);
+
       expect(handleChange).toHaveBeenCalledExactlyOnceWith('banana');
 
       rerender(
@@ -241,6 +247,7 @@ describe('RadioGroup', (): void => {
       );
 
       const internal: HTMLElement = getByName('radio', 'Internal');
+
       expect(internal).toHaveAttribute('aria-posinset', '2');
       expect(internal).toHaveAttribute('aria-setsize', '2');
     });
@@ -262,7 +269,9 @@ describe('RadioGroup', (): void => {
 
     expect(radioGroup).toHaveAttribute('aria-readonly', 'true');
     expect(radio).toHaveAttribute('aria-readonly', 'true');
+
     await click(radio);
+
     expect(handleChange).not.toHaveBeenCalled();
   });
 
@@ -303,8 +312,11 @@ describe('RadioGroup', (): void => {
     const second: HTMLElement = getByName('radio', 'Second');
 
     await tab();
+
     expect(first).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
+
     expect(second).toHaveFocus();
     expect(handleChange).toHaveBeenCalledExactlyOnceWith('second');
   });

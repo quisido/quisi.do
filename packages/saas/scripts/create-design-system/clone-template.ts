@@ -1,7 +1,8 @@
 /// <reference types="bun-types" />
 import { join } from 'node:path';
 
-import { spawn, type Subprocess } from 'bun';
+import { spawn } from 'bun';
+import type { Subprocess } from 'bun';
 
 interface Options {
   readonly dir: string;

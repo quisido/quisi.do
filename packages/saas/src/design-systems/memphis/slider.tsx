@@ -1,6 +1,6 @@
-import { type ChangeEvent, type ReactElement } from 'react';
-import { type SliderProps } from '../core/slider-props.js';
-import { type CssVars } from './css-vars.js';
+import type { ChangeEvent, ReactElement } from 'react';
+import type { SliderProps } from '../core/slider-props.js';
+import type { CssVars } from './css-vars.js';
 import classes from './slider.module.scss';
 
 const DEFAULT_MAX = 100;
@@ -48,6 +48,16 @@ const SliderInput = ({
   />
 );
 
+function Decor(): ReactElement {
+  return (
+    <>
+      <span aria-hidden="true" className={classes['piano']} />
+      <span aria-hidden="true" className={classes['sun']} />
+      <span aria-hidden="true" className={classes['triangle']} />
+    </>
+  );
+}
+
 export default function Slider({
   label,
   max = DEFAULT_MAX,
@@ -75,9 +85,7 @@ export default function Slider({
       data-orientation={orientation}
       style={sliderStyle}
     >
-      <span aria-hidden="true" className={classes['piano']} />
-      <span aria-hidden="true" className={classes['sun']} />
-      <span aria-hidden="true" className={classes['triangle']} />
+      <Decor />
       <span className={classes['header']}>
         <span className={classes['label']}>{label}</span>
         <span aria-hidden="true" className={classes['value']}>

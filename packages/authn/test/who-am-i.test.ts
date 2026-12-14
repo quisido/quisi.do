@@ -5,17 +5,18 @@ import { StatusCode } from '#lib/status-code.js';
 
 describe('Who Am I?', (): void => {
   it('supports OPTIONS', async (): Promise<void> => {
-    const { expectHeaders, expectStatus } = await fetch('/whoami/', {
-      method: 'OPTIONS',
-    });
+    const { expectCrossOriginResourcePolicy, expectStatus } = await fetch(
+      '/whoami/',
+      { method: 'OPTIONS' },
+    );
     expectStatus(StatusCode.OK);
-    expectHeaders({ 'cross-origin-resource-policy': 'same-site' });
+    expectCrossOriginResourcePolicy('same-site');
   });
 
   it('identifies unauthenticated users', async (): Promise<void> => {
     const {
       expectContentType,
-      expectHeaders,
+      expectCrossOriginResourcePolicy,
       expectStatus,
       expectUncacheable,
       response,
@@ -23,8 +24,8 @@ describe('Who Am I?', (): void => {
 
     expectStatus(StatusCode.OK);
     expectContentType('application/json');
+    expectCrossOriginResourcePolicy('same-site');
     expectUncacheable();
-    expectHeaders({ 'cross-origin-resource-policy': 'same-site' });
 
     await expect(response.json()).resolves.toStrictEqual({
       code: ErrorCode.Unauthenticated,

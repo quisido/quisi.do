@@ -1,20 +1,13 @@
-import {
-  type Dispatch,
-  type RefObject,
-  useEffect,
-  useMemo,
-  useReducer,
-  useRef,
-} from 'react';
-import { type ComboboxProps } from '../core/combobox-props.js';
+import { useEffect, useMemo, useReducer, useRef } from 'react';
+import type { Dispatch, RefObject } from 'react';
+import type { ComboboxProps } from '../core/combobox-props.js';
 import useId from '../core/use-id.js';
 import { comboboxReducer } from './combobox-reducer.js';
 import {
-  type ComboboxAction,
-  type ComboboxState,
   getFilteredOptions,
   INITIAL_ACTIVE_OPTION_INDEX,
 } from './combobox-state.js';
+import type { ComboboxAction, ComboboxState } from './combobox-state.js';
 
 interface ComboboxIds {
   readonly inputId: string;

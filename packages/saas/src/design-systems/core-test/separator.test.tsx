@@ -10,6 +10,7 @@ describe('Separator', (): void => {
     const { getByRole, getRoleCount } = render(<Separator />);
 
     const separator: HTMLElement = getByRole('separator');
+
     expect(separator.tagName).toBe('HR');
     expect(separator).not.toHaveAttribute('tabindex');
     expect(separator).not.toHaveAttribute('aria-valuenow');
@@ -28,9 +29,12 @@ describe('Separator', (): void => {
     );
 
     const separator: HTMLElement = getByRole('separator');
+
     expect(separator.previousElementSibling).toMatchTextContent('Overview');
     expect(separator.nextElementSibling).toMatchTextContent('Details');
+
     await tab();
+
     expect(separator).not.toHaveFocus();
   });
 
@@ -54,6 +58,7 @@ describe('Separator', (): void => {
     );
 
     const separator: HTMLElement = getByName('separator', 'Resize navigation');
+
     expect(separator).toHaveAttribute('aria-orientation', 'horizontal');
     expect(separator).toHaveAttribute('aria-valuemax', '300');
     expect(separator).toHaveAttribute('aria-valuemin', '100');
@@ -66,6 +71,7 @@ describe('Separator', (): void => {
     const { getByRole } = render(<SeparatorWidget value={50} />);
 
     const separator: HTMLElement = getByRole('separator');
+
     expect(separator).toHaveAttribute('aria-valuemax', '100');
     expect(separator).toHaveAttribute('aria-valuemin', '0');
     expect(separator).toHaveAttribute('aria-valuenow', '50');
@@ -87,6 +93,7 @@ describe('Separator', (): void => {
       'separator',
       'Resize editor panes',
     );
+
     expect(separator).toHaveAttribute('aria-labelledby', 'resize-label');
     expect(separator).toHaveAttribute(
       'aria-valuetext',
@@ -122,9 +129,12 @@ describe('Separator', (): void => {
 
     const separator: HTMLElement = getByRole('separator');
     await tab();
+
     expect(separator).toHaveFocus();
+
     await userEvent.keyboard('{ArrowRight}');
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(handleChange).toHaveBeenNthCalledWith(1, 51);
     expect(handleChange).toHaveBeenNthCalledWith(2, 49);
   });
@@ -141,9 +151,12 @@ describe('Separator', (): void => {
 
     const separator: HTMLElement = getByRole('separator');
     await tab();
+
     expect(separator).toHaveFocus();
+
     await userEvent.keyboard('{ArrowDown}');
     await userEvent.keyboard('{ArrowUp}');
+
     expect(handleChange).toHaveBeenNthCalledWith(1, 51);
     expect(handleChange).toHaveBeenNthCalledWith(2, 49);
   });
@@ -156,8 +169,11 @@ describe('Separator', (): void => {
 
     const separator: HTMLElement = getByRole('separator');
     await tab();
+
     expect(separator).toHaveFocus();
+
     await userEvent.keyboard('{ArrowRight}');
+
     expect(handleChange).toHaveBeenCalledExactlyOnceWith(10);
   });
 
@@ -168,10 +184,13 @@ describe('Separator', (): void => {
     );
 
     const separator: HTMLElement = getByRole('separator');
+
     expect(separator).toHaveAttribute('aria-disabled', 'true');
     expect(separator).toHaveAttribute('tabindex', '-1');
+
     separator.focus();
     await userEvent.keyboard('{ArrowRight}');
+
     expect(handleChange).not.toHaveBeenCalled();
   });
 });

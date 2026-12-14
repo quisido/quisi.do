@@ -1,4 +1,4 @@
-import { type KeyboardEvent } from 'react';
+import type { KeyboardEvent } from 'react';
 import { FOCUSABLE_SELECTORS } from '../core/focusable-selectors.js';
 
 const FOCUSABLE_SELECTOR: string = [...FOCUSABLE_SELECTORS].join(', ');

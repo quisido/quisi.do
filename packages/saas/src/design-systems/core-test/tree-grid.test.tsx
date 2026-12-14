@@ -200,9 +200,11 @@ describe('TreeGrid', (): void => {
     expect(second).toHaveAttribute('aria-readonly', 'false');
 
     first.focus();
+
     expect(first).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');
+
     expect(second).toHaveFocus();
   });
 
@@ -233,9 +235,11 @@ describe('TreeGrid', (): void => {
     expect(editable).toHaveAttribute('aria-readonly', 'false');
 
     locked.focus();
+
     expect(locked).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');
+
     expect(editable).toHaveFocus();
   });
 
@@ -275,24 +279,29 @@ describe('TreeGrid', (): void => {
     expect(delta.tabIndex).toBe(-1);
 
     alpha.focus();
+
     expect(alpha).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');
+
     expect(bravo).toHaveFocus();
     expect(alpha.tabIndex).toBe(-1);
     expect(bravo.tabIndex).toBe(0);
 
     await userEvent.keyboard('{ArrowDown}');
+
     expect(delta).toHaveFocus();
     expect(bravo.tabIndex).toBe(-1);
     expect(delta.tabIndex).toBe(0);
 
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(charlie).toHaveFocus();
     expect(delta.tabIndex).toBe(-1);
     expect(charlie.tabIndex).toBe(0);
 
     await userEvent.keyboard('{ArrowUp}');
+
     expect(alpha).toHaveFocus();
     expect(charlie.tabIndex).toBe(-1);
     expect(alpha.tabIndex).toBe(0);
@@ -330,21 +339,27 @@ describe('TreeGrid', (): void => {
     const foxtrot: HTMLElement = getByName('gridcell', 'Foxtrot');
 
     echo.focus();
+
     expect(echo).toHaveFocus();
 
     await userEvent.keyboard('{Home}');
+
     expect(delta).toHaveFocus();
 
     await userEvent.keyboard('{End}');
+
     expect(foxtrot).toHaveFocus();
 
     await userEvent.keyboard('{Control>}{Home}{/Control}');
+
     expect(alpha).toHaveFocus();
 
     await userEvent.keyboard('{End}');
+
     expect(charlie).toHaveFocus();
 
     await userEvent.keyboard('{Control>}{End}{/Control}');
+
     expect(foxtrot).toHaveFocus();
   });
 
@@ -376,12 +391,15 @@ describe('TreeGrid', (): void => {
     expect(collapsed.parentElement).toHaveAttribute('aria-expanded', 'false');
 
     parent.focus();
+
     expect(parent).toHaveFocus();
 
     await userEvent.keyboard('{ArrowDown}');
+
     expect(child).toHaveFocus();
 
     await userEvent.keyboard('{ArrowDown}');
+
     expect(collapsed).toHaveFocus();
   });
 
@@ -396,18 +414,23 @@ describe('TreeGrid', (): void => {
     const gridCell: HTMLElement = getByName('gridcell', 'Only cell');
 
     gridCell.focus();
+
     expect(gridCell).toHaveFocus();
 
     await userEvent.keyboard('{ArrowLeft}');
+
     expect(gridCell).toHaveFocus();
 
     await userEvent.keyboard('{ArrowUp}');
+
     expect(gridCell).toHaveFocus();
 
     await userEvent.keyboard('{ArrowRight}');
+
     expect(gridCell).toHaveFocus();
 
     await userEvent.keyboard('{ArrowDown}');
+
     expect(gridCell).toHaveFocus();
   });
 });

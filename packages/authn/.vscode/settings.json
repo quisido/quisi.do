@@ -4,6 +4,8 @@
     "coverage/": true,
     "node_modules/": true,
     "src/": true,
+    "src/instrument.server.ts": false,
     "tsconfig.tsbuildinfo": true,
+    "worker-configuration.d.ts": true,
   },
 }

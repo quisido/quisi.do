@@ -13,6 +13,7 @@ describe('ContentInfo', (): void => {
     );
 
     const contentInfo: HTMLElement = getByRole('contentinfo');
+
     expect(contentInfo).toMatchTextContent('Test content');
   });
 });
