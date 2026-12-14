@@ -19,11 +19,14 @@ npx tsc --skipLibCheck;
 npx vitest run;
 
 # Semgrep
-(
-  cd "$(git rev-parse --show-toplevel)";
-  if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
-    semgrep scan --pro --strict --subdir packages/authn;
-  else
-    semgrep ci --subdir packages/authn;
-  fi;
-)
+if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
+  semgrep scan --matching-explanations --pro --quiet --strict .;
+else
+  (
+    cd "$(git rev-parse --show-toplevel)";
+    semgrep ci \
+      --matching-explanations \
+      --quiet \
+      --subdir packages/authn;
+  )
+fi;
