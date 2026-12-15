@@ -1,14 +1,11 @@
 import { defineCloudflareOptions } from '@sentry/cloudflare';
 import type { CloudflareOptions } from '@sentry/cloudflare';
-import type { ReadonlyDeep } from './readonly-deep.js';
 
-type OptionsFn = (
-  env: ReadonlyDeep<Env>,
-) => ReadonlyDeep<CloudflareOptions> | undefined;
+type OptionsFn = (env: Env) => Readonly<CloudflareOptions> | undefined;
 
 /** @see https://docs.sentry.io/platforms/javascript/configuration/options/#traces-sample-rate */
 const OPTIONS: OptionsFn = defineCloudflareOptions(
-  (env: ReadonlyDeep<Env>): Readonly<CloudflareOptions> => ({
+  (env: Env): Readonly<CloudflareOptions> => ({
     dataCollection: {
       cookies: {
         deny: ['__Secure-Authentication-Token', '__Secure-Session-ID'],

@@ -7,6 +7,7 @@ const CONFIG: Readonly<OxlintConfig> = defineConfig({
   extends: [cloudflare],
   ignorePatterns: [
     ...cloudflare.ignorePatterns,
+    '.ruff_cache/',
     '.wrangler/',
     'coverage/',
     'node_modules/',

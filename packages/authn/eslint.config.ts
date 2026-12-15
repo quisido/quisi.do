@@ -5,6 +5,7 @@ import {
   CONFIG as DEFAULT_CONFIG,
   SETTINGS,
 } from 'quactory/eslint-config';
+import { FETCH_TEST_UTILS } from './config/eslint-config/fetch-test-utils.js';
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   { ignores: ['tsconfig.tsbuildinfo', 'worker-configuration.d.ts'] },
@@ -50,8 +51,24 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
             to: 'Immutable',
             type: {
               from: 'file',
-              name: ['Cloudflare.Env', 'Env', 'Response'],
+              name: [
+                'Cloudflare.Env',
+                'D1Meta',
+                'D1PreparedStatement',
+                'D1Response',
+                'D1Result',
+                'Env',
+                'Response',
+              ],
               path: './worker-configuration.d.ts',
+            },
+          },
+          {
+            to: 'Immutable',
+            type: {
+              from: 'file',
+              path: './worker-configuration.d.ts',
+              pattern: /^D1Result<.+>$/su,
             },
           },
 
@@ -122,17 +139,10 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
         'error',
         {
           assertFunctionNames: [
+            ...FETCH_TEST_UTILS,
             'assert',
             'expect',
-            'expectContentType',
-            'expectErrorRedirect',
-            'expectHeaders',
-            'expectNoBody',
-            'expectPermanentCache',
-            'expectRedirect',
-            'expectStatus',
             'expectToContainExactly',
-            'expectUncacheable',
           ],
         },
       ],

@@ -2,6 +2,7 @@
 
 set -Eeuo pipefail;
 
+# Enforce only TypeScript files.
 invalid_files=$(find src/ -type f ! -name "*.ts" | sed 's/^/• /');
 if [ -n "$invalid_files" ]; then
   if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then

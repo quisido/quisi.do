@@ -1,5 +1,6 @@
 import { describe, it } from 'vitest';
 import { fetch } from './utils/fetch.js';
+import { expectInfoLog } from './utils/expect-log.js';
 import { StatusCode } from '#lib/status-code.js';
 
 describe('Method Not Allowed', (): void => {
@@ -13,6 +14,12 @@ describe('Method Not Allowed', (): void => {
             pathname,
             { method },
           );
+
+          expectInfoLog({
+            method,
+            pathname,
+            status: StatusCode.MethodNotAllowed,
+          });
 
           expectStatus(StatusCode.MethodNotAllowed);
           expectCrossOriginResourcePolicy('same-origin');

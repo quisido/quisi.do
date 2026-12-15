@@ -1,27 +1,14 @@
-import { base64url, jwtDecrypt } from 'jose';
-import { assert, describe, expect, it } from 'vitest';
+import { describe, it } from 'vitest';
 import { env } from 'cloudflare:workers';
 import { OAuthProvider } from '../lib/oauth-provider.js';
-import { expectPatreonOAuthIdentity } from './utils/expect-patreon-oauth-identity.js';
-import { expectToContainExactly } from './utils/expect-to-contain-exactly.js';
+import { createUser } from '../lib/create-user.js';
+import { Gender } from '../lib/gender.js';
 import { fetch } from './utils/fetch.js';
 import { createPatreonRequest } from './utils/create-patreon-request.js';
+import { expectStringMatching } from './utils/expect-string-matching.js';
 import { StatusCode } from '#lib/status-code.js';
 
-const {
-  AUTHN_DB,
-  COOKIE_DOMAIN,
-  JWT_AUDIENCE,
-  JWT_ENCRYPTION_SECRET,
-  JWT_ISSUER,
-  ORIGIN,
-  PATREON_OAUTH_HOST,
-} = env;
-
-assert(
-  JWT_ENCRYPTION_SECRET !== undefined,
-  'Expected a JWT encryption secret.',
-);
+const { ORIGIN } = env;
 
 describe('Patreon OAuth', (): void => {
   it('supports OPTIONS', async (): Promise<void> => {
@@ -29,92 +16,61 @@ describe('Patreon OAuth', (): void => {
     expectStatus(StatusCode.OK);
   });
 
-  it('succeeds', async (): Promise<void> => {
-    const testOAuthId = 'test-id';
-    const testUserId = 1;
-
-    await AUTHN_DB.prepare(
-      `
-INSERT INTO \`users\` (\`id\`, \`registrationTimestamp\`)
-VALUES (?, ?)
-`,
-    )
-      .bind(testUserId, Date.now())
-      .run();
-
-    await AUTHN_DB.prepare(
-      `
-INSERT INTO \`oauth\` (\`userId\`, \`oAuthProvider\`, \`oAuthId\`)
-VALUES (?, ?, ?);
-`,
-    )
-      .bind(testUserId, OAuthProvider.Patreon, testOAuthId)
-      .run();
-
+  it('handles new users', async (): Promise<void> => {
     const {
       cookieHeader,
-      identityRequestInit,
+      expectedIdentityRequest,
+      expectedTokenRequest,
       returnPath,
-      tokenRequestInit,
-      tokenResponseBody,
       url,
     } = createPatreonRequest();
+
     const {
+      expectAuthCookie,
       expectCrossOriginResourcePolicy,
       expectRedirect,
       expectUncacheable,
-      response,
     } = await fetch(url, {
+      expectedRequests: [expectedTokenRequest, expectedIdentityRequest],
       headers: { Cookie: cookieHeader },
-      expectedRequests: [
-        [
-          `https://${PATREON_OAUTH_HOST}/api/oauth2/token`,
-          tokenRequestInit,
-          tokenResponseBody,
-          { status: StatusCode.OK },
-        ],
-        [
-          expectPatreonOAuthIdentity,
-          identityRequestInit,
-          JSON.stringify({ data: { attributes: {}, id: testOAuthId } }),
-          { status: StatusCode.OK },
-        ],
-      ],
     });
 
     expectCrossOriginResourcePolicy('same-origin');
     expectUncacheable();
+    await expectAuthCookie(expectStringMatching(/^\d+$/u));
     await expectRedirect(`${ORIGIN}${returnPath}`);
+  });
 
-    const setCookie: string | null = response.headers.get('set-cookie');
-    assert(setCookie !== null, 'Expected a `set-cookie` header.');
-    const [cookieValue, ...cookieParts]: readonly string[] =
-      setCookie.split('; ');
+  it('handles existing users', async (): Promise<void> => {
+    const testOAuthId = crypto.randomUUID();
+    const testUserId: number = await createUser({
+      email: 'test@email.com',
+      gender: Gender.Unknown,
+      oAuthId: testOAuthId,
+      oAuthProvider: OAuthProvider.Patreon,
+    });
 
-    assert(cookieValue !== undefined);
+    const {
+      cookieHeader,
+      expectedIdentityRequest,
+      expectedTokenRequest,
+      returnPath,
+      url,
+    } = createPatreonRequest({ oAuthId: testOAuthId });
 
-    expect(cookieValue).toMatch(/^__Secure-Authentication-Token=[^;]+$/u);
+    const {
+      expectAuthCookie,
+      expectCrossOriginResourcePolicy,
+      expectRedirect,
+      expectUncacheable,
+    } = await fetch(url, {
+      expectedRequests: [expectedTokenRequest, expectedIdentityRequest],
+      headers: { Cookie: cookieHeader },
+    });
 
-    expectToContainExactly(
-      cookieParts,
-      [
-        `Domain=${COOKIE_DOMAIN}`,
-        'Max-Age=86400',
-        'HttpOnly',
-        'Partitioned',
-        'Path=/',
-        'SameSite=Lax',
-        'Secure',
-      ],
-      'Expected secure authentication token cookie to contain all required parts.',
-    );
-
-    const { payload } = await jwtDecrypt(
-      cookieValue.substring(cookieValue.indexOf('=') + 1),
-      base64url.decode(JWT_ENCRYPTION_SECRET),
-      { audience: JWT_AUDIENCE, issuer: JWT_ISSUER },
-    );
-
-    expect(payload).toMatchObject({ sub: testUserId.toString() });
+    expectCrossOriginResourcePolicy('same-origin');
+    expectUncacheable();
+    await expectAuthCookie(testUserId);
+    await expectRedirect(`${ORIGIN}${returnPath}`);
   });
 });

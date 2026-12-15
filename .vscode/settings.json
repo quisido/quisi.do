@@ -77,11 +77,12 @@
     { "pattern": "packages/*" },
   ],
   "files.associations": {
-    "**/.aiexclude": "ignore",
     "**/.devcontainer/*.json": "jsonc",
     "**/.vscode/*.json": "jsonc",
-    "**/*.code-workspace": "jsonc",
     "**/config/api-extractor.json": "jsonc",
+    "**/.aiexclude": "ignore",
+    "**/.hintrc": "jsonc",
+    "**/*.code-workspace": "jsonc",
     "**/hintrc.*.json": "jsonc",
   },
   "files.eol": "\n",
@@ -105,13 +106,22 @@
    */
   "js/ts.tsdk.path": "./node_modules/@typescript/old/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "json.schemaDownload.trustedDomains": {
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://json-schema.org/": true,
+    "https://opencode.ai/config.json": true,
+    "https://unpkg.com/knip%406/schema.json": true,
+    "https://unpkg.com/knip%406/schema-jsonc.json": true,
+    "https://www.schemastore.org/": true,
+  },
   "json.schemas": [
     {
       "fileMatch": [
         "**/.devcontainer/*.json",
         "**/.vscode/*.json",
-        "**/*.code-workspace",
         "**/config/api-extractor.json",
+        "**/.hintrc",
+        "**/*.code-workspace",
         "**/hintrc.*.json",
       ],
       "schema": {
@@ -121,21 +131,18 @@
   ],
   "npm.packageManager": "npm",
   "remote.portsAttributes": {
-    "378": {
-      "protocol": "https",
-    },
     "3000": {
+      "label": "Application",
       "protocol": "https",
     },
     "5882": {
+      "label": "Authentication",
       "protocol": "https",
     },
     "6586": {
+      "label": "Content Security Policy",
       "protocol": "https",
     },
-    "9778": {
-      "protocol": "https",
-    }
   },
   "scss.completion.completePropertyWithSemicolon": true,
   "scss.format.braceStyle": "collapse",
@@ -159,7 +166,6 @@
   },
   "stylelint.configFile": "./packages/saas/.stylelintrc.ts",
   "terminal.integrated.shellIntegration.enabled": true,
-  "testExplorer.useNativeTesting": true,
   "vitest.shellType": "terminal",
   "yaml.keyOrdering": false,
 }

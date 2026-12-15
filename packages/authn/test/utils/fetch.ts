@@ -1,19 +1,23 @@
 import { env, exports as worker } from 'cloudflare:workers';
 import { assert, expect } from 'vitest';
+import type { JWTPayload } from 'jose';
 import { REQUEST_QUEUE } from './mock-fetch.js';
 import type { ExpectedRequest } from './mock-fetch.js';
+import { toJwtPayload } from './to-jwt-payload.js';
+import { expectToContainExactly } from './expect-to-contain-exactly.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 import { StatusCode } from '#lib/status-code.js';
 import type { ErrorCode } from '#lib/error-code.js';
 
-export interface FetchOptions {
+interface FetchOptions {
   readonly expectedRequests?:
     ReadonlyArray<Readonly<ExpectedRequest>> | undefined;
   readonly headers?: Readonly<Record<string, string>> | undefined;
   readonly method?: string | undefined;
 }
 
-interface TestUtils {
+interface FetchTestUtils {
+  readonly expectAuthCookie: (userId: number | string) => Promise<void>;
   readonly expectContentType: (type: string) => void;
   readonly expectCrossOriginResourcePolicy: (
     policy: 'cross-origin' | 'same-origin' | 'same-site',
@@ -31,6 +35,8 @@ interface TestUtils {
   readonly response: ReadonlyDeep<Response>;
 }
 
+export type { FetchOptions, FetchTestUtils };
+
 const entryToString = ([key, value]: readonly [string, string]): string =>
   `${key}: ${value}`;
 const headersToString = (headers: Readonly<Headers>): string =>
@@ -39,7 +45,7 @@ const headersToString = (headers: Readonly<Headers>): string =>
 export async function fetch(
   url: string,
   { headers = {}, method = 'GET', expectedRequests = [] }: FetchOptions = {},
-): Promise<TestUtils> {
+): Promise<FetchTestUtils> {
   for (const expectedRequest of expectedRequests) {
     REQUEST_QUEUE.add(expectedRequest);
   }
@@ -131,17 +137,47 @@ export async function fetch(
   };
 
   return {
+    expectAuthCookie: async (userId: number | string): Promise<void> => {
+      const setCookie: string | null = response.headers.get('set-cookie');
+      assert(setCookie !== null, 'Expected a `set-cookie` header.');
+      const [cookieValue, ...cookieParts]: readonly string[] =
+        setCookie.split('; ');
+
+      assert(cookieValue !== undefined);
+      expect(cookieValue).toMatch(/^__Secure-Authentication-Token=[^;]+$/u);
+      const payload: JWTPayload = await toJwtPayload(cookieValue);
+      expect(payload).toMatchObject({
+        sub: typeof userId === 'number' ? userId.toString() : userId,
+      });
+
+      expectToContainExactly(
+        cookieParts,
+        [
+          `Domain=${env.COOKIE_DOMAIN}`,
+          'Max-Age=86400',
+          'HttpOnly',
+          'Partitioned',
+          'Path=/',
+          'SameSite=Lax',
+          'Secure',
+        ],
+        'Expected secure authentication token cookie to contain all required parts.',
+      );
+    },
+
     expectContentType: (contentType: string): void => {
       expect(responseHeaders).toMatchObject({
         'content-type': contentType,
         'x-content-type-options': 'nosniff',
       });
     },
+
     expectCrossOriginResourcePolicy: (
       policy: 'cross-origin' | 'same-origin' | 'same-site',
     ): void => {
       expectHeaders({ 'cross-origin-resource-policy': policy });
     },
+
     expectErrorRedirect: async (
       code: ErrorCode,
       returnPath = '/',
@@ -150,14 +186,17 @@ export async function fetch(
       const errorUrl = `${env.ORIGIN}${returnPath}#authn:error=${code.toString()}`;
       await expectRedirect(errorUrl);
     },
+
     expectHeaders,
     expectNoBody,
+
     expectPermanentCache: (): void => {
       expect(responseHeaders).toMatchObject({
         'cache-control': 'immutable, max-age=31536000, public',
       });
       expect(responseHeaders).not.toHaveProperty('vary');
     },
+
     expectRedirect,
     expectStatus,
     expectUncacheable,

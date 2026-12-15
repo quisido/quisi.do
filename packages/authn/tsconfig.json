@@ -94,14 +94,15 @@
     "useUnknownInCatchVariables": true,
     "verbatimModuleSyntax": true,
   },
+  "exclude": [
+    ".ruff_cache/",
+    ".wrangler/",
+    "coverage/",
+    "node_modules/",
+  ],
   "include": [
-    "*.json",
-    "*.jsonc",
-    "*.ts",
-    "config/",
-    "lib/",
-    "src/",
-    "test/",
-    "types/",
+    "**/*.json",
+    "**/*.jsonc",
+    "**/*.ts",
   ],
 }

@@ -2,6 +2,10 @@ import { env } from 'cloudflare:workers';
 import { assert } from './assert.js';
 import type { OAuthProvider } from './oauth-provider.js';
 
+interface Row {
+  readonly userId: number;
+}
+
 const SELECT_USERID_FROM_OAUTH_QUERY = `
 SELECT \`userId\`
 FROM \`oauth\`
@@ -14,11 +18,10 @@ export async function getUserId(
   oAuthProvider: OAuthProvider,
   oAuthId: string,
 ): Promise<number | null> {
-  // eslint-disable-next-line functional/prefer-immutable-types -- We don't own D1Result.
-  const { results }: Readonly<D1Result<Readonly<Record<string, unknown>>>> =
-    await env.AUTHN_DB.prepare(SELECT_USERID_FROM_OAUTH_QUERY)
-      .bind(oAuthProvider, oAuthId)
-      .all();
+  // eslint-disable-next-line functional/prefer-immutable-types -- We don't control the mutability of `D1Result`.
+  const { results } = await env.AUTHN_DB.prepare(SELECT_USERID_FROM_OAUTH_QUERY)
+    .bind(oAuthProvider, oAuthId)
+    .all<Row>();
 
   const [firstResult] = results;
   if (firstResult === undefined) {
