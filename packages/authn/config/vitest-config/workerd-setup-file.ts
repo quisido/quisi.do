@@ -1,10 +1,11 @@
 /// <reference types="@cloudflare/vitest-plugin/types" />
 import { applyD1Migrations } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
-import { beforeEach, vi } from 'vitest';
+import { vi } from 'vitest';
 import type { D1Migration } from '@cloudflare/vitest-plugin';
 import { setup } from 'quactory/vitest-config';
 import { mockFetch } from '../../test/utils/mock-fetch.js';
+import { throwy } from '../../test/utils/throwy.js';
 
 declare global {
   // no-dd-sa:typescript-best-practices/no-namespace
@@ -19,6 +20,6 @@ declare global {
 await applyD1Migrations(env.AUTHN_DB, env.TEST_MIGRATIONS);
 setup();
 
-beforeEach((): void => {
-  vi.spyOn(globalThis, 'fetch').mockImplementation(mockFetch);
-});
+vi.spyOn(console, 'error').mockImplementation(throwy);
+vi.spyOn(console, 'log').mockImplementation(throwy);
+vi.spyOn(globalThis, 'fetch').mockImplementation(mockFetch);

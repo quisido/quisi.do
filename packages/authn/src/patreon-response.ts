@@ -1,6 +1,7 @@
 import { getBaseHeaders } from './base-headers.js';
 import { SAME_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
-import { getPatreonIdentityId } from './patreon-identity.js';
+import { getPatreonIdentity } from './patreon-identity.js';
+import type { PatreonIdentity } from './patreon-identity.js';
 import { createPatreonRedirectResponse } from './patreon-redirect-response.js';
 import {
   getCsrfErrorCode,
@@ -9,7 +10,7 @@ import {
 import type { PatreonStateValidation } from './patreon-state.js';
 import { getPatreonAccessToken } from './patreon-token.js';
 import type { PatreonAccessToken } from './patreon-token.js';
-import { assert } from '#lib/assert.js';
+import { registerUserId } from './user-registration.js';
 import { createToken } from '#lib/create-token.js';
 import { ErrorCode } from '#lib/error-code.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
@@ -28,23 +29,17 @@ function getPatreonPreflightResponse(
   });
 }
 
-async function resolveUserId(identityId: string): Promise<number> {
-  const userId: null | number = await getUserId(
-    OAuthProvider.Patreon,
-    identityId,
-  );
-  assert(userId !== null, 'Expected a user for the Patreon identity ID.');
-
-  return userId;
+async function resolveUserId(identityId: string): Promise<null | number> {
+  return await getUserId(OAuthProvider.Patreon, identityId);
 }
 
 async function createPatreonAuthenticatedResponse(
   env: ReadonlyDeep<Env>,
   returnPath: string,
-  accessToken: string,
+  identityId: string,
 ): Promise<ReadonlyDeep<Response>> {
-  const identityId: string = await getPatreonIdentityId(env, accessToken);
-  const userId: number = await resolveUserId(identityId);
+  const existingUserId: null | number = await resolveUserId(identityId);
+  const userId: number = existingUserId ?? (await registerUserId(identityId));
   const token: string = await createToken(userId);
 
   return createPatreonRedirectResponse(env, returnPath, {
@@ -75,10 +70,21 @@ async function completePatreonCallbackResponse(
     });
   }
 
+  const identity: ReadonlyDeep<PatreonIdentity> = await getPatreonIdentity(
+    env,
+    accessToken.accessToken,
+  );
+
+  if ('errorCode' in identity) {
+    return createPatreonRedirectResponse(env, returnPath, {
+      errorCode: identity.errorCode,
+    });
+  }
+
   return await createPatreonAuthenticatedResponse(
     env,
     returnPath,
-    accessToken.accessToken,
+    identity.identityId,
   );
 }
 

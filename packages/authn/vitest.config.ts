@@ -15,11 +15,17 @@ if (process.env['GITHUB_ACTIONS'] === 'true') {
 const CONFIG: Readonly<UserConfig> = defineConfig({
   plugins: [],
   test: {
+    /**
+     * `clearMocks` is incompatible with `sequence.concurrent`, because it will
+     * clear mocks that sibling tests are actively using.
+     */
+    clearMocks: false,
     coverage: {
       enabled: true,
       exclude: [
+        '.ruff_cache/**',
+        '.wrangler/**',
         'coverage/**',
-        'lib/**',
         'node_modules/**',
         'worker-configuration.d.ts',
       ],
@@ -41,7 +47,11 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
     isolate: true,
     logHeapUsage: true,
     maxWorkers: CPU_COUNT,
-    mockReset: true,
+    /**
+     * `mockReset` is incompatible with `sequence.concurrent`, because it will
+     * clear and restore mocks that sibling tests are actively using.
+     */
+    mockReset: false,
     name: 'Authentication',
     projects: [
       {
@@ -54,18 +64,16 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
                  * Insert randomness into the test environment's variables to
                  * ensure the source does not use hard-coded values.
                  */
-                COOKIE_DOMAIN: `cookie.${random(1, 9999).toString()}.domain`,
-                JWT_AUDIENCE: `https://test.${random(1, 9999).toString()}.jwt.${random(1, 9999).toString()}.audience`,
-                JWT_ISSUER: `https://test.${random(1, 9999).toString()}.jwt.${random(1, 9999).toString()}.issuer`,
-                ORIGIN: `https://test.${random(1, 9999).toString()}.origin:${random(1, 9999).toString()}`,
-                PATREON_OAUTH_CLIENT_ID:
-                  // eslint-disable-next-line sonarjs/no-hardcoded-secrets -- Client ID
-                  '4kCae2AHZdKyyuonaPzhGillxJ2HyyLQEDu8StvMtixBHmWmN4KVG0QVP6R45tjG',
-                PATREON_OAUTH_CLIENT_SECRET: `test-${random(1, 9999).toString()}-patreon-oauth-client-secret`,
-                PATREON_OAUTH_HOST: `patreon.${random(1, 9999).toString()}.oauth.${random(1, 9999).toString()}.host`,
-                PATREON_OAUTH_REDIRECT_URI: `https://localhost:${random(1, 9999).toString()}/patreon/${random(1, 9999).toString()}/`,
+                COOKIE_DOMAIN: `cookie.${crypto.randomUUID()}.domain`,
+                JWT_AUDIENCE: `https://test.${crypto.randomUUID()}.jwt.${crypto.randomUUID()}.audience`,
+                JWT_ISSUER: `https://test.${crypto.randomUUID()}.jwt.${crypto.randomUUID()}.issuer`,
+                ORIGIN: `https://test.${crypto.randomUUID()}.origin:${random(1, 9999)}`,
+                PATREON_OAUTH_CLIENT_ID: crypto.randomUUID(),
+                PATREON_OAUTH_CLIENT_SECRET: `test-${crypto.randomUUID()}-patreon-oauth-client-secret`,
+                PATREON_OAUTH_HOST: `patreon.${crypto.randomUUID()}.oauth.${crypto.randomUUID()}.host`,
+                PATREON_OAUTH_REDIRECT_URI: `https://localhost:${random(1, 9999)}/patreon/${crypto.randomUUID()}/`,
                 TEST_MIGRATIONS: await readD1Migrations('migrations'),
-                VERSION: random(1, 9999).toString(),
+                VERSION: crypto.randomUUID(),
               },
             },
             wrangler: { configPath: './wrangler.jsonc', environment: 'test' },
@@ -87,8 +95,17 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
       },
     ],
     reporters: REPORTERS,
-    restoreMocks: true,
-    sequence: { concurrent: true, shuffle: { files: true, tests: true } },
+    /**
+     * `restoreMocks` is incompatible with `sequence.concurrent`, because it
+     * will restore mocks that sibling tests are actively using.
+     */
+    restoreMocks: false,
+    sequence: {
+      concurrent: true,
+      hooks: 'parallel',
+      setupFiles: 'parallel',
+      shuffle: { files: true, tests: true },
+    },
     typecheck: { build: false, enabled: true, only: false },
     unstubEnvs: true,
     unstubGlobals: true,

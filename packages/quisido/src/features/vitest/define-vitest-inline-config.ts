@@ -1,5 +1,6 @@
 /* eslint-disable sort-keys-custom-order/object-keys */
 import { cpus } from 'node:os';
+import process from 'node:process';
 
 import { type ResolvedConfig } from 'vitest/node';
 import defineCoverageOptions from './define-coverage-options.js';
@@ -60,7 +61,7 @@ export default function defineVitestInlineConfig({
     coverage: defineCoverageOptions(coverage),
     environment: 'node',
     exclude: [...EXCLUDE, ...exclude],
-    fileParallelism: false,
+    isolate: process.env['CI'] !== 'true',
     maxConcurrency: MAX_WORKERS,
     maxWorkers: MAX_WORKERS,
     mockReset: true,

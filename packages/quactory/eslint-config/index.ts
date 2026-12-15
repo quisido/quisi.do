@@ -26,6 +26,7 @@ const D_TS_RULES: Readonly<RulesConfig> = {
 
 const IGNORES: readonly string[] = [
   '**/_site/',
+  '**/.ruff_cache/',
   '**/.wrangler/',
   '**/coverage/',
   '**/graphify-out/',

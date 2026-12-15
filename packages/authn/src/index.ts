@@ -3,6 +3,7 @@ import { getFaviconIcoResponse } from './favicon-ico-response.js';
 import { getMethodNotAllowedResponse } from './method-not-allowed-response.js';
 import { getNotFoundResponse } from './not-found-response.js';
 import { getPatreonResponse } from './patreon-response.js';
+import { rejectRequest } from './rejected-request.js';
 import { getRobotsTxtResponse } from './robots-txt-response.js';
 import { getRootResponse } from './root-response.js';
 import { getWhoAmIResponse } from './who-am-i-response.js';
@@ -65,11 +66,19 @@ const WORKER: ReadonlyDeep<{
     const route: ReadonlyDeep<Route | undefined> = getRoute(url.pathname);
 
     if (route === undefined) {
-      return getNotFoundResponse(env.ORIGIN, isPreflight);
+      return rejectRequest(
+        request.method,
+        url.pathname,
+        getNotFoundResponse(env.ORIGIN, isPreflight),
+      );
     }
 
     if (!Object.hasOwn(ALLOWED_METHODS, request.method)) {
-      return getMethodNotAllowedResponse(env.ORIGIN, request.method);
+      return rejectRequest(
+        request.method,
+        url.pathname,
+        getMethodNotAllowedResponse(env.ORIGIN, request.method),
+      );
     }
 
     return await route(env, isPreflight, request);

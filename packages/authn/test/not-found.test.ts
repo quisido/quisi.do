@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fetch } from './utils/fetch.js';
+import { expectInfoLog } from './utils/expect-log.js';
 import { StatusCode } from '#lib/status-code.js';
 
 describe('Not Found', (): void => {
@@ -18,6 +19,7 @@ describe('Not Found', (): void => {
       const { expectCrossOriginResourcePolicy, expectStatus, response } =
         await fetch(pathname, { method });
 
+      expectInfoLog({ method, pathname, status: StatusCode.NotFound });
       expectStatus(StatusCode.NotFound);
       expectCrossOriginResourcePolicy('same-origin');
 

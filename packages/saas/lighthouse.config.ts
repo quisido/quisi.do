@@ -78,7 +78,6 @@ const CONFIG: Config = {
       // Services have an invalid local certificates.
       'https://localhost:5882/*',
       'https://localhost:6586/*',
-      'https://localhost:9778/*',
     ],
     locale: 'en-US',
     output: [], // This value is ignored and must be set via CLI.
