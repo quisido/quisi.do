@@ -2,8 +2,8 @@ import {
   fireEvent,
   render as testingLibraryRender,
 } from '@testing-library/react';
-import { userEvent } from '@testing-library/user-event';
 import type { UserEvent } from '@testing-library/user-event';
+import { userEvent } from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { expect } from 'vitest';
 import noop from '../../utils/noop.js';

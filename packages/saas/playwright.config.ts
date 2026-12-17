@@ -1,11 +1,11 @@
 import { cpus } from 'node:os';
 import process from 'node:process';
 
-import { defineConfig, devices } from '@playwright/test';
 import type {
   PlaywrightTestConfig,
   ReporterDescription,
 } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 import type { TestArgs, WorkerArgs } from './test/playwright.js';
 
 const {

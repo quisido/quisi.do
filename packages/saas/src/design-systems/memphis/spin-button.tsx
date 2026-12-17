@@ -1,5 +1,6 @@
 import type { ChangeEvent, ReactElement } from 'react';
 import type { SpinButtonProps } from '../core/spin-button-props.js';
+import useId from '../core/use-id.js';
 import classes from './spin-button.module.scss';
 
 const ArtWork = (): ReactElement => (
@@ -40,6 +41,7 @@ export default function SpinButton({
   step,
   value,
 }: SpinButtonProps): ReactElement {
+  const id: string = useId();
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const newValue: number = parseFloat(event.target.value);
     if (isNaN(newValue)) {
@@ -50,7 +52,7 @@ export default function SpinButton({
   };
 
   return (
-    <label className={classes['root']}>
+    <label className={classes['root']} htmlFor={id}>
       <ArtWork />
       <span className={classes['label']}>
         <span className={classes['label-text']}>{label}</span>
@@ -63,6 +65,7 @@ export default function SpinButton({
             aria-valuemin={min}
             aria-valuenow={value}
             className={classes['spin-button']}
+            id={id}
             max={max}
             min={min}
             name={name}

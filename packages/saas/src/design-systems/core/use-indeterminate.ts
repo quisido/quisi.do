@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
 import type { Ref, RefObject } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import assert from './assert.js';
 
 /**

@@ -1,5 +1,5 @@
-import jsonPlugin from '@eslint/json';
 import type { RulesConfig } from '@eslint/core';
+import jsonPlugin from '@eslint/json';
 import { toFixable } from './to-fixable.js';
 
 export const JSON_RULES: Readonly<RulesConfig> = {
@@ -10,10 +10,6 @@ export const JSON_RULES: Readonly<RulesConfig> = {
   'json/no-empty-keys': 'error',
   'json/no-unnormalized-keys': 'error',
   'json/no-unsafe-values': 'error',
-
-  // Superceded rules:
-  'json/sort-keys': 'off', // jsonc/sort-keys
-
   'jsonc/sort-keys': [
     'error',
     'asc',
@@ -24,4 +20,6 @@ export const JSON_RULES: Readonly<RulesConfig> = {
       natural: false,
     },
   ],
+  // Superceded rules:
+  'json/sort-keys': 'off', // jsonc/sort-keys
 };

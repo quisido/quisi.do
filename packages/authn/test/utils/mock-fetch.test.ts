@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { mockFetch, REQUEST_QUEUE } from './mock-fetch.js';
 import type { ExpectedRequest } from './mock-fetch.js';
+import { mockFetch, REQUEST_QUEUE } from './mock-fetch.js';
 
 const EXPECTED_REQUEST: ExpectedRequest = [
   'https://expected.request/',

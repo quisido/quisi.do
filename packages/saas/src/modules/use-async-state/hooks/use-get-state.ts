@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
 import type { RefObject } from 'react';
+import { useCallback } from 'react';
 
 interface Options<T> {
   readonly lastGetRef: RefObject<(() => Promise<T>) | undefined>;

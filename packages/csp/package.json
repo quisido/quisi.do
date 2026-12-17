@@ -11,6 +11,7 @@
     "clean": "rimraf .cache .tests .wrangler dist node_modules",
     "dev": "wrangler dev --persist-to ../../.wrangler/state",
     "eslint": "eslint . --cache --cache-location ./.cache/",
+    "fix": "eslint . --fix --quiet",
     "local:drop": "wrangler d1 execute csp-dev --file=./sql/drop.sql --local --persist-to ../../.wrangler/state",
     "local:init": "npm run local:init:projects && npm run local:init:keys && npm run local:init:reports",
     "local:init:keys": "wrangler d1 execute csp-dev --file=./sql/keys.sql --local --persist-to ../../.wrangler/state",

@@ -1,20 +1,20 @@
 import type { RulesConfig } from '@eslint/core';
-import sonarjsPlugin, {
-  configs as sonarjsPluginConfigs,
-} from 'eslint-plugin-sonarjs';
+import stylisticPlugin from '@stylistic/eslint-plugin';
 import prettierConfig from 'eslint-config-prettier/flat';
+import functionalPlugin from 'eslint-plugin-functional';
 import { importX } from 'eslint-plugin-import-x';
 import prettierPlugin from 'eslint-plugin-prettier';
 import promisePlugin from 'eslint-plugin-promise';
 import securityPlugin from 'eslint-plugin-security';
-import stylisticPlugin from '@stylistic/eslint-plugin';
-import functionalPlugin from 'eslint-plugin-functional';
-import { TYPESCRIPT_ESLINT_PLUGIN } from '../typescript-eslint-plugin.js';
+import sonarjsPlugin, {
+  configs as sonarjsPluginConfigs,
+} from 'eslint-plugin-sonarjs';
 import { assert } from '../../assert.js';
-import { toFixable } from './to-fixable.js';
-import { TYPESCRIPT_ESLINT_STRICT_TYPE_CHECKED_RULES } from './typescript-eslint-strict-type-checked-rules.js';
+import { TYPESCRIPT_ESLINT_PLUGIN } from '../typescript-eslint-plugin.js';
 import { ES_X_NO_NONSTANDARD_RULES } from './es-x-no-nonstandard-rules.js';
+import { toFixable } from './to-fixable.js';
 import { TYPESCRIPT_ESLINT_NO_UNSAFE_RULES } from './typescript-eslint-no-unsafe-rules.js';
+import { TYPESCRIPT_ESLINT_STRICT_TYPE_CHECKED_RULES } from './typescript-eslint-strict-type-checked-rules.js';
 
 assert(
   prettierPlugin.rules !== undefined,
@@ -63,6 +63,9 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'functional/no-let': 'error',
   'functional/prefer-property-signatures': 'error',
   'functional/readonly-type': 'error',
+  'import/first': 'error',
+  'import/newline-after-import': 'error',
+  'import/no-duplicates': 'error',
   'import-x/avoid-barrel-files': 'error',
   'import-x/avoid-re-export-all': 'error',
   'import-x/default': 'error',
@@ -86,12 +89,20 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'import-x/no-useless-path-segments': 'error',
   'import-x/no-webpack-loader-syntax': 'error',
   'import-x/unambiguous': 'error',
+  'no-caller': 'error',
+  'no-eval': 'error',
   'no-extend-native': 'error',
   'no-global-assign': 'error',
+  'no-implied-eval': 'error',
   'no-nested-ternary': 'error',
+  'no-new-func': 'error',
   'no-param-reassign': 'error',
   'no-promise-executor-return': 'error',
+  'no-proto': 'error',
+  'no-prototype-builtins': 'error',
+  'no-script-url': 'error',
   'no-shadow-restricted-names': 'error',
+  'no-with': 'error',
   'no-var': 'error',
   'prefer-const': 'error',
   'prettier/prettier': 'error',
@@ -118,6 +129,17 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'security/detect-possible-timing-attacks': 'error',
   'security/detect-pseudoRandomBytes': 'error',
   'security/detect-unsafe-regex': 'error',
+  'simple-import-sort/imports': [
+    'error',
+    {
+      groups: [
+        ['^bun:', '^node:'],
+        ['^@?\\w', '^\\.\\./\\.\\./', '^\\.\\./', '^\\./'],
+        ['^\\u0000'],
+      ],
+    },
+  ],
+  'simple-import-sort/exports': 'error',
   'sonarjs/declarations-in-global-scope': 'error',
   'sonarjs/max-union-size': 'off',
   'sonarjs/no-built-in-override': 'error',

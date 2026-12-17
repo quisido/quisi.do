@@ -1,8 +1,8 @@
 import { env } from 'cloudflare:workers';
 import { assert } from './assert.js';
-import type { OAuthProvider } from './oauth-provider.js';
 import type { Gender } from './gender.js';
 import { now } from './now.js';
+import type { OAuthProvider } from './oauth-provider.js';
 
 interface User {
   readonly email: string;

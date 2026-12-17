@@ -1,6 +1,6 @@
 import type { ConfigObject } from 'eslint/config';
-import { CONFIG as DEFAULT_CONFIG } from './eslint-config/index.js';
 import { assert } from './assert.js';
+import { CONFIG as DEFAULT_CONFIG } from './eslint-config/index.js';
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   // Build artifacts

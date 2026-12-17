@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
-import { base64url, jwtDecrypt } from 'jose';
 import type { JWTPayload } from 'jose';
+import { base64url, jwtDecrypt } from 'jose';
 import { assert } from 'vitest';
 
 const { JWT_ENCRYPTION_SECRET, JWT_AUDIENCE, JWT_ISSUER } = env;

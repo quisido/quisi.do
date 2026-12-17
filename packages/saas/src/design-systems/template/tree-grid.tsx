@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useRef } from 'react';
 import type { KeyboardEvent, ReactElement } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import type {
   TreeGridCell,
   TreeGridProps,

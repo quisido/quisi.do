@@ -1,9 +1,9 @@
 import { posthog } from 'posthog-js';
 import { PostHogProvider } from 'posthog-js/react';
-import { useEffect, useLayoutEffect } from 'react';
 import type { PropsWithChildren, ReactElement } from 'react';
-import { useAuthentication } from '../contexts/authentication.js';
+import { useEffect, useLayoutEffect } from 'react';
 import type { AuthenticationState } from '../contexts/authentication.js';
+import { useAuthentication } from '../contexts/authentication.js';
 import validateString from '../utils/validate-string.js';
 
 const API_HOST: string = validateString(import.meta.env['POSTHOG_HOST']);

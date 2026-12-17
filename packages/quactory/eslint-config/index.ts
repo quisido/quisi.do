@@ -1,5 +1,3 @@
-import type { ConfigObject } from 'eslint/config';
-import * as jsoncParser from 'jsonc-eslint-parser';
 import type {
   LanguageOptions,
   LinterOptionsConfig,
@@ -7,16 +5,18 @@ import type {
   SettingsConfig,
 } from '@eslint/core';
 import * as typescriptEslintParser from '@typescript-eslint/parser';
+import type { ConfigObject } from 'eslint/config';
+import * as jsoncParser from 'jsonc-eslint-parser';
 import type { ReadonlyDeep } from '../readonly-deep.js';
 import { PLUGINS } from './plugins.js';
+import { AGENT_TYPESCRIPT_RULES } from './rules/agent-typescript-rules.js';
 import { JSON_RULES } from './rules/json-rules.js';
 import { JSONC_RULES } from './rules/jsonc-rules.js';
 import { RULES } from './rules/rules.js';
-import { TYPESCRIPT_IMPORT_X_RESOLVER_NEXT } from './typescript-import-x-resolver-next.js';
-import { SETTINGS } from './settings.js';
-import { TYPESCRIPT_RULES } from './rules/typescript-rules.js';
-import { AGENT_TYPESCRIPT_RULES } from './rules/agent-typescript-rules.js';
 import { TEST_RULES } from './rules/test-rules.js';
+import { TYPESCRIPT_RULES } from './rules/typescript-rules.js';
+import { SETTINGS } from './settings.js';
+import { TYPESCRIPT_IMPORT_X_RESOLVER_NEXT } from './typescript-import-x-resolver-next.js';
 
 const D_TS_RULES: Readonly<RulesConfig> = {
   'import-x/no-default-export': 'off',
@@ -104,7 +104,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
 
   // TS
   {
-    files: ['**/*.{cts,mts,ts,tsx}'],
+    files: ['**/*.cts', '**/*.mts', '**/*.ts', '**/*.tsx'],
     languageOptions: TYPESCRIPT_LANGUAGE_OPTIONS,
     name: 'quisido/ts',
     rules: TYPESCRIPT_RULES,
@@ -127,6 +127,9 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
     rules: { 'import-x/no-default-export': 'off' },
   },
 ];
+
+export { RESTRICTED_PROPERTIES } from './rules/restricted-properties.js';
+export { RESTRICTED_SYNTAX } from './rules/restricted-syntax.js';
 
 export {
   AGENT_LINTER_OPTIONS,

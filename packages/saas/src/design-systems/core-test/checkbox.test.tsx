@@ -4,8 +4,8 @@ import expectToBeReadOnly from '../../../test/expect-to-be-readonly.js';
 import validateChecked from '../../../test/validate-checked.js';
 import type { CheckboxProps } from '../core/checkbox-props.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
-import render from './render.js';
 import type { RenderTest } from './render.js';
+import render from './render.js';
 
 interface CheckboxTest extends RenderTest {
   readonly checkbox: HTMLInputElement;

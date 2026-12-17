@@ -18,7 +18,7 @@ export default function Image({
           alt={alt}
           aria-labelledby={labelledBy}
           className={classes['image']}
-          role="image"
+          role="img"
           src={src}
         />
         <span aria-hidden="true" className={classes['glaze']} />

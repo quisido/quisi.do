@@ -1,8 +1,9 @@
 import { HTTP_FORBIDDEN, HTTP_REDIRECTION } from './http-status.js';
 import { isObjectRecord } from './is-object-record.js';
-import { parseJsonBody } from './parse-json-body.js';
 import type { JsonBody } from './parse-json-body.js';
+import { parseJsonBody } from './parse-json-body.js';
 import { getPatreonUserAgent } from './patreon-user-agent.js';
+
 import { ErrorCode } from '#lib/error-code.js';
 import { fetch } from '#lib/fetch.js';
 import { logError } from '#lib/log.js';

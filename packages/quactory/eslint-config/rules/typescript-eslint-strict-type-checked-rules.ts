@@ -1,5 +1,5 @@
-import plugin from '@typescript-eslint/eslint-plugin/use-at-your-own-risk/raw-plugin';
 import type { ConfigObject, RulesConfig } from '@eslint/core';
+import plugin from '@typescript-eslint/eslint-plugin/use-at-your-own-risk/raw-plugin';
 
 const toRecord = (
   rules: Readonly<RulesConfig>,

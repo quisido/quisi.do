@@ -1,8 +1,8 @@
 import type { KeyboardEvent, ReactElement } from 'react';
 import type { Tab } from '../core/tabs-props.js';
 import classes from './tabs.module.scss';
-import { handleTabKeyDown } from './tabs-key-nav.js';
 import type { TabKey, TabKeyHandlerContext } from './tabs-key-nav.js';
+import { handleTabKeyDown } from './tabs-key-nav.js';
 
 const getTabIndex = (isSelected: boolean): -1 | 0 => {
   if (isSelected) {

@@ -17,6 +17,7 @@
     "cloudflare-utils": "npm --workspace=packages/cloudflare-utils start",
     "csp": "npm --workspace=packages/csp start",
     "eslint-config": "npm --workspace=packages/eslint-config start",
+    "fix": "bash ./scripts/fix.sh",
     "fmrs": "npm --workspace=packages/fmrs start",
     "game": "npm --workspace=packages/game start",
     "knip": "knip",
@@ -60,6 +61,7 @@
     "workerd@*": true
   },
   "devDependencies": {
+    "@eslint/mcp": "^0.3.17",
     "@hint/connector-puppeteer": "^2.5.25",
     "@hint/formatter-codeframe": "^3.1.36",
     "@hint/formatter-html": "^4.3.17",
@@ -127,8 +129,14 @@
     "eslint-plugin-functional": {
       "deepmerge-ts": "^8.0.2"
     },
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
     "eslint-plugin-json-schema-validator": {
       "minimatch": "^11.0.1"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": ">=3"
     },
     "eslint-plugin-react-compiler": {
       ".": "19.1.0-rc.2",

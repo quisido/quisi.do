@@ -1,12 +1,12 @@
 import { join } from 'node:path';
 
-import { file, resolveSync, spawn, stdout, write } from 'bun';
 import type { Spawn, Subprocess } from 'bun';
+import { file, resolveSync, spawn, stdout, write } from 'bun';
 import cloneTemplate from './clone-template.js';
-import { COMPONENTS } from './components.js';
 import type { Component } from './components.js';
-import { MODEL_OPTIONS } from './models/index.js';
+import { COMPONENTS } from './components.js';
 import type { Model } from './models/index.js';
+import { MODEL_OPTIONS } from './models/index.js';
 
 interface Options {
   readonly description: string;

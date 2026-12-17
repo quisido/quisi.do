@@ -1,5 +1,5 @@
-import { captureEvent } from '@sentry/core';
 import type { Event as SentryEvent, EventHint } from '@sentry/core';
+import { captureEvent } from '@sentry/core';
 import { mapObjectToEntries } from 'fmrs';
 import { usePostHog } from 'posthog-js/react';
 import { useCallback } from 'react';

@@ -1,5 +1,5 @@
-import { createContext } from 'react';
 import type { Context } from 'react';
+import { createContext } from 'react';
 
 const WindowContext: Context<Window | null> = createContext<Window | null>(
   null,

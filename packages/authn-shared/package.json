@@ -15,6 +15,7 @@
     "test": "quisido test",
     "attw": "quisido attw",
     "clean": "rimraf .cache .tests dist node_modules",
+    "fix": "eslint . --fix --quiet",
     "publint": "quisido publint",
     "vitest": "vitest",
     "vitest:run": "vitest run",

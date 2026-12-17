@@ -1,5 +1,5 @@
-import { assert, expect } from 'vitest';
 import { env } from 'cloudflare:workers';
+import { assert, expect } from 'vitest';
 import { expectToContainExactly } from './expect-to-contain-exactly.js';
 
 export function expectPatreonOAuthIdentity(input: string): void {

@@ -1,11 +1,12 @@
-import { describe, it } from 'vitest';
 import { env } from 'cloudflare:workers';
-import { OAuthProvider } from '../lib/oauth-provider.js';
+import { describe, it } from 'vitest';
 import { createUser } from '../lib/create-user.js';
 import { Gender } from '../lib/gender.js';
-import { fetch } from './utils/fetch.js';
+import { OAuthProvider } from '../lib/oauth-provider.js';
 import { createPatreonRequest } from './utils/create-patreon-request.js';
 import { expectStringMatching } from './utils/expect-string-matching.js';
+import { fetch } from './utils/fetch.js';
+
 import { StatusCode } from '#lib/status-code.js';
 
 const { ORIGIN } = env;

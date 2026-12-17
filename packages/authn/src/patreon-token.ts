@@ -1,8 +1,9 @@
 import { HTTP_REDIRECTION } from './http-status.js';
 import { isObjectRecord } from './is-object-record.js';
-import { parseJsonBody } from './parse-json-body.js';
 import type { JsonBody } from './parse-json-body.js';
+import { parseJsonBody } from './parse-json-body.js';
 import { PATREON_USER_AGENT } from './patreon-user-agent.js';
+
 import { ErrorCode } from '#lib/error-code.js';
 import { fetch } from '#lib/fetch.js';
 import { formUrlEncoded } from '#lib/form-urlencoded.js';

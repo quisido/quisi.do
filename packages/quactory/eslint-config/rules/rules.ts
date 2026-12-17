@@ -1,7 +1,7 @@
-import prettierConfig from 'eslint-config-prettier/flat';
 import type { RulesConfig } from '@eslint/core';
 // eslint-disable-next-line sonarjs/deprecation -- This is the only way to access built-in rules.
 import { builtinRules } from 'eslint/use-at-your-own-risk';
+import prettierConfig from 'eslint-config-prettier/flat';
 import { toFixable } from './to-fixable.js';
 
 /**
@@ -16,9 +16,9 @@ const STYLISTIC_MAX_LEN_OPTIONS = {
     '^\\s*\\/\\/ (?:@ts-expect-error|eslint-disable-next-line (?:@[\\d\\w][-\\d\\w]*\\/)?[\\d\\w][-\\d\\w]*)[^-\\d\\w]',
   ignoreRegExpLiterals: true,
   ignoreStrings: true,
+  ignoreTemplateLiterals: true,
   ignoreTrailingComments: false,
   ignoreUrls: true,
-  ignoreTemplateLiterals: true,
   tabWidth: 2,
 } as const;
 

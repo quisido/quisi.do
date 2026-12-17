@@ -4,4 +4,4 @@ function getPatreonUserAgent(env: Env): string {
   return `${PATREON_USER_AGENT} ${env.VERSION}`;
 }
 
-export { PATREON_USER_AGENT, getPatreonUserAgent };
+export { getPatreonUserAgent, PATREON_USER_AGENT };

@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
-import { INITIAL_ACTIVE_OPTION_INDEX } from './combobox-state.js';
 import type { ComboboxAction, ComboboxState } from './combobox-state.js';
+import { INITIAL_ACTIVE_OPTION_INDEX } from './combobox-state.js';
 
 interface ComboboxKeyHandlerContext {
   readonly commit: (value: string) => void;

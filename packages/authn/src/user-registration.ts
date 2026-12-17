@@ -1,4 +1,5 @@
 import { env } from 'cloudflare:workers';
+
 import { assert } from '#lib/assert.js';
 import { now } from '#lib/now.js';
 import { OAuthProvider } from '#lib/oauth-provider.js';

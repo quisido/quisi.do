@@ -1,5 +1,5 @@
-import { createRoot } from 'react-dom/client';
 import type { Root } from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 
 const getRoot = (): Root => {
   const container: HTMLElement | null = window.document.getElementById('root');

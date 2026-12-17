@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
 import type { RefObject } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { TreeGroup, TreeItem, TreeItemKey } from '../core/index.js';
-import { getFirstItemKey, getVisibleItems } from './tree-item-state.js';
 import type { TreeItemActions, VisibleTreeItem } from './tree-item-state.js';
+import { getFirstItemKey, getVisibleItems } from './tree-item-state.js';
 
 export interface TreeNavigation extends TreeItemActions {
   readonly activeKey: TreeItemKey | undefined;

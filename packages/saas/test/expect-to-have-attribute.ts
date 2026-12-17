@@ -1,6 +1,6 @@
 import { toString } from 'fmrs';
-import { expect } from 'vitest';
 import type { MatcherResult } from 'vitest';
+import { expect } from 'vitest';
 
 /**
  * Provides missing `@testing-library/jest-dom` matchers without installing

@@ -7,6 +7,7 @@ import { rejectRequest } from './rejected-request.js';
 import { getRobotsTxtResponse } from './robots-txt-response.js';
 import { getRootResponse } from './root-response.js';
 import { getWhoAmIResponse } from './who-am-i-response.js';
+
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
 type Route = (

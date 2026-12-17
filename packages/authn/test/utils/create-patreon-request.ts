@@ -1,9 +1,9 @@
-import { assert, expect } from 'vitest';
 import { env } from 'cloudflare:workers';
+import { assert, expect } from 'vitest';
 import { StatusCode } from '../../lib/status-code.js';
-import { PATREON_TOKEN_BODY } from './patreon-token-body.js';
-import type { ExpectedRequest } from './mock-fetch.js';
 import { expectPatreonOAuthIdentity } from './expect-patreon-oauth-identity.js';
+import type { ExpectedRequest } from './mock-fetch.js';
+import { PATREON_TOKEN_BODY } from './patreon-token-body.js';
 
 interface Options {
   readonly accessToken?: string | undefined;

@@ -1,7 +1,7 @@
 import { WhoAmIResponseCode } from '@quisido/authn-shared';
 import { isObject } from 'fmrs';
-import { useEffect } from 'react';
 import type { PropsWithChildren, ReactElement } from 'react';
+import { useEffect } from 'react';
 import { WHOAMI } from '../constants/whoami.js';
 import { AuthenticationProvider } from '../contexts/authentication.js';
 import useEffectEvent from '../hooks/use-effect-event.js';

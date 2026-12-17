@@ -1,5 +1,5 @@
-import { useLayoutEffect, useState } from 'react';
 import type { RefCallback } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import mapElementToLevel from './map-element-to-level.js';
 
 interface Props {

@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
-import { defineVitestConfig } from 'quisido';
 import type { VitestConfig } from 'quisido';
+import { defineVitestConfig } from 'quisido';
 
 const CONFIG: VitestConfig = await defineVitestConfig({
   define: {

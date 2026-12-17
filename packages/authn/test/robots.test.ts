@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fetch } from './utils/fetch.js';
+
 import { StatusCode } from '#lib/status-code.js';
 
 describe('robots.txt', (): void => {

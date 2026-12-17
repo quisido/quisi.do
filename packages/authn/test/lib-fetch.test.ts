@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { fetch } from '#lib/fetch.js';
 
 describe('#lib/fetch.js', (): void => {

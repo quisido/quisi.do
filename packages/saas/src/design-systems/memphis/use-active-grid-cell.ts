@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-import { focusGridCell, getNextCell } from './grid-cell-state.js';
+import { useEffect, useState } from 'react';
 import type { CellState } from './grid-cell-state.js';
+import { focusGridCell, getNextCell } from './grid-cell-state.js';
 
 interface GridFocusResult {
   readonly activeCell: CellState;

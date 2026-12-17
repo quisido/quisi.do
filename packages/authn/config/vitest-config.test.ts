@@ -1,6 +1,6 @@
-import { assertType, describe, it, vi } from 'vitest';
-import type { UserConfig } from 'vite';
 import type { D1Migration } from 'cloudflare:test';
+import type { UserConfig } from 'vite';
+import { assertType, describe, it, vi } from 'vitest';
 import vitestConfig from '../vitest.config.js';
 
 // eslint-disable-next-line vitest/prefer-import-in-mock -- Importing the Cloudflare Vitest plugin spawns the workerd runtime.

@@ -1,9 +1,9 @@
 /// <reference types="@cloudflare/vitest-plugin/types" />
+import type { D1Migration } from '@cloudflare/vitest-plugin';
 import { applyD1Migrations } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
-import { vi } from 'vitest';
-import type { D1Migration } from '@cloudflare/vitest-plugin';
 import { setup } from 'quactory/vitest-config';
+import { vi } from 'vitest';
 import { mockFetch } from '../../test/utils/mock-fetch.js';
 import { throwy } from '../../test/utils/throwy.js';
 

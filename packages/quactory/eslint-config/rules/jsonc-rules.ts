@@ -3,25 +3,24 @@ import { JSON_RULES } from './json-rules.js';
 
 export const JSONC_RULES: Readonly<RulesConfig> = {
   ...JSON_RULES,
-  'no-unused-expressions': 'off',
-  'no-unused-vars': 'off',
-  strict: 'off',
 
   // Superceded rules:
   '@stylistic/indent': 'off', // jsonc/indent
+  'jsonc/array-element-newline': 'off', // prettier/prettier
 
+  // Custom rules
   'jsonc/comma-dangle': ['error', 'always-multiline'],
-
   'jsonc/indent': ['error', 2],
-
   'jsonc/object-curly-newline': [
     'error',
     { consistent: true, multiline: true },
   ],
-
   'jsonc/sort-array-values': [
     'error',
     { order: [], pathPattern: 'command' },
     { order: { type: 'asc' }, pathPattern: '.*' },
   ],
+  'no-unused-expressions': 'off',
+  'no-unused-vars': 'off',
+  strict: 'off',
 };

@@ -1,5 +1,5 @@
-import { expect } from '@playwright/test';
 import type { Locator } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { test } from '../../test/e2e.js';
 import type { TestArgs, WorkerArgs } from '../../test/playwright.js';
 

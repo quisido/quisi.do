@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { EncryptJWT, base64url } from 'jose';
+import { base64url, EncryptJWT } from 'jose';
 import { assert } from './assert.js';
 import { now } from './now.js';
 

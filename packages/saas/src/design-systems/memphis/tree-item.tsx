@@ -1,8 +1,8 @@
 import type { FocusEvent, KeyboardEvent, ReactElement } from 'react';
 import type { TreeGroup, TreeItem, TreeItemKey } from '../core/index.js';
 import classes from './tree.module.scss';
-import { hasChildItems } from './tree-item-state.js';
 import type { TreeItemActions, VisibleTreeItem } from './tree-item-state.js';
+import { hasChildItems } from './tree-item-state.js';
 
 interface TreeKeyHandlerContext extends TreeItemActions {
   readonly item: TreeGroup | TreeItem;

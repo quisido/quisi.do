@@ -1,5 +1,5 @@
-import { useRef } from 'react';
 import type { PropsWithChildren, ReactElement, ReactNode } from 'react';
+import { useRef } from 'react';
 import type { TreeGroup, TreeItem, TreeProps } from '../core/index.js';
 import classes from './tree.module.scss';
 import { TreeItemComponent } from './tree-item.js';

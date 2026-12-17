@@ -4,7 +4,11 @@
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/config-helpers": "^0.7.0",
     "@eslint/core": "^1.2.1",
+    "@eslint/css": "^2.0.1",
+    "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.1.1",
+    "@eslint/markdown": "^9.0.0",
+    "@eslint/shell": "^0.2.0",
     "@stylistic/eslint-plugin": "^6.0.0",
     "@types/eslint-plugin-promise": "^7.3.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
@@ -17,12 +21,14 @@
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-es-x": "^10.1.0",
     "eslint-plugin-functional": "^10.0.1",
+    "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-import-x": "^4.18.1",
     "eslint-plugin-jsonc": "^3.4.2",
     "eslint-plugin-no-comments": "^1.2.1",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-promise": "^7.3.0",
     "eslint-plugin-security": "^4.2.1",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-sonarjs": "^4.2.2",
     "jiti": "^2.7.0",
     "jsonc-eslint-parser": "^3.3.0",
@@ -32,6 +38,9 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.0.1"
+  },
+  "devDependencies": {
+    "typescript-eslint-language-service": "^5.0.5"
   },
   "exports": {
     "./assert": {
@@ -73,7 +82,7 @@
   "scripts": {
     "build": "tsc --build tsconfig.build.json",
     "clean": "bash ./scripts/clean.sh",
-    "fix": "eslint . --fix",
+    "fix": "eslint . --fix --quiet",
     "start": "tsc --build tsconfig.build.json --watch",
     "test": "bash ./scripts/test.sh"
   },

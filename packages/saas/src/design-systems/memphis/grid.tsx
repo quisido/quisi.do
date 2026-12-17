@@ -1,5 +1,5 @@
-import { useRef } from 'react';
 import type { Key, ReactElement } from 'react';
+import { useRef } from 'react';
 import useElementId from '../../hooks/use-element-id.js';
 import type { GridProps, GridRow } from '../core/grid-props.js';
 import classes from './grid.module.scss';

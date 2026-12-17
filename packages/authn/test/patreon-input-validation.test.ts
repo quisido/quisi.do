@@ -1,5 +1,6 @@
 import { describe, it } from 'vitest';
 import { fetch } from './utils/fetch.js';
+
 import { ErrorCode } from '#lib/error-code.js';
 
 const toPath = (state: unknown): string => {

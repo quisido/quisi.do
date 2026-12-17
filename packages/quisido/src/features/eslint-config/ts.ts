@@ -88,6 +88,7 @@ export const TS_CONFIG: Config = defineConfig({
      * functions with `this` inside other functions with `this`.
      */
     'no-shadow': 'off',
+    'no-ternary': 'off',
 
     /** @see https://eslint.org/docs/latest/rules/no-undef#handled_by_typescript */
     'no-undef': 'off',

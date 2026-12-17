@@ -12,6 +12,7 @@
     "test": "exit 0",
     "clean": "rimraf _site .cache .tests graphify-out node_modules",
     "eslint": "eslint . --cache --cache-location ./.cache/",
+    "fix": "eslint . --fix --quiet",
     "serve": "serve dist",
     "tsc": "tsc --skipLibCheck",
     "vite:build": "vite build",

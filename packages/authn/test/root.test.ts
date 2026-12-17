@@ -1,6 +1,7 @@
-import { describe, it } from 'vitest';
 import { env } from 'cloudflare:workers';
+import { describe, it } from 'vitest';
 import { fetch } from './utils/fetch.js';
+
 import { StatusCode } from '#lib/status-code.js';
 
 describe('/', (): void => {

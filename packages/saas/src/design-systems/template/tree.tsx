@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
 import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
+import { useRef, useState } from 'react';
 import type {
   TreeGroup,
   TreeItem,

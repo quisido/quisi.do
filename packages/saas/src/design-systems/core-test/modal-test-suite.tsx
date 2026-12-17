@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { expect, it } from 'vitest';
-import render from './render.js';
 import type { RenderTest } from './render.js';
+import render from './render.js';
 
 interface Options {
   readonly getElement: (renderTest: RenderTest) => HTMLElement;

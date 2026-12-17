@@ -1,5 +1,5 @@
-import { defineCloudflareOptions } from '@sentry/cloudflare';
 import type { CloudflareOptions } from '@sentry/cloudflare';
+import { defineCloudflareOptions } from '@sentry/cloudflare';
 
 type OptionsFn = (env: Env) => Readonly<CloudflareOptions> | undefined;
 

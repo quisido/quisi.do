@@ -59,6 +59,7 @@
     "@testing-library/user-event": "^14.6.13",
     "@types/aria-query": "^5.0.4",
     "@types/bun": "^1.4.5",
+    "@types/eslint-plugin-jsx-a11y": "^6.10.1",
     "@types/identity-obj-proxy": "^3.0.2",
     "@types/mixpanel-browser": "^2.66.0",
     "@types/node": "^26.6.7",
@@ -80,6 +81,7 @@
     "dotenv": "^18.0.10",
     "esbuild-wasm": "^0.28.2",
     "eslint": "^10.15.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-compiler": "^19.1.0-rc.2",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -116,6 +118,9 @@
     "@hint/connector-puppeteer": {
       "puppeteer-core": ">=22.11.1"
     },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": ">=3"
+    },
     "eslint-plugin-react-hooks": {
       "zod-validation-error": "^4.0.2"
     }
@@ -131,6 +136,7 @@
     "build": "tsc --build tsconfig.build.json --generateCpuProfile .cache/tsc-output.build.cpuprofile && vite build",
     "clean": "rimraf _site .cache .tests .wrangler graphify-out node_modules",
     "eslint": "eslint . --cache --cache-location ./.cache/",
+    "fix": "eslint . --fix --quiet",
     "playwright": "playwright test --config playwright.config.ts",
     "start": "vite",
     "test": "bash scripts/test.sh",

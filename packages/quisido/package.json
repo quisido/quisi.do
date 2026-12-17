@@ -14,6 +14,7 @@
     "test": "quisido test",
     "clean": "rm -rf .cache .tests dist graphify-out node_modules",
     "eslint": "eslint . --cache --cache-location ./.cache/",
+    "fix": "eslint . --fix --quiet",
     "knip": "knip",
     "publint": "quisido publint",
     "vitest": "vitest",

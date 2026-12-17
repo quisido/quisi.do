@@ -1,8 +1,9 @@
 import { cpus } from 'node:os';
+
+import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin';
+import type { UserConfig } from 'vite';
 import { defineConfig } from 'vitest/config';
 import type { InlineConfig } from 'vitest/node';
-import type { UserConfig } from 'vite';
-import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin';
 import { random } from './lib/random.js';
 
 const CPU_COUNT: number = cpus().length;

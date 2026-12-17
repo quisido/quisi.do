@@ -1,4 +1,3 @@
-import { test as base } from '@playwright/test';
 import type {
   PlaywrightTestArgs,
   PlaywrightTestOptions,
@@ -6,6 +5,7 @@ import type {
   PlaywrightWorkerOptions,
   TestType,
 } from '@playwright/test';
+import { test as base } from '@playwright/test';
 import type { TestArgs, WorkerArgs } from './playwright.js';
 import QuisidoPageObject from './quisido-page-object.js';
 

@@ -1,5 +1,5 @@
-import { isErrorCode } from '@quisido/authn-shared';
 import type { ErrorCode } from '@quisido/authn-shared';
+import { isErrorCode } from '@quisido/authn-shared';
 
 export default function mapHashToAuthnErrorCode(
   hash: string,

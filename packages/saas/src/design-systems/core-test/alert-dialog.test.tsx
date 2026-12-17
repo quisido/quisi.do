@@ -5,8 +5,8 @@ import noop from '../../utils/noop.js';
 import type { AlertDialogProps } from '../core/alert-dialog-props.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import itShouldBeModal from './modal-test-suite.js';
-import render from './render.js';
 import type { RenderTest } from './render.js';
+import render from './render.js';
 
 const { AlertDialog } = await importTestedDesignSystem();
 

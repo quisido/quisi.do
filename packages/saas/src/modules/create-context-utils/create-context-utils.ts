@@ -1,5 +1,5 @@
-import { createContext } from 'react';
 import type { Context, Provider } from 'react';
+import { createContext } from 'react';
 import mapContextToHook from './utils/map-context-to-hook.js';
 import mapContextToProvider from './utils/map-context-to-provider.js';
 

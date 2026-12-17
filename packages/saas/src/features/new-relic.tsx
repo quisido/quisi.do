@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
 import type { PropsWithChildren, ReactElement } from 'react';
+import { useEffect } from 'react';
 import { GITHUB_SHA } from '../constants/github-sha.js';
+import type { BrowserAgent } from '../modules/react-new-relic/index.js';
 import NewRelic, {
   useNewRelicBrowserAgent,
 } from '../modules/react-new-relic/index.js';
-import type { BrowserAgent } from '../modules/react-new-relic/index.js';
 import validateString from '../utils/validate-string.js';
 
 const LICENSE_KEY: string = validateString(

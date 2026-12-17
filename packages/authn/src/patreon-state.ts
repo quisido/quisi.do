@@ -1,4 +1,5 @@
 import { isObjectRecord } from './is-object-record.js';
+
 import { assert } from '#lib/assert.js';
 import { ErrorCode } from '#lib/error-code.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';

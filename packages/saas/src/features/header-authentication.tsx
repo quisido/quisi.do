@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import type { ReactElement } from 'react';
+import { useEffect, useState } from 'react';
 import LoadingIcon from '../components/loading-icon.js';
 import { useAuthentication } from '../contexts/authentication.js';
 import AuthenticateLink from './header-authenticate-link.js';

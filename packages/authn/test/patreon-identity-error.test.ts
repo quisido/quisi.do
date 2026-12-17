@@ -1,9 +1,10 @@
 import { describe, it } from 'vitest';
 import { ErrorCode } from '../lib/error-code.js';
-import { expectPatreonOAuthIdentity } from './utils/expect-patreon-oauth-identity.js';
-import { fetch } from './utils/fetch.js';
 import { createPatreonRequest } from './utils/create-patreon-request.js';
 import { expectErrorLog } from './utils/expect-log.js';
+import { expectPatreonOAuthIdentity } from './utils/expect-patreon-oauth-identity.js';
+import { fetch } from './utils/fetch.js';
+
 import { StatusCode } from '#lib/status-code.js';
 
 const TEST_ATTRIBUTES = {

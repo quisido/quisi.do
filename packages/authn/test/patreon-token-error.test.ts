@@ -1,7 +1,8 @@
 import { describe, it } from 'vitest';
-import { fetch } from './utils/fetch.js';
 import { createPatreonRequest } from './utils/create-patreon-request.js';
 import { expectErrorLog } from './utils/expect-log.js';
+import { fetch } from './utils/fetch.js';
+
 import { ErrorCode } from '#lib/error-code.js';
 import { StatusCode } from '#lib/status-code.js';
 

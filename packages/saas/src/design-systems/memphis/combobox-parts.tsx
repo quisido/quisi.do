@@ -7,8 +7,8 @@ import type {
 import type { ComboboxProps } from '../core/combobox-props.js';
 import classes from './combobox.module.scss';
 import { handleComboboxKeyDown } from './combobox-key-nav.js';
-import { getActiveOptionId, getFilteredOptions } from './combobox-state.js';
 import type { ComboboxState } from './combobox-state.js';
+import { getActiveOptionId, getFilteredOptions } from './combobox-state.js';
 import type { ComboboxView } from './use-combobox.js';
 
 interface ComboboxPartProps {

@@ -1,5 +1,5 @@
-import { useContext } from 'react';
 import type { Context } from 'react';
+import { useContext } from 'react';
 
 export default function mapContextToHook<T>(
   Context: Context<T | null>,

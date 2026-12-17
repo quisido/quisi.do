@@ -1,7 +1,8 @@
+import type { ConfigObject } from 'eslint/config';
+import jsxA11yPlugin from 'eslint-plugin-jsx-a11y';
 import reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
-import type { ConfigObject } from 'eslint/config';
 import { assert } from 'quactory/assert';
 import {
   AGENT_LINTER_OPTIONS,
@@ -11,6 +12,15 @@ import {
 
 const CONFIG: readonly ConfigObject[] = [
   { ignores: ['_site/', '.cache/', '.tests/', 'hintrc.*.json'] },
+
+  jsxA11yPlugin.flatConfigs.strict,
+  {
+    plugins: {
+      'react-compiler': reactCompiler,
+      'react-hooks': { ...reactHooks, configs: {} },
+      'react-refresh': reactRefreshPlugin,
+    },
+  },
 
   ...DEFAULT_CONFIG.map((config) => {
     switch (config.language) {
@@ -77,15 +87,16 @@ const CONFIG: readonly ConfigObject[] = [
     languageOptions: { globals: { process: 'readonly' } },
   },
 
-  // Plugins: react-compiler, react-hooks, react-refresh
+  // JSX
   {
     files: ['**/*.ts', '**/*.tsx'],
-    plugins: {
-      'react-compiler': reactCompiler,
-      'react-hooks': { ...reactHooks, configs: {} },
-      'react-refresh': reactRefreshPlugin,
-    },
     rules: {
+      'jsx-a11y/anchor-ambiguous-text': 'error',
+      'jsx-a11y/aria-role': [
+        'error',
+        { allowedInvalidRoles: ['comment', 'suggestion'] },
+      ],
+      'jsx-a11y/no-redundant-roles': 'off',
       'react-compiler/react-compiler': 'error',
       'react-hooks/exhaustive-deps': 'error',
       'react-hooks/rules-of-hooks': 'error',

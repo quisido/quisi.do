@@ -1,6 +1,6 @@
 import type UptimeChecks from '../types/uptime-checks.js';
-import OnlineOrNot from './online-or-not.js';
 import type { UptimeChecks as OnlineOrNotUptimeChecks } from './online-or-not.js';
+import OnlineOrNot from './online-or-not.js';
 
 const mapOnlineOrNotUptimeChecksToUptimeChecks = ({
   errors,

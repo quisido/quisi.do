@@ -1,7 +1,7 @@
-import i18next from 'i18next';
 import type { i18n, ResourceLanguage } from 'i18next';
-import { useEffect } from 'react';
+import i18next from 'i18next';
 import type { PropsWithChildren, ReactElement } from 'react';
+import { useEffect } from 'react';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import Locale from '../constants/locale.js';
 import useLocale from '../hooks/use-locale.js';

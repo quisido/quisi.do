@@ -1,5 +1,5 @@
-import { assertType, describe, it } from 'vitest';
 import type { OxlintConfig } from 'oxlint';
+import { assertType, describe, it } from 'vitest';
 import oxlintConfig from '../oxlint.config.js';
 
 describe('Oxlint configuration', (): void => {

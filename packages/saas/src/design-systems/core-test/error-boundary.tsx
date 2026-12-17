@@ -1,5 +1,5 @@
-import { Component } from 'react';
 import type { PropsWithChildren, ReactElement } from 'react';
+import { Component } from 'react';
 
 interface State {
   readonly error: Error | null;

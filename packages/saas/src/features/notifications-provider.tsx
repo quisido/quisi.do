@@ -1,8 +1,8 @@
 import { isNot } from 'fmrs';
-import { useCallback, useMemo, useRef, useState } from 'react';
 import type { PropsWithChildren, ReactElement, RefObject } from 'react';
-import { NotificationsProvider } from '../contexts/notifications.js';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { NotificationProps } from '../contexts/notifications.js';
+import { NotificationsProvider } from '../contexts/notifications.js';
 import useHash from '../hooks/use-hash.js';
 import type Notification from '../types/notification.js';
 import type { WithKey } from '../types/with-key.js';

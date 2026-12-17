@@ -1,6 +1,6 @@
 import { useOverlay, usePreventScroll } from '@react-aria/overlays';
-import { useRef } from 'react';
 import type { HTMLAttributes, RefObject } from 'react';
+import { useRef } from 'react';
 import useId from './use-id.js';
 import useModal from './use-modal.js';
 

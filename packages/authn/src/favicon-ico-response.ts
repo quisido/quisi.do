@@ -1,5 +1,6 @@
 import { getBaseHeaders } from './base-headers.js';
 import { SAME_SITE_POLICY } from './cross-origin-resource-policy.js';
+
 import { FAVICON } from '#lib/favicon.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 

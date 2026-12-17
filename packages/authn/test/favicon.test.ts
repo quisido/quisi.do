@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { fetch } from './utils/fetch.js';
+
 import { FAVICON } from '#lib/favicon.js';
-import { StatusCode } from '#lib/status-code.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
+import { StatusCode } from '#lib/status-code.js';
 
 const FAVICON_BUFFER: ReadonlyDeep<Buffer> = Buffer.from(FAVICON);
 
