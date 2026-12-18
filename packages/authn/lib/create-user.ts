@@ -45,11 +45,7 @@ export async function createUser({
 
   await env.AUTHN_DB.batch([
     env.AUTHN_DB.prepare(INSERT_INTO_EMAILS).bind(email, userId),
-    env.AUTHN_DB.prepare(INSERT_INTO_OAUTH).bind(
-      userId,
-      oAuthProvider,
-      oAuthId,
-    ),
+    env.AUTHN_DB.prepare(INSERT_INTO_OAUTH).bind(userId, oAuthProvider, oAuthId),
   ]);
 
   return userId;

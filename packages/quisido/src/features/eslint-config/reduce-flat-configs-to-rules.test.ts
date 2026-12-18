@@ -6,12 +6,7 @@ const CONFIGS: readonly Linter.Config[] = [
   {},
   { rules: {} },
   { rules: { '@quisido/test-error-rule': 'error' } },
-  {
-    rules: {
-      '@quisido/test-off-rule': 'off',
-      '@quisido/test-warn-rule': 'warn',
-    },
-  },
+  { rules: { '@quisido/test-off-rule': 'off', '@quisido/test-warn-rule': 'warn' } },
 ];
 
 describe('reduceConfigsToRules', (): void => {

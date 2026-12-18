@@ -43,11 +43,7 @@ export const JSON_CONFIG: Config = defineConfig({
   linterOptions: LINTER_OPTIONS,
   name: '@quisido/json',
 
-  plugins: {
-    ...jsonPlugin.configs.recommended.plugins,
-    json: jsonPlugin,
-    jsonc: jsoncPlugin,
-  },
+  plugins: { ...jsonPlugin.configs.recommended.plugins, json: jsonPlugin, jsonc: jsoncPlugin },
 
   rules: {
     ...jsonPlugin.configs.recommended.rules,
@@ -60,12 +56,7 @@ export const JSON_CONFIG: Config = defineConfig({
     'jsonc/sort-keys': [
       'error',
       'asc',
-      {
-        allowLineSeparatedGroups: false,
-        caseSensitive: true,
-        minKeys: 2,
-        natural: false,
-      },
+      { allowLineSeparatedGroups: false, caseSensitive: true, minKeys: 2, natural: false },
     ],
     'max-lines-per-function': 'off',
   },

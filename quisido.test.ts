@@ -8,8 +8,7 @@ const codeWorkspace: unknown = parseJsonc(codeWorkspaceBuffer.toString());
 const vsCodeSettingsBuffer: Buffer = await readFile('.vscode/settings.json');
 const vsCodeSettings: unknown = parseJsonc(vsCodeSettingsBuffer.toString());
 
-const isNotFilesExclude = ([key]: readonly [string, unknown]): boolean =>
-  key !== 'files.exclude';
+const isNotFilesExclude = ([key]: readonly [string, unknown]): boolean => key !== 'files.exclude';
 
 describe('VS Code workspace', (): void => {
   describe('settings', (): void => {

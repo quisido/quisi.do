@@ -4,10 +4,7 @@ import { SAME_SITE_POLICY } from './cross-origin-resource-policy.js';
 import { FAVICON } from '#lib/favicon.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
-export function getFaviconIcoResponse(
-  origin: Env['ORIGIN'],
-  isPreflight: boolean,
-): ReadonlyDeep<Response> {
+export function getFaviconIcoResponse(origin: Env['ORIGIN'], isPreflight: boolean): ReadonlyDeep<Response> {
   return new Response(isPreflight ? null : FAVICON, {
     headers: {
       ...getBaseHeaders(isPreflight, SAME_SITE_POLICY),
@@ -15,10 +12,7 @@ export function getFaviconIcoResponse(
       'access-control-max-age': '31536000',
       ...(isPreflight
         ? {}
-        : {
-            'cache-control': 'immutable, max-age=31536000, public',
-            'content-type': 'image/vnd.microsoft.icon',
-          }),
+        : { 'cache-control': 'immutable, max-age=31536000, public', 'content-type': 'image/vnd.microsoft.icon' }),
     },
   });
 }

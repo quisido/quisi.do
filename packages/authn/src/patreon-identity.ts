@@ -44,14 +44,8 @@ type PatreonIdentityField = 'data' | 'id';
 const PATREON_IDENTITY_FIELD_ERROR_CODES: ReadonlyDeep<
   Record<PatreonIdentityField, Record<'invalid' | 'missing', ErrorCode>>
 > = {
-  data: {
-    invalid: ErrorCode.PatreonIdentityDataInvalid,
-    missing: ErrorCode.PatreonIdentityDataMissing,
-  },
-  id: {
-    invalid: ErrorCode.PatreonIdentityIdInvalid,
-    missing: ErrorCode.PatreonIdentityIdMissing,
-  },
+  data: { invalid: ErrorCode.PatreonIdentityDataInvalid, missing: ErrorCode.PatreonIdentityDataMissing },
+  id: { invalid: ErrorCode.PatreonIdentityIdInvalid, missing: ErrorCode.PatreonIdentityIdMissing },
 };
 
 function getPatreonIdentityUrl(env: ReadonlyDeep<Env>): string {
@@ -78,23 +72,17 @@ function logPatreonIdentityError(
   return { errorCode };
 }
 
-function parsePatreonIdentityId(
-  data: ReadonlyDeep<Record<string, unknown>>,
-): ReadonlyDeep<PatreonIdentity> {
+function parsePatreonIdentityId(data: ReadonlyDeep<Record<string, unknown>>): ReadonlyDeep<PatreonIdentity> {
   const { id } = data;
 
   if (id === undefined) {
     return { errorCode: PATREON_IDENTITY_FIELD_ERROR_CODES.id.missing };
   }
 
-  return typeof id === 'string'
-    ? { identityId: id }
-    : { errorCode: PATREON_IDENTITY_FIELD_ERROR_CODES.id.invalid };
+  return typeof id === 'string' ? { identityId: id } : { errorCode: PATREON_IDENTITY_FIELD_ERROR_CODES.id.invalid };
 }
 
-function parsePatreonIdentityData(
-  data: unknown,
-): ReadonlyDeep<PatreonIdentity> {
+function parsePatreonIdentityData(data: unknown): ReadonlyDeep<PatreonIdentity> {
   if (data === undefined) {
     return { errorCode: PATREON_IDENTITY_FIELD_ERROR_CODES.data.missing };
   }
@@ -124,35 +112,23 @@ async function getPatreonIdentityFromResponse(
   if (response.status >= HTTP_REDIRECTION) {
     return response.status === HTTP_FORBIDDEN
       ? logPatreonIdentityError(ErrorCode.PatreonIdentityForbidden, body, null)
-      : logPatreonIdentityError(
-          ErrorCode.PatreonIdentityResponseError,
-          body,
-          response.status,
-        );
+      : logPatreonIdentityError(ErrorCode.PatreonIdentityResponseError, body, response.status);
   }
 
   const identity: ReadonlyDeep<PatreonIdentity> = parsePatreonIdentity(body);
 
-  return 'errorCode' in identity
-    ? logPatreonIdentityError(identity.errorCode, body, null)
-    : identity;
+  return 'errorCode' in identity ? logPatreonIdentityError(identity.errorCode, body, null) : identity;
 }
 
 export async function getPatreonIdentity(
   env: ReadonlyDeep<Env>,
   accessToken: string,
 ): Promise<ReadonlyDeep<PatreonIdentity>> {
-  const response: ReadonlyDeep<Response> = await fetch(
-    getPatreonIdentityUrl(env),
-    {
-      headers: {
-        authorization: `Bearer ${accessToken}`,
-        'user-agent': getPatreonUserAgent(env),
-      },
-      method: 'GET',
-      redirect: 'manual',
-    },
-  );
+  const response: ReadonlyDeep<Response> = await fetch(getPatreonIdentityUrl(env), {
+    headers: { authorization: `Bearer ${accessToken}`, 'user-agent': getPatreonUserAgent(env) },
+    method: 'GET',
+    redirect: 'manual',
+  });
 
   return await getPatreonIdentityFromResponse(response);
 }

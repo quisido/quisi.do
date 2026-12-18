@@ -15,11 +15,7 @@ const WIDTH_DIMENSION_INDEX = 0;
 const X_COORDINATE_INDEX = 0;
 const Y_COORDINATE_INDEX = 1;
 
-export default class LayerInstance implements Instance<
-  LayerProps,
-  BrowserTextInstance,
-  BrowserFamily
-> {
+export default class LayerInstance implements Instance<LayerProps, BrowserTextInstance, BrowserFamily> {
   // Non-rendering siblings can still be insertion anchors.
   readonly #children: (BrowserFamily | BrowserTextInstance)[] = [];
   readonly #coordinates: Tuple<number>;
@@ -29,23 +25,16 @@ export default class LayerInstance implements Instance<
   readonly #offscreenCanvas: OffscreenCanvas;
   readonly #renderCallbacks = new Set<VoidFunction>();
   readonly #renderingContext: OffscreenCanvasRenderingContext2D;
-  readonly #renderUnsubscriptions = new WeakMap<
-    DrawImageInstance | LayerInstance,
-    VoidFunction
-  >();
+  readonly #renderUnsubscriptions = new WeakMap<DrawImageInstance | LayerInstance, VoidFunction>();
 
-  public constructor(
-    { height, width, x, y }: LayerProps,
-    onError?: ((error: Error) => void) | undefined,
-  ) {
+  public constructor({ height, width, x, y }: LayerProps, onError?: ((error: Error) => void) | undefined) {
     const offscreenCanvas = new OffscreenCanvas(width, height);
 
     this.#coordinates = new Tuple(x, y);
     this.#dimensions = new Tuple(width, height);
     this.#handleError = onError ?? noop;
     this.#offscreenCanvas = offscreenCanvas;
-    this.#renderingContext =
-      mapOffscreenCanvasTo2DRenderingContext(offscreenCanvas);
+    this.#renderingContext = mapOffscreenCanvasTo2DRenderingContext(offscreenCanvas);
   }
 
   public appendChild(instance: BrowserFamily | BrowserTextInstance): void {
@@ -69,22 +58,11 @@ export default class LayerInstance implements Instance<
   public clear(): void {
     // this.#renderingContext.save();
     // this.#renderingContext.resetTransform();
-    this.#renderingContext.clearRect(
-      0,
-      0,
-      this.#renderingContext.canvas.width,
-      this.#renderingContext.canvas.height,
-    );
+    this.#renderingContext.clearRect(0, 0, this.#renderingContext.canvas.width, this.#renderingContext.canvas.height);
     // this.#renderingContext.restore();
   }
 
-  #drawImage(
-    image: CanvasImageSource,
-    x: number,
-    y: number,
-    width: number,
-    height: number,
-  ): void {
+  #drawImage(image: CanvasImageSource, x: number, y: number, width: number, height: number): void {
     this.#renderingContext.drawImage(image, x, y, width, height);
   }
 
@@ -168,14 +146,11 @@ export default class LayerInstance implements Instance<
   }
 
   #unsubscribeFromRender(instance: DrawImageInstance | LayerInstance): void {
-    const unsubscribe: VoidFunction | undefined =
-      this.#renderUnsubscriptions.get(instance);
+    const unsubscribe: VoidFunction | undefined = this.#renderUnsubscriptions.get(instance);
 
     // This should never happen, so we emit an error for monitoring.
     if (typeof unsubscribe === 'undefined') {
-      this.#handleError(
-        new Error('Layer is not subscribed to instance', { cause: instance }),
-      );
+      this.#handleError(new Error('Layer is not subscribed to instance', { cause: instance }));
       return;
     }
 
@@ -183,10 +158,7 @@ export default class LayerInstance implements Instance<
     unsubscribe();
   }
 
-  public update(
-    _prevProps: LayerProps,
-    { height, width, x, y }: LayerProps,
-  ): void {
+  public update(_prevProps: LayerProps, { height, width, x, y }: LayerProps): void {
     this.#coordinates.set(x, y);
     this.#dimensions.set(width, height);
     this.#renderOffscreen();

@@ -2,10 +2,7 @@ import { StatusCode } from 'cloudflare-utils';
 import { toError, toString } from 'fmrs';
 import { MetricName } from '../constants/metric-name.js';
 import { Permission } from '../constants/permission.js';
-import {
-  SELECT_PERMISSION_FROM_KEYS,
-  SELECT_USER_ID_FROM_PROJECTS,
-} from '../constants/queries.js';
+import { SELECT_PERMISSION_FROM_KEYS, SELECT_USER_ID_FROM_PROJECTS } from '../constants/queries.js';
 import type CspFetchHandler from '../csp-fetch-handler.js';
 import type ReportBody from '../types/report-body.js';
 import { type ReportBodyArray } from '../types/report-body-array.js';
@@ -34,14 +31,9 @@ INSERT INTO \`reports\` (
 `;
 
 const createSelects = (count: number): string =>
-  new Array(count)
-    .fill('SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?')
-    .join(' UNION ALL ');
+  new Array(count).fill('SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?').join(' UNION ALL ');
 
-export default async function handlePost(
-  this: CspFetchHandler,
-  projectId: number,
-): Promise<Response> {
+export default async function handlePost(this: CspFetchHandler, projectId: number): Promise<Response> {
   // Key
   const key: string | null = this.getRequestSearchParam('key');
   if (key === null) {
@@ -60,22 +52,15 @@ export default async function handlePost(
   if (typeof projectRow === 'undefined') {
     const projectIdStr: string = projectId.toString();
     this.emitPublicMetric(MetricName.PostInvalidProjectId);
-    return new CspResponse(
-      StatusCode.NotFound,
-      `Project "${projectIdStr}" does not exist.`,
-    );
+    return new CspResponse(StatusCode.NotFound, `Project "${projectIdStr}" does not exist.`);
   }
 
   // Bad gateway
   const { userId } = projectRow;
   if (typeof userId !== 'number') {
-    this.emitPrivateMetric(MetricName.InvalidDatabaseProjectsRow, {
-      row: JSON.stringify(projectRow),
-    });
+    this.emitPrivateMetric(MetricName.InvalidDatabaseProjectsRow, { row: JSON.stringify(projectRow) });
 
-    this.emitPublicMetric(MetricName.InvalidDatabaseProjectsRow, {
-      keys: Object.keys(projectRow).join(', '),
-    });
+    this.emitPublicMetric(MetricName.InvalidDatabaseProjectsRow, { keys: Object.keys(projectRow).join(', ') });
 
     return new CspResponse(StatusCode.BadGateway);
   }
@@ -90,31 +75,19 @@ export default async function handlePost(
   const { permission } = keyRow;
   if (permission !== Permission.Post) {
     if (typeof permission !== 'number') {
-      this.emitPrivateMetric(MetricName.InvalidDatabaseKeysRow, {
-        row: JSON.stringify(keyRow),
-      });
+      this.emitPrivateMetric(MetricName.InvalidDatabaseKeysRow, { row: JSON.stringify(keyRow) });
 
-      this.emitPublicMetric(MetricName.InvalidDatabaseKeysRow, {
-        keys: Object.keys(keyRow).join(', '),
-      });
+      this.emitPublicMetric(MetricName.InvalidDatabaseKeysRow, { keys: Object.keys(keyRow).join(', ') });
 
       return new CspResponse(StatusCode.BadGateway);
     }
 
-    this.emitPrivateMetric(MetricName.InvalidPermission, {
-      actual: permission,
-      expected: Permission.Post,
-    });
+    this.emitPrivateMetric(MetricName.InvalidPermission, { actual: permission, expected: Permission.Post });
 
-    return new CspResponse(
-      StatusCode.Forbidden,
-      'This key is not authorized to post.',
-    );
+    return new CspResponse(StatusCode.Forbidden, 'This key is not authorized to post.');
   }
 
-  const mapReportBodyToInsertValues = (
-    body: ReportBody,
-  ): readonly [number, number, ...ReportBodyArray] => [
+  const mapReportBodyToInsertValues = (body: ReportBody): readonly [number, number, ...ReportBodyArray] => [
     projectId,
     Date.now(),
     ...mapReportBodyToArray(body),
@@ -130,9 +103,7 @@ export default async function handlePost(
 
     const selects: string = createSelects(reports.length);
     const values = reports.flatMap(mapReportBodyToInsertValues);
-    this.affect(
-      this.getD1Response('CSP_DB', `${INSERT_INTO} ${selects}`, values),
-    );
+    this.affect(this.getD1Response('CSP_DB', `${INSERT_INTO} ${selects}`, values));
 
     return new CspResponse(StatusCode.OK);
   } catch (err: unknown) {

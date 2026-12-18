@@ -17,8 +17,7 @@ describe('Not Found', (): void => {
       '/register.php',
       '/wp-register.php',
     ])('%s', async (pathname: string): Promise<void> => {
-      const { expectCrossOriginResourcePolicy, expectStatus, response } =
-        await fetch(pathname, { method });
+      const { expectCrossOriginResourcePolicy, expectStatus, response } = await fetch(pathname, { method });
 
       expectInfoLog({ method, pathname, status: StatusCode.NotFound });
       expectStatus(StatusCode.NotFound);

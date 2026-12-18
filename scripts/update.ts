@@ -32,9 +32,7 @@ for (const workspaceDirectory of workspaceDirectories) {
   if (typeof devDependencies === 'object') {
     for (const name of Object.keys(devDependencies)) {
       if (workspaceSave.has(name)) {
-        throw new Error(
-          `${workspaceDirectory.name} has ${name} as both a dependency and dev dependency.`,
-        );
+        throw new Error(`${workspaceDirectory.name} has ${name} as both a dependency and dev dependency.`);
       }
 
       workspaceSaveDev.add(name);
@@ -54,20 +52,10 @@ const mapToLatest = (dependency: string): string => {
 
 for (const [workspaceDirectory, dependencies] of save.entries()) {
   // eslint-disable-next-line no-await-in-loop
-  await npmExecWorkspace(
-    workspaceDirectory,
-    'install',
-    '--save',
-    ...[...dependencies].map(mapToLatest),
-  );
+  await npmExecWorkspace(workspaceDirectory, 'install', '--save', ...[...dependencies].map(mapToLatest));
 }
 
 for (const [workspaceDirectory, devDependencies] of saveDev.entries()) {
   // eslint-disable-next-line no-await-in-loop
-  await npmExecWorkspace(
-    workspaceDirectory,
-    'install',
-    '--save-dev',
-    ...[...devDependencies].map(mapToLatest),
-  );
+  await npmExecWorkspace(workspaceDirectory, 'install', '--save-dev', ...[...devDependencies].map(mapToLatest));
 }

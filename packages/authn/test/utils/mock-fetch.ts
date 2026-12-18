@@ -12,15 +12,14 @@ const REQUEST_QUEUE: Set<ExpectedRequest> = new Set<ExpectedRequest>();
 const toLine = ([expectedInput, expectedInit]: ExpectedRequest): string =>
   `URL:  ${JSON.stringify(expectedInput)}\nInit: ${JSON.stringify(expectedInit)}`;
 
-async function mockFetch(
+const mockFetch = async (
   input: Readonly<RequestInfo> | Readonly<URL>,
   init?: Readonly<RequestInit>,
-): Promise<Response> {
+): Promise<Response> => {
   assert(typeof input === 'string', 'Cannot fetch non-string URLs.');
 
   for (const expectedRequest of REQUEST_QUEUE) {
-    const [expectedInput, expectedInit, mockedBody, mockedResponse] =
-      expectedRequest;
+    const [expectedInput, expectedInit, mockedBody, mockedResponse] = expectedRequest;
     try {
       if (typeof expectedInput === 'string') {
         expect(input).toBe(expectedInput);
@@ -45,6 +44,6 @@ async function mockFetch(
   throw new Error(
     `Unexpected fetch call:\nURL:  ${JSON.stringify(input)}\nInit: ${JSON.stringify(init)}\n\nExpected one of:\n\n${[...REQUEST_QUEUE].map(toLine).join('\n\n')}`,
   );
-}
+};
 
 export { mockFetch, REQUEST_QUEUE };

@@ -20,12 +20,7 @@ export default class QuisidoStore<State, Action> {
   #state: State;
   readonly #timestamp: number;
 
-  public constructor({
-    initialState,
-    reducer,
-    seed,
-    timestamp,
-  }: Options<State, Action>) {
+  public constructor({ initialState, reducer, seed, timestamp }: Options<State, Action>) {
     this.#reducer = reducer;
     this.#seed = seed;
     this.#state = initialState;

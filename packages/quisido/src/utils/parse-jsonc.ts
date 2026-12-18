@@ -5,10 +5,7 @@ const toString = ({ error, length, offset }: ParseError): string =>
 
 export default function parseJsonC(str: string): unknown {
   const errs: ParseError[] = [];
-  const result: unknown = parse(str, errs, {
-    allowTrailingComma: true,
-    disallowComments: false,
-  });
+  const result: unknown = parse(str, errs, { allowTrailingComma: true, disallowComments: false });
 
   if (errs.length > 0) {
     throw new Error(`Failed to parse JSONC:\n${errs.map(toString).join('\n')}`);

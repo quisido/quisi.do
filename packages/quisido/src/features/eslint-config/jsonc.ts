@@ -29,10 +29,7 @@ export const JSONC_CONFIG: Config = defineConfig({
   ],
   ignores: [],
   language: 'json/jsonc',
-  languageOptions: {
-    allowTrailingCommas: true,
-    parser: { meta, parseForESLint },
-  },
+  languageOptions: { allowTrailingCommas: true, parser: { meta, parseForESLint } },
   name: '@quisido/jsonc',
   plugins: { ...JSON_CONFIG.plugins, jsonc: jsoncPlugin },
   rules: {

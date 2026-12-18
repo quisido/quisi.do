@@ -18,9 +18,7 @@ export function createPatreonRedirectResponse(
 ): ReadonlyDeep<Response> {
   const { errorCode, token } = options;
 
-  const location: string = `${env.ORIGIN}${returnPath}${
-    errorCode === null ? '' : `#authn:error=${String(errorCode)}`
-  }`;
+  const location: string = `${env.ORIGIN}${returnPath}${errorCode === null ? '' : `#authn:error=${String(errorCode)}`}`;
 
   return new Response(null, {
     headers: {
@@ -29,9 +27,7 @@ export function createPatreonRedirectResponse(
       'cache-control': 'no-store',
       'content-location': location,
       location,
-      ...(token === undefined
-        ? {}
-        : { 'set-cookie': createAuthenticationCookie(env, token) }),
+      ...(token === undefined ? {} : { 'set-cookie': createAuthenticationCookie(env, token) }),
       vary: '*',
     },
     status: StatusCode.SeeOther,

@@ -1,8 +1,4 @@
-import {
-  type ChildProcess,
-  type ExecException,
-  execFile,
-} from 'node:child_process';
+import { type ChildProcess, type ExecException, execFile } from 'node:child_process';
 import { EOL } from 'node:os';
 import process from 'node:process';
 
@@ -33,33 +29,18 @@ export default function execute(
     const childProcess: ChildProcess = execFile(
       command,
       args,
-      {
-        cwd: process.cwd(),
-        encoding: 'utf8',
-        env: { ...process.env, ...env },
-        shell: false,
-      },
+      { cwd: process.cwd(), encoding: 'utf8', env: { ...process.env, ...env }, shell: false },
       (err: ExecException | null, stdout: string, stderr: string): void => {
         const { exitCode } = childProcess;
 
         if (err === null) {
-          resolve({
-            exitCode: exitCode ?? SUCCESS_STATUS_CODE,
-            stderr,
-            stdout,
-          });
+          resolve({ exitCode: exitCode ?? SUCCESS_STATUS_CODE, stderr, stdout });
           return;
         }
 
-        const errMessage: string = (
-          err.message.split('Command failed: ')[0] ?? ''
-        ).trim();
+        const errMessage: string = (err.message.split('Command failed: ')[0] ?? '').trim();
 
-        resolve({
-          exitCode: exitCode ?? ERROR_STATUS_CODE,
-          stderr: [stderr, errMessage].join(EOL).trim(),
-          stdout,
-        });
+        resolve({ exitCode: exitCode ?? ERROR_STATUS_CODE, stderr: [stderr, errMessage].join(EOL).trim(), stdout });
       },
     );
 

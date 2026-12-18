@@ -33,9 +33,7 @@ export default function defineVitestInlineConfig({
   typecheck,
   ...vitestInlineConfig
 }: Options): QuisidoVitestInlineConfig {
-  const getReporters = (): NonNullable<
-    QuisidoVitestInlineConfig['reporters']
-  > => {
+  const getReporters = (): NonNullable<QuisidoVitestInlineConfig['reporters']> => {
     if (disableReports) {
       return [];
     }

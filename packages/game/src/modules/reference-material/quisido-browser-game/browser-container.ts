@@ -8,23 +8,14 @@ import type LayerInstance from './layer-instance.js';
 import mapCanvasTo2DRenderingContext from './map-canvas-to-2d-rendering-context.js';
 import noop from './noop.js';
 
-export default class BrowserContainer implements Container<
-  BrowserTextInstance,
-  BrowserFamily
-> {
+export default class BrowserContainer implements Container<BrowserTextInstance, BrowserFamily> {
   // Non-rendering siblings can still be insertion anchors.
   readonly #children: (BrowserFamily | BrowserTextInstance)[] = [];
   readonly #handleError: (error: Error) => void;
   readonly #renderingContext: CanvasRenderingContext2D;
-  readonly #renderUnsubscriptions = new WeakMap<
-    DrawImageInstance | LayerInstance,
-    VoidFunction
-  >();
+  readonly #renderUnsubscriptions = new WeakMap<DrawImageInstance | LayerInstance, VoidFunction>();
 
-  public constructor(
-    canvas: HTMLCanvasElement,
-    onError?: ((error: Error) => void) | undefined,
-  ) {
+  public constructor(canvas: HTMLCanvasElement, onError?: ((error: Error) => void) | undefined) {
     this.#handleError = onError ?? noop;
     this.#renderingContext = mapCanvasTo2DRenderingContext(canvas);
   }
@@ -42,22 +33,11 @@ export default class BrowserContainer implements Container<
   public clear(): void {
     // this.#renderingContext.save();
     // this.#renderingContext.resetTransform();
-    this.#renderingContext.clearRect(
-      0,
-      0,
-      this.#renderingContext.canvas.width,
-      this.#renderingContext.canvas.height,
-    );
+    this.#renderingContext.clearRect(0, 0, this.#renderingContext.canvas.width, this.#renderingContext.canvas.height);
     // this.#renderingContext.restore();
   }
 
-  #drawImage(
-    image: CanvasImageSource,
-    x: number,
-    y: number,
-    width: number,
-    height: number,
-  ): void {
+  #drawImage(image: CanvasImageSource, x: number, y: number, width: number, height: number): void {
     this.#renderingContext.drawImage(image, x, y, width, height);
   }
 
@@ -111,16 +91,11 @@ export default class BrowserContainer implements Container<
   }
 
   #unsubscribeFromRender(instance: DrawImageInstance | LayerInstance): void {
-    const unsubscribe: VoidFunction | undefined =
-      this.#renderUnsubscriptions.get(instance);
+    const unsubscribe: VoidFunction | undefined = this.#renderUnsubscriptions.get(instance);
 
     // This should never happen, so we emit an error for monitoring.
     if (typeof unsubscribe === 'undefined') {
-      this.#handleError(
-        new Error('Container is not subscribed to instance', {
-          cause: instance,
-        }),
-      );
+      this.#handleError(new Error('Container is not subscribed to instance', { cause: instance }));
       return;
     }
 

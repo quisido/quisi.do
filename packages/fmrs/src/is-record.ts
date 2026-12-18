@@ -9,8 +9,6 @@ import isObject from './is-object.js';
  * values.find(findRecord);
  * isRecord({ id: 1 });
  */
-export default function isRecord(
-  value: unknown,
-): value is Record<number | string | symbol, unknown> {
+export default function isRecord(value: unknown): value is Record<number | string | symbol, unknown> {
   return isObject(value);
 }

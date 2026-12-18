@@ -7,18 +7,14 @@ const CANVAS_RENDERING_CONTEXT_2D_SETTINGS: CanvasRenderingContext2DSettings = {
   willReadFrequently: false,
 };
 
-export default function mapCanvasTo2DRenderingContext(
-  canvas: HTMLCanvasElement,
-): CanvasRenderingContext2D {
+export default function mapCanvasTo2DRenderingContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const renderingContext: CanvasRenderingContext2D | null = canvas.getContext(
     '2d',
     CANVAS_RENDERING_CONTEXT_2D_SETTINGS,
   );
 
   if (renderingContext === null) {
-    throw new Error('Canvas does not have a 2D rendering context.', {
-      cause: canvas,
-    });
+    throw new Error('Canvas does not have a 2D rendering context.', { cause: canvas });
   }
 
   return renderingContext;

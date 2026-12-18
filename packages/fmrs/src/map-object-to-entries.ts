@@ -6,8 +6,6 @@ export type Entry<T extends object> = [keyof T, T[keyof T]];
  * @example
  * mapObjectToEntries({ a: 1, b: 2 });
  */
-export default function mapObjectToEntries<T extends object>(
-  obj: T,
-): Entry<T>[] {
+export default function mapObjectToEntries<T extends object>(obj: T): Entry<T>[] {
   return Object.entries(obj) as Entry<T>[];
 }

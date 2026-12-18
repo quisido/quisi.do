@@ -1,9 +1,6 @@
 import { type Config, type RuleConfig } from '@eslint/config-helpers';
 
-const reduceToRecord = (record: RulesRecord, config: Config): RulesRecord => ({
-  ...record,
-  ...config.rules,
-});
+const reduceToRecord = (record: RulesRecord, config: Config): RulesRecord => ({ ...record, ...config.rules });
 
 export type RulesRecord = Partial<Record<string, RuleConfig>>;
 

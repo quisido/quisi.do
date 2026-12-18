@@ -8,35 +8,23 @@ import { StatusCode } from '#lib/status-code.js';
 
 describe('Patreon OAuth token error', (): void => {
   it('handles missing error response bodies', async (): Promise<void> => {
-    const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } =
-      createPatreonRequest();
+    const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } = createPatreonRequest();
 
     const { expectErrorRedirect } = await fetch(url, {
       headers: { Cookie: cookieHeader },
-      expectedRequests: [
-        [tokenUrl, tokenRequestInit, '', { status: StatusCode.BadRequest }],
-      ],
+      expectedRequests: [[tokenUrl, tokenRequestInit, '', { status: StatusCode.BadRequest }]],
     });
 
-    expectErrorLog({
-      code: ErrorCode.PatreonTokenResponseErrorBodyMissing,
-      status: StatusCode.BadRequest,
-    });
+    expectErrorLog({ code: ErrorCode.PatreonTokenResponseErrorBodyMissing, status: StatusCode.BadRequest });
 
-    await expectErrorRedirect(
-      ErrorCode.PatreonTokenResponseErrorBodyMissing,
-      returnPath,
-    );
+    await expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyMissing, returnPath);
   });
 
   it('handles non-JSON error response bodies', async (): Promise<void> => {
-    const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } =
-      createPatreonRequest();
+    const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } = createPatreonRequest();
     const { expectErrorRedirect } = await fetch(url, {
       headers: { Cookie: cookieHeader },
-      expectedRequests: [
-        [tokenUrl, tokenRequestInit, '{a[', { status: StatusCode.BadRequest }],
-      ],
+      expectedRequests: [[tokenUrl, tokenRequestInit, '{a[', { status: StatusCode.BadRequest }]],
     });
 
     expectErrorLog({
@@ -45,23 +33,17 @@ describe('Patreon OAuth token error', (): void => {
       status: StatusCode.BadRequest,
     });
 
-    await expectErrorRedirect(
-      ErrorCode.PatreonTokenResponseErrorBodyInvalid,
-      returnPath,
-    );
+    await expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyInvalid, returnPath);
   });
 
   it.each(['123', 'false', 'true', 'null', '[]', '"string"'])(
     'handles non-record error response body %s',
     async (body: string): Promise<void> => {
-      const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } =
-        createPatreonRequest();
+      const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } = createPatreonRequest();
 
       const { expectErrorRedirect } = await fetch(url, {
         headers: { Cookie: cookieHeader },
-        expectedRequests: [
-          [tokenUrl, tokenRequestInit, body, { status: StatusCode.BadRequest }],
-        ],
+        expectedRequests: [[tokenUrl, tokenRequestInit, body, { status: StatusCode.BadRequest }]],
       });
 
       expectErrorLog({
@@ -70,27 +52,16 @@ describe('Patreon OAuth token error', (): void => {
         status: StatusCode.BadRequest,
       });
 
-      await expectErrorRedirect(
-        ErrorCode.PatreonTokenResponseErrorBodyNonRecord,
-        returnPath,
-      );
+      await expectErrorRedirect(ErrorCode.PatreonTokenResponseErrorBodyNonRecord, returnPath);
     },
   );
 
   it('handles a missing access token', async (): Promise<void> => {
-    const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } =
-      createPatreonRequest();
+    const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } = createPatreonRequest();
 
     const { expectErrorRedirect } = await fetch(url, {
       headers: { Cookie: cookieHeader },
-      expectedRequests: [
-        [
-          tokenUrl,
-          tokenRequestInit,
-          '{"something":"else"}',
-          { status: StatusCode.OK },
-        ],
-      ],
+      expectedRequests: [[tokenUrl, tokenRequestInit, '{"something":"else"}', { status: StatusCode.OK }]],
     });
 
     expectErrorLog({
@@ -99,27 +70,16 @@ describe('Patreon OAuth token error', (): void => {
       status: StatusCode.OK,
     });
 
-    await expectErrorRedirect(
-      ErrorCode.PatreonTokenResponseMissing,
-      returnPath,
-    );
+    await expectErrorRedirect(ErrorCode.PatreonTokenResponseMissing, returnPath);
   });
 
   it.each(['123', 'false', 'true', 'null', '[]', '{}'])(
     'handles an invalid access token %s',
     async (body: string): Promise<void> => {
-      const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } =
-        createPatreonRequest();
+      const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } = createPatreonRequest();
       const { expectErrorRedirect } = await fetch(url, {
         headers: { Cookie: cookieHeader },
-        expectedRequests: [
-          [
-            tokenUrl,
-            tokenRequestInit,
-            `{"access_token":${body}}`,
-            { status: StatusCode.OK },
-          ],
-        ],
+        expectedRequests: [[tokenUrl, tokenRequestInit, `{"access_token":${body}}`, { status: StatusCode.OK }]],
       });
 
       expectErrorLog({
@@ -128,10 +88,7 @@ describe('Patreon OAuth token error', (): void => {
         status: StatusCode.OK,
       });
 
-      await expectErrorRedirect(
-        ErrorCode.PatreonTokenResponseInvalid,
-        returnPath,
-      );
+      await expectErrorRedirect(ErrorCode.PatreonTokenResponseInvalid, returnPath);
     },
   );
 });

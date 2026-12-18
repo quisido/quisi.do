@@ -4,20 +4,12 @@ type MaxThreshold = 100;
 type Thresholds = Required<CoverageOptions>['thresholds'];
 
 type GlobThresholds = Partial<
-  Record<
-    string,
-    Pick<
-      Thresholds,
-      MaxThreshold | 'statements' | 'functions' | 'branches' | 'lines'
-    >
-  >
+  Record<string, Pick<Thresholds, MaxThreshold | 'statements' | 'functions' | 'branches' | 'lines'>>
 >;
 
 const MAX_COVERAGE_THRESHOLD = 100;
 
-export default function defineThresholds(
-  thresholds: Thresholds | (Thresholds & GlobThresholds),
-): Thresholds {
+export default function defineThresholds(thresholds: Thresholds | (Thresholds & GlobThresholds)): Thresholds {
   return {
     branches: MAX_COVERAGE_THRESHOLD,
     functions: MAX_COVERAGE_THRESHOLD,

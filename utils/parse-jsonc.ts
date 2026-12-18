@@ -17,8 +17,7 @@ export default function parseJsonc(value: string): unknown {
     return `${printParseErrorCode(error)}: ${id} at ${offset}`;
   };
 
-  throw new Error(
-    `An error occurred while parsing JSON with comments:\n${errs.map(toString).join('\n')}`,
-    { cause: value },
-  );
+  throw new Error(`An error occurred while parsing JSON with comments:\n${errs.map(toString).join('\n')}`, {
+    cause: value,
+  });
 }

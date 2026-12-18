@@ -3,25 +3,16 @@ import type { ReadonlyDeep } from '../../readonly-deep.js';
 
 type PluginRules = Readonly<Record<string, Readonly<RuleDefinition>>>;
 
-const toRulesConfig = (
-  rulesConfig: ReadonlyDeep<RulesConfig>,
-  ruleId: string,
-): ReadonlyDeep<RulesConfig> => ({
+const toRulesConfig = (rulesConfig: ReadonlyDeep<RulesConfig>, ruleId: string): ReadonlyDeep<RulesConfig> => ({
   ...rulesConfig,
   // Auto-fix applies to `warn` without blocking when auto-fix fails.
   [ruleId]: 'warn',
 });
 
-export const toFixable = (
-  rules: PluginRules,
-  prefix?: string,
-): ReadonlyDeep<RulesConfig> => {
+export const toFixable = (rules: PluginRules, prefix?: string): ReadonlyDeep<RulesConfig> => {
   const toSet = (
     acc: ReadonlySet<string>,
-    [ruleId, { meta: { deprecated = false, fixable } = {} }]: readonly [
-      string,
-      Readonly<RuleDefinition>,
-    ],
+    [ruleId, { meta: { deprecated = false, fixable } = {} }]: readonly [string, Readonly<RuleDefinition>],
   ): ReadonlySet<string> => {
     if (deprecated !== false || fixable === undefined) {
       return acc;
@@ -34,10 +25,7 @@ export const toFixable = (
     return new Set([...acc, `${prefix}/${ruleId}`]);
   };
 
-  const fixableRules: ReadonlySet<string> = Object.entries(rules).reduce(
-    toSet,
-    new Set(),
-  );
+  const fixableRules: ReadonlySet<string> = Object.entries(rules).reduce(toSet, new Set());
 
   return [...fixableRules].reduce(toRulesConfig, {});
 };

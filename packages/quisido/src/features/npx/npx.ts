@@ -7,17 +7,9 @@ interface Options {
   readonly onStdOut?: ((data: string) => void) | undefined;
 }
 
-export default async function npx(
-  options: Options,
-  ...args: readonly string[]
-): Promise<ExecutionResult>;
-export default async function npx(
-  ...args: readonly string[]
-): Promise<ExecutionResult>;
-export default async function npx(
-  options: Options | string,
-  ...args: readonly string[]
-): Promise<ExecutionResult> {
+export default async function npx(options: Options, ...args: readonly string[]): Promise<ExecutionResult>;
+export default async function npx(...args: readonly string[]): Promise<ExecutionResult>;
+export default async function npx(options: Options | string, ...args: readonly string[]): Promise<ExecutionResult> {
   const [npxFile, ...npxArgs] = NPX_COMMAND;
 
   if (typeof options === 'string') {
@@ -25,9 +17,5 @@ export default async function npx(
   }
 
   const { env, onStdErr, onStdOut } = options;
-  return await execute(npxFile, [...npxArgs, ...args], {
-    env,
-    onStdErr,
-    onStdOut,
-  });
+  return await execute(npxFile, [...npxArgs, ...args], { env, onStdErr, onStdOut });
 }

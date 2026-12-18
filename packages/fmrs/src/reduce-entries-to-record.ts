@@ -5,10 +5,7 @@
  * @example
  * entries.reduce(reduceEntriesToRecord, {});
  */
-export default function reduceEntriesToRecord<
-  K extends number | string | symbol,
-  V,
->(
+export default function reduceEntriesToRecord<K extends number | string | symbol, V>(
   record: Readonly<Record<K, V>>,
   [key, value]: readonly [K, V],
   // _currentIndex: number,

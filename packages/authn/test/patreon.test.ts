@@ -18,20 +18,9 @@ describe('Patreon OAuth', (): void => {
   });
 
   it('handles new users', async (): Promise<void> => {
-    const {
-      cookieHeader,
-      expectedIdentityRequest,
-      expectedTokenRequest,
-      returnPath,
-      url,
-    } = createPatreonRequest();
+    const { cookieHeader, expectedIdentityRequest, expectedTokenRequest, returnPath, url } = createPatreonRequest();
 
-    const {
-      expectAuthCookie,
-      expectCrossOriginResourcePolicy,
-      expectRedirect,
-      expectUncacheable,
-    } = await fetch(url, {
+    const { expectAuthCookie, expectCrossOriginResourcePolicy, expectRedirect, expectUncacheable } = await fetch(url, {
       expectedRequests: [expectedTokenRequest, expectedIdentityRequest],
       headers: { Cookie: cookieHeader },
     });
@@ -51,20 +40,11 @@ describe('Patreon OAuth', (): void => {
       oAuthProvider: OAuthProvider.Patreon,
     });
 
-    const {
-      cookieHeader,
-      expectedIdentityRequest,
-      expectedTokenRequest,
-      returnPath,
-      url,
-    } = createPatreonRequest({ oAuthId: testOAuthId });
+    const { cookieHeader, expectedIdentityRequest, expectedTokenRequest, returnPath, url } = createPatreonRequest({
+      oAuthId: testOAuthId,
+    });
 
-    const {
-      expectAuthCookie,
-      expectCrossOriginResourcePolicy,
-      expectRedirect,
-      expectUncacheable,
-    } = await fetch(url, {
+    const { expectAuthCookie, expectCrossOriginResourcePolicy, expectRedirect, expectUncacheable } = await fetch(url, {
       expectedRequests: [expectedTokenRequest, expectedIdentityRequest],
       headers: { Cookie: cookieHeader },
     });

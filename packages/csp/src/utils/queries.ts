@@ -1,8 +1,6 @@
 import { type Tuple } from '../types/type.js';
 
-const mapResultToResults = ({
-  results,
-}: D1Result<Record<string, unknown>>): Record<string, unknown>[] => results;
+const mapResultToResults = ({ results }: D1Result<Record<string, unknown>>): Record<string, unknown>[] => results;
 
 export default async function queries<N extends number>(
   db: D1Database,
@@ -13,9 +11,7 @@ export default async function queries<N extends number>(
     ...(readonly unknown[]),
   ]): D1PreparedStatement => db.prepare(queryStr).bind(...values);
 
-  const preparedStatements: D1PreparedStatement[] = queries.map(
-    mapQueryToPreparedStatement,
-  );
+  const preparedStatements: D1PreparedStatement[] = queries.map(mapQueryToPreparedStatement);
   const results = await db.batch<Record<string, unknown>>(preparedStatements);
   return results.map(mapResultToResults) as Tuple<Record<string, unknown>[], N>;
 }

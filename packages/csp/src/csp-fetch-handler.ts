@@ -10,17 +10,11 @@ export default class CspFetchHandler extends FetchHandler {
     super(handleFetchRequest);
   }
 
-  public emitPrivateMetric(
-    name: MetricName,
-    dimensions?: MetricDimensions,
-  ): void {
+  public emitPrivateMetric(name: MetricName, dimensions?: MetricDimensions): void {
     this.emitMetric(name, { ...dimensions, [PUBLIC]: false });
   }
 
-  public emitPublicMetric(
-    name: MetricName,
-    dimensions?: MetricDimensions,
-  ): void {
+  public emitPublicMetric(name: MetricName, dimensions?: MetricDimensions): void {
     this.emitMetric(name, { ...dimensions, [PUBLIC]: true });
   }
 

@@ -3,9 +3,7 @@ import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin';
 import type { ReadonlyDeep } from '../readonly-deep.js';
 
 type PluginRules = Readonly<Record<string, Readonly<RuleDefinition>>>;
-type TypeScriptPluginRule = ReadonlyDeep<
-  (typeof typescriptEslintPlugin)['rules'][string]
->;
+type TypeScriptPluginRule = ReadonlyDeep<(typeof typescriptEslintPlugin)['rules'][string]>;
 
 const reduceTypeScriptRulesToPluginRules = (
   rules: PluginRules,
@@ -21,8 +19,5 @@ const reduceTypeScriptRulesToPluginRules = (
 export const TYPESCRIPT_ESLINT_PLUGIN: Readonly<Plugin> = {
   ...typescriptEslintPlugin,
   configs: {},
-  rules: Object.entries(typescriptEslintPlugin.rules).reduce(
-    reduceTypeScriptRulesToPluginRules,
-    {},
-  ),
+  rules: Object.entries(typescriptEslintPlugin.rules).reduce(reduceTypeScriptRulesToPluginRules, {}),
 };

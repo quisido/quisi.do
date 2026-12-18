@@ -11,8 +11,7 @@ import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 import { StatusCode } from '#lib/status-code.js';
 
 interface FetchOptions {
-  readonly expectedRequests?:
-    ReadonlyArray<Readonly<ExpectedRequest>> | undefined;
+  readonly expectedRequests?: ReadonlyArray<Readonly<ExpectedRequest>> | undefined;
   readonly headers?: Readonly<Record<string, string>> | undefined;
   readonly method?: string | undefined;
 }
@@ -20,13 +19,8 @@ interface FetchOptions {
 interface FetchTestUtils {
   readonly expectAuthCookie: (userId: number | string) => Promise<void>;
   readonly expectContentType: (type: string) => void;
-  readonly expectCrossOriginResourcePolicy: (
-    policy: 'cross-origin' | 'same-origin' | 'same-site',
-  ) => void;
-  readonly expectErrorRedirect: (
-    code: ErrorCode,
-    returnPath?: string | undefined,
-  ) => Promise<void>;
+  readonly expectCrossOriginResourcePolicy: (policy: 'cross-origin' | 'same-origin' | 'same-site') => void;
+  readonly expectErrorRedirect: (code: ErrorCode, returnPath?: string | undefined) => Promise<void>;
   readonly expectHeaders: (headers: Readonly<Record<string, string>>) => void;
   readonly expectNoBody: () => Promise<void>;
   readonly expectPermanentCache: () => void;
@@ -38,10 +32,8 @@ interface FetchTestUtils {
 
 export type { FetchOptions, FetchTestUtils };
 
-const entryToString = ([key, value]: readonly [string, string]): string =>
-  `${key}: ${value}`;
-const headersToString = (headers: Readonly<Headers>): string =>
-  [...headers.entries()].map(entryToString).join('\n');
+const entryToString = ([key, value]: readonly [string, string]): string => `${key}: ${value}`;
+const headersToString = (headers: Readonly<Headers>): string => [...headers.entries()].map(entryToString).join('\n');
 
 export async function fetch(
   url: string,
@@ -51,10 +43,11 @@ export async function fetch(
     REQUEST_QUEUE.add(expectedRequest);
   }
 
-  const response: ReadonlyDeep<Response> = await worker.default.fetch(
-    `${env.ORIGIN}${url}`,
-    { headers, method, redirect: 'manual' },
-  );
+  const response: ReadonlyDeep<Response> = await worker.default.fetch(`${env.ORIGIN}${url}`, {
+    headers,
+    method,
+    redirect: 'manual',
+  });
 
   for (const expectedRequest of expectedRequests) {
     assert(
@@ -63,9 +56,7 @@ export async function fetch(
     );
   }
 
-  const responseHeaders: Readonly<Record<string, string>> = Object.fromEntries(
-    response.headers.entries(),
-  );
+  const responseHeaders: Readonly<Record<string, string>> = Object.fromEntries(response.headers.entries());
 
   expect(responseHeaders).toHaveProperty('access-control-allow-origin');
   expect(responseHeaders).toHaveProperty('cross-origin-resource-policy');
@@ -92,9 +83,7 @@ export async function fetch(
 
     // Universal OPTIONS headers
     case 'OPTIONS': {
-      expect(responseHeaders).toMatchObject({
-        'access-control-max-age': '31536000',
-      });
+      expect(responseHeaders).toMatchObject({ 'access-control-max-age': '31536000' });
       expect(responseHeaders).not.toHaveProperty('cache-control');
       expect(responseHeaders).not.toHaveProperty('content-type');
       expect(responseHeaders).not.toHaveProperty('x-content-type-options');
@@ -108,9 +97,7 @@ export async function fetch(
   expect(headersStr).not.toContain(env.JWT_ENCRYPTION_SECRET);
   expect(headersStr).not.toContain(env.PATREON_OAUTH_CLIENT_SECRET);
 
-  const expectHeaders = (
-    expectedHeaders: Readonly<Record<string, string>>,
-  ): void => {
+  const expectHeaders = (expectedHeaders: Readonly<Record<string, string>>): void => {
     expect(responseHeaders).toMatchObject(expectedHeaders);
   };
 
@@ -125,10 +112,7 @@ export async function fetch(
   };
 
   const expectUncacheable = (): void => {
-    expect(responseHeaders).toMatchObject({
-      'cache-control': 'no-store',
-      vary: '*',
-    });
+    expect(responseHeaders).toMatchObject({ 'cache-control': 'no-store', vary: '*' });
   };
 
   const expectRedirect = async (to: string): Promise<void> => {
@@ -141,48 +125,29 @@ export async function fetch(
     expectAuthCookie: async (userId: number | string): Promise<void> => {
       const setCookie: string | null = response.headers.get('set-cookie');
       assert(setCookie !== null, 'Expected a `set-cookie` header.');
-      const [cookieValue, ...cookieParts]: readonly string[] =
-        setCookie.split('; ');
+      const [cookieValue, ...cookieParts]: readonly string[] = setCookie.split('; ');
 
       assert(cookieValue !== undefined);
       expect(cookieValue).toMatch(/^__Secure-Authentication-Token=[^;]+$/u);
       const payload: JWTPayload = await toJwtPayload(cookieValue);
-      expect(payload).toMatchObject({
-        sub: typeof userId === 'number' ? userId.toString() : userId,
-      });
+      expect(payload).toMatchObject({ sub: typeof userId === 'number' ? userId.toString() : userId });
 
       expectToContainExactly(
         cookieParts,
-        [
-          `Domain=${env.COOKIE_DOMAIN}`,
-          'Max-Age=86400',
-          'HttpOnly',
-          'Partitioned',
-          'Path=/',
-          'SameSite=Lax',
-          'Secure',
-        ],
+        [`Domain=${env.COOKIE_DOMAIN}`, 'Max-Age=86400', 'HttpOnly', 'Partitioned', 'Path=/', 'SameSite=Lax', 'Secure'],
         'Expected secure authentication token cookie to contain all required parts.',
       );
     },
 
     expectContentType: (contentType: string): void => {
-      expect(responseHeaders).toMatchObject({
-        'content-type': contentType,
-        'x-content-type-options': 'nosniff',
-      });
+      expect(responseHeaders).toMatchObject({ 'content-type': contentType, 'x-content-type-options': 'nosniff' });
     },
 
-    expectCrossOriginResourcePolicy: (
-      policy: 'cross-origin' | 'same-origin' | 'same-site',
-    ): void => {
+    expectCrossOriginResourcePolicy: (policy: 'cross-origin' | 'same-origin' | 'same-site'): void => {
       expectHeaders({ 'cross-origin-resource-policy': policy });
     },
 
-    expectErrorRedirect: async (
-      code: ErrorCode,
-      returnPath = '/',
-    ): Promise<void> => {
+    expectErrorRedirect: async (code: ErrorCode, returnPath = '/'): Promise<void> => {
       expectUncacheable();
       const errorUrl = `${env.ORIGIN}${returnPath}#authn:error=${code.toString()}`;
       await expectRedirect(errorUrl);
@@ -192,9 +157,7 @@ export async function fetch(
     expectNoBody,
 
     expectPermanentCache: (): void => {
-      expect(responseHeaders).toMatchObject({
-        'cache-control': 'immutable, max-age=31536000, public',
-      });
+      expect(responseHeaders).toMatchObject({ 'cache-control': 'immutable, max-age=31536000, public' });
       expect(responseHeaders).not.toHaveProperty('vary');
     },
 

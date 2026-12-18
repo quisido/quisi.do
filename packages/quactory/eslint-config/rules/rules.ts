@@ -1,7 +1,7 @@
 import type { RulesConfig } from '@eslint/core';
 // eslint-disable-next-line sonarjs/deprecation -- This is the only way to access built-in rules.
 import { builtinRules } from 'eslint/use-at-your-own-risk';
-import prettierConfig from 'eslint-config-prettier/flat';
+import { STYLISTIC_MAX_LEN_OPTIONS } from './options.js';
 import { toFixable } from './to-fixable.js';
 
 /**
@@ -9,34 +9,15 @@ import { toFixable } from './to-fixable.js';
  * built-in rule or set to "off".
  */
 
-const STYLISTIC_MAX_LEN_OPTIONS = {
-  code: 80,
-  ignoreComments: false,
-  ignorePattern:
-    '^\\s*\\/\\/ (?:@ts-expect-error|eslint-disable-next-line (?:@[\\d\\w][-\\d\\w]*\\/)?[\\d\\w][-\\d\\w]*)[^-\\d\\w]',
-  ignoreRegExpLiterals: true,
-  ignoreStrings: true,
-  ignoreTemplateLiterals: true,
-  ignoreTrailingComments: false,
-  ignoreUrls: true,
-  tabWidth: 2,
-} as const;
-
 export const RULES: Readonly<RulesConfig> = {
   // eslint-disable-next-line @typescript-eslint/no-deprecated, sonarjs/deprecation -- This is the only way to access built-in rules.
   ...toFixable(Object.fromEntries(builtinRules.entries())),
-  '@stylistic/max-len': ['error', STYLISTIC_MAX_LEN_OPTIONS],
-
-  // Superceded rules:
   '@stylistic/indent': 'off', // prettier/prettier
+  '@stylistic/max-len': ['error', STYLISTIC_MAX_LEN_OPTIONS],
+  'capitalized-comments': 'off',
   indent: 'off', // prettier/prettier
   'indent-legacy': 'off', // prettier/prettier
   'max-len': 'off', // @stylistic/max-len
+  'max-lines': 'error',
   'sort-imports': 'off', // import-x
-
-  // Commented out code may be lowercase.
-  'capitalized-comments': 'off',
-
-  // Disable rules that conflict with Prettier.
-  ...prettierConfig.rules,
 };

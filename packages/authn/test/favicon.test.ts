@@ -9,32 +9,22 @@ const FAVICON_BUFFER: ReadonlyDeep<Buffer> = Buffer.from(FAVICON);
 
 describe('favicon.ico', (): void => {
   it('supports OPTIONS', async (): Promise<void> => {
-    const { expectCrossOriginResourcePolicy, expectStatus } = await fetch(
-      '/favicon.ico',
-      { method: 'OPTIONS' },
-    );
+    const { expectCrossOriginResourcePolicy, expectStatus } = await fetch('/favicon.ico', { method: 'OPTIONS' });
 
     expectStatus(StatusCode.OK);
     expectCrossOriginResourcePolicy('same-site');
   });
 
   it('is a transparent icon', async (): Promise<void> => {
-    const {
-      expectContentType,
-      expectCrossOriginResourcePolicy,
-      expectPermanentCache,
-      expectStatus,
-      response,
-    } = await fetch('/favicon.ico');
+    const { expectContentType, expectCrossOriginResourcePolicy, expectPermanentCache, expectStatus, response } =
+      await fetch('/favicon.ico');
 
     expectStatus(StatusCode.OK);
     expectContentType('image/vnd.microsoft.icon');
     expectCrossOriginResourcePolicy('same-site');
     expectPermanentCache();
 
-    const responseBuffer: ReadonlyDeep<Buffer> = Buffer.from(
-      await response.arrayBuffer(),
-    );
+    const responseBuffer: ReadonlyDeep<Buffer> = Buffer.from(await response.arrayBuffer());
 
     expect(responseBuffer).toEqual(FAVICON_BUFFER);
   });

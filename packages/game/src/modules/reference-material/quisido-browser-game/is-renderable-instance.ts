@@ -8,7 +8,6 @@ import type LayerInstance from './layer-instance.js';
 // by `instanceof`. Importing the classes here would create a dependency cycle.
 const isRenderableInstance = (
   instance: BrowserFamily | BrowserTextInstance,
-): instance is DrawImageInstance | LayerInstance =>
-  'canvasImageSource' in instance && 'onRender' in instance;
+): instance is DrawImageInstance | LayerInstance => 'canvasImageSource' in instance && 'onRender' in instance;
 
 export default isRenderableInstance;

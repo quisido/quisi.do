@@ -1,21 +1,11 @@
 import isSpawnSyncReturns from './is-spawn-sync-returns.js';
 import mapSpawnSyncReturnsToErrorMessage from './map-spawn-sync-returns-to-error-message.js';
 
-export default function handleNpmExecError(
-  err: unknown,
-  script: readonly string[],
-): never {
+export default function handleNpmExecError(err: unknown, script: readonly string[]): never {
   if (isSpawnSyncReturns(err)) {
     globalThis.console.info(...err.output);
     const message: string = mapSpawnSyncReturnsToErrorMessage(err);
-    throw new Error(message, {
-      cause: {
-        ...err,
-        output: undefined,
-        stderr: undefined,
-        stdout: undefined,
-      },
-    });
+    throw new Error(message, { cause: { ...err, output: undefined, stderr: undefined, stdout: undefined } });
   }
 
   if (err instanceof Error) {
@@ -30,8 +20,6 @@ export default function handleNpmExecError(
     throw new Error(err.message);
   }
 
-  globalThis.console.info(
-    `NPM command "${script.join(' ')}" failed with an unknown error.`,
-  );
+  globalThis.console.info(`NPM command "${script.join(' ')}" failed with an unknown error.`);
   throw new Error(JSON.stringify(err));
 }

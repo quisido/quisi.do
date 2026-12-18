@@ -10,7 +10,10 @@ import type {
 import { defineConfig } from 'vite';
 import reduceEnvironmentVariableNamesToRecord from './src/utils/reduce-environment-variable-names-to-record.js';
 
-// `IsolatedDeclarationsOptions` is typed by `rolldown` but not re-exported by `vite`.
+/**
+ * `IsolatedDeclarationsOptions` is typed by `rolldown` but not re-exported by
+ * `vite`.
+ */
 type IsolatedDeclarationsOptions = Exclude<
   TypeScriptOptions['declaration'],
   undefined

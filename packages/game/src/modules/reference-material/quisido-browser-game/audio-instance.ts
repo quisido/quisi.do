@@ -8,11 +8,7 @@ const throwChildMethodError = (): never => {
   throw new Error('Audio cannot have children.');
 };
 
-export default class AudioInstance implements Instance<
-  AudioProps,
-  BrowserTextInstance,
-  BrowserFamily
-> {
+export default class AudioInstance implements Instance<AudioProps, BrowserTextInstance, BrowserFamily> {
   public readonly appendChild: () => never = throwChildMethodError;
   public readonly insertBefore: () => never = throwChildMethodError;
   public readonly removeChild: () => never = throwChildMethodError;
@@ -37,11 +33,7 @@ export default class AudioInstance implements Instance<
   }
 
   public update(prevProps: AudioProps, nextProps: AudioProps): void {
-    if (
-      prevProps.loop === nextProps.loop &&
-      prevProps.src === nextProps.src &&
-      prevProps.volume === nextProps.volume
-    ) {
+    if (prevProps.loop === nextProps.loop && prevProps.src === nextProps.src && prevProps.volume === nextProps.volume) {
       return;
     }
 

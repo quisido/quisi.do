@@ -1,10 +1,7 @@
 import { type Plugin } from '@eslint/config-helpers';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
-import {
-  flatConfigs as importXFlatConfigs,
-  importX,
-} from 'eslint-plugin-import-x';
+import { flatConfigs as importXFlatConfigs, importX } from 'eslint-plugin-import-x';
 import sortKeysCustomOrder from 'eslint-plugin-sort-keys-custom-order';
 import { configs as tsConfigs } from 'typescript-eslint';
 import validateArray from '../../utils/validate-array.js';
@@ -49,10 +46,7 @@ export const TS_CONFIG: Config = defineConfig({
      * unnecessary on an optional parameter." The rule does not allow for
      * `f(x?: X | undefined)` to be called with `f(undefined)`.
      */
-    '@typescript-eslint/no-duplicate-type-constituents': [
-      'error',
-      { ignoreUnions: true },
-    ],
+    '@typescript-eslint/no-duplicate-type-constituents': ['error', { ignoreUnions: true }],
 
     /**
      * Until this rule can be disabled for exports, it is incompatible with
@@ -73,10 +67,7 @@ export const TS_CONFIG: Config = defineConfig({
 
     '@typescript-eslint/restrict-template-expressions': [
       'error',
-      {
-        allow: [{ from: 'lib', name: ['URLSearchParams'] }],
-        allowNumber: true,
-      },
+      { allow: [{ from: 'lib', name: ['URLSearchParams'] }], allowNumber: true },
     ],
 
     // Exhaustive `switch`es do not require a default case.
@@ -105,11 +96,7 @@ export const TS_CONFIG: Config = defineConfig({
   },
 
   settings: {
-    'import-x/extensions': [
-      '.ts',
-      '.tsx',
-      ...validateArray(JS_CONFIG.settings['import-x/extensions']),
-    ],
+    'import-x/extensions': ['.ts', '.tsx', ...validateArray(JS_CONFIG.settings['import-x/extensions'])],
     'import-x/resolver-next': [
       createTypeScriptImportResolver({
         alwaysTryTypes: false,

@@ -10,9 +10,7 @@ import handleOptions from './handle-options.js';
 import handlePost from './handle-post.js';
 import handleStaticPathname from './handle-static-pathname.js';
 
-export default async function handleFetchRequest(
-  this: CspFetchHandler,
-): Promise<Response> {
+export default async function handleFetchRequest(this: CspFetchHandler): Promise<Response> {
   // Static responses
   if (isStaticPathname(this.requestPathname)) {
     return handleStaticPathname.call(this, this.requestPathname);
@@ -21,15 +19,10 @@ export default async function handleFetchRequest(
   // Project pathnames
   const projectId: number = mapPathnameToProjectId(this.requestPathname);
   if (Number.isNaN(projectId)) {
-    const error = new Error(
-      `The pathname "${this.requestPathname}" does not exist.`,
-      { cause: this.requestPathname },
-    );
+    const error = new Error(`The pathname "${this.requestPathname}" does not exist.`, { cause: this.requestPathname });
 
     this.logError(error);
-    this.emitPublicMetric(MetricName.InvalidPathname, {
-      pathname: this.requestPathname,
-    });
+    this.emitPublicMetric(MetricName.InvalidPathname, { pathname: this.requestPathname });
 
     return new NotFoundResponse(this.requestPathname);
   }
@@ -45,9 +38,7 @@ export default async function handleFetchRequest(
       return await handlePost.call(this, projectId);
   }
 
-  this.emitPublicMetric(MetricName.MethodNotAllowed, {
-    method: this.requestMethod,
-  });
+  this.emitPublicMetric(MetricName.MethodNotAllowed, { method: this.requestMethod });
 
   return new MethodNotAllowedResponse(this.requestMethod);
 }

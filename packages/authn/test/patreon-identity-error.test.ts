@@ -31,31 +31,17 @@ describe('Patreon OAuth identity error', (): void => {
       ],
     });
 
-    const {
-      cookieHeader,
-      expectedTokenRequest,
-      identityRequestInit,
-      returnPath,
-      url,
-    } = createPatreonRequest();
+    const { cookieHeader, expectedTokenRequest, identityRequestInit, returnPath, url } = createPatreonRequest();
 
     const { expectErrorRedirect } = await fetch(url, {
       headers: { Cookie: cookieHeader },
       expectedRequests: [
         expectedTokenRequest,
-        [
-          expectPatreonOAuthIdentity,
-          identityRequestInit,
-          testIdentityResponseBody,
-          { status: StatusCode.Forbidden },
-        ],
+        [expectPatreonOAuthIdentity, identityRequestInit, testIdentityResponseBody, { status: StatusCode.Forbidden }],
       ],
     });
 
-    expectErrorLog({
-      code: ErrorCode.PatreonIdentityForbidden,
-      message: testIdentityResponseBody,
-    });
+    expectErrorLog({ code: ErrorCode.PatreonIdentityForbidden, message: testIdentityResponseBody });
 
     await expectErrorRedirect(ErrorCode.PatreonIdentityForbidden, returnPath);
   });
@@ -79,60 +65,31 @@ describe('Patreon OAuth identity error', (): void => {
   ])('handles HTTP %s', async (status: StatusCode): Promise<void> => {
     const testIdentityResponseBody: string = crypto.randomUUID();
 
-    const {
-      cookieHeader,
-      expectedTokenRequest,
-      identityRequestInit,
-      returnPath,
-      url,
-    } = createPatreonRequest();
+    const { cookieHeader, expectedTokenRequest, identityRequestInit, returnPath, url } = createPatreonRequest();
 
     const { expectErrorRedirect } = await fetch(url, {
       headers: { Cookie: cookieHeader },
       expectedRequests: [
         expectedTokenRequest,
-        [
-          expectPatreonOAuthIdentity,
-          identityRequestInit,
-          testIdentityResponseBody,
-          { status },
-        ],
+        [expectPatreonOAuthIdentity, identityRequestInit, testIdentityResponseBody, { status }],
       ],
     });
 
-    expectErrorLog({
-      code: ErrorCode.PatreonIdentityResponseError,
-      message: testIdentityResponseBody,
-      status,
-    });
+    expectErrorLog({ code: ErrorCode.PatreonIdentityResponseError, message: testIdentityResponseBody, status });
 
-    await expectErrorRedirect(
-      ErrorCode.PatreonIdentityResponseError,
-      returnPath,
-    );
+    await expectErrorRedirect(ErrorCode.PatreonIdentityResponseError, returnPath);
   });
 
   it.each(['', '{a[', 'false', 'true', 'null', '"string"', '123'])(
     'handles invalid response body %s',
     async (body: string): Promise<void> => {
-      const {
-        cookieHeader,
-        expectedTokenRequest,
-        identityRequestInit,
-        returnPath,
-        url,
-      } = createPatreonRequest();
+      const { cookieHeader, expectedTokenRequest, identityRequestInit, returnPath, url } = createPatreonRequest();
 
       const { expectErrorRedirect } = await fetch(url, {
         headers: { Cookie: cookieHeader },
         expectedRequests: [
           expectedTokenRequest,
-          [
-            expectPatreonOAuthIdentity,
-            identityRequestInit,
-            body,
-            { status: StatusCode.OK },
-          ],
+          [expectPatreonOAuthIdentity, identityRequestInit, body, { status: StatusCode.OK }],
         ],
       });
 
@@ -144,150 +101,77 @@ describe('Patreon OAuth identity error', (): void => {
   it.each([{}, { something: 'else' }])(
     'handles missing data %s',
     async (identityResponseBody: unknown): Promise<void> => {
-      const identityResponseBodyStr: string =
-        JSON.stringify(identityResponseBody);
+      const identityResponseBodyStr: string = JSON.stringify(identityResponseBody);
 
-      const {
-        cookieHeader,
-        expectedTokenRequest,
-        identityRequestInit,
-        returnPath,
-        url,
-      } = createPatreonRequest();
+      const { cookieHeader, expectedTokenRequest, identityRequestInit, returnPath, url } = createPatreonRequest();
 
       const { expectErrorRedirect } = await fetch(url, {
         headers: { Cookie: cookieHeader },
         expectedRequests: [
           expectedTokenRequest,
-          [
-            expectPatreonOAuthIdentity,
-            identityRequestInit,
-            identityResponseBodyStr,
-            { status: StatusCode.OK },
-          ],
+          [expectPatreonOAuthIdentity, identityRequestInit, identityResponseBodyStr, { status: StatusCode.OK }],
         ],
       });
 
-      expectErrorLog({
-        code: ErrorCode.PatreonIdentityDataMissing,
-        message: identityResponseBodyStr,
-      });
+      expectErrorLog({ code: ErrorCode.PatreonIdentityDataMissing, message: identityResponseBodyStr });
 
-      await expectErrorRedirect(
-        ErrorCode.PatreonIdentityDataMissing,
-        returnPath,
-      );
+      await expectErrorRedirect(ErrorCode.PatreonIdentityDataMissing, returnPath);
     },
   );
 
-  it.each([null, false, true, 'string', 1234, []])(
-    'handles invalid data %s',
-    async (data: unknown): Promise<void> => {
-      const identityResponseBody: string = JSON.stringify({ data });
+  it.each([null, false, true, 'string', 1234, []])('handles invalid data %s', async (data: unknown): Promise<void> => {
+    const identityResponseBody: string = JSON.stringify({ data });
 
-      const {
-        cookieHeader,
-        expectedTokenRequest,
-        identityRequestInit,
-        returnPath,
-        url,
-      } = createPatreonRequest();
-
-      const { expectErrorRedirect } = await fetch(url, {
-        headers: { Cookie: cookieHeader },
-        expectedRequests: [
-          expectedTokenRequest,
-          [
-            expectPatreonOAuthIdentity,
-            identityRequestInit,
-            identityResponseBody,
-            { status: StatusCode.OK },
-          ],
-        ],
-      });
-
-      expectErrorLog({
-        code: ErrorCode.PatreonIdentityDataInvalid,
-        message: identityResponseBody,
-      });
-
-      await expectErrorRedirect(
-        ErrorCode.PatreonIdentityDataInvalid,
-        returnPath,
-      );
-    },
-  );
-
-  it('handles missing ID', async (): Promise<void> => {
-    const identityResponseBody: string = JSON.stringify({
-      data: { attributes: TEST_ATTRIBUTES },
-    });
-
-    const {
-      cookieHeader,
-      expectedTokenRequest,
-      identityRequestInit,
-      returnPath,
-      url,
-    } = createPatreonRequest();
+    const { cookieHeader, expectedTokenRequest, identityRequestInit, returnPath, url } = createPatreonRequest();
 
     const { expectErrorRedirect } = await fetch(url, {
       headers: { Cookie: cookieHeader },
       expectedRequests: [
         expectedTokenRequest,
-        [
-          expectPatreonOAuthIdentity,
-          identityRequestInit,
-          identityResponseBody,
-          { status: StatusCode.OK },
-        ],
+        [expectPatreonOAuthIdentity, identityRequestInit, identityResponseBody, { status: StatusCode.OK }],
       ],
     });
 
-    expectErrorLog({
-      code: ErrorCode.PatreonIdentityIdMissing,
-      message: identityResponseBody,
+    expectErrorLog({ code: ErrorCode.PatreonIdentityDataInvalid, message: identityResponseBody });
+
+    await expectErrorRedirect(ErrorCode.PatreonIdentityDataInvalid, returnPath);
+  });
+
+  it('handles missing ID', async (): Promise<void> => {
+    const identityResponseBody: string = JSON.stringify({ data: { attributes: TEST_ATTRIBUTES } });
+
+    const { cookieHeader, expectedTokenRequest, identityRequestInit, returnPath, url } = createPatreonRequest();
+
+    const { expectErrorRedirect } = await fetch(url, {
+      headers: { Cookie: cookieHeader },
+      expectedRequests: [
+        expectedTokenRequest,
+        [expectPatreonOAuthIdentity, identityRequestInit, identityResponseBody, { status: StatusCode.OK }],
+      ],
     });
+
+    expectErrorLog({ code: ErrorCode.PatreonIdentityIdMissing, message: identityResponseBody });
 
     await expectErrorRedirect(ErrorCode.PatreonIdentityIdMissing, returnPath);
   });
 
-  it.each([null, false, true, {}, 1234, []])(
-    'handles invalid ID %s',
-    async (id: unknown): Promise<void> => {
-      const identityResponseBody: string = JSON.stringify({
-        data: { attributes: TEST_ATTRIBUTES, id },
-      });
+  it.each([null, false, true, {}, 1234, []])('handles invalid ID %s', async (id: unknown): Promise<void> => {
+    const identityResponseBody: string = JSON.stringify({ data: { attributes: TEST_ATTRIBUTES, id } });
 
-      const {
-        cookieHeader,
+    const { cookieHeader, expectedTokenRequest, identityRequestInit, returnPath, url } = createPatreonRequest();
+
+    const { expectErrorRedirect } = await fetch(url, {
+      headers: { Cookie: cookieHeader },
+      expectedRequests: [
         expectedTokenRequest,
-        identityRequestInit,
-        returnPath,
-        url,
-      } = createPatreonRequest();
+        [expectPatreonOAuthIdentity, identityRequestInit, identityResponseBody, { status: StatusCode.OK }],
+      ],
+    });
 
-      const { expectErrorRedirect } = await fetch(url, {
-        headers: { Cookie: cookieHeader },
-        expectedRequests: [
-          expectedTokenRequest,
-          [
-            expectPatreonOAuthIdentity,
-            identityRequestInit,
-            identityResponseBody,
-            { status: StatusCode.OK },
-          ],
-        ],
-      });
+    expectErrorLog({ code: ErrorCode.PatreonIdentityIdInvalid, message: identityResponseBody });
 
-      expectErrorLog({
-        code: ErrorCode.PatreonIdentityIdInvalid,
-        message: identityResponseBody,
-      });
-
-      await expectErrorRedirect(ErrorCode.PatreonIdentityIdInvalid, returnPath);
-    },
-  );
+    await expectErrorRedirect(ErrorCode.PatreonIdentityIdInvalid, returnPath);
+  });
 
   /*
    * Starts at:    src/patreon/handle-patreon-fetch-request.ts

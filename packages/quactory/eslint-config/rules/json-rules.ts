@@ -13,12 +13,7 @@ export const JSON_RULES: Readonly<RulesConfig> = {
   'jsonc/sort-keys': [
     'error',
     'asc',
-    {
-      allowLineSeparatedGroups: false,
-      caseSensitive: true,
-      minKeys: 2,
-      natural: false,
-    },
+    { allowLineSeparatedGroups: false, caseSensitive: true, minKeys: 2, natural: false },
   ],
   // Superceded rules:
   'json/sort-keys': 'off', // jsonc/sort-keys

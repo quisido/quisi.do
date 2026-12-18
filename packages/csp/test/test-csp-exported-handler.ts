@@ -19,15 +19,11 @@ export default class TestCspExportedHandler extends TestExportedHandler {
     response: Response,
   ) => void = super.mockResponse.bind(this);
 
-  public override expectNotToHaveWrittenDataPoint: (
-    env: string,
-    dataPoint: AnalyticsEngineDataPoint,
-  ) => void = super.expectNotToHaveWrittenDataPoint.bind(this);
+  public override expectNotToHaveWrittenDataPoint: (env: string, dataPoint: AnalyticsEngineDataPoint) => void =
+    super.expectNotToHaveWrittenDataPoint.bind(this);
 
-  public override expectToHaveWrittenDataPoint: (
-    env: string,
-    dataPoint: AnalyticsEngineDataPoint,
-  ) => void = super.expectToHaveWrittenDataPoint.bind(this);
+  public override expectToHaveWrittenDataPoint: (env: string, dataPoint: AnalyticsEngineDataPoint) => void =
+    super.expectToHaveWrittenDataPoint.bind(this);
 
   public constructor({ env = {}, now }: Options = {}) {
     super({

@@ -7,53 +7,31 @@ describe('defineVitestConfig', (): void => {
 
     assert(config.test !== undefined);
     expect(config.test.attachmentsDir).toBe('.tests/vitest/attachments');
-    expect(config.test.reporters).toContainEqual([
-      'html',
-      { outputDir: '.tests/vitest' },
-    ]);
+    expect(config.test.reporters).toContainEqual(['html', { outputDir: '.tests/vitest' }]);
   });
 
   it('extends a custom setup file', async (): Promise<void> => {
-    const config = await defineVitestConfig({
-      disableReports: true,
-      test: { setupFiles: 'custom-setup.ts' },
-    });
+    const config = await defineVitestConfig({ disableReports: true, test: { setupFiles: 'custom-setup.ts' } });
 
     assert(config.test !== undefined);
-    expect(config.test.setupFiles).toEqual([
-      'quisido/vitest-setup-file.js',
-      'custom-setup.ts',
-    ]);
+    expect(config.test.setupFiles).toEqual(['quisido/vitest-setup-file.js', 'custom-setup.ts']);
   });
 
   it('imports VS Code workspace files', async (): Promise<void> => {
     const config = await defineVitestConfig({ disableReports: true });
     const [plugin] = config.plugins ?? [];
 
-    assert(
-      typeof plugin === 'object' &&
-        plugin !== null &&
-        !Array.isArray(plugin) &&
-        'transform' in plugin,
-    );
+    assert(typeof plugin === 'object' && plugin !== null && !Array.isArray(plugin) && 'transform' in plugin);
     const { transform } = plugin;
     assert(typeof transform === 'function');
-    expect(
-      Reflect.apply(transform, undefined, [
-        '{ "folders": [] }',
-        'test.code-workspace',
-      ]),
-    ).toBe('export default { "folders": [] };');
-    expect(Reflect.apply(transform, undefined, ['content', 'test.ts'])).toBe(
-      undefined,
+    expect(Reflect.apply(transform, undefined, ['{ "folders": [] }', 'test.code-workspace'])).toBe(
+      'export default { "folders": [] };',
     );
+    expect(Reflect.apply(transform, undefined, ['content', 'test.ts'])).toBe(undefined);
   });
 
   it('supports custom reporters', async (): Promise<void> => {
-    const config = await defineVitestConfig({
-      disableReports: false,
-      test: { reporters: 'dot' },
-    });
+    const config = await defineVitestConfig({ disableReports: false, test: { reporters: 'dot' } });
 
     assert(config.test !== undefined);
     expect(config.test.reporters).toContainEqual('dot');

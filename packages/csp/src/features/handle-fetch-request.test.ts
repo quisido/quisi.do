@@ -6,31 +6,25 @@ import { MetricName } from '../constants/metric-name.js';
 describe('handleFetchRequest', (): void => {
   it('should handle unallowed methods', async (): Promise<void> => {
     // Assemble
-    const { expectToHaveEmitPublicMetric, fetch } =
-      new TestCspExportedHandler();
+    const { expectToHaveEmitPublicMetric, fetch } = new TestCspExportedHandler();
 
     // Act
     const { expectStatusCodeToBe } = await fetch('/abc/', { method: 'TEST' });
 
     // Assert
     expectStatusCodeToBe(StatusCode.MethodNotAllowed);
-    expectToHaveEmitPublicMetric(MetricName.MethodNotAllowed, {
-      method: 'TEST',
-    });
+    expectToHaveEmitPublicMetric(MetricName.MethodNotAllowed, { method: 'TEST' });
   });
 
   it('should handle invalid pathnames', async (): Promise<void> => {
     // Assemble
-    const { expectToHaveEmitPublicMetric, fetch } =
-      new TestCspExportedHandler();
+    const { expectToHaveEmitPublicMetric, fetch } = new TestCspExportedHandler();
 
     // Act
     const { expectStatusCodeToBe } = await fetch('//');
 
     // Assert
     expectStatusCodeToBe(StatusCode.NotFound);
-    expectToHaveEmitPublicMetric(MetricName.InvalidPathname, {
-      pathname: '//',
-    });
+    expectToHaveEmitPublicMetric(MetricName.InvalidPathname, { pathname: '//' });
   });
 });

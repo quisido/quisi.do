@@ -33,10 +33,8 @@ const PATREON_OAUTH_TOKEN_HEADERS: Readonly<Record<string, string>> = {
   'user-agent': 'quisido.dev',
 };
 
-const sortByKey = (
-  [keyA]: readonly [string, string],
-  [keyB]: readonly [string, string],
-): number => keyA.localeCompare(keyB);
+const sortByKey = ([keyA]: readonly [string, string], [keyB]: readonly [string, string]): number =>
+  keyA.localeCompare(keyB);
 
 export function createPatreonRequest({
   accessToken = crypto.randomUUID(),
@@ -46,34 +44,21 @@ export function createPatreonRequest({
   sessionId = crypto.randomUUID(),
 }: Options = {}): Result {
   const identityRequestInit: Readonly<RequestInit> = {
-    headers: {
-      authorization: `Bearer ${accessToken}`,
-      'user-agent': `quisido.dev ${env.VERSION}`,
-    },
+    headers: { authorization: `Bearer ${accessToken}`, 'user-agent': `quisido.dev ${env.VERSION}` },
     method: 'GET',
   };
 
   const tokenRequestInit = (init: Readonly<RequestInit>): void => {
-    expect(init).toMatchObject({
-      headers: PATREON_OAUTH_TOKEN_HEADERS,
-      method: 'POST',
-    });
+    expect(init).toMatchObject({ headers: PATREON_OAUTH_TOKEN_HEADERS, method: 'POST' });
 
-    assert(
-      typeof init.body === 'string',
-      'Expected request body to be a string.',
-    );
+    assert(typeof init.body === 'string', 'Expected request body to be a string.');
 
-    expect(
-      [...new URLSearchParams(init.body).entries()].toSorted(sortByKey),
-    ).toStrictEqual(
+    expect([...new URLSearchParams(init.body).entries()].toSorted(sortByKey)).toStrictEqual(
       Object.entries({ ...PATREON_TOKEN_BODY, code }).toSorted(sortByKey),
     );
   };
 
-  const tokenResponseBody: string = JSON.stringify({
-    access_token: accessToken,
-  });
+  const tokenResponseBody: string = JSON.stringify({ access_token: accessToken });
 
   const tokenUrl = `https://${env.PATREON_OAUTH_HOST}/api/oauth2/token`;
 
@@ -81,12 +66,7 @@ export function createPatreonRequest({
     accessToken,
     code,
     cookieHeader: `__Secure-Session-ID=${sessionId}`,
-    expectedTokenRequest: [
-      tokenUrl,
-      tokenRequestInit,
-      tokenResponseBody,
-      { status: StatusCode.OK },
-    ],
+    expectedTokenRequest: [tokenUrl, tokenRequestInit, tokenResponseBody, { status: StatusCode.OK }],
     expectedIdentityRequest: [
       expectPatreonOAuthIdentity,
       identityRequestInit,

@@ -15,11 +15,7 @@ const mapReportPathToContext = async (
 };
 */
 
-export default function logFailureReport({
-  context,
-  message,
-  tool,
-}: Omit<FailureReport, 'status'>): void {
+export default function logFailureReport({ context, message, tool }: Omit<FailureReport, 'status'>): void {
   globalThis.console.error(`
 --------------------------------------------------------------------------------
 ⚠️ ${tool} ⚠️

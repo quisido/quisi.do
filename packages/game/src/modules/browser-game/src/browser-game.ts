@@ -1,10 +1,7 @@
 import { Game, type GameOptions } from '../../game/src/index.js';
 import { type BrowserGameAction } from './types/browser-game-action.js';
 
-export interface BrowserGameOptions<State> extends GameOptions<
-  State,
-  BrowserGameAction
-> {
+export interface BrowserGameOptions<State> extends GameOptions<State, BrowserGameAction> {
   readonly canvas: HTMLCanvasElement;
 }
 

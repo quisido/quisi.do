@@ -5,23 +5,15 @@ import { StatusCode } from '#lib/status-code.js';
 
 describe('robots.txt', (): void => {
   it('supports OPTIONS', async (): Promise<void> => {
-    const { expectCrossOriginResourcePolicy, expectStatus } = await fetch(
-      '/robots.txt',
-      { method: 'OPTIONS' },
-    );
+    const { expectCrossOriginResourcePolicy, expectStatus } = await fetch('/robots.txt', { method: 'OPTIONS' });
 
     expectStatus(StatusCode.OK);
     expectCrossOriginResourcePolicy('cross-origin');
   });
 
   it('disallows all user agents', async (): Promise<void> => {
-    const {
-      expectContentType,
-      expectCrossOriginResourcePolicy,
-      expectPermanentCache,
-      expectStatus,
-      response,
-    } = await fetch('/robots.txt');
+    const { expectContentType, expectCrossOriginResourcePolicy, expectPermanentCache, expectStatus, response } =
+      await fetch('/robots.txt');
 
     expectStatus(StatusCode.OK);
     expectContentType('text/plain; charset=utf-8');

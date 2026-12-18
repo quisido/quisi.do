@@ -5,16 +5,11 @@ interface Options<T> {
   readonly typeOf?: symbol | undefined;
 }
 
-export default class QuisidoReactConsumerType<
-  T,
-> implements ReactConsumerType<T> {
+export default class QuisidoReactConsumerType<T> implements ReactConsumerType<T> {
   #context: ReactContext<T>;
   #typeof: symbol;
 
-  public constructor({
-    context,
-    typeOf = Symbol.for('react.consumer'),
-  }: Options<T>) {
+  public constructor({ context, typeOf = Symbol.for('react.consumer') }: Options<T>) {
     this.#context = context;
     this.#typeof = typeOf;
   }

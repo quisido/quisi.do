@@ -38,6 +38,7 @@ const formatToolUse = (
       return `\n${toIcon(tool)}  ${toString(input['path'])}\n`;
     }
     default:
+      return undefined;
   }
 };
 

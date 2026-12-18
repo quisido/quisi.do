@@ -8,15 +8,8 @@ export const CJS_CONFIG: Config = defineConfig({
   extends: [],
   files: fileGlobsByExtension('cjs'),
   ignores: [],
-  languageOptions: {
-    ...JS_CONFIG.languageOptions,
-    globals: { module: 'writable', require: 'writable' },
-  },
+  languageOptions: { ...JS_CONFIG.languageOptions, globals: { module: 'writable', require: 'writable' } },
   linterOptions: LINTER_OPTIONS,
   name: '@quisido/cjs',
-  rules: {
-    'import-x/no-commonjs': 'off',
-    'import-x/no-unassigned-import': 'off',
-    'import-x/unambiguous': 'off',
-  },
+  rules: { 'import-x/no-commonjs': 'off', 'import-x/no-unassigned-import': 'off', 'import-x/unambiguous': 'off' },
 });

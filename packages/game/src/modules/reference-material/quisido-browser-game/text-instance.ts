@@ -12,11 +12,7 @@ const throwError = (): never => {
   throw new Error('Method not defined');
 };
 
-export default class TextInstance implements Instance<
-  TextProps,
-  BrowserTextInstance,
-  BrowserFamily
-> {
+export default class TextInstance implements Instance<TextProps, BrowserTextInstance, BrowserFamily> {
   public readonly appendChild: () => never = throwError;
   public readonly hide: () => never = throwError;
   public readonly insertBefore: () => never = throwError;

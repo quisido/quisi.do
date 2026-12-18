@@ -6,21 +6,14 @@ import { StatusCode } from '#lib/status-code.js';
 
 describe('/', (): void => {
   it('supports OPTIONS', async (): Promise<void> => {
-    const { expectCrossOriginResourcePolicy, expectStatus } = await fetch('/', {
-      method: 'OPTIONS',
-    });
+    const { expectCrossOriginResourcePolicy, expectStatus } = await fetch('/', { method: 'OPTIONS' });
 
     expectStatus(StatusCode.OK);
     expectCrossOriginResourcePolicy('same-origin');
   });
 
   it('redirects to the host', async (): Promise<void> => {
-    const {
-      expectCrossOriginResourcePolicy,
-      expectPermanentCache,
-      expectRedirect,
-      expectStatus,
-    } = await fetch('/');
+    const { expectCrossOriginResourcePolicy, expectPermanentCache, expectRedirect, expectStatus } = await fetch('/');
 
     // A "303 See Other" response code redirects with a GET request.
     expectStatus(StatusCode.SeeOther);

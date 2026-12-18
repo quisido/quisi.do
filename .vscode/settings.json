@@ -35,7 +35,7 @@
     "source.sortImports": "never",
   },
   "editor.defaultFormatter": "dbaeumer.vscode-eslint",
-  "editor.rulers": [80],
+  "editor.rulers": [80, 120],
   "editor.tabSize": 2,
   "eslint.enable": true,
   "eslint.execArgv": [

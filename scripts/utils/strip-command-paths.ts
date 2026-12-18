@@ -2,14 +2,8 @@ const NOT_FOUND = -1;
 const SEPARATOR_LENGTHJ = 1;
 const START = 0;
 
-export default function stripCommandPaths(
-  command: string,
-  ...words: readonly string[]
-): readonly string[] {
-  const pathLength: number = Math.max(
-    command.lastIndexOf('/'),
-    command.lastIndexOf('\\'),
-  );
+export default function stripCommandPaths(command: string, ...words: readonly string[]): readonly string[] {
+  const pathLength: number = Math.max(command.lastIndexOf('/'), command.lastIndexOf('\\'));
 
   if (pathLength === NOT_FOUND) {
     return [command, ...words];

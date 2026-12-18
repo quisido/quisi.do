@@ -19,33 +19,23 @@ type Route = (
 function getRoute(pathname: string): ReadonlyDeep<Route | undefined> {
   switch (pathname) {
     case '/':
-      return (
-        env: ReadonlyDeep<Env>,
-        isPreflight: boolean,
-      ): ReadonlyDeep<Response> => getRootResponse(env.ORIGIN, isPreflight);
+      return (env: ReadonlyDeep<Env>, isPreflight: boolean): ReadonlyDeep<Response> =>
+        getRootResponse(env.ORIGIN, isPreflight);
 
     case '/favicon.ico':
-      return (
-        env: ReadonlyDeep<Env>,
-        isPreflight: boolean,
-      ): ReadonlyDeep<Response> =>
+      return (env: ReadonlyDeep<Env>, isPreflight: boolean): ReadonlyDeep<Response> =>
         getFaviconIcoResponse(env.ORIGIN, isPreflight);
 
     case '/patreon/':
       return getPatreonResponse;
 
     case '/robots.txt':
-      return (
-        env: ReadonlyDeep<Env>,
-        isPreflight: boolean,
-      ): ReadonlyDeep<Response> =>
+      return (env: ReadonlyDeep<Env>, isPreflight: boolean): ReadonlyDeep<Response> =>
         getRobotsTxtResponse(env.ORIGIN, isPreflight);
 
     case '/whoami/':
-      return (
-        env: ReadonlyDeep<Env>,
-        isPreflight: boolean,
-      ): ReadonlyDeep<Response> => getWhoAmIResponse(env.ORIGIN, isPreflight);
+      return (env: ReadonlyDeep<Env>, isPreflight: boolean): ReadonlyDeep<Response> =>
+        getWhoAmIResponse(env.ORIGIN, isPreflight);
 
     default:
       return undefined;
@@ -53,33 +43,19 @@ function getRoute(pathname: string): ReadonlyDeep<Route | undefined> {
 }
 
 const WORKER: ReadonlyDeep<{
-  fetch: (
-    request: ReadonlyDeep<Request>,
-    env: ReadonlyDeep<Env>,
-  ) => ReadonlyDeep<Promise<Response>>;
+  fetch: (request: ReadonlyDeep<Request>, env: ReadonlyDeep<Env>) => ReadonlyDeep<Promise<Response>>;
 }> = {
-  async fetch(
-    request: ReadonlyDeep<Request>,
-    env: ReadonlyDeep<Env>,
-  ): Promise<ReadonlyDeep<Response>> {
+  async fetch(request: ReadonlyDeep<Request>, env: ReadonlyDeep<Env>): Promise<ReadonlyDeep<Response>> {
     const url: ReadonlyDeep<URL> = new URL(request.url);
     const isPreflight: boolean = request.method === 'OPTIONS';
     const route: ReadonlyDeep<Route | undefined> = getRoute(url.pathname);
 
     if (route === undefined) {
-      return rejectRequest(
-        request.method,
-        url.pathname,
-        getNotFoundResponse(env.ORIGIN, isPreflight),
-      );
+      return rejectRequest(request.method, url.pathname, getNotFoundResponse(env.ORIGIN, isPreflight));
     }
 
     if (!Object.hasOwn(ALLOWED_METHODS, request.method)) {
-      return rejectRequest(
-        request.method,
-        url.pathname,
-        getMethodNotAllowedResponse(env.ORIGIN, request.method),
-      );
+      return rejectRequest(request.method, url.pathname, getMethodNotAllowedResponse(env.ORIGIN, request.method));
     }
 
     return await route(env, isPreflight, request);

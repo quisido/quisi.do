@@ -10,10 +10,7 @@ describeWorkspaces(async (dirent: Dirent): Promise<void> => {
 
   describe('package.json', (): void => {
     it('should contain a funding field', (): void => {
-      expect(packageJson.funding).toEqual({
-        type: 'individual',
-        url: 'https://github.com/sponsors/quisido',
-      });
+      expect(packageJson.funding).toEqual({ type: 'individual', url: 'https://github.com/sponsors/quisido' });
     });
   });
 });

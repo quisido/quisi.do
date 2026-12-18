@@ -5,8 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
 
-const escapeData = (data) =>
-  data.replace(/%/gu, '%25').replace(/\r/gu, '%0D').replace(/\n/gu, '%0A');
+const escapeData = (data) => data.replace(/%/gu, '%25').replace(/\r/gu, '%0D').replace(/\n/gu, '%0A');
 
 const getState = (name) => process.env[`STATE_${name}`] ?? '';
 
@@ -21,9 +20,7 @@ try {
   const previousAuthJsonHash = getState('auth-json-hash');
   const authJsonPath = join(codexHome, 'auth.json');
   const authJsonBase64 = await readFile(authJsonPath, 'base64');
-  const authJsonHash = createHash('sha256')
-    .update(authJsonBase64)
-    .digest('hex');
+  const authJsonHash = createHash('sha256').update(authJsonBase64).digest('hex');
 
   if (previousAuthJsonHash === authJsonHash) {
     process.stdout.write('Authentication token has not changed.\n');

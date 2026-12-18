@@ -1,20 +1,13 @@
-import {
-  type ChildProcess,
-  type Serializable,
-  spawn,
-} from 'node:child_process';
+import { type ChildProcess, type Serializable, spawn } from 'node:child_process';
 
 import getScriptCommand from './get-script-command.js';
 import handleNpmExecError from './handle-npm-exec-error.js';
 import logCommand from './log-command.js';
 
 const [FILE, ...ARGS] = getScriptCommand();
-const MAX_CONSOLE_LENGTH = 80;
+const MAX_CONSOLE_LENGTH = 120;
 
-const spawnAsync = async (
-  command: string,
-  args: readonly string[],
-): Promise<string> => {
+const spawnAsync = async (command: string, args: readonly string[]): Promise<string> => {
   const childProcess: ChildProcess = spawn(command, args, {
     shell: false,
     stdio: ['inherit', 'pipe', 'pipe'],
@@ -23,15 +16,11 @@ const spawnAsync = async (
 
   const { stderr, stdout } = childProcess;
   if (stderr === null) {
-    throw new Error(
-      `Expected child process to have an error stream for ${command} ${args.join(' ')}.`,
-    );
+    throw new Error(`Expected child process to have an error stream for ${command} ${args.join(' ')}.`);
   }
 
   if (stdout === null) {
-    throw new Error(
-      `Expected child process to have an output stream for ${command} ${args.join(' ')}.`,
-    );
+    throw new Error(`Expected child process to have an output stream for ${command} ${args.join(' ')}.`);
   }
 
   const stderrChunks: string[] = [];
@@ -54,39 +43,36 @@ const spawnAsync = async (
   return new Promise((resolve, reject): void => {
     childProcess.on('error', reject);
 
-    childProcess.on(
-      'exit',
-      (code: number | null, signal: NodeJS.Signals | null) => {
-        stderr.destroy();
-        stdout.destroy();
+    childProcess.on('exit', (code: number | null, signal: NodeJS.Signals | null) => {
+      stderr.destroy();
+      stdout.destroy();
 
-        if (code === 0) {
-          resolve(stdoutChunks.join(''));
-        } else {
-          const getReason = (): string => {
-            if (code !== null) {
-              return `exit code ${code}`;
-            }
+      if (code === 0) {
+        resolve(stdoutChunks.join(''));
+      } else {
+        const getReason = (): string => {
+          if (code !== null) {
+            return `exit code ${code}`;
+          }
 
-            if (signal !== null) {
-              return `signal ${signal}`;
-            }
+          if (signal !== null) {
+            return `signal ${signal}`;
+          }
 
-            return 'unknown reason';
-          };
+          return 'unknown reason';
+        };
 
-          const reason: string = getReason();
+        const reason: string = getReason();
 
-          reject(
-            new Error(
-              `Command "${command} ${args.join(' ')}" failed (${reason}):
+        reject(
+          new Error(
+            `Command "${command} ${args.join(' ')}" failed (${reason}):
 ${stdoutChunks.join('')}
 ${stderrChunks.join('')}`,
-            ),
-          );
-        }
-      },
-    );
+          ),
+        );
+      }
+    });
   });
 };
 

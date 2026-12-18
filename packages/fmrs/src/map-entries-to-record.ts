@@ -6,12 +6,7 @@ const reduceEntriesToRecord = <K extends number | string | symbol, V>(
   record: Record<K, V>,
   [key, value]: readonly [K, V],
 ): Record<K, V> => {
-  Object.defineProperty(record, key, {
-    configurable: true,
-    enumerable: true,
-    value,
-    writable: true,
-  });
+  Object.defineProperty(record, key, { configurable: true, enumerable: true, value, writable: true });
   return record;
 };
 
@@ -21,9 +16,8 @@ const reduceEntriesToRecord = <K extends number | string | symbol, V>(
  * @example
  * mapEntriesToRecord([['a', 1], ['b', 2]]);
  */
-export default function mapEntriesToRecord<
-  K extends number | string | symbol,
-  V,
->(entries: readonly (readonly [K, V])[]): Record<K, V> {
+export default function mapEntriesToRecord<K extends number | string | symbol, V>(
+  entries: readonly (readonly [K, V])[],
+): Record<K, V> {
   return entries.reduce(reduceEntriesToRecord<K, V>, {} as Record<K, V>);
 }

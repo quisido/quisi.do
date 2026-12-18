@@ -3,10 +3,7 @@ import { SAME_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
 
 import { StatusCode } from '#lib/status-code.js';
 
-export function getRootResponse(
-  origin: Env['ORIGIN'],
-  isPreflight: boolean,
-): Response {
+export function getRootResponse(origin: Env['ORIGIN'], isPreflight: boolean): Response {
   return new Response(null, {
     headers: {
       ...getBaseHeaders(isPreflight, SAME_ORIGIN_POLICY),

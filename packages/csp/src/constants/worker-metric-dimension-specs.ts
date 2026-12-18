@@ -1,8 +1,6 @@
 import { MetricName as WorkerMetricName } from '@quisido/worker';
 
-const WORKER_METRIC_DIMENSION_SPECS: Readonly<
-  Partial<Record<WorkerMetricName, WorkerMetricDimensionSpec>>
-> = {
+const WORKER_METRIC_DIMENSION_SPECS: Readonly<Partial<Record<WorkerMetricName, WorkerMetricDimensionSpec>>> = {
   [WorkerMetricName.D1PreparedStatementAll]: {
     privateKeys: [
       'changedDb',
@@ -48,12 +46,7 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
   [WorkerMetricName.D1PreparedStatementAllError]: {
     privateKeys: ['endTime', 'env', 'query', 'startTime'],
     publicKeys: ['endTime', 'env', 'startTime'],
-    required: {
-      endTime: 'number',
-      env: 'string',
-      query: 'string',
-      startTime: 'number',
-    },
+    required: { endTime: 'number', env: 'string', query: 'string', startTime: 'number' },
   },
   [WorkerMetricName.D1PreparedStatementRun]: {
     privateKeys: [
@@ -97,16 +90,9 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
   [WorkerMetricName.D1PreparedStatementRunError]: {
     privateKeys: ['endTime', 'env', 'query', 'startTime'],
     publicKeys: ['endTime', 'env', 'startTime'],
-    required: {
-      endTime: 'number',
-      env: 'string',
-      query: 'string',
-      startTime: 'number',
-    },
+    required: { endTime: 'number', env: 'string', query: 'string', startTime: 'number' },
   },
-  [WorkerMetricName.Fetch]: {
-    required: { endTime: 'number', startTime: 'number', url: 'string' },
-  },
+  [WorkerMetricName.Fetch]: { required: { endTime: 'number', startTime: 'number', url: 'string' } },
   [WorkerMetricName.InvalidBinding]: {
     privateKeys: ['key', 'value'],
     publicKeys: ['key', 'type'],
@@ -115,12 +101,7 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
   [WorkerMetricName.KVNamespaceGet]: {
     privateKeys: ['endTime', 'env', 'key', 'startTime'],
     publicKeys: ['endTime', 'env', 'startTime'],
-    required: {
-      endTime: 'number',
-      env: 'string',
-      key: 'string',
-      startTime: 'number',
-    },
+    required: { endTime: 'number', env: 'string', key: 'string', startTime: 'number' },
   },
   [WorkerMetricName.KVNamespaceGetError]: {
     publicKeys: ['endTime', 'env', 'startTime'],
@@ -128,13 +109,7 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
   },
   [WorkerMetricName.KVNamespacePut]: {
     publicKeys: ['bytes', 'endTime', 'env', 'startTime', 'ttl'],
-    required: {
-      bytes: 'number',
-      endTime: 'number',
-      env: 'string',
-      startTime: 'number',
-      ttl: 'number',
-    },
+    required: { bytes: 'number', endTime: 'number', env: 'string', startTime: 'number', ttl: 'number' },
   },
   [WorkerMetricName.KVNamespacePutError]: {
     publicKeys: ['endTime', 'env', 'startTime'],
@@ -142,12 +117,7 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<
   },
   [WorkerMetricName.R2BucketPut]: {
     publicKeys: ['bytes', 'endTime', 'env', 'startTime'],
-    required: {
-      bytes: 'number',
-      endTime: 'number',
-      env: 'string',
-      startTime: 'number',
-    },
+    required: { bytes: 'number', endTime: 'number', env: 'string', startTime: 'number' },
   },
   [WorkerMetricName.R2BucketPutError]: {
     publicKeys: ['endTime', 'env', 'startTime'],

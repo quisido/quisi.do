@@ -1,11 +1,6 @@
 import process from 'node:process';
 
-import {
-  type FailureReport,
-  type Report,
-  type SkippedReport,
-  type SuccessReport,
-} from '../types/report.js';
+import { type FailureReport, type Report, type SkippedReport, type SuccessReport } from '../types/report.js';
 import getKey from './get-key.js';
 import toString from './to-string.js';
 
@@ -17,17 +12,13 @@ Press any other key to SKIP this tool.
 `;
 
 export type ReportingToolResult =
-  | Omit<FailureReport, 'tool'>
-  | Omit<SkippedReport, 'tool'>
-  | Omit<SuccessReport, 'tool'>;
+  Omit<FailureReport, 'tool'> | Omit<SkippedReport, 'tool'> | Omit<SuccessReport, 'tool'>;
 
 /**
  * This class will execute a tool call, but handle any unexpected errors that
  * occur, ensuring that a valid Report is generated.
  */
-export default class ReportingTool<
-  Options extends readonly unknown[] = readonly never[],
-> {
+export default class ReportingTool<Options extends readonly unknown[] = readonly never[]> {
   #callTool: (...options: Options) => Promise<ReportingToolResult>;
   #env: NodeJS.ProcessEnv = process.env;
   #isProgressLog = false;
@@ -35,10 +26,7 @@ export default class ReportingTool<
   #stdout: NodeJS.WriteStream = process.stdout;
   #toolName: string;
 
-  public constructor(
-    toolName: string,
-    callTool: (...options: Options) => Promise<ReportingToolResult>,
-  ) {
+  public constructor(toolName: string, callTool: (...options: Options) => Promise<ReportingToolResult>) {
     this.#callTool = callTool;
     this.#toolName = toolName;
   }

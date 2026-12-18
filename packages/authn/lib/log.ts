@@ -3,15 +3,9 @@ import { assert } from './assert.js';
 
 const { JWT_ENCRYPTION_SECRET, PATREON_OAUTH_CLIENT_SECRET } = env;
 
-assert(
-  JWT_ENCRYPTION_SECRET !== undefined,
-  'Expected a JWT encryption secret to be set.',
-);
+assert(JWT_ENCRYPTION_SECRET !== undefined, 'Expected a JWT encryption secret to be set.');
 
-assert(
-  PATREON_OAUTH_CLIENT_SECRET !== undefined,
-  'Expected a Patreon OAuth client secret to be set.',
-);
+assert(PATREON_OAUTH_CLIENT_SECRET !== undefined, 'Expected a Patreon OAuth client secret to be set.');
 
 const sanitize = (message: string): string =>
   message

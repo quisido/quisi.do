@@ -12,9 +12,7 @@ const RETRYABLE_EXIT_CODES = new Set<number>([
   ExitCode.StackBufferOverrun,
 ]);
 
-export default async function npxEslint(
-  ...args: readonly string[]
-): Promise<void> {
+export default async function npxEslint(...args: readonly string[]): Promise<void> {
   const eslintArgs: readonly string[] = [
     '.',
     '--cache',
@@ -33,9 +31,7 @@ export default async function npxEslint(
 
   const lint = async (attempt: number): Promise<void> => {
     const { exitCode, stderr, stdout } = await npx(
-      {
-        env: { NODE_OPTIONS: '--disable-warning=ESLintPoorConcurrencyWarning' },
-      },
+      { env: { NODE_OPTIONS: '--disable-warning=ESLintPoorConcurrencyWarning' } },
       'eslint',
       ...eslintArgs,
     );
@@ -45,9 +41,7 @@ export default async function npxEslint(
     }
 
     if (RETRYABLE_EXIT_CODES.has(exitCode) && attempt < MAX_ATTEMPTS) {
-      debug(
-        `[eslint] Retrying after ${ExitCode[exitCode]} exit code (${exitCode})`,
-      );
+      debug(`[eslint] Retrying after ${ExitCode[exitCode]} exit code (${exitCode})`);
       await lint(attempt + 1);
       return;
     }
@@ -61,16 +55,14 @@ export default async function npxEslint(
      */
     const message = [stderr, stdout].join(EOL).trim();
     if (message === '') {
-      throw new Error(
-        `ESLint failed with an unknown error (exit code ${exitCode})`,
-        { cause: ['eslint', ...eslintArgs].join(' ') },
-      );
+      throw new Error(`ESLint failed with an unknown error (exit code ${exitCode})`, {
+        cause: ['eslint', ...eslintArgs].join(' '),
+      });
     }
 
-    throw new Error(
-      [`ESLint failed with exit code ${exitCode}`, message].join(EOL),
-      { cause: ['eslint', ...eslintArgs].join(' ') },
-    );
+    throw new Error([`ESLint failed with exit code ${exitCode}`, message].join(EOL), {
+      cause: ['eslint', ...eslintArgs].join(' '),
+    });
   };
 
   await lint(1);

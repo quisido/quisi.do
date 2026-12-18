@@ -38,20 +38,13 @@ export default function defineCoverageOptions({
       ['html', { skipEmpty: true, verbose: false }],
       [
         'html-spa',
-        {
-          metricsToShow: ['branches', 'functions', 'lines', 'statements'],
-          skipEmpty: true,
-          verbose: false,
-        },
+        { metricsToShow: ['branches', 'functions', 'lines', 'statements'], skipEmpty: true, verbose: false },
       ],
       ['teamcity', { file: 'teamcity.txt' }],
       // text -> stdout
       ['text', { maxCols: 120, skipEmpty: true, skipFull: true }],
       // text -> file
-      [
-        'text',
-        { file: 'text.txt', maxCols: 1024, skipEmpty: true, skipFull: true },
-      ],
+      ['text', { file: 'text.txt', maxCols: 1024, skipEmpty: true, skipFull: true }],
       ['text-summary', { file: 'text-summary.txt' }],
     ],
   };

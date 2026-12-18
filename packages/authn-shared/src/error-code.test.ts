@@ -3,23 +3,14 @@ import { describe, expect, it } from 'vitest';
 import createAscendingArray from '../test/create-ascending-array.js';
 import { ErrorCode } from './index.js';
 
-const ERROR_CODES: readonly number[] =
-  Object.values(ErrorCode).filter(isNumber);
+const ERROR_CODES: readonly number[] = Object.values(ErrorCode).filter(isNumber);
 
-const SPECIAL_ERROR_CODES: readonly number[] = [
-  ErrorCode.NotFound,
-  ErrorCode.TooManyRequests,
-];
+const SPECIAL_ERROR_CODES: readonly number[] = [ErrorCode.NotFound, ErrorCode.TooManyRequests];
 
-const ASCENDING_ARRAY: readonly number[] = createAscendingArray(
-  ERROR_CODES.length - SPECIAL_ERROR_CODES.length,
-);
+const ASCENDING_ARRAY: readonly number[] = createAscendingArray(ERROR_CODES.length - SPECIAL_ERROR_CODES.length);
 
 describe('ErrorCode', (): void => {
   it('should contain ascending values', (): void => {
-    expect([...ERROR_CODES].sort(sort)).toEqual([
-      ...ASCENDING_ARRAY,
-      ...SPECIAL_ERROR_CODES,
-    ]);
+    expect([...ERROR_CODES].sort(sort)).toEqual([...ASCENDING_ARRAY, ...SPECIAL_ERROR_CODES]);
   });
 });

@@ -1,9 +1,4 @@
-import type {
-  LanguageOptions,
-  LinterOptionsConfig,
-  RulesConfig,
-  SettingsConfig,
-} from '@eslint/core';
+import type { LanguageOptions, LinterOptionsConfig, RulesConfig, SettingsConfig } from '@eslint/core';
 import * as typescriptEslintParser from '@typescript-eslint/parser';
 import type { ConfigObject } from 'eslint/config';
 import * as jsoncParser from 'jsonc-eslint-parser';
@@ -34,16 +29,9 @@ const IGNORES: readonly string[] = [
   '**/*.tsbuildinfo',
 ];
 
-const JSONC_JSON_FILES: readonly string[] = [
-  '.devcontainer/*.json',
-  '.vscode/*.json',
-  'tsconfig.json',
-];
+const JSONC_JSON_FILES: readonly string[] = ['.devcontainer/*.json', '.vscode/*.json', 'tsconfig.json'];
 
-const JSONC_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = {
-  allowTrailingCommas: true,
-  parser: jsoncParser,
-};
+const JSONC_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = { allowTrailingCommas: true, parser: jsoncParser };
 
 const LINTER_OPTIONS: ReadonlyDeep<LinterOptionsConfig> = {
   reportUnusedDisableDirectives: 'error',
@@ -54,34 +42,18 @@ const TYPESCRIPT_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = {
   ecmaVersion: 'latest',
   globals: {},
   parser: typescriptEslintParser,
-  parserOptions: {
-    allowReserved: false,
-    ecmaVersion: 'latest',
-    projectService: true,
-    sourceType: 'module',
-  },
+  parserOptions: { allowReserved: false, ecmaVersion: 'latest', projectService: true, sourceType: 'module' },
   sourceType: 'module',
 };
 
-const TYPESCRIPT_SETTINGS: Readonly<SettingsConfig> = {
-  'import-x/resolver-next': [TYPESCRIPT_IMPORT_X_RESOLVER_NEXT],
-};
+const TYPESCRIPT_SETTINGS: Readonly<SettingsConfig> = { 'import-x/resolver-next': [TYPESCRIPT_IMPORT_X_RESOLVER_NEXT] };
 
-const AGENT_LINTER_OPTIONS: ReadonlyDeep<LinterOptionsConfig> = {
-  ...LINTER_OPTIONS,
-  noInlineConfig: true,
-};
+const AGENT_LINTER_OPTIONS: ReadonlyDeep<LinterOptionsConfig> = { ...LINTER_OPTIONS, noInlineConfig: true };
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   { ignores: [...IGNORES] },
 
-  {
-    linterOptions: LINTER_OPTIONS,
-    name: 'quisido',
-    plugins: PLUGINS,
-    rules: RULES,
-    settings: SETTINGS,
-  },
+  { linterOptions: LINTER_OPTIONS, name: 'quisido', plugins: PLUGINS, rules: RULES, settings: SETTINGS },
 
   // JSON
   {
@@ -115,11 +87,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   { files: ['**/*.d.ts', '*.d.ts'], name: 'quisido/d-ts', rules: D_TS_RULES },
 
   // TEST.TS
-  {
-    files: ['**/*.{spec,test}.{ts,tsx}'],
-    name: 'quisido/test-ts',
-    rules: TEST_RULES,
-  },
+  { files: ['**/*.{spec,test}.{ts,tsx}'], name: 'quisido/test-ts', rules: TEST_RULES },
 
   {
     files: ['{eslint,oxlint,prettier,vite,vitest}.config.{cjs,js,ms,ts}'],

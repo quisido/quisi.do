@@ -1,8 +1,4 @@
-import {
-  type DisposableTempDir,
-  mkdir,
-  mkdtempDisposable,
-} from 'node:fs/promises';
+import { type DisposableTempDir, mkdir, mkdtempDisposable } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { onExit } from './exit.js';
@@ -20,9 +16,7 @@ export default async function makeDisposableTempDir(): Promise<DisposableTempDir
    */
   await mkdir(TEMP_DIR, { recursive: true });
 
-  const disposableTempDir: DisposableTempDir = await mkdtempDisposable(PREFIX, {
-    encoding: 'utf8',
-  });
+  const disposableTempDir: DisposableTempDir = await mkdtempDisposable(PREFIX, { encoding: 'utf8' });
 
   // This has been reliable. The log can be disabled until needed again.
   // debug(`Created temporary directory: ${disposableTempDir.path}`);

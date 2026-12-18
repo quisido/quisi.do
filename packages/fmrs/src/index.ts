@@ -39,10 +39,7 @@ export { default as toString } from './to-string.js';
  * @example
  * entries.sort(sortEntriesByKey);
  */
-export const sortEntriesByKey: (
-  a: readonly unknown[],
-  b: readonly unknown[],
-) => number = sortArraysByIndex(0);
+export const sortEntriesByKey: (a: readonly unknown[], b: readonly unknown[]) => number = sortArraysByIndex(0);
 
 /**
  * Sorts entry-like arrays by their second item.
@@ -50,7 +47,4 @@ export const sortEntriesByKey: (
  * @example
  * entries.sort(sortEntriesByValue);
  */
-export const sortEntriesByValue: (
-  a: readonly unknown[],
-  b: readonly unknown[],
-) => number = sortArraysByIndex(1);
+export const sortEntriesByValue: (a: readonly unknown[], b: readonly unknown[]) => number = sortArraysByIndex(1);
