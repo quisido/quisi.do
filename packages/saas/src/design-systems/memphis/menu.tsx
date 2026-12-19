@@ -227,7 +227,7 @@ interface MenuNavigation {
   readonly menuRef: RefObject<HTMLUListElement | null>;
 }
 
-function useMenuNavigation(menuItems: readonly MenuItem[]): MenuNavigation {
+const useMenuNavigation = (menuItems: readonly MenuItem[]): MenuNavigation => {
   const enabledItems: readonly MenuItem[] = menuItems.filter(isItemEnabled);
   const [activeKey, setActiveKey] = useState<MenuItem['key'] | undefined>(
     enabledItems.at(0)?.key,
@@ -252,7 +252,7 @@ function useMenuNavigation(menuItems: readonly MenuItem[]): MenuNavigation {
   };
 
   return { activeKey, enabledItems, focusItem, focusRelative, menuRef };
-}
+};
 
 export default function Menu({
   items: menuItems,

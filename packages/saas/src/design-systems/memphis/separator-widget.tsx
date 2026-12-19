@@ -69,19 +69,17 @@ const getTabIndex = (disabled: boolean): -1 | 0 => {
   return 0;
 };
 
-function Decor(): ReactElement {
-  return (
-    <>
-      <span aria-hidden="true" className={classes['zigzag']} />
-      <span aria-hidden="true" className={classes['orb']} />
-      <span aria-hidden="true" className={classes['handle']}>
-        <span className={classes['handle-dots']} />
-      </span>
-      <span aria-hidden="true" className={classes['triangle']} />
-      <span aria-hidden="true" className={classes['squiggle']} />
-    </>
-  );
-}
+const Decor = (): ReactElement => (
+  <>
+    <span aria-hidden="true" className={classes['zigzag']} />
+    <span aria-hidden="true" className={classes['orb']} />
+    <span aria-hidden="true" className={classes['handle']}>
+      <span className={classes['handle-dots']} />
+    </span>
+    <span aria-hidden="true" className={classes['triangle']} />
+    <span aria-hidden="true" className={classes['squiggle']} />
+  </>
+);
 
 export default function SeparatorWidget({
   disabled = false,

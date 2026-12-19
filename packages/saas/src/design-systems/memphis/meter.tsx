@@ -7,15 +7,13 @@ import classes from './meter.module.scss';
 const DEFAULT_MAX = 100;
 const PERCENT_SCALE = 100;
 
-function Decor(): ReactElement {
-  return (
-    <>
-      <span aria-hidden className={classes['triangle']} />
-      <span aria-hidden className={classes['bolt']} />
-      <span aria-hidden className={classes['squiggle']} />
-    </>
-  );
-}
+const Decor = (): ReactElement => (
+  <>
+    <span aria-hidden className={classes['triangle']} />
+    <span aria-hidden className={classes['bolt']} />
+    <span aria-hidden className={classes['squiggle']} />
+  </>
+);
 
 export default function Meter({
   high,

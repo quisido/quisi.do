@@ -16,7 +16,7 @@ describe('ProgressBar', (): void => {
     );
 
     expect(progressBar.tagName).toBe('PROGRESS');
-    expect(progressBar).toHaveAttribute('aria-readonly', 'true');
+    expect(progressBar).not.toHaveAttribute('aria-readonly');
     expect(progressBar).toHaveAttribute('aria-valuenow', '25');
     expect(getRoleCount('progressbar')).toBe(1);
     expect(getRoleCount('meter')).toBe(0);

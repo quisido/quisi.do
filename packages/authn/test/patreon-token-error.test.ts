@@ -73,6 +73,23 @@ describe('Patreon OAuth token error', (): void => {
     await expectErrorRedirect(ErrorCode.PatreonTokenResponseMissing, returnPath);
   });
 
+  it('handles an empty access token', async (): Promise<void> => {
+    const { cookieHeader, returnPath, tokenRequestInit, tokenUrl, url } = createPatreonRequest();
+
+    const { expectErrorRedirect } = await fetch(url, {
+      headers: { Cookie: cookieHeader },
+      expectedRequests: [[tokenUrl, tokenRequestInit, '{"access_token":""}', { status: StatusCode.OK }]],
+    });
+
+    expectErrorLog({
+      code: ErrorCode.PatreonTokenResponseMissing,
+      message: '{"access_token":""}',
+      status: StatusCode.OK,
+    });
+
+    await expectErrorRedirect(ErrorCode.PatreonTokenResponseMissing, returnPath);
+  });
+
   it.each(['123', 'false', 'true', 'null', '[]', '{}'])(
     'handles an invalid access token %s',
     async (body: string): Promise<void> => {

@@ -20,7 +20,7 @@ export default function Image({
       alt={alt}
       aria-labelledby={labelledBy}
       className={classes['image']}
-      role="img"
+      role="image"
       src={src}
     />
   );

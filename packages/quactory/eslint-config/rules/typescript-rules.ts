@@ -170,6 +170,8 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'no-promise-executor-return': 'error',
   'no-proto': 'error',
   'no-prototype-builtins': 'error',
+  // Incompatible with overloaded function signatures.
+  'no-redeclare': 'off',
   'no-script-url': 'error',
   'no-shadow': 'off', // @typescript-eslint/no-shadow
   'no-shadow-restricted-names': 'error',

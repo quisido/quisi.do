@@ -48,15 +48,13 @@ const SliderInput = ({
   />
 );
 
-function Decor(): ReactElement {
-  return (
-    <>
-      <span aria-hidden="true" className={classes['piano']} />
-      <span aria-hidden="true" className={classes['sun']} />
-      <span aria-hidden="true" className={classes['triangle']} />
-    </>
-  );
-}
+const Decor = (): ReactElement => (
+  <>
+    <span aria-hidden="true" className={classes['piano']} />
+    <span aria-hidden="true" className={classes['sun']} />
+    <span aria-hidden="true" className={classes['triangle']} />
+  </>
+);
 
 export default function Slider({
   label,

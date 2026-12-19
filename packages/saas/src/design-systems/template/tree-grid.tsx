@@ -16,12 +16,15 @@ const getGridCellTabIndex = (rowIndex: number, cellIndex: number): number => {
 };
 
 /**
- * A tree grid is a grid with rows that can be expanded and collapsed in the
- * same manner as for a tree.
+ * A tree grid is a grid with rows that can be expanded and collapsed in the same manner as for a tree.
  *
- * In a treegrid that provides content editing functions, if the content of a focusable gridcell element is not editable, authors MAY set aria-readonly to true on the gridcell element. However, if a treegrid presents a collection of elements that do not support aria-readonly, such as a collection of link elements, it is not necessary for the author to specify a value for aria-readonly.
+ * In a treegrid that provides content editing functions, if the content of a focusable gridcell element is not
+ * editable, authors MAY set aria-readonly to true on the gridcell element. However, if a treegrid presents a collection
+ * of elements that do not support aria-readonly, such as a collection of link elements, it is not necessary for the
+ * author to specify a value for aria-readonly.
  *
- * To be keyboard accessible, authors SHOULD manage focus of descendants for all instances of this role, as described in Managing Focus.
+ * To be keyboard accessible, authors SHOULD manage focus of descendants for all instances of this role, as described in
+ * Managing Focus.
  * @see {@link https://w3c.github.io/aria/#treegrid | WAI-ARIA `treegrid` role}
  */
 export default function TreeGrid({

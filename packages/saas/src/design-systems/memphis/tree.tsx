@@ -6,16 +6,16 @@ import { TreeItemComponent } from './tree-item.js';
 import type { TreeItemActions } from './tree-item-state.js';
 import { useActiveTreeItem } from './use-active-tree-item.js';
 
-function TreeCanvas({ children }: Readonly<PropsWithChildren>): ReactElement {
-  return (
-    <div className={classes['canvas']}>
-      <i className={classes['dots']} aria-hidden="true" />
-      <i className={classes['mint']} aria-hidden="true" />
-      <i className={classes['coral']} aria-hidden="true" />
-      {children}
-    </div>
-  );
-}
+const TreeCanvas = ({
+  children,
+}: Readonly<PropsWithChildren>): ReactElement => (
+  <div className={classes['canvas']}>
+    <i className={classes['dots']} aria-hidden="true" />
+    <i className={classes['mint']} aria-hidden="true" />
+    <i className={classes['coral']} aria-hidden="true" />
+    {children}
+  </div>
+);
 
 export default function Tree({
   items,

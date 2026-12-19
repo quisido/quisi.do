@@ -8,9 +8,12 @@ import classes from './text-box.module.scss';
  * the input. Otherwise, this is a simple text box.
  *
  * Examples include:
- * - an error icon, where the containing textbox has been provided an aria-invalid, aria-errormessage, or both attributes;
- * - an icon of a user silhouette, where the textbox is also visibly labeled or provided an accessible name of "name" or "username"; and
- * - a graphical status indicator, such as a gauge to represent characters remaining, which represents dynamically updating text available outside of the textbox.
+ * - an error icon, where the containing textbox has been provided an aria-invalid, aria-errormessage, or both
+ *   attributes;
+ * - an icon of a user silhouette, where the textbox is also visibly labeled or provided an accessible name of "name" or
+ *   "username"; and
+ * - a graphical status indicator, such as a gauge to represent characters remaining, which represents dynamically
+ *   updating text available outside of the textbox.
  *
  * @see {@link https://w3c.github.io/aria/#textbox | WAI-ARIA `textbox` role}
  */

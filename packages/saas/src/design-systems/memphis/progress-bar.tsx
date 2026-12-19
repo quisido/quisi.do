@@ -29,7 +29,6 @@ const Machine = ({
       <span className={classes['comet']} />
     </span>
     <progress
-      aria-readonly
       aria-valuemax={max}
       aria-valuemin={min}
       aria-valuenow={value}
@@ -37,7 +36,6 @@ const Machine = ({
       className={classes['progress-bar']}
       id={id}
       max={max}
-      role="progressbar"
       value={value}
     />
   </span>
@@ -100,6 +98,7 @@ export default function ProgressBar({
     <label
       className={classes['root']}
       data-indeterminate={value === undefined}
+      htmlFor={id}
       style={rootStyle}
     >
       <span aria-hidden className={classes['orbit']} />

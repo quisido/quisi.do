@@ -27,7 +27,7 @@ export default function Table({ caption, rows }: TableProps): ReactElement {
                   { content, key: cellKey }: TableCell,
                   cellIndex,
                 ): ReactElement => (
-                  <td className={classes['cell']} key={cellKey} role="cell">
+                  <td className={classes['cell']} key={cellKey}>
                     <span className={classes['cell-content']}>{content}</span>
                     {cellIndex === 0 && (
                       <span
