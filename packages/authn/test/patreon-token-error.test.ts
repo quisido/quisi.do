@@ -82,12 +82,12 @@ describe('Patreon OAuth token error', (): void => {
     });
 
     expectErrorLog({
-      code: ErrorCode.PatreonTokenResponseMissing,
+      code: ErrorCode.PatreonTokenResponseEmpty,
       message: '{"access_token":""}',
       status: StatusCode.OK,
     });
 
-    await expectErrorRedirect(ErrorCode.PatreonTokenResponseMissing, returnPath);
+    await expectErrorRedirect(ErrorCode.PatreonTokenResponseEmpty, returnPath);
   });
 
   it.each(['123', 'false', 'true', 'null', '[]', '{}'])(

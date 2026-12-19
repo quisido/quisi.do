@@ -51,7 +51,7 @@ function parsePatreonAccessToken(value: ReadonlyDeep<Record<string, unknown>>): 
     return { errorCode: ErrorCode.PatreonTokenResponseInvalid };
   }
 
-  return { accessToken };
+  return accessToken.length === 0 ? { errorCode: ErrorCode.PatreonTokenResponseEmpty } : { accessToken };
 }
 
 function logPatreonTokenError(errorCode: ErrorCode, body: string, status: number): ReadonlyDeep<PatreonAccessToken> {

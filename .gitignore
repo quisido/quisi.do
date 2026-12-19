@@ -12,6 +12,7 @@ node_modules/
 .DS_Store
 .env.*.local
 .env.local
+.eslintcache
 .idea/
 *.iml
 vitest.config.ts.timestamp-*-*.mjs

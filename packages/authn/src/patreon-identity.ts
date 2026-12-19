@@ -79,7 +79,11 @@ function parsePatreonIdentityId(data: ReadonlyDeep<Record<string, unknown>>): Re
     return { errorCode: PATREON_IDENTITY_FIELD_ERROR_CODES.id.missing };
   }
 
-  return typeof id === 'string' ? { identityId: id } : { errorCode: PATREON_IDENTITY_FIELD_ERROR_CODES.id.invalid };
+  if (typeof id !== 'string') {
+    return { errorCode: PATREON_IDENTITY_FIELD_ERROR_CODES.id.invalid };
+  }
+
+  return id.length === 0 ? { errorCode: ErrorCode.PatreonIdentityIdEmpty } : { identityId: id };
 }
 
 function parsePatreonIdentityData(data: unknown): ReadonlyDeep<PatreonIdentity> {

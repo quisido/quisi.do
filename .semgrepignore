@@ -3,4 +3,5 @@
 /.wrangler/
 /dist/
 /graphify-out/
-/node_modules/
+node_modules/
+.eslintcache
