@@ -3,5 +3,6 @@
 /coverage/
 /node_modules/
 /.dev.vars
+/dependency-graph.svg
 /tsconfig.tsbuildinfo
 /worker-configuration.d.ts

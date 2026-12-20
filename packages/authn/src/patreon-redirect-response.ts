@@ -18,7 +18,8 @@ export function createPatreonRedirectResponse(
 ): ReadonlyDeep<Response> {
   const { errorCode, token } = options;
 
-  const location: string = `${env.ORIGIN}${returnPath}${errorCode === null ? '' : `#authn:error=${String(errorCode)}`}`;
+  const fragment: string = errorCode === null ? '' : `#authn:error=${String(errorCode)}`;
+  const location = `${env.ORIGIN}${returnPath}${fragment}`;
 
   return new Response(null, {
     headers: {

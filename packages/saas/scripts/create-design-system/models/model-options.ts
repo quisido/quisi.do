@@ -2,7 +2,7 @@ import { codex, formatCodex } from './codex.js';
 import { Model } from './model.js';
 import { formatOpenCode, opencode } from './opencode.js';
 
-export interface ModelOptions {
+interface ModelOptions {
   readonly command: readonly string[];
   /**
    * Returns a formatter, because some formatters, such as OpenCode's, buffer

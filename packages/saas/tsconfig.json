@@ -24,6 +24,7 @@
     ".*.json",
     ".*.ts",
     ".vscode/*.json",
+    "config/",
     "public/*.webmanifest",
     "scripts/",
     "src/",

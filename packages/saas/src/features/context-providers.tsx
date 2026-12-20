@@ -3,7 +3,6 @@ import { Fragment } from 'react';
 import { BrowserRouter } from 'react-router';
 import withWrappers from '../hocs/with-wrappers/index.js';
 import Authentication from './authentication.js';
-import CustomThemeProvider from './custom-theme-provider.js';
 import I18nProvider from './i18n-provider.js';
 import NotificationsProvider from './notifications-provider.js';
 import PostHog from './posthog.js';
@@ -16,7 +15,6 @@ export const ContextProviders: ComponentType<PropsWithChildren> = withWrappers(
   I18nProvider,
   NotificationsProvider,
   SessionIdProvider,
-  CustomThemeProvider,
   // NewRelic,
   WindowProvider,
 

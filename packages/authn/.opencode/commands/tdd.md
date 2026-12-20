@@ -28,10 +28,6 @@ process.
 
 ## Response
 
-- Do not explain why tests _were_ failing. This is test driven development, so
-  the user already knows.
-- Do not summarize changes to `src/` or reference code in the `src/` directory.
-  **You own the files in `src/`**; the user does not know its contents.
 - If you had to assume or research, state what could have been present in
   `AGENTS.md` to use less tokens in future sessions.
 - If you could not handle an edge case because the branch was uncovered, inform

@@ -8,7 +8,7 @@ import type {
   UserConfigFnObject,
 } from 'vite';
 import { defineConfig } from 'vite';
-import reduceEnvironmentVariableNamesToRecord from './src/utils/reduce-environment-variable-names-to-record.js';
+import reduceEnvironmentVariableNamesToRecord from './config/reduce-environment-variable-names-to-record.js';
 
 /**
  * `IsolatedDeclarationsOptions` is typed by `rolldown` but not re-exported by

@@ -51,19 +51,15 @@ const PATREON_CSRF_ERROR_CODES: ReadonlyDeep<Record<string, ErrorCode | null>> =
   true: null,
 };
 
-function isPatreonStateFieldValue(field: PatreonStateField, value: string): boolean {
-  return (
-    value.length > 0 &&
-    value.length <= MAX_PATREON_STATE_FIELD_LENGTH &&
-    (field !== 'returnPath' || /^\/(?!\/)[\x21\x22\x24-\x5b\x5d-\x7e]*$/u.test(value))
-  );
-}
+const isPatreonStateFieldValue = (field: PatreonStateField, value: string): boolean =>
+  value.length > 0 &&
+  value.length <= MAX_PATREON_STATE_FIELD_LENGTH &&
+  (field !== 'returnPath' || /^\/(?!\/)[\x21\x22\x24-\x5b\x5d-\x7e]*$/u.test(value));
 
-function isPatreonStateFieldString(field: PatreonStateField, value: unknown): value is string {
-  return typeof value === 'string' && isPatreonStateFieldValue(field, value);
-}
+const isPatreonStateFieldString = (field: PatreonStateField, value: unknown): value is string =>
+  typeof value === 'string' && isPatreonStateFieldValue(field, value);
 
-function getPatreonStateFieldErrorCode(field: PatreonStateField, value: unknown): ErrorCode | null {
+const getPatreonStateFieldErrorCode = (field: PatreonStateField, value: unknown): ErrorCode | null => {
   const errorCodes: ReadonlyDeep<Record<'missing' | 'invalid', ErrorCode>> =
     field === 'returnPath' ? PATREON_STATE_FIELD_ERROR_CODES.returnPath : PATREON_STATE_FIELD_ERROR_CODES.sessionId;
 
@@ -72,17 +68,17 @@ function getPatreonStateFieldErrorCode(field: PatreonStateField, value: unknown)
   }
 
   return isPatreonStateFieldString(field, value) ? null : errorCodes.invalid;
-}
+};
 
-function parsePatreonState(state: string): ReadonlyDeep<PatreonStateParse> {
+const parsePatreonState = (state: string): ReadonlyDeep<PatreonStateParse> => {
   try {
     return { state: JSON.parse(state) };
   } catch {
     return { errorCode: ErrorCode.PatreonStateNonJson };
   }
-}
+};
 
-function validatePatreonState(stateValue: ReadonlyDeep<PatreonState>): ReadonlyDeep<PatreonStateValidation> {
+const validatePatreonState = (stateValue: ReadonlyDeep<PatreonState>): ReadonlyDeep<PatreonStateValidation> => {
   const returnPath: string = isPatreonStateFieldString('returnPath', stateValue.returnPath)
     ? stateValue.returnPath
     : DEFAULT_RETURN_PATH;
@@ -100,9 +96,9 @@ function validatePatreonState(stateValue: ReadonlyDeep<PatreonState>): ReadonlyD
   assert(isPatreonStateFieldString('sessionId', stateValue.sessionId), 'Expected a valid Patreon state session ID.');
 
   return { returnPath, sessionId: stateValue.sessionId };
-}
+};
 
-function getPatreonStateValidation(state: null | string): ReadonlyDeep<PatreonStateValidation> {
+const getPatreonStateValidation = (state: null | string): ReadonlyDeep<PatreonStateValidation> => {
   if (state === null) {
     return { errorCode: ErrorCode.PatreonStateMissing, returnPath: DEFAULT_RETURN_PATH };
   }
@@ -118,9 +114,9 @@ function getPatreonStateValidation(state: null | string): ReadonlyDeep<PatreonSt
   }
 
   return validatePatreonState(parse.state);
-}
+};
 
-function getCsrfErrorCode(sessionId: string, cookieHeader: null | string): ErrorCode | null {
+const getCsrfErrorCode = (sessionId: string, cookieHeader: null | string): ErrorCode | null => {
   const sessionIdCookieValues: string =
     cookieHeader
       ?.split(';')
@@ -142,6 +138,6 @@ function getCsrfErrorCode(sessionId: string, cookieHeader: null | string): Error
   assert(csrfErrorCode !== undefined, 'Expected a Patreon CSRF error code.');
 
   return csrfErrorCode;
-}
+};
 
 export { getCsrfErrorCode, getPatreonStateValidation };

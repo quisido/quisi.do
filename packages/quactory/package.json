@@ -2,7 +2,6 @@
   "author": "quisi.do <quactory@quisi.do>",
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
-    "@eslint/config-helpers": "^0.7.0",
     "@eslint/core": "^1.2.1",
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
@@ -34,12 +33,11 @@
     "jsonc-eslint-parser": "^3.3.0",
     "oxlint": "^1.95.0",
     "prettier": "^3.10.2",
-    "tsrs": "^7.1.0-beta.tsrs5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.74.0",
     "vitest": "^5.0.1"
   },
   "devDependencies": {
+    "knip": "^6.57.0",
     "typescript-eslint-language-service": "^5.0.5"
   },
   "exports": {

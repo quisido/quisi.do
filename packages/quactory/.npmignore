@@ -7,4 +7,5 @@
 /.npmignore
 /.semgrepignore
 /eslint.config.ts
+/knip.config.ts
 /tsconfig.build.tsbuildinfo

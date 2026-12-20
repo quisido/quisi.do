@@ -94,7 +94,8 @@ const CONFIG: readonly ConfigObject[] = [
       'jsx-a11y/anchor-ambiguous-text': 'error',
       'jsx-a11y/aria-role': [
         'error',
-        { allowedInvalidRoles: ['comment', 'suggestion'] },
+        // ARIA 1.3 roles
+        { allowedInvalidRoles: ['comment', 'image', 'suggestion'] },
       ],
       'jsx-a11y/no-redundant-roles': 'off',
       'react-compiler/react-compiler': 'error',
@@ -119,6 +120,86 @@ const CONFIG: readonly ConfigObject[] = [
   { files: ['scripts/**'], rules: { 'import-x/no-nodejs-modules': 'off' } },
 
   // Design Systems
+  {
+    // React Aria moves focus into the modal or test scope on mount.
+    files: [
+      'src/design-systems/*/{alert-dialog,dialog}.tsx',
+      'src/design-systems/core-test/render-wrapper.tsx',
+    ],
+    rules: { 'jsx-a11y/no-autofocus': ['error', { ignoreNonDOM: true }] },
+  },
+  {
+    // Feed articles and explicitly tabbable standalone articles accept focus.
+    files: ['src/design-systems/*/{article,feed}.tsx'],
+    rules: {
+      'jsx-a11y/no-noninteractive-tabindex': ['error', { tags: ['article'] }],
+    },
+  },
+  {
+    // https://www.w3.org/WAI/ARIA/apg/patterns/feed/
+    files: ['src/design-systems/*/feed.tsx'],
+    rules: {
+      'jsx-a11y/no-noninteractive-element-interactions': [
+        'error',
+        { article: ['onFocus'], section: ['onKeyDown'] },
+      ],
+    },
+  },
+  {
+    // A focusable separator is a widget. https://w3c.github.io/aria/#separator
+    files: ['src/design-systems/*/separator-widget.tsx'],
+    rules: {
+      'jsx-a11y/no-noninteractive-element-interactions': [
+        'error',
+        { div: ['onKeyDown'], hr: ['onKeyDown'] },
+      ],
+    },
+  },
+  {
+    files: ['src/design-systems/*/{grid,tree-grid}.tsx'],
+    rules: {
+      'jsx-a11y/no-noninteractive-element-to-interactive-role': [
+        'error',
+        { table: ['grid', 'treegrid'] },
+      ],
+    },
+  },
+  {
+    files: ['src/design-systems/*/menu.tsx'],
+    rules: {
+      'jsx-a11y/no-noninteractive-element-to-interactive-role': [
+        'error',
+        { li: ['menuitem'], ul: ['menu'] },
+      ],
+    },
+  },
+  {
+    files: [
+      'src/design-systems/template/combobox.tsx',
+      'src/design-systems/memphis/combobox-parts.tsx',
+    ],
+    rules: {
+      /*
+       * The input handles Enter for the active option via
+       * aria-activedescendant. This rule only checks for a key handler on the
+       * clicked element.
+       */
+      'jsx-a11y/click-events-have-key-events': 'off',
+      'jsx-a11y/no-noninteractive-element-to-interactive-role': [
+        'error',
+        { li: ['option'], ul: ['listbox'] },
+      ],
+    },
+  },
+  {
+    files: ['src/design-systems/memphis/{search-box,slider,text-box}.tsx'],
+    rules: {
+      'jsx-a11y/label-has-associated-control': [
+        'error',
+        { controlComponents: ['Field', 'SliderInput'], depth: 3 },
+      ],
+    },
+  },
   {
     files: ['src/design-systems/**/*.ts', 'src/design-systems/**/*.tsx'],
     ignores: [

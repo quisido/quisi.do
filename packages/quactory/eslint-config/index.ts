@@ -89,11 +89,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   // TEST.TS
   { files: ['**/*.{spec,test}.{ts,tsx}'], name: 'quisido/test-ts', rules: TEST_RULES },
 
-  {
-    files: ['{eslint,oxlint,prettier,vite,vitest}.config.{cjs,js,ms,ts}'],
-    name: 'quisido/x-config',
-    rules: { 'import-x/no-default-export': 'off' },
-  },
+  { files: ['*.config.{cjs,js,ms,ts}'], name: 'quisido/x-config', rules: { 'import-x/no-default-export': 'off' } },
 ];
 
 export { RESTRICTED_PROPERTIES } from './rules/restricted-properties.js';

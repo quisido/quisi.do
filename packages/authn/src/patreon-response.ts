@@ -15,37 +15,35 @@ import { getUserId } from '#lib/get-user-id.js';
 import { OAuthProvider } from '#lib/oauth-provider.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
-function getPatreonPreflightResponse(env: ReadonlyDeep<Env>): ReadonlyDeep<Response> {
-  return new Response(null, {
+const getPatreonPreflightResponse = (env: ReadonlyDeep<Env>): ReadonlyDeep<Response> =>
+  new Response(null, {
     headers: {
       ...getBaseHeaders(true, SAME_ORIGIN_POLICY),
       'access-control-allow-origin': env.ORIGIN,
       'access-control-max-age': '31536000',
     },
   });
-}
 
-async function resolveUserId(identityId: string): Promise<null | number> {
-  return await getUserId(OAuthProvider.Patreon, identityId);
-}
+const resolveUserId = async (identityId: string): Promise<null | number> =>
+  await getUserId(OAuthProvider.Patreon, identityId);
 
-async function createPatreonAuthenticatedResponse(
+const createPatreonAuthenticatedResponse = async (
   env: ReadonlyDeep<Env>,
   returnPath: string,
   identityId: string,
-): Promise<ReadonlyDeep<Response>> {
+): Promise<ReadonlyDeep<Response>> => {
   const existingUserId: null | number = await resolveUserId(identityId);
   const userId: number = existingUserId ?? (await registerUserId(identityId));
   const token: string = await createToken(userId);
 
   return createPatreonRedirectResponse(env, returnPath, { errorCode: null, token });
-}
+};
 
-async function completePatreonCallbackResponse(
+const completePatreonCallbackResponse = async (
   env: ReadonlyDeep<Env>,
   returnPath: string,
   url: ReadonlyDeep<URL>,
-): Promise<ReadonlyDeep<Response>> {
+): Promise<ReadonlyDeep<Response>> => {
   const code: null | string = url.searchParams.get('code');
 
   if (code === null || code.length === 0) {
@@ -65,12 +63,12 @@ async function completePatreonCallbackResponse(
   }
 
   return await createPatreonAuthenticatedResponse(env, returnPath, identity.identityId);
-}
+};
 
-async function getPatreonCallbackResponse(
+const getPatreonCallbackResponse = async (
   env: ReadonlyDeep<Env>,
   request: ReadonlyDeep<Request>,
-): Promise<ReadonlyDeep<Response>> {
+): Promise<ReadonlyDeep<Response>> => {
   const url: ReadonlyDeep<URL> = new URL(request.url);
   const validation: ReadonlyDeep<PatreonStateValidation> = getPatreonStateValidation(url.searchParams.get('state'));
 
@@ -85,7 +83,7 @@ async function getPatreonCallbackResponse(
   }
 
   return await completePatreonCallbackResponse(env, validation.returnPath, url);
-}
+};
 
 export async function getPatreonResponse(
   env: ReadonlyDeep<Env>,

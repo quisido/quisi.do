@@ -15,7 +15,9 @@ if [ -n "$invalid_files" ]; then
   exit 1;
 fi;
 
+npx dependency-cruiser .;
 npx eslint --quiet .;
+npx knip;
 npx tsc --skipLibCheck;
 npx vitest run;
 

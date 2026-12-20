@@ -16,7 +16,7 @@ type Route = (
   request: ReadonlyDeep<Request>,
 ) => ReadonlyDeep<Response> | ReadonlyDeep<Promise<ReadonlyDeep<Response>>>;
 
-function getRoute(pathname: string): ReadonlyDeep<Route | undefined> {
+const getRoute = (pathname: string): ReadonlyDeep<Route | undefined> => {
   switch (pathname) {
     case '/':
       return (env: ReadonlyDeep<Env>, isPreflight: boolean): ReadonlyDeep<Response> =>
@@ -40,7 +40,7 @@ function getRoute(pathname: string): ReadonlyDeep<Route | undefined> {
     default:
       return undefined;
   }
-}
+};
 
 const WORKER: ReadonlyDeep<{
   fetch: (request: ReadonlyDeep<Request>, env: ReadonlyDeep<Env>) => ReadonlyDeep<Promise<Response>>;

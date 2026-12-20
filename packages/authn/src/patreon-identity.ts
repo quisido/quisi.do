@@ -48,20 +48,20 @@ const PATREON_IDENTITY_FIELD_ERROR_CODES: ReadonlyDeep<
   id: { invalid: ErrorCode.PatreonIdentityIdInvalid, missing: ErrorCode.PatreonIdentityIdMissing },
 };
 
-function getPatreonIdentityUrl(env: ReadonlyDeep<Env>): string {
+const getPatreonIdentityUrl = (env: ReadonlyDeep<Env>): string => {
   const search: string = [
     `fields%5Bcampaign%5D=${PATREON_CAMPAIGN_FIELDS}`,
     `fields%5Buser%5D=${PATREON_USER_FIELDS}`,
   ].join('&');
 
   return `https://${env.PATREON_OAUTH_HOST}/api/oauth2/v2/identity?${search}`;
-}
+};
 
-function logPatreonIdentityError(
+const logPatreonIdentityError = (
   errorCode: ErrorCode,
   message: string,
   status: null | number,
-): ReadonlyDeep<PatreonIdentity> {
+): ReadonlyDeep<PatreonIdentity> => {
   const errorLog: string =
     status === null
       ? JSON.stringify({ code: errorCode, message })
@@ -70,9 +70,9 @@ function logPatreonIdentityError(
   logError(new Error(errorLog));
 
   return { errorCode };
-}
+};
 
-function parsePatreonIdentityId(data: ReadonlyDeep<Record<string, unknown>>): ReadonlyDeep<PatreonIdentity> {
+const parsePatreonIdentityId = (data: ReadonlyDeep<Record<string, unknown>>): ReadonlyDeep<PatreonIdentity> => {
   const { id } = data;
 
   if (id === undefined) {
@@ -84,9 +84,9 @@ function parsePatreonIdentityId(data: ReadonlyDeep<Record<string, unknown>>): Re
   }
 
   return id.length === 0 ? { errorCode: ErrorCode.PatreonIdentityIdEmpty } : { identityId: id };
-}
+};
 
-function parsePatreonIdentityData(data: unknown): ReadonlyDeep<PatreonIdentity> {
+const parsePatreonIdentityData = (data: unknown): ReadonlyDeep<PatreonIdentity> => {
   if (data === undefined) {
     return { errorCode: PATREON_IDENTITY_FIELD_ERROR_CODES.data.missing };
   }
@@ -96,9 +96,9 @@ function parsePatreonIdentityData(data: unknown): ReadonlyDeep<PatreonIdentity> 
   }
 
   return parsePatreonIdentityId(data);
-}
+};
 
-function parsePatreonIdentity(body: string): ReadonlyDeep<PatreonIdentity> {
+const parsePatreonIdentity = (body: string): ReadonlyDeep<PatreonIdentity> => {
   const parse: ReadonlyDeep<JsonBody> = parseJsonBody(body);
 
   if (!parse.isJson || !isObjectRecord(parse.value)) {
@@ -106,11 +106,11 @@ function parsePatreonIdentity(body: string): ReadonlyDeep<PatreonIdentity> {
   }
 
   return parsePatreonIdentityData(parse.value['data']);
-}
+};
 
-async function getPatreonIdentityFromResponse(
+const getPatreonIdentityFromResponse = async (
   response: ReadonlyDeep<Response>,
-): Promise<ReadonlyDeep<PatreonIdentity>> {
+): Promise<ReadonlyDeep<PatreonIdentity>> => {
   const body: string = await response.text();
 
   if (response.status >= HTTP_REDIRECTION) {
@@ -122,7 +122,7 @@ async function getPatreonIdentityFromResponse(
   const identity: ReadonlyDeep<PatreonIdentity> = parsePatreonIdentity(body);
 
   return 'errorCode' in identity ? logPatreonIdentityError(identity.errorCode, body, null) : identity;
-}
+};
 
 export async function getPatreonIdentity(
   env: ReadonlyDeep<Env>,
