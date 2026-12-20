@@ -55,7 +55,8 @@
     "eslint": "eslint .",
     "fix": "bash ./scripts/fix.sh",
     "start": "wrangler dev --env development",
-    "test": "bash ./scripts/test.sh"
+    "test": "bash ./scripts/test.sh",
+    "test:shell": "bash ./scripts/test-shell.sh"
   },
   "type": "module",
   "version": "2.0.0"

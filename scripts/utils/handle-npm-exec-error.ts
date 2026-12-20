@@ -1,6 +1,16 @@
 import isSpawnSyncReturns from './is-spawn-sync-returns.js';
 import mapSpawnSyncReturnsToErrorMessage from './map-spawn-sync-returns-to-error-message.js';
 
+// `ExecException` is an error with additional properties.
+const logExecException = (err: Error): void => {
+  if ('stdout' in err) {
+    globalThis.console.info(err.stdout);
+  }
+  if ('stderr' in err) {
+    globalThis.console.error(err.stderr);
+  }
+};
+
 export default function handleNpmExecError(err: unknown, script: readonly string[]): never {
   if (isSpawnSyncReturns(err)) {
     globalThis.console.info(...err.output);
@@ -9,14 +19,7 @@ export default function handleNpmExecError(err: unknown, script: readonly string
   }
 
   if (err instanceof Error) {
-    // `ExecException` is an error with additional properties.
-    if ('stdout' in err) {
-      globalThis.console.info(err.stdout);
-    }
-    if ('stderr' in err) {
-      globalThis.console.error(err.stderr);
-    }
-
+    logExecException(err);
     throw new Error(err.message);
   }
 

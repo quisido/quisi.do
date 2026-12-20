@@ -2,11 +2,8 @@
 
 set -Eeuo pipefail;
 
-npx eslint . \
-  --cache \
-  --cache-location ./.cache/ \
-  --quiet;
-
+npx dependency-cruiser .;
+npx eslint . --cache --cache-location ./.cache/ --quiet;
+NODE_ENV=test npx knip;
 npx publint --strict;
-
 npx vitest run;

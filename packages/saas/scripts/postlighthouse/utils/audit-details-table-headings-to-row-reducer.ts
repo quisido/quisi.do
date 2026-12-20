@@ -59,7 +59,7 @@ const mapMultiValueToString = (value: unknown): string => {
 export default class AuditDetailsTableHeadingsToRowReducer {
   readonly #item: AuditDetails.TableItem;
 
-  constructor(item: AuditDetails.TableItem) {
+  public constructor(item: AuditDetails.TableItem) {
     this.#item = item;
   }
 
@@ -105,7 +105,7 @@ export default class AuditDetailsTableHeadingsToRowReducer {
     }
   };
 
-  run = (
+  public run = (
     row: Record<string, string>,
     { key, ...heading }: AuditDetails.TableColumnHeading,
   ): Record<string, string> => {

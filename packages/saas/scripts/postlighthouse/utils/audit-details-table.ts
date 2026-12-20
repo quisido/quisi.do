@@ -8,7 +8,7 @@ export default class AuditDetailsTable {
 
   readonly #items: AuditDetails.TableItem[] = [];
 
-  constructor({ headings, items }: AuditDetails.Table) {
+  public constructor({ headings, items }: AuditDetails.Table) {
     this.#headings = headings;
     this.#items = items;
   }
@@ -20,7 +20,7 @@ export default class AuditDetailsTable {
     return this.#headings.reduce(reduceHeadingsToRow, {});
   };
 
-  toString(): string {
+  public toString(): string {
     const table = new Table({
       columns: this.#headings.map(mapHeadingToColumn),
       rows: this.#items.map(this.#mapItemToRow),

@@ -19,5 +19,9 @@ export const TEST_RULES: Readonly<RulesConfig> = {
    */
   'vitest/prefer-importing-vitest-globals': 'off',
   'vitest/prefer-lowercase-title': 'off',
+  'vitest/prefer-strict-boolean-matchers': 'error',
+  'vitest/prefer-to-be-falsy': 'off',
+  'vitest/prefer-to-be-truthy': 'off',
+  'vitest/require-mock-type-parameters': 'error',
   'vitest/require-to-throw-message': 'error',
 };

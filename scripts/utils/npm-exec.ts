@@ -1,3 +1,4 @@
+import assert from 'node:assert';
 import { type ChildProcess, type Serializable, spawn } from 'node:child_process';
 
 import getScriptCommand from './get-script-command.js';
@@ -7,6 +8,18 @@ import logCommand from './log-command.js';
 const [FILE, ...ARGS] = getScriptCommand();
 const MAX_CONSOLE_LENGTH = 120;
 
+const toReason = (code: number | null, signal: NodeJS.Signals | null): string => {
+  if (code !== null) {
+    return `exit code ${code}`;
+  }
+
+  if (signal !== null) {
+    return `signal ${signal}`;
+  }
+
+  return 'unknown reason';
+};
+
 const spawnAsync = async (command: string, args: readonly string[]): Promise<string> => {
   const childProcess: ChildProcess = spawn(command, args, {
     shell: false,
@@ -15,13 +28,8 @@ const spawnAsync = async (command: string, args: readonly string[]): Promise<str
   });
 
   const { stderr, stdout } = childProcess;
-  if (stderr === null) {
-    throw new Error(`Expected child process to have an error stream for ${command} ${args.join(' ')}.`);
-  }
-
-  if (stdout === null) {
-    throw new Error(`Expected child process to have an output stream for ${command} ${args.join(' ')}.`);
-  }
+  assert(stderr !== null, `Expected child process to have an error stream for ${command} ${args.join(' ')}.`);
+  assert(stdout !== null, `Expected child process to have an output stream for ${command} ${args.join(' ')}.`);
 
   const stderrChunks: string[] = [];
   const stdoutChunks: string[] = [];
@@ -47,27 +55,17 @@ const spawnAsync = async (command: string, args: readonly string[]): Promise<str
       stderr.destroy();
       stdout.destroy();
 
+      const stdoutStr: string = stdoutChunks.join('');
+
       if (code === 0) {
-        resolve(stdoutChunks.join(''));
+        resolve(stdoutStr);
       } else {
-        const getReason = (): string => {
-          if (code !== null) {
-            return `exit code ${code}`;
-          }
-
-          if (signal !== null) {
-            return `signal ${signal}`;
-          }
-
-          return 'unknown reason';
-        };
-
-        const reason: string = getReason();
+        const reason: string = toReason(code, signal);
 
         reject(
           new Error(
             `Command "${command} ${args.join(' ')}" failed (${reason}):
-${stdoutChunks.join('')}
+${stdoutStr}
 ${stderrChunks.join('')}`,
           ),
         );

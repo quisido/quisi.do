@@ -7,6 +7,13 @@
 /debug.log
 /dist/
 /graphify-out/
+/packages/*/_site/
+/packages/*/.cache/
+/packages/*/.ruff_cache/
+/packages/*/.tests/
+/packages/*/.wrangler/
+/packages/*/coverage/
+/packages/*/dist/
 /playwright/storage-state.json
 node_modules/
 .DS_Store

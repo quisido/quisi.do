@@ -1,7 +1,14 @@
 import type { KnipConfiguration } from 'knip';
 
 const config: KnipConfiguration = {
-  entry: ['scripts/*.ts', 'src/index.tsx', 'lighthouse.config.js'],
+  entry: [
+    'scripts/*/index.ts',
+    'scripts/*.ts',
+    'src/**/*.e2e.ts',
+    'src/index.tsx',
+    'lighthouse.config.js',
+  ],
+  ignoreBinaries: ['dot'],
   ignoreDependencies: [
     '@hint/*',
     'bun-types',

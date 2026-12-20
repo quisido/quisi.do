@@ -2,5 +2,50 @@
   "mcp": {
     "allowed": []
   },
-  "mcpServers": {}
+  "mcpServers": {
+    "eslint": {
+      "args": [
+        "--no-install",
+        "@eslint/mcp"
+      ],
+      "command": "npx",
+      "sandbox": {
+        "filesystem": {
+          "allowWrite": [],
+          "denyRead": [],
+          "denyWrite": []
+        },
+        "network": {
+          "allowedDomains": [],
+          "deniedDomains": []
+        }
+      },
+      "sandboxEnabled": true,
+      "type": "stdio"
+    },
+    "playwright": {
+      "args": [
+        "--no-install",
+        "@playwright/mcp",
+        "--headless",
+        "--isolated"
+      ],
+      "command": "npx",
+      "sandbox": {
+        "filesystem": {
+          "allowWrite": [],
+          "denyRead": [],
+          "denyWrite": []
+        },
+        "network": {
+          "allowedDomains": [
+            "localhost"
+          ],
+          "deniedDomains": []
+        }
+      },
+      "sandboxEnabled": true,
+      "type": "stdio"
+    }
+  }
 }

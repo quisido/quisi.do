@@ -176,6 +176,7 @@ const CONFIG: readonly ConfigObject[] = [
   {
     files: [
       'src/design-systems/template/combobox.tsx',
+      'src/design-systems/template/combobox-parts.tsx',
       'src/design-systems/memphis/combobox-parts.tsx',
     ],
     rules: {

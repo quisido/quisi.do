@@ -20,14 +20,12 @@ export default function logCommand(commandParam: string, ...wordsParams: readonl
     }
 
     if (logLineLength + SPACE_LENGTH + word.length + END_OF_LINE_LENGTH <= MAX_LINE_LENGTH) {
-      logLineChunks.push(' ');
-      logLineChunks.push(word);
+      logLineChunks.push(' ', word);
       logLineLength += SPACE_LENGTH + word.length;
       continue;
     }
 
-    logLineChunks.push(' \\\n  ');
-    logLineChunks.push(word);
+    logLineChunks.push(' \\\n  ', word);
     logLineLength = INDENTATION_LENGTH + word.length;
   }
 

@@ -1,11 +1,9 @@
-// eslint-disable-next-line import-x/no-nodejs-modules
 import { readFile } from 'node:fs/promises';
 
 import { assert, describe, expect, it } from 'vitest';
 import parseJsonc from '../utils/parse-jsonc.js';
 
 const isJsoncFileAssociation = ([, value]: readonly [string, unknown]): boolean => value === 'jsonc';
-
 const toKey = ([key]: readonly [string, unknown]): string => key;
 
 const settingsStr: string = (await readFile(new URL('settings.json', import.meta.url))).toString();
