@@ -6,7 +6,6 @@
 /.wrangler/
 /debug.log
 /dist/
-/graphify-out/
 /packages/*/_site/
 /packages/*/.cache/
 /packages/*/.ruff_cache/

@@ -6,4 +6,4 @@ npx dependency-cruiser --cache --cache-strategy content .;
 npx eslint --cache --cache-strategy content --quiet .;
 NODE_ENV=test npx knip;
 npx publint --strict;
-npx vitest run;
+npx vitest run --coverage.enabled false;

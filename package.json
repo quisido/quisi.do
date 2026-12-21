@@ -13,7 +13,7 @@
     "test": "bash ./scripts/test.sh",
     "authn": "npm --workspace=packages/authn start",
     "browserslist:update-db": "browserslist --update-db",
-    "clean": "rimraf .cache .tests dist graphify-out && npm run clean --if-present --workspaces && rimraf node_modules",
+    "clean": "rimraf .cache .tests dist && npm run clean --workspaces && rimraf node_modules",
     "cloudflare-utils": "npm --workspace=packages/cloudflare-utils start",
     "csp": "npm --workspace=packages/csp start",
     "eslint-config": "npm --workspace=packages/eslint-config start",

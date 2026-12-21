@@ -5,6 +5,8 @@ const config: Readonly<KnipConfiguration> = {
   ignoreBinaries: ['dot'],
   ignoreDependencies: ['tslib'],
   project: ['**/*.ts'],
+  treatConfigHintsAsErrors: true,
+  treatTagHintsAsErrors: true,
 };
 
 export default config;

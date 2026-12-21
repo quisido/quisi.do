@@ -80,6 +80,7 @@
   "scripts": {
     "build": "tsc --build tsconfig.build.json",
     "clean": "bash ./scripts/clean.sh",
+    "dependency-graph": "dependency-cruiser --cache --cache-strategy content --output-type dot | dot -T svg > dependency-graph.svg .",
     "fix": "eslint . --fix --quiet",
     "start": "tsc --build tsconfig.build.json --watch",
     "test": "bash ./scripts/test.sh"

@@ -402,7 +402,6 @@
       "**/.tests/**",
       "**/.wrangler/**",
       "**/coverage/**",
-      "**/graphify-out/**",
       "**/node_modules/**",
       "**/dist/**",
     ],

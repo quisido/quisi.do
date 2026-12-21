@@ -1,6 +1,6 @@
 import type { KnipConfiguration } from 'knip';
 
-const config: KnipConfiguration = {
+const config: Readonly<KnipConfiguration> = {
   entry: [
     'scripts/*/index.ts',
     'scripts/*.ts',
@@ -20,6 +20,8 @@ const config: KnipConfiguration = {
     'scripts/create-design-system/models/index.ts': ['exports'],
     'src/components/design-system.tsx': ['exports'],
   },
+  treatConfigHintsAsErrors: true,
+  treatTagHintsAsErrors: true,
 };
 
 export default config;

@@ -9,7 +9,6 @@ iac:
       - '**/.wrangler/**'
       - '**/coverage/**'
       - '**/dist/**'
-      - '**/graphify-out/**'
       - '**/node_modules/**'
   rules-config:
     dockerfile-use-only-an-allowed-registry-in-the-from-image:
@@ -25,7 +24,6 @@ sast:
       - '**/.wrangler/**'
       - '**/coverage/**'
       - '**/dist/**'
-      - '**/graphify-out/**'
       - '**/node_modules/**'
   ruleset-configs:
     typescript-code-style:
@@ -54,5 +52,4 @@ sca:
     - '**/.wrangler/**'
     - '**/coverage/**'
     - '**/dist/**'
-    - '**/graphify-out/**'
     - '**/node_modules/**'

@@ -24,7 +24,6 @@ const IGNORES: readonly string[] = [
   '**/.ruff_cache/',
   '**/.wrangler/',
   '**/coverage/',
-  '**/graphify-out/',
   '**/node_modules/',
   '**/*.tsbuildinfo',
 ];
