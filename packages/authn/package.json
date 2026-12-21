@@ -52,8 +52,8 @@
   },
   "scripts": {
     "build": "wrangler types",
-    "dependency-graph": "dependency-cruiser . --cache --cache-strategy content --output-type dot | dot -T svg > dependency-graph.svg",
-    "eslint": "eslint .",
+    "dependency-graph": "dependency-cruiser --cache --cache-strategy content --output-type dot . | dot -T svg > dependency-graph.svg",
+    "eslint": "eslint --cache --cache-strategy content --quiet .",
     "fix": "bash ./scripts/fix.sh",
     "start": "wrangler dev --env development",
     "test": "bash ./scripts/test.sh",

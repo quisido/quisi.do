@@ -2,9 +2,12 @@
 
 set -Eeuo pipefail;
 
-npx eslint . \
+npx eslint \
   --cache \
-  --cache-location ./.cache/;
+  --cache-location ./.cache/ \
+  --cache-strategy content \
+  --quiet \
+  .;
 
 npx markdownlint \
   --dot \
