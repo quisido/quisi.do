@@ -1,7 +1,11 @@
-{
-  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
-  "entry": ["src/instrument.server.ts"],
-  "ignoreDependencies": ["@sentry/wizard", "@typescript/native"],
-  "treatConfigHintsAsErrors": true,
-  "treatTagHintsAsErrors": true
-}
+import type { KnipConfiguration } from 'knip';
+
+const CONFIG: Readonly<KnipConfiguration> = {
+  entry: ['src/instrument.server.ts'],
+  ignoreBinaries: ['dot'],
+  ignoreDependencies: ['@sentry/wizard', '@typescript/native'],
+  treatConfigHintsAsErrors: true,
+  treatTagHintsAsErrors: true,
+};
+
+export default CONFIG;

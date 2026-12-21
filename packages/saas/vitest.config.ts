@@ -3,7 +3,7 @@ import { playwright } from '@vitest/browser-playwright';
 import type { VitestConfig } from 'quisido';
 import { defineVitestConfig } from 'quisido';
 
-const CONFIG: VitestConfig = await defineVitestConfig({
+const CONFIG: VitestConfig = defineVitestConfig({
   define: {
     'import.meta.env.WHOAMI': JSON.stringify('https://authn.test/whoami/'),
   },

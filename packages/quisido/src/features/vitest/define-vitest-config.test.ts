@@ -2,23 +2,23 @@ import { afterEach, assert, beforeEach, describe, expect, it } from 'vitest';
 import { defineVitestConfig } from '../../index.js';
 
 describe('defineVitestConfig', (): void => {
-  it('places generated test artifacts under .tests', async (): Promise<void> => {
-    const config = await defineVitestConfig({});
+  it('places generated test artifacts under .tests', (): void => {
+    const config = defineVitestConfig({});
 
     assert(config.test !== undefined);
     expect(config.test.attachmentsDir).toBe('.tests/vitest/attachments');
     expect(config.test.reporters).toContainEqual(['html', { outputDir: '.tests/vitest' }]);
   });
 
-  it('extends a custom setup file', async (): Promise<void> => {
-    const config = await defineVitestConfig({ disableReports: true, test: { setupFiles: 'custom-setup.ts' } });
+  it('extends a custom setup file', (): void => {
+    const config = defineVitestConfig({ disableReports: true, test: { setupFiles: 'custom-setup.ts' } });
 
     assert(config.test !== undefined);
     expect(config.test.setupFiles).toEqual(['quisido/vitest-setup-file.js', 'custom-setup.ts']);
   });
 
-  it('imports VS Code workspace files', async (): Promise<void> => {
-    const config = await defineVitestConfig({ disableReports: true });
+  it('imports VS Code workspace files', (): void => {
+    const config = defineVitestConfig({ disableReports: true });
     const [plugin] = config.plugins ?? [];
 
     assert(typeof plugin === 'object' && plugin !== null && !Array.isArray(plugin) && 'transform' in plugin);
@@ -30,8 +30,8 @@ describe('defineVitestConfig', (): void => {
     expect(Reflect.apply(transform, undefined, ['content', 'test.ts'])).toBe(undefined);
   });
 
-  it('supports custom reporters', async (): Promise<void> => {
-    const config = await defineVitestConfig({ disableReports: false, test: { reporters: 'dot' } });
+  it('supports custom reporters', (): void => {
+    const config = defineVitestConfig({ disableReports: false, test: { reporters: 'dot' } });
 
     assert(config.test !== undefined);
     expect(config.test.reporters).toContainEqual('dot');
@@ -46,8 +46,8 @@ describe('defineVitestConfig', (): void => {
       delete process.env['VITEST_VSCODE'];
     });
 
-    it('should not generate reports', async (): Promise<void> => {
-      const config = await defineVitestConfig({});
+    it('should not generate reports', (): void => {
+      const config = defineVitestConfig({});
       assert(config.test !== undefined);
       expect(config.test.reporters).toStrictEqual([]);
     });

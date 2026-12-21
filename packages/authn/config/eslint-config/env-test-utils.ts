@@ -1,1 +1,1 @@
-export const ENV_TEST_UTILS = ['expectNoQueries', 'expectQueryCountToBe'] as const;
+export const ENV_TEST_UTILS = ['expectNoQueries', 'expectQueryCountToBe', 'expectQueryMetaToBe'] as const;

@@ -1,9 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment, functional/no-let -- Object.getPrototypeOf returns `any` */
 import { env } from 'cloudflare:workers';
-import type { Mock } from 'vitest';
+import type { Mock, MockResultIncomplete, MockResultReturn, MockResultThrow } from 'vitest';
 import { beforeEach, expect, vi } from 'vitest';
 
-const isNotNull = <T>(value: T | null): value is T => value !== null;
 const toCallCount = (count: number, mock: Mock): number => count + mock.mock.calls.length;
 
 const toMeta = (
@@ -17,7 +16,7 @@ const toMeta = (
     timings,
     total_attempts = 1,
   }: D1Meta,
-  { meta }: D1Result,
+  { meta }: Pick<D1Result, 'meta'>,
 ): D1Meta => ({
   changed_db: changed_db || meta.changed_db,
   duration: duration + meta.duration,
@@ -60,19 +59,30 @@ const expectQueryCountToBe = (count: number): void => {
   ).toBe(count);
 };
 
+const isMockResultReturn = (
+  result:
+    | MockResultIncomplete
+    | MockResultReturn<Promise<D1Result>>
+    | MockResultReturn<Promise<D1Result[]>>
+    | MockResultThrow,
+): result is MockResultReturn<Promise<D1Result>> | MockResultReturn<Promise<D1Result[]>> => result.type === 'return';
+
+const toValue = async ({
+  value,
+}: MockResultReturn<Promise<D1Result>> | MockResultReturn<Promise<D1Result[]>>): Promise<D1Result | D1Result[]> =>
+  value;
+
+const toMockResultReturnValue = ({
+  mock: { results },
+}: Mock<() => Promise<D1Result>> | Mock<(statements: D1PreparedStatement[]) => Promise<D1Result[]>>): ReadonlyArray<
+  Promise<D1Result | D1Result[]>
+> => results.filter(isMockResultReturn).map(toValue);
+
 const expectQueryMetaToBe = async (expectedMeta: Record<string, unknown>): Promise<void> => {
   const awaitedResults: readonly D1Result[] = (
     await Promise.all(
       [d1DatabaseBatch, d1DatabaseSessionBatch, d1PreparedStatementAll, d1PreparedStatementRun].flatMap(
-        ({ mock: { results } }): ReadonlyArray<Promise<D1Result> | Promise<readonly D1Result[]>> =>
-          results
-            .map(({ type, value }): Promise<readonly D1Result[]> | Promise<D1Result> | null => {
-              if (type !== 'return') {
-                return null;
-              }
-              return value;
-            })
-            .filter(isNotNull),
+        toMockResultReturnValue,
       ),
     )
   ).flat();
@@ -101,4 +111,4 @@ const expectQueryMetaToBe = async (expectedMeta: Record<string, unknown>): Promi
   });
 };
 
-export { expectNoQueries, expectQueryCountToBe, expectQueryMetaToBe };
+export { expectNoQueries, expectQueryCountToBe, expectQueryMetaToBe, toMeta };

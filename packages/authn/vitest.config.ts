@@ -72,6 +72,7 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
     reporters: REPORTERS,
     restoreMocks: true,
     sequence: { concurrent: false, hooks: 'parallel', setupFiles: 'parallel', shuffle: { files: true, tests: true } },
+    silent: 'passed-only',
     typecheck: { build: false, enabled: true, only: false },
     unstubEnvs: true,
     unstubGlobals: true,

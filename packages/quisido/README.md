@@ -30,7 +30,7 @@ export default CONFIG;
 // vitest.config.ts
 import { defineVitestConfig, type VitestConfig } from 'quisido';
 
-const CONFIG: VitestConfig = await defineVitestConfig({
+const CONFIG: VitestConfig = defineVitestConfig({
   test: {
     coverage: {
       exclude: ['scripts/'],
