@@ -27,6 +27,12 @@ sast:
       - '**/dist/**'
       - '**/graphify-out/**'
       - '**/node_modules/**'
+  ruleset-configs:
+    typescript-code-style:
+      rule-configs:
+        array-type:
+          ignore-paths:
+          - '**/*.ts' # Conflicts with `@typescript-eslint/array-type`.
   use-rulesets:
     - github-actions
     - javascript-ai_sast
