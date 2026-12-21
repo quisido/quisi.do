@@ -10,14 +10,14 @@ import render from './render.js';
 
 const { AlertDialog } = await importTestedDesignSystem();
 
-const renderAlertDialog = (props: Partial<AlertDialogProps>): RenderTest =>
+const renderAlertDialog = ({
+  children = 'Content',
+  ...props
+}: Partial<AlertDialogProps>): RenderTest =>
   render(
-    <AlertDialog
-      children="Content"
-      heading="Heading"
-      onDismiss={noop}
-      {...props}
-    />,
+    <AlertDialog heading="Heading" onDismiss={noop} {...props}>
+      {children}
+    </AlertDialog>,
   );
 
 describe('AlertDialog', (): void => {
@@ -40,7 +40,7 @@ describe('AlertDialog', (): void => {
   });
 
   it('should be dismissible', async (): Promise<void> => {
-    const handleDismiss = vi.fn();
+    const handleDismiss = vi.fn<VoidFunction>();
     const { clickButton } = renderAlertDialog({ onDismiss: handleDismiss });
     await clickButton('Dismiss');
 
@@ -48,7 +48,7 @@ describe('AlertDialog', (): void => {
   });
 
   it('should dismiss with Escape', async (): Promise<void> => {
-    const handleDismiss = vi.fn();
+    const handleDismiss = vi.fn<VoidFunction>();
     renderAlertDialog({ onDismiss: handleDismiss });
 
     await userEvent.keyboard('{Escape}');

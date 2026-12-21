@@ -55,13 +55,9 @@ export default function RadioGroup<
       role="radiogroup"
     >
       {label && (
-        <label
-          className={classes['radio-group-label']}
-          htmlFor={labelledBy}
-          id={labelledBy}
-        >
+        <div className={classes['radio-group-label']} id={labelledBy}>
           {label}
-        </label>
+        </div>
       )}
       {radios.map(
         (
@@ -93,14 +89,11 @@ export default function RadioGroup<
               <input
                 aria-checked={checked}
                 aria-posinset={positionInSet}
-                aria-readonly={readOnly}
-                aria-required={required}
                 aria-setsize={setSize}
                 checked={checked}
                 className={classes['radio']}
                 name={id}
                 onChange={handleChange}
-                readOnly={readOnly}
                 required={required}
                 role="radio"
                 type="radio"

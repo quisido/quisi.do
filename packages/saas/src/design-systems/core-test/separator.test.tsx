@@ -122,7 +122,7 @@ describe('Separator', (): void => {
   });
 
   it('should move horizontal separator widgets with arrow keys', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByRole, tab } = render(
       <SeparatorWidget onChange={handleChange} value={50} />,
     );
@@ -140,7 +140,7 @@ describe('Separator', (): void => {
   });
 
   it('should move vertical separator widgets with arrow keys', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByRole, tab } = render(
       <SeparatorWidget
         onChange={handleChange}
@@ -162,7 +162,7 @@ describe('Separator', (): void => {
   });
 
   it('should clamp separator widget keyboard changes to the configured range', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByRole, tab } = render(
       <SeparatorWidget max={10} min={0} onChange={handleChange} value={10} />,
     );
@@ -178,7 +178,7 @@ describe('Separator', (): void => {
   });
 
   it('should expose disabled separator widgets without moving them', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByRole } = render(
       <SeparatorWidget disabled onChange={handleChange} value={50} />,
     );

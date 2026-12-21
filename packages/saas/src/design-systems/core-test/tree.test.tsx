@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import type { TreeItemKey } from '../core/index.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
@@ -150,7 +151,7 @@ describe('Tree', (): void => {
   });
 
   it('should move focus between parent and child tree items with horizontal arrows', async (): Promise<void> => {
-    const handleToggle = vi.fn();
+    const handleToggle = vi.fn<(key: TreeItemKey) => void>();
     const { getByName } = render(
       <Tree
         label="Expandable tree"
@@ -186,7 +187,7 @@ describe('Tree', (): void => {
   });
 
   it('should request expansion for collapsed expandable tree items', async (): Promise<void> => {
-    const handleToggle = vi.fn();
+    const handleToggle = vi.fn<VoidFunction>();
     const { getByName } = render(
       <Tree
         label="Collapsed tree"
@@ -213,7 +214,7 @@ describe('Tree', (): void => {
   });
 
   it('should invoke selection without adding checked state in a single-select tree', async (): Promise<void> => {
-    const handleSelect = vi.fn();
+    const handleSelect = vi.fn<(key: TreeItemKey) => void>();
     const { getByName } = render(
       <Tree
         label="Single select tree"

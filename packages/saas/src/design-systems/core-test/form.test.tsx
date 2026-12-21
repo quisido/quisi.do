@@ -102,8 +102,12 @@ describe('Form', (): void => {
   it('should contain form controls, scripted controls, and hyperlinks', (): void => {
     const { getByName } = render(
       <Form heading="Mixed controls" onSubmit={noop}>
-        <TextBox label="Email address" onChange={vi.fn()} value="" />
-        <Button onClick={vi.fn()}>Validate</Button>
+        <TextBox
+          label="Email address"
+          onChange={vi.fn<(value: string) => void>()}
+          value=""
+        />
+        <Button onClick={vi.fn<VoidFunction>()}>Validate</Button>
         <Link href="/privacy">Privacy notice</Link>
       </Form>,
     );
@@ -116,7 +120,7 @@ describe('Form', (): void => {
   });
 
   it('should submit with native submit controls', async (): Promise<void> => {
-    const handleSubmit = vi.fn();
+    const handleSubmit = vi.fn<VoidFunction>();
     const { click, getByName } = render(
       <Form heading="Submittable form" onSubmit={handleSubmit}>
         <button type="submit">Submit form</button>
@@ -129,8 +133,8 @@ describe('Form', (): void => {
   });
 
   it('should not submit when a scripted control is activated', async (): Promise<void> => {
-    const handleClick = vi.fn();
-    const handleSubmit = vi.fn();
+    const handleClick = vi.fn<VoidFunction>();
+    const handleSubmit = vi.fn<VoidFunction>();
     const { click, getByName } = render(
       <Form heading="Scripted controls" onSubmit={handleSubmit}>
         <Button onClick={handleClick}>Preview</Button>
@@ -144,7 +148,7 @@ describe('Form', (): void => {
   });
 
   it('should support scripted submissions with advance notification', async (): Promise<void> => {
-    const handleSubmit = vi.fn();
+    const handleSubmit = vi.fn<VoidFunction>();
     const { getByDescription, getByName } = render(
       <Form heading="Notification settings" onSubmit={handleSubmit}>
         <p id="delivery-cadence-submit-notice">
@@ -169,7 +173,11 @@ describe('Form', (): void => {
   it('should leave search criteria to search landmarks', (): void => {
     const { getByName, getByRole, getOptionalByRole } = render(
       <Search>
-        <SearchBox label="Search criteria" onChange={vi.fn()} value="" />
+        <SearchBox
+          label="Search criteria"
+          onChange={vi.fn<VoidFunction>()}
+          value=""
+        />
       </Search>,
     );
 

@@ -3,9 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
-const handleChange = vi.fn();
-
 const { Combobox } = await importTestedDesignSystem();
+const handleChange = vi.fn<VoidFunction>();
 
 const getControlledListBox = (combobox: HTMLElement): HTMLElement => {
   const listBoxId: string | null = combobox.getAttribute('aria-controls');

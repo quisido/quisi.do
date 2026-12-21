@@ -7,7 +7,7 @@ const { Search, SearchBox } = await importTestedDesignSystem();
 
 describe('SearchBox', (): void => {
   it('should expose a named search criteria textbox', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: string) => void>();
     const { getByName, getRoleCount } = render(
       <SearchBox label="Test search box" onChange={handleChange} value="" />,
     );
@@ -21,7 +21,7 @@ describe('SearchBox', (): void => {
   });
 
   it('should emit search criteria changes', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: string) => void>();
     const { getByName } = render(
       <SearchBox label="Query" onChange={handleChange} value="" />,
     );
@@ -34,7 +34,7 @@ describe('SearchBox', (): void => {
   });
 
   it('should update its displayed criteria from its controlled value', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: string) => void>();
     const { getByName, rerender } = render(
       <SearchBox label="Controlled query" onChange={handleChange} value="" />,
     );
@@ -53,7 +53,7 @@ describe('SearchBox', (): void => {
   });
 
   it('should support disabled state', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: string) => void>();
     const { getByName } = render(
       <SearchBox
         disabled
@@ -70,7 +70,7 @@ describe('SearchBox', (): void => {
   });
 
   it('should support read-only state', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: string) => void>();
     const { getByName } = render(
       <SearchBox
         label="Read-only query"
@@ -88,7 +88,7 @@ describe('SearchBox', (): void => {
   });
 
   it('should support required state', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: string) => void>();
     const { getByName } = render(
       <SearchBox
         label="Required query"
@@ -105,7 +105,7 @@ describe('SearchBox', (): void => {
   });
 
   it('should work as the criteria field in a search landmark', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: string) => void>();
     const { getByName, getByRole } = render(
       <Search>
         <SearchBox label="Site search" onChange={handleChange} value="" />

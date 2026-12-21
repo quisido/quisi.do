@@ -93,7 +93,7 @@ describe('Feed', (): void => {
 
   it('should expose when articles are appending', async (): Promise<void> => {
     let resolveAppend!: () => void;
-    const handleAppend = vi.fn(
+    const handleAppend = vi.fn<() => Promise<void>>(
       async (): Promise<void> =>
         new Promise((resolve: () => void): void => {
           resolveAppend = resolve;
@@ -128,7 +128,7 @@ describe('Feed', (): void => {
 
   it('should stay busy while appended articles are rendered', async (): Promise<void> => {
     let resolveAppend!: () => void;
-    const handleAppend = vi.fn(
+    const handleAppend = vi.fn<() => Promise<void>>(
       async (): Promise<void> =>
         new Promise((resolve: () => void): void => {
           resolveAppend = resolve;
@@ -183,7 +183,7 @@ describe('Feed', (): void => {
 
   it('should expose when articles are prepending', async (): Promise<void> => {
     let resolvePrepend!: () => void;
-    const handlePrepend = vi.fn(
+    const handlePrepend = vi.fn<() => Promise<void>>(
       async (): Promise<void> =>
         new Promise((resolve: () => void): void => {
           resolvePrepend = resolve;
@@ -218,7 +218,7 @@ describe('Feed', (): void => {
 
   it('should stay busy while prepended articles are rendered', async (): Promise<void> => {
     let resolvePrepend!: () => void;
-    const handlePrepend = vi.fn(
+    const handlePrepend = vi.fn<() => Promise<void>>(
       async (): Promise<void> =>
         new Promise((resolve: () => void): void => {
           resolvePrepend = resolve;
@@ -275,16 +275,17 @@ describe('Feed', (): void => {
   });
 
   it('should expose load failures without staying busy', async (): Promise<void> => {
-    const handleAppend = vi.fn(async (): Promise<void> =>
-      Promise.reject(new Error('Unable to append articles')),
-    );
+    const handleAppend = vi
+      .fn<() => Promise<void>>()
+      .mockRejectedValueOnce(new Error('Unable to append articles'))
+      .mockResolvedValue(undefined);
 
-    const { clickButton, getByName } = render(
+    const { clickButton, getByDescription, getByName, getByRole } = render(
       <>
-        <span id="test-feed-label-id">News feed</span>
+        <span id="load-failures-not-busy">News feed</span>
         <Feed
           articles={ARTICLES}
-          labelledBy="test-feed-label-id"
+          labelledBy="load-failures-not-busy"
           onAppend={handleAppend}
         />
       </>,
@@ -295,22 +296,21 @@ describe('Feed', (): void => {
 
     await waitFor((): void => {
       expect(feed).toHaveAttribute('aria-busy', 'false');
-      expect(feed).toHaveAttribute('aria-errormessage');
+      expect(getByDescription('feed', 'Unable to append articles')).toBe(feed);
     });
 
-    const errorMessageId: string | null =
-      feed.getAttribute('aria-errormessage');
-    if (errorMessageId === null) {
-      throw new Error('Expected feed to reference an error message.');
-    }
+    const alert: HTMLElement = getByRole('alert');
 
-    const errorMessage: HTMLElement | null =
-      window.document.getElementById(errorMessageId);
-    if (errorMessage === null) {
-      throw new Error('Expected feed error message element.');
-    }
+    expect(alert).toMatchTextContent('Unable to append articles');
+    expect(feed).not.toContainElement(alert);
 
-    expect(errorMessage).toMatchTextContent('Unable to append articles');
+    await clickButton('Append articles');
+
+    await waitFor((): void => {
+      expect(feed).toHaveAttribute('aria-busy', 'false');
+      expect(feed).not.toHaveAttribute('aria-describedby');
+      expect(alert).not.toBeInTheDocument();
+    });
   });
 
   it('should move focus between articles with Page Up and Page Down', async (): Promise<void> => {
@@ -517,7 +517,9 @@ describe('Feed', (): void => {
     });
 
     it('should request prepended articles before focus reaches the start', (): void => {
-      const handlePrepend = vi.fn(async (): Promise<void> => Promise.resolve());
+      const handlePrepend = vi.fn<() => Promise<void>>(
+        async (): Promise<void> => Promise.resolve(),
+      );
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
@@ -535,7 +537,9 @@ describe('Feed', (): void => {
     });
 
     it('should request appended articles before focus reaches the end', (): void => {
-      const handleAppend = vi.fn(async (): Promise<void> => Promise.resolve());
+      const handleAppend = vi.fn<() => Promise<void>>(async (): Promise<void> =>
+        Promise.resolve(),
+      );
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
@@ -553,8 +557,14 @@ describe('Feed', (): void => {
     });
 
     it('should request more articles when focus reaches a descendant', (): void => {
-      const handleAppend = vi.fn(async (): Promise<void> => Promise.resolve());
-      const handlePrepend = vi.fn(async (): Promise<void> => Promise.resolve());
+      const handleAppend = vi.fn<() => Promise<void>>(async (): Promise<void> =>
+        Promise.resolve(),
+      );
+
+      const handlePrepend = vi.fn<() => Promise<void>>(
+        async (): Promise<void> => Promise.resolve(),
+      );
+
       const scrollIntoView = vi
         .spyOn(HTMLElement.prototype, 'scrollIntoView')
         .mockReturnValue(undefined);

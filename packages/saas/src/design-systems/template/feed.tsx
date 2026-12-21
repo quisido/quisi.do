@@ -212,63 +212,67 @@ export default function Feed({
   };
 
   return (
-    <section
-      aria-busy={busy}
-      aria-errormessage={errorMessageId}
-      aria-labelledby={labelledBy}
-      className={classes['feed']}
-      onKeyDown={handleKeyDown}
-      role="feed"
-    >
+    <>
       {errorMessage !== undefined && (
-        <div id={errorMessageId}>{errorMessage}</div>
+        <div id={errorMessageId} role="alert">
+          {errorMessage}
+        </div>
       )}
-      {handlePrepend !== undefined && (
-        <FeedControlArticle
-          buttonText="Prepend articles"
-          disabled={prepending}
-          onClick={handlePrepend}
-        />
-      )}
-      {articles.map(
-        (
-          { key, ...articleProps }: FeedArticle,
-          index: number,
-        ): ReactElement => {
-          const handleFocus = (): void => {
-            // At the second article, prepend more.
-            if (index <= 1 && handlePrepend) {
-              handlePrepend();
-            }
+      <section
+        aria-busy={busy}
+        aria-describedby={errorMessageId}
+        aria-labelledby={labelledBy}
+        className={classes['feed']}
+        onKeyDown={handleKeyDown}
+        role="feed"
+      >
+        {handlePrepend !== undefined && (
+          <FeedControlArticle
+            buttonText="Prepend articles"
+            disabled={prepending}
+            onClick={handlePrepend}
+          />
+        )}
+        {articles.map(
+          (
+            { key, ...articleProps }: FeedArticle,
+            index: number,
+          ): ReactElement => {
+            const handleFocus = (): void => {
+              // At the second article, prepend more.
+              if (index <= 1 && handlePrepend) {
+                handlePrepend();
+              }
 
-            // At the second-to-last article, append more.
+              // At the second-to-last article, append more.
 
-            if (
-              index >= articles.length - APPEND_TRIGGER_DISTANCE &&
-              handleAppend
-            ) {
-              handleAppend();
-            }
-          };
+              if (
+                index >= articles.length - APPEND_TRIGGER_DISTANCE &&
+                handleAppend
+              ) {
+                handleAppend();
+              }
+            };
 
-          return (
-            <FeedArticleComponent
-              {...articleProps}
-              key={key}
-              onFocus={handleFocus}
-              positionInSet={articlesOffset + index + 1}
-              setSize={setSize}
-            />
-          );
-        },
-      )}
-      {handleAppend !== undefined && (
-        <FeedControlArticle
-          buttonText="Append articles"
-          disabled={appending}
-          onClick={handleAppend}
-        />
-      )}
-    </section>
+            return (
+              <FeedArticleComponent
+                {...articleProps}
+                key={key}
+                onFocus={handleFocus}
+                positionInSet={articlesOffset + index + 1}
+                setSize={setSize}
+              />
+            );
+          },
+        )}
+        {handleAppend !== undefined && (
+          <FeedControlArticle
+            buttonText="Append articles"
+            disabled={appending}
+            onClick={handleAppend}
+          />
+        )}
+      </section>
+    </>
   );
 }

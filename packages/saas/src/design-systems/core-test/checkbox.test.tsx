@@ -17,8 +17,8 @@ const { Checkbox } = await importTestedDesignSystem();
 
 const renderCheckbox = ({
   label = 'Test label',
-  onCheck: handleCheck = vi.fn(),
-  onUncheck: handleUncheck = vi.fn(),
+  onCheck: handleCheck = vi.fn<VoidFunction>(),
+  onUncheck: handleUncheck = vi.fn<VoidFunction>(),
   value = false,
   ...props
 }: Partial<CheckboxProps> = {}): CheckboxTest => {

@@ -84,7 +84,7 @@ describe('Scrollbar', (): void => {
   });
 
   it('should add to and subtract from a vertical value with arrow keys', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByRole, tab } = render(
       <Scrollbar onChange={handleChange} value={50} />,
     );
@@ -102,7 +102,7 @@ describe('Scrollbar', (): void => {
   });
 
   it('should add to and subtract from a horizontal value with arrow keys', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByRole, tab } = render(
       <Scrollbar onChange={handleChange} orientation="horizontal" value={50} />,
     );
@@ -120,7 +120,7 @@ describe('Scrollbar', (): void => {
   });
 
   it('should clamp keyboard changes to the configured range', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByRole, tab } = render(
       <Scrollbar max={10} min={0} onChange={handleChange} value={10} />,
     );
@@ -136,7 +136,7 @@ describe('Scrollbar', (): void => {
   });
 
   it('should expose disabled state without entering the tab ring or changing value', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByRole } = render(
       <Scrollbar disabled onChange={handleChange} value={50} />,
     );

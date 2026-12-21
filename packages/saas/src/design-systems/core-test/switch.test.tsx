@@ -1,11 +1,10 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
 const { Switch } = await importTestedDesignSystem();
-
-const handleToggle = vi.fn();
+const handleToggle = vi.fn<(value: boolean) => void>();
 
 describe('Switch', (): void => {
   beforeEach((): void => {
@@ -19,10 +18,12 @@ describe('Switch', (): void => {
 
     const switchElement: HTMLElement = getByName('switch', 'Airplane mode');
 
+    assert(switchElement instanceof HTMLInputElement);
+
     expect(switchElement.tagName).toBe('INPUT');
     expect(switchElement).toHaveAttribute('type', 'checkbox');
     expect(switchElement).toHaveAttribute('aria-checked', 'true');
-    expect((switchElement as HTMLInputElement).checked).toBeTruthy();
+    expect(switchElement.checked).toBe(true);
     expect(getRoleCount('switch')).toBe(1);
     expect(getRoleCount('checkbox')).toBe(0);
   });
@@ -34,8 +35,10 @@ describe('Switch', (): void => {
 
     const switchElement: HTMLElement = getByName('switch', 'Notifications');
 
+    assert(switchElement instanceof HTMLInputElement);
+
     expect(switchElement).toHaveAttribute('aria-checked', 'false');
-    expect((switchElement as HTMLInputElement).checked).toBeFalsy();
+    expect(switchElement.checked).toBe(false);
   });
 
   it('should never expose the invalid mixed switch state', (): void => {

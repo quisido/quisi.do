@@ -56,14 +56,11 @@ const RadioInput = <T extends string | number>({
       <input
         aria-checked={checked}
         aria-posinset={positionInSet}
-        aria-readonly={readOnly}
-        aria-required={required}
         aria-setsize={setSize}
         checked={checked}
         className={classes['radio']}
         name={groupName}
         onChange={handleChange}
-        readOnly={readOnly}
         required={required}
         role="radio"
         type="radio"

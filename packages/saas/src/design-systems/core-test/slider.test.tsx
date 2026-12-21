@@ -7,7 +7,7 @@ const { Slider } = await importTestedDesignSystem();
 
 describe('Slider', (): void => {
   it('should expose a named horizontal slider with the default range', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByName } = render(
       <Slider label="Volume" onChange={handleChange} value={50} />,
     );
@@ -24,7 +24,7 @@ describe('Slider', (): void => {
   });
 
   it('should support custom range values and vertical orientation', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByName } = render(
       <Slider
         label="Zoom"
@@ -48,7 +48,7 @@ describe('Slider', (): void => {
   });
 
   it('should use the visible label as the accessible name', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByName } = render(
       <Slider label="Search radius" onChange={handleChange} value={25} />,
     );
@@ -60,7 +60,7 @@ describe('Slider', (): void => {
   });
 
   it('should be keyboard focusable', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByName, tab } = render(
       <Slider label="Brightness" onChange={handleChange} value={50} />,
     );
@@ -72,7 +72,7 @@ describe('Slider', (): void => {
   });
 
   it('should add to and subtract from the value with directional keys', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByName, rerender, tab } = render(
       <Slider label="Balance" onChange={handleChange} value={50} />,
     );
@@ -93,7 +93,7 @@ describe('Slider', (): void => {
   });
 
   it('should report numeric change values from direct input changes', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByName } = render(
       <Slider label="Threshold" onChange={handleChange} value={40} />,
     );

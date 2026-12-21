@@ -44,7 +44,7 @@ describe('Definition', (): void => {
 
     expect(definition).not.toBe(button);
     expect(definition).not.toHaveAttribute('tabindex');
-    expect(definition.matches('button, input, select, textarea')).toBeFalsy();
+    expect(definition.matches('button, input, select, textarea')).toBe(false);
     expect(button).toMatchTextContent('Interactive control');
   });
 });

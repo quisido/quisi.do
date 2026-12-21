@@ -1,7 +1,11 @@
+.error,
 .feed {
-  --blue: #22d8ed;
   --coral: #ff5364;
   --ink: #17171b;
+}
+
+.feed {
+  --blue: #22d8ed;
   --paper: #fff9df;
   --pink: #ff87c4;
   --yellow: #ffe32e;
@@ -40,10 +44,11 @@
 
 .feed[aria-busy='true']::before { animation: spin 2s linear infinite; }
 
-.feed > [id] {
+.error {
   background: var(--coral);
   border: 3px solid var(--ink);
   box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
   font: 800 1rem/1.4 Arial, sans-serif;
   padding: 1rem;
 }

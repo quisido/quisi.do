@@ -4,9 +4,8 @@ import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
 const { Form, TextBox } = await importTestedDesignSystem();
-
-const handleChange = vi.fn();
-const handleSubmit = vi.fn();
+const handleChange = vi.fn<(value: string) => void>();
+const handleSubmit = vi.fn<VoidFunction>();
 
 describe('TextBox', (): void => {
   beforeEach((): void => {

@@ -143,7 +143,7 @@ describe('Dialog', (): void => {
   });
 
   it('should be dismissible', async (): Promise<void> => {
-    const handleDismiss = vi.fn();
+    const handleDismiss = vi.fn<VoidFunction>();
     const { clickButton } = renderDialog({ onDismiss: handleDismiss });
 
     await clickButton('Close');

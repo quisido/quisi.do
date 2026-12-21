@@ -3,9 +3,8 @@ import { userEvent } from 'vitest/browser';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
-const handleChange = vi.fn();
-
 const { SpinButton } = await importTestedDesignSystem();
+const handleChange = vi.fn<(value: number) => void>();
 
 describe('SpinButton', (): void => {
   beforeEach((): void => {

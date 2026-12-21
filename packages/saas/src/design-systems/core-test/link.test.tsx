@@ -41,7 +41,7 @@ describe('Link', (): void => {
 
   it('should support the Enter key', async (): Promise<void> => {
     const initialUrl: string = window.location.href;
-    const handleClick = vi.fn();
+    const handleClick = vi.fn<VoidFunction>();
     const { enter, getByName, tab } = render(
       <Link href="#keyboard-link" onClick={handleClick}>
         Keyboard resource
@@ -64,7 +64,7 @@ describe('Link', (): void => {
   });
 
   it('should not support the Space key', async (): Promise<void> => {
-    const handleClick = vi.fn();
+    const handleClick = vi.fn<VoidFunction>();
     const { getByName, space, tab } = render(
       <Link href="#space-link" onClick={handleClick}>
         Space resource
@@ -83,7 +83,7 @@ describe('Link', (): void => {
 
   it('should preserve native navigation when click handlers run', (): void => {
     const initialUrl: string = window.location.href;
-    const handleClick = vi.fn();
+    const handleClick = vi.fn<VoidFunction>();
     const { getByName } = render(
       <Link href="#tracked-resource" onClick={handleClick}>
         Tracked resource
@@ -97,8 +97,8 @@ describe('Link', (): void => {
         cancelable: true,
       });
 
-      expect(link.dispatchEvent(event)).toBeTruthy();
-      expect(event.defaultPrevented).toBeFalsy();
+      expect(link.dispatchEvent(event)).toBe(true);
+      expect(event.defaultPrevented).toBe(false);
       expect(handleClick).toHaveBeenCalledExactlyOnceWith();
       expect(window.location.hash).toBe('#tracked-resource');
     } finally {

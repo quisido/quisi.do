@@ -125,4 +125,4 @@ const handleComboboxKeyDown = (
   }
 };
 
-export { type ComboboxKeyHandlerContext, handleComboboxKeyDown };
+export { handleComboboxKeyDown };
