@@ -17,11 +17,7 @@ if (process.env['GITHUB_ACTIONS'] === 'true') {
 const CONFIG: Readonly<UserConfig> = defineConfig({
   plugins: [],
   test: {
-    /**
-     * `clearMocks` is incompatible with `sequence.concurrent`, because it will
-     * clear mocks that sibling tests are actively using.
-     */
-    clearMocks: false,
+    clearMocks: true,
     coverage: {
       enabled: true,
       exclude: ['.ruff_cache/**', '.wrangler/**', 'coverage/**', 'node_modules/**', 'worker-configuration.d.ts'],
@@ -36,11 +32,7 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
     isolate: true,
     logHeapUsage: true,
     maxWorkers: CPU_COUNT,
-    /**
-     * `mockReset` is incompatible with `sequence.concurrent`, because it will
-     * clear and restore mocks that sibling tests are actively using.
-     */
-    mockReset: false,
+    mockReset: true,
     name: 'Authentication',
     projects: [
       {
@@ -78,12 +70,8 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
       { test: { environment: 'node', include: ['config/**/*.test.ts', '*.test.ts'], name: 'Node' } },
     ],
     reporters: REPORTERS,
-    /**
-     * `restoreMocks` is incompatible with `sequence.concurrent`, because it
-     * will restore mocks that sibling tests are actively using.
-     */
-    restoreMocks: false,
-    sequence: { concurrent: true, hooks: 'parallel', setupFiles: 'parallel', shuffle: { files: true, tests: true } },
+    restoreMocks: true,
+    sequence: { concurrent: false, hooks: 'parallel', setupFiles: 'parallel', shuffle: { files: true, tests: true } },
     typecheck: { build: false, enabled: true, only: false },
     unstubEnvs: true,
     unstubGlobals: true,

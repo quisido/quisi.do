@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { expectNoQueries } from './utils/env-spy.js';
 import { expectInfoLog } from './utils/expect-log.js';
 import { fetch } from './utils/fetch.js';
 
@@ -19,6 +20,7 @@ describe('Not Found', (): void => {
     ])('%s', async (pathname: string): Promise<void> => {
       const { expectCrossOriginResourcePolicy, expectStatus, response } = await fetch(pathname, { method });
 
+      expectNoQueries();
       expectInfoLog({ method, pathname, status: StatusCode.NotFound });
       expectStatus(StatusCode.NotFound);
       expectCrossOriginResourcePolicy('same-origin');

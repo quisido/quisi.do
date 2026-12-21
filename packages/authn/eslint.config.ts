@@ -5,6 +5,7 @@ import {
   CONFIG as DEFAULT_CONFIG,
   SETTINGS,
 } from 'quactory/eslint-config';
+import { ENV_TEST_UTILS } from './config/eslint-config/env-test-utils.js';
 import { FETCH_TEST_UTILS } from './config/eslint-config/fetch-test-utils.js';
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
@@ -94,7 +95,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
     rules: {
       'vitest/expect-expect': [
         'error',
-        { assertFunctionNames: [...FETCH_TEST_UTILS, 'assert', 'expect', 'expectToContainExactly'] },
+        { assertFunctionNames: [...ENV_TEST_UTILS, ...FETCH_TEST_UTILS, 'assert', 'expect', 'expectToContainExactly'] },
       ],
     },
   },

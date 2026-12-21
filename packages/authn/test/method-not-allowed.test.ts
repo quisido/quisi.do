@@ -1,4 +1,5 @@
 import { describe, it } from 'vitest';
+import { expectNoQueries } from './utils/env-spy.js';
 import { expectInfoLog } from './utils/expect-log.js';
 import { fetch } from './utils/fetch.js';
 
@@ -11,8 +12,8 @@ describe('Method Not Allowed', (): void => {
       async (method: string): Promise<void> => {
         const { expectCrossOriginResourcePolicy, expectStatus } = await fetch(pathname, { method });
 
+        expectNoQueries();
         expectInfoLog({ method, pathname, status: StatusCode.MethodNotAllowed });
-
         expectStatus(StatusCode.MethodNotAllowed);
         expectCrossOriginResourcePolicy('same-origin');
       },

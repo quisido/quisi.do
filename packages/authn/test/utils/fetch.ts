@@ -2,8 +2,6 @@ import { env, exports as worker } from 'cloudflare:workers';
 import type { JWTPayload } from 'jose';
 import { assert, expect } from 'vitest';
 import { expectToContainExactly } from './expect-to-contain-exactly.js';
-import type { ExpectedRequest } from './mock-fetch.js';
-import { REQUEST_QUEUE } from './mock-fetch.js';
 import { toJwtPayload } from './to-jwt-payload.js';
 
 import type { ErrorCode } from '#lib/error-code.js';
@@ -11,7 +9,6 @@ import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 import { StatusCode } from '#lib/status-code.js';
 
 interface FetchOptions {
-  readonly expectedRequests?: ReadonlyArray<Readonly<ExpectedRequest>> | undefined;
   readonly headers?: Readonly<Record<string, string>> | undefined;
   readonly method?: string | undefined;
 }
@@ -35,26 +32,12 @@ export type { FetchOptions, FetchTestUtils };
 const entryToString = ([key, value]: readonly [string, string]): string => `${key}: ${value}`;
 const headersToString = (headers: Readonly<Headers>): string => [...headers.entries()].map(entryToString).join('\n');
 
-export async function fetch(
-  url: string,
-  { headers = {}, method = 'GET', expectedRequests = [] }: FetchOptions = {},
-): Promise<FetchTestUtils> {
-  for (const expectedRequest of expectedRequests) {
-    REQUEST_QUEUE.add(expectedRequest);
-  }
-
+export async function fetch(url: string, { headers = {}, method = 'GET' }: FetchOptions = {}): Promise<FetchTestUtils> {
   const response: ReadonlyDeep<Response> = await worker.default.fetch(`${env.ORIGIN}${url}`, {
     headers,
     method,
     redirect: 'manual',
   });
-
-  for (const expectedRequest of expectedRequests) {
-    assert(
-      !REQUEST_QUEUE.has(expectedRequest),
-      `Expected to have made fetch request with ${JSON.stringify(expectedRequest[1])}`,
-    );
-  }
 
   const responseHeaders: Readonly<Record<string, string>> = Object.fromEntries(response.headers.entries());
 
