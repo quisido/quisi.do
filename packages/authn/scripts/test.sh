@@ -3,7 +3,7 @@
 set -Eeuo pipefail;
 
 npm run test:shell;
-npx dependency-cruiser .;
+npx dependency-cruiser . --cache --cache-strategy content;
 npx eslint --quiet .;
 npx knip;
 npx tsc --skipLibCheck;

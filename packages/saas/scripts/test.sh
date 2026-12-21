@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail;
 
-npx dependency-cruiser .;
+npx dependency-cruiser . --cache --cache-strategy content;
 npx eslint . --cache --cache-location ./.cache/ --quiet;
 NODE_ENV=test npx knip;
 npx publint --strict;
