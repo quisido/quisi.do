@@ -1,7 +1,7 @@
 import { join, resolve } from 'node:path';
 import process from 'node:process';
 
-import { type CompilerOptions } from '@typescript/native/unstable/proto';
+import { type RawCompilerOptions } from '@typescript/native/proto';
 import { ESLint } from 'eslint';
 import getDisposableTempDir from '../../utils/get-disposable-temp-dir.js';
 import randomInt from '../../utils/random-int.js';
@@ -21,7 +21,12 @@ export const eslint: ReportingTool = new ReportingTool('eslint', async (): Promi
   const project: string = await writeTemporaryFile(
     'tsconfig.eslint-config.json',
     JSON.stringify({
-      compilerOptions: { declarationDir: outDir, noEmit: false, outDir, skipLibCheck: true } satisfies CompilerOptions,
+      compilerOptions: {
+        declarationDir: outDir,
+        noEmit: false,
+        outDir,
+        skipLibCheck: true,
+      } satisfies RawCompilerOptions,
       extends: resolve(cwd, 'tsconfig.json'),
       include: [resolve(cwd, 'eslint.config.ts')],
     }),
