@@ -1,5 +1,6 @@
 import type { RulesConfig } from '@eslint/core';
 import vitestPlugin from '@vitest/eslint-plugin';
+import { RESTRICTED_PROPERTIES } from './restricted-properties.js';
 import { toFixable } from './to-fixable.js';
 
 export const TEST_RULES: Readonly<RulesConfig> = {
@@ -10,6 +11,12 @@ export const TEST_RULES: Readonly<RulesConfig> = {
   // Consider enabling this rule.
   'max-lines': 'off',
   'no-magic-numbers': 'off',
+  'no-restricted-properties': [
+    'error',
+    ...RESTRICTED_PROPERTIES,
+    { object: 'vi', property: 'doMock' },
+    { object: 'vi', property: 'mock' },
+  ],
   'vitest/no-importing-vitest-globals': 'off',
   'vitest/no-test-return-statement': 'error',
   /**

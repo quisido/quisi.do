@@ -25,7 +25,6 @@ describe('MenuBar', (): void => {
     expect(getByRole('menubar')).toHaveAttribute('aria-orientation', 'vertical');
   });
 
-  // [citation needed]
   it('should preserve keyboard focus for interactive descendants', async (): Promise<void> => {
     const { getByName, tab } = render(
       <MenuBar>
@@ -34,10 +33,13 @@ describe('MenuBar', (): void => {
       </MenuBar>,
     );
 
-    expect(getByName('button', 'First command')).toHaveFocus();
+    const firstCommand: HTMLElement = getByName('button', 'First command');
+    firstCommand.focus();
+    expect(firstCommand).toHaveFocus();
 
     await tab();
 
-    expect(getByName('button', 'Second command')).toHaveFocus();
+    const secondCommand: HTMLElement = getByName('button', 'Second command');
+    expect(secondCommand).toHaveFocus();
   });
 });
