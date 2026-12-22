@@ -17,11 +17,7 @@ export default function Table({ caption, rows }: TableProps): ReactElement {
   const { captionId } = useTable();
 
   return (
-    <table
-      aria-labelledby={captionId}
-      className={classes['table']}
-      role="table"
-    >
+    <table aria-labelledby={captionId} className={classes['table']} role="table">
       <caption id={captionId}>{caption}</caption>
       <tbody>
         {rows.map(({ cells, key: rowKey }: TableRow): ReactElement => (

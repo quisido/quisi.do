@@ -62,9 +62,7 @@ describe('Status', (): void => {
   });
 
   it('should support an id for external references', (): void => {
-    const { getByRole } = render(
-      <Status id="upload-status">Upload complete.</Status>,
-    );
+    const { getByRole } = render(<Status id="upload-status">Upload complete.</Status>);
 
     expect(getByRole('status')).toHaveAttribute('id', 'upload-status');
   });
@@ -81,9 +79,7 @@ describe('Status', (): void => {
     });
 
     it('should support false', (): void => {
-      const { getByRole } = render(
-        <Status atomic={false}>3 of 10 items uploaded.</Status>,
-      );
+      const { getByRole } = render(<Status atomic={false}>3 of 10 items uploaded.</Status>);
 
       expect(getByRole('status')).toHaveAttribute('aria-atomic', 'false');
     });
@@ -107,9 +103,7 @@ describe('Status', (): void => {
     });
 
     it('should support assertive', (): void => {
-      const { getByRole } = render(
-        <Status live="assertive">Session about to expire.</Status>,
-      );
+      const { getByRole } = render(<Status live="assertive">Session about to expire.</Status>);
 
       expect(getByRole('status')).toHaveAttribute('aria-live', 'assertive');
     });

@@ -11,10 +11,7 @@ export default function Form({
   labelledBy: labelledByProp,
   onSubmit,
 }: FormProps): ReactElement {
-  const { headingId, labelledBy } = useForm({
-    label,
-    labelledBy: labelledByProp,
-  });
+  const { headingId, labelledBy } = useForm({ label, labelledBy: labelledByProp });
 
   const handleSubmit = (ev: SubmitEvent<HTMLFormElement>): void => {
     ev.preventDefault();
@@ -22,12 +19,7 @@ export default function Form({
   };
 
   return (
-    <form
-      aria-label={label}
-      aria-labelledby={labelledBy}
-      className={classes['form']}
-      onSubmit={handleSubmit}
-    >
+    <form aria-label={label} aria-labelledby={labelledBy} className={classes['form']} onSubmit={handleSubmit}>
       <span aria-hidden="true" className={classes['sun']} />
       <span aria-hidden="true" className={classes['confetti']} />
       <span aria-hidden="true" className={classes['triangle']} />

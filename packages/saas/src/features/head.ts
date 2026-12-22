@@ -7,10 +7,7 @@ import './rocket-loader-hotfix.js';
 import './trusted-types.js';
 
 if (import.meta.env.PROD) {
-  appendCloudflareInsights(
-    validateString(import.meta.env['CLOUDFLARE_INSIGHTS_TOKEN']),
-    'nonce-quisido',
-  );
+  appendCloudflareInsights(validateString(import.meta.env['CLOUDFLARE_INSIGHTS_TOKEN']), 'nonce-quisido');
 }
 
 appendGoogleFonts(

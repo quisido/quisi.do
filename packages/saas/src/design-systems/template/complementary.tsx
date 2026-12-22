@@ -13,8 +13,6 @@ import classes from './complementary.module.scss';
  * content is completely separable from the main content, it might be
  * appropriate to use a more general role.
  */
-export default function Complementary({
-  children,
-}: ComplementaryProps): ReactElement {
+export default function Complementary({ children }: ComplementaryProps): ReactElement {
   return <aside className={classes['complementary']}>{children}</aside>;
 }

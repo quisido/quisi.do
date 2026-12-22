@@ -15,12 +15,7 @@ interface FigureCaptionProps {
  * that names or describes its containing `Figure`. It can also serve as the
  * accessible name for the containing element when referenced.
  */
-const FigureCaption = ({
-  description,
-  descriptionId,
-  name,
-  nameId,
-}: FigureCaptionProps): ReactElement | null => {
+const FigureCaption = ({ description, descriptionId, name, nameId }: FigureCaptionProps): ReactElement | null => {
   if (description === undefined && name === undefined) {
     return null;
   }
@@ -50,9 +45,11 @@ export default function Figure({
   label,
   labelledBy: labelledByProp,
 }: FigureProps): ReactElement {
-  const { describedBy, descriptionId, details, labelledBy, nameId } = useFigure(
-    { description, label, labelledBy: labelledByProp },
-  );
+  const { describedBy, descriptionId, details, labelledBy, nameId } = useFigure({
+    description,
+    label,
+    labelledBy: labelledByProp,
+  });
 
   return (
     <figure
@@ -64,21 +61,11 @@ export default function Figure({
       id={id}
     >
       {captionPosition === 'start' && (
-        <FigureCaption
-          description={description}
-          descriptionId={descriptionId}
-          name={caption}
-          nameId={nameId}
-        />
+        <FigureCaption description={description} descriptionId={descriptionId} name={caption} nameId={nameId} />
       )}
       {children}
       {captionPosition === 'end' && (
-        <FigureCaption
-          description={description}
-          descriptionId={descriptionId}
-          name={caption}
-          nameId={nameId}
-        />
+        <FigureCaption description={description} descriptionId={descriptionId} name={caption} nameId={nameId} />
       )}
     </figure>
   );

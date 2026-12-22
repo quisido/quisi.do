@@ -15,11 +15,7 @@ export default function SearchBox({
   };
 
   return (
-    <label
-      className={classes['root']}
-      data-disabled={disabled || undefined}
-      data-readonly={readOnly || undefined}
-    >
+    <label className={classes['root']} data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
       <span aria-hidden="true" className={classes['pink-orbit']} />
       <span aria-hidden="true" className={classes['yellow-wedge']} />
       <span aria-hidden="true" className={classes['zigzag']} />

@@ -22,11 +22,7 @@ export default function Combobox(props: ComboboxProps): ReactElement {
       <span aria-hidden="true" className={classes['dots']} />
       <span aria-hidden="true" className={classes['triangle']} />
       <span aria-hidden="true" className={classes['squiggle']} />
-      <label
-        className={classes['label']}
-        htmlFor={view.ids.inputId}
-        id={view.ids.labelId}
-      >
+      <label className={classes['label']} htmlFor={view.ids.inputId} id={view.ids.labelId}>
         {label}
       </label>
       <div className={classes['field']}>

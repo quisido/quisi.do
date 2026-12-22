@@ -15,10 +15,7 @@ const getGridCellTabIndex = (rowIndex: number, cellIndex: number): number => {
   return -1;
 };
 
-const getGridCellSelected = (
-  selected: GridProps['selected'],
-  isSelected: boolean,
-): boolean | undefined => {
+const getGridCellSelected = (selected: GridProps['selected'], isSelected: boolean): boolean | undefined => {
   if (selected === undefined) {
     return undefined;
   }
@@ -26,9 +23,7 @@ const getGridCellSelected = (
   return isSelected;
 };
 
-const getGridMultiSelectable = (
-  selected: GridProps['selected'],
-): true | undefined => {
+const getGridMultiSelectable = (selected: GridProps['selected']): true | undefined => {
   if (selected instanceof Map) {
     return true;
   }
@@ -46,12 +41,7 @@ const getGridMultiSelectable = (
  * creating a full-featured spreadsheet application.
  * @see {@link https://w3c.github.io/aria/#grid | WAI-ARIA `grid` role}
  */
-export default function Grid({
-  caption,
-  readOnly,
-  rows,
-  selected,
-}: GridProps): ReactElement {
+export default function Grid({ caption, readOnly, rows, selected }: GridProps): ReactElement {
   const captionId: string = useElementId();
   const gridRef = useRef<HTMLTableElement>(null);
 
@@ -69,9 +59,7 @@ export default function Grid({
   }, [selected]);
 
   const focusCell = useCallback((rowIndex: number, cellIndex: number): void => {
-    const rowElements: HTMLElement[] = Array.from(
-      gridRef.current?.querySelectorAll<HTMLElement>('[role="row"]') ?? [],
-    );
+    const rowElements: HTMLElement[] = Array.from(gridRef.current?.querySelectorAll<HTMLElement>('[role="row"]') ?? []);
     const rowElement: HTMLElement | undefined = rowElements[rowIndex];
     const cellElements: HTMLElement[] = Array.from(
       rowElement?.querySelectorAll<HTMLElement>('[role="gridcell"]') ?? [],
@@ -82,9 +70,8 @@ export default function Grid({
       return;
     }
 
-    for (const element of rowElements.flatMap(
-      (row: HTMLElement): HTMLElement[] =>
-        Array.from(row.querySelectorAll<HTMLElement>('[role="gridcell"]')),
+    for (const element of rowElements.flatMap((row: HTMLElement): HTMLElement[] =>
+      Array.from(row.querySelectorAll<HTMLElement>('[role="gridcell"]')),
     )) {
       if (element === cellElement) {
         element.tabIndex = 0;
@@ -97,11 +84,7 @@ export default function Grid({
   }, []);
 
   const handleGridCellKeyDown = useCallback(
-    (
-      event: KeyboardEvent<HTMLTableCellElement>,
-      rowIndex: number,
-      cellIndex: number,
-    ): void => {
+    (event: KeyboardEvent<HTMLTableCellElement>, rowIndex: number, cellIndex: number): void => {
       switch (event.key) {
         case 'ArrowDown': {
           event.preventDefault();
@@ -147,45 +130,37 @@ export default function Grid({
       <caption id={captionId}>{caption}</caption>
       <tbody role="rowgroup">
         {rows.map(({ cells, key: rowKey }: GridRow, rowIndex): ReactElement => {
-          const selectedCells: ReadonlySet<Key> =
-            selectedMap.get(rowKey) ?? EMPTY_SET;
+          const selectedCells: ReadonlySet<Key> = selectedMap.get(rowKey) ?? EMPTY_SET;
           return (
             <tr key={rowKey} role="row">
-              {cells.map(
-                (
-                  { content, key: cellKey }: GridCell,
-                  cellIndex,
-                ): ReactElement => {
-                  /**
-                   * A grid cell can be focusable, editable, and selectable. A
-                   * grid cell can have relationships such as aria-controls to
-                   * address the application of functional relationships.
-                   * If an author intends a grid cell to have a row header, column
-                   * header, or both, and if the relevant headers cannot be
-                   * determined from the DOM structure, authors SHOULD explicitly
-                   * indicate which header cells are relevant to the grid cell by
-                   * applying aria-describedby on the grid cell and referencing
-                   * elements with role rowheader or columnheader.
-                   */
-                  const isSelected: boolean = selectedCells.has(cellKey);
-                  return (
-                    <td
-                      aria-readonly={readOnly}
-                      aria-selected={getGridCellSelected(selected, isSelected)}
-                      key={cellKey}
-                      onKeyDown={(
-                        event: KeyboardEvent<HTMLTableCellElement>,
-                      ): void => {
-                        handleGridCellKeyDown(event, rowIndex, cellIndex);
-                      }}
-                      role="gridcell"
-                      tabIndex={getGridCellTabIndex(rowIndex, cellIndex)}
-                    >
-                      {content}
-                    </td>
-                  );
-                },
-              )}
+              {cells.map(({ content, key: cellKey }: GridCell, cellIndex): ReactElement => {
+                /**
+                 * A grid cell can be focusable, editable, and selectable. A
+                 * grid cell can have relationships such as aria-controls to
+                 * address the application of functional relationships.
+                 * If an author intends a grid cell to have a row header, column
+                 * header, or both, and if the relevant headers cannot be
+                 * determined from the DOM structure, authors SHOULD explicitly
+                 * indicate which header cells are relevant to the grid cell by
+                 * applying aria-describedby on the grid cell and referencing
+                 * elements with role rowheader or columnheader.
+                 */
+                const isSelected: boolean = selectedCells.has(cellKey);
+                return (
+                  <td
+                    aria-readonly={readOnly}
+                    aria-selected={getGridCellSelected(selected, isSelected)}
+                    key={cellKey}
+                    onKeyDown={(event: KeyboardEvent<HTMLTableCellElement>): void => {
+                      handleGridCellKeyDown(event, rowIndex, cellIndex);
+                    }}
+                    role="gridcell"
+                    tabIndex={getGridCellTabIndex(rowIndex, cellIndex)}
+                  >
+                    {content}
+                  </td>
+                );
+              })}
             </tr>
           );
         })}

@@ -1,10 +1,6 @@
 import type { KeyboardEvent, ReactElement } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
-import type {
-  TreeGridCell,
-  TreeGridProps,
-  TreeGridRow,
-} from '../core/tree-grid-props.js';
+import type { TreeGridCell, TreeGridProps, TreeGridRow } from '../core/tree-grid-props.js';
 import classes from './tree-grid.module.scss';
 
 const getGridCellTabIndex = (rowIndex: number, cellIndex: number): number => {
@@ -27,16 +23,11 @@ const getGridCellTabIndex = (rowIndex: number, cellIndex: number): number => {
  * Managing Focus.
  * @see {@link https://w3c.github.io/aria/#treegrid | WAI-ARIA `treegrid` role}
  */
-export default function TreeGrid({
-  caption,
-  readOnly: isTreeGridReadOnly = true,
-  rows,
-}: TreeGridProps): ReactElement {
+export default function TreeGrid({ caption, readOnly: isTreeGridReadOnly = true, rows }: TreeGridProps): ReactElement {
   const treeGridRef = useRef<HTMLTableElement>(null);
   const lastRowIndex: number = rows.length - 1;
   const lastCellIndexes: readonly number[] = useMemo(
-    (): readonly number[] =>
-      rows.map(({ cells }: TreeGridRow): number => cells.length - 1),
+    (): readonly number[] => rows.map(({ cells }: TreeGridRow): number => cells.length - 1),
     [rows],
   );
 
@@ -54,9 +45,8 @@ export default function TreeGrid({
       return;
     }
 
-    for (const element of rowElements.flatMap(
-      (row: HTMLElement): HTMLElement[] =>
-        Array.from(row.querySelectorAll<HTMLElement>('[role="gridcell"]')),
+    for (const element of rowElements.flatMap((row: HTMLElement): HTMLElement[] =>
+      Array.from(row.querySelectorAll<HTMLElement>('[role="gridcell"]')),
     )) {
       if (element === cellElement) {
         element.tabIndex = 0;
@@ -70,8 +60,7 @@ export default function TreeGrid({
 
   const handleGridCellKeyDown = useCallback(
     (event: KeyboardEvent<HTMLTableCellElement>): void => {
-      const { cellIndex: cellIndexValue, rowIndex: rowIndexValue } =
-        event.currentTarget.dataset;
+      const { cellIndex: cellIndexValue, rowIndex: rowIndexValue } = event.currentTarget.dataset;
       const cellIndex: number = Number(cellIndexValue);
       const rowIndex: number = Number(rowIndexValue);
 
@@ -135,57 +124,42 @@ export default function TreeGrid({
   );
 
   return (
-    <table
-      aria-readonly={isTreeGridReadOnly}
-      className={classes['tree-grid']}
-      ref={treeGridRef}
-      role="treegrid"
-    >
+    <table aria-readonly={isTreeGridReadOnly} className={classes['tree-grid']} ref={treeGridRef} role="treegrid">
       <caption className={classes['caption']}>{caption}</caption>
       <tbody role="rowgroup">
-        {rows.map(
-          (
-            { cells, expanded: isRowExpanded, key: rowKey }: TreeGridRow,
-            rowIndex,
-          ): ReactElement => (
-            <tr
-              aria-expanded={isRowExpanded}
-              className={classes['row']}
-              key={rowKey}
-              role="row"
-            >
-              {cells.map(
-                (
-                  {
-                    content,
-                    expanded: isCellExpanded,
-                    key: cellKey,
-                    /**
-                     * `readOnly: false` on a focusable cell indicates that the
-                     * cell is editable.
-                     */
-                    readOnly: isGridCellReadOnly = isTreeGridReadOnly,
-                  }: TreeGridCell,
-                  cellIndex,
-                ): ReactElement => (
-                  <td
-                    aria-expanded={isCellExpanded}
-                    aria-readonly={isGridCellReadOnly}
-                    className={classes['cell']}
-                    data-cell-index={cellIndex}
-                    data-row-index={rowIndex}
-                    key={cellKey}
-                    onKeyDown={handleGridCellKeyDown}
-                    role="gridcell"
-                    tabIndex={getGridCellTabIndex(rowIndex, cellIndex)}
-                  >
-                    {content}
-                  </td>
-                ),
-              )}
-            </tr>
-          ),
-        )}
+        {rows.map(({ cells, expanded: isRowExpanded, key: rowKey }: TreeGridRow, rowIndex): ReactElement => (
+          <tr aria-expanded={isRowExpanded} className={classes['row']} key={rowKey} role="row">
+            {cells.map(
+              (
+                {
+                  content,
+                  expanded: isCellExpanded,
+                  key: cellKey,
+                  /**
+                   * `readOnly: false` on a focusable cell indicates that the
+                   * cell is editable.
+                   */
+                  readOnly: isGridCellReadOnly = isTreeGridReadOnly,
+                }: TreeGridCell,
+                cellIndex,
+              ): ReactElement => (
+                <td
+                  aria-expanded={isCellExpanded}
+                  aria-readonly={isGridCellReadOnly}
+                  className={classes['cell']}
+                  data-cell-index={cellIndex}
+                  data-row-index={rowIndex}
+                  key={cellKey}
+                  onKeyDown={handleGridCellKeyDown}
+                  role="gridcell"
+                  tabIndex={getGridCellTabIndex(rowIndex, cellIndex)}
+                >
+                  {content}
+                </td>
+              ),
+            )}
+          </tr>
+        ))}
       </tbody>
     </table>
   );

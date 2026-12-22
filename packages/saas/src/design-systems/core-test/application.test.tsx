@@ -18,9 +18,7 @@ const { Application, Article, Document } = await importTestedDesignSystem();
 
 describe('Application', (): void => {
   it('should be an application', (): void => {
-    const { getByRole } = render(
-      <Application label="Application">Content</Application>,
-    );
+    const { getByRole } = render(<Application label="Application">Content</Application>);
 
     const application: HTMLElement = getByRole('application');
 
@@ -30,13 +28,8 @@ describe('Application', (): void => {
   it('should support a description', (): void => {
     const { getByDescription } = render(
       <>
-        <span id="test-described-application-label-id">
-          This application is described.
-        </span>
-        <Application
-          describedBy="test-described-application-label-id"
-          label="Described application"
-        >
+        <span id="test-described-application-label-id">This application is described.</span>
+        <Application describedBy="test-described-application-label-id" label="Described application">
           Content
         </Application>
       </>,
@@ -46,9 +39,7 @@ describe('Application', (): void => {
   });
 
   it('should support a label', (): void => {
-    const { getByName } = render(
-      <Application label="Labelled Application">Content</Application>,
-    );
+    const { getByName } = render(<Application label="Labelled Application">Content</Application>);
 
     getByName('application', 'Labelled Application');
   });
@@ -69,9 +60,7 @@ describe('Application', (): void => {
     const { getByName } = render(
       <>
         <span id="test-application-label-id">Application label</span>
-        <Application labelledBy="test-application-label-id">
-          Content
-        </Application>
+        <Application labelledBy="test-application-label-id">Content</Application>
       </>,
     );
 

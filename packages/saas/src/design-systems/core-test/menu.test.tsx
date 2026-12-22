@@ -25,19 +25,14 @@ describe('Menu', (): void => {
   });
 
   it('should default to vertical orientation', (): void => {
-    const { getByRole } = render(
-      <Menu items={[{ children: 'Vertical item', key: 'vertical' }]} />,
-    );
+    const { getByRole } = render(<Menu items={[{ children: 'Vertical item', key: 'vertical' }]} />);
 
     expect(getByRole('menu')).toHaveAttribute('aria-orientation', 'vertical');
   });
 
   it('should support horizontal orientation', (): void => {
     const { getByRole } = render(
-      <Menu
-        items={[{ children: 'Horizontal item', key: 'horizontal' }]}
-        orientation="horizontal"
-      />,
+      <Menu items={[{ children: 'Horizontal item', key: 'horizontal' }]} orientation="horizontal" />,
     );
 
     expect(getByRole('menu')).toHaveAttribute('aria-orientation', 'horizontal');
@@ -45,21 +40,10 @@ describe('Menu', (): void => {
 
   it('should expose submenu items as popup triggers', (): void => {
     const { getByName } = render(
-      <Menu
-        items={[
-          {
-            children: 'More options',
-            items: [{ children: 'Export', key: 'export' }],
-            key: 'more',
-          },
-        ]}
-      />,
+      <Menu items={[{ children: 'More options', items: [{ children: 'Export', key: 'export' }], key: 'more' }]} />,
     );
 
-    expect(getByName('menuitem', 'More options')).toHaveAttribute(
-      'aria-haspopup',
-      'true',
-    );
+    expect(getByName('menuitem', 'More options')).toHaveAttribute('aria-haspopup', 'true');
   });
 
   it('should manage focus among enabled menu items', async (): Promise<void> => {
@@ -109,12 +93,7 @@ describe('Menu', (): void => {
     const handleDismiss = vi.fn<VoidFunction>();
     const handleSelect = vi.fn<VoidFunction>();
     const { click, getByName } = render(
-      <Menu
-        items={[
-          { children: 'Archive', key: 'archive', onSelect: handleSelect },
-        ]}
-        onDismiss={handleDismiss}
-      />,
+      <Menu items={[{ children: 'Archive', key: 'archive', onSelect: handleSelect }]} onDismiss={handleDismiss} />,
     );
 
     await click(getByName('menuitem', 'Archive'));
@@ -157,14 +136,7 @@ describe('Menu', (): void => {
     const handleSelect = vi.fn<VoidFunction>();
     const { click, getByName } = render(
       <Menu
-        items={[
-          {
-            children: 'Disabled action',
-            disabled: true,
-            key: 'disabled',
-            onSelect: handleSelect,
-          },
-        ]}
+        items={[{ children: 'Disabled action', disabled: true, key: 'disabled', onSelect: handleSelect }]}
         onDismiss={handleDismiss}
       />,
     );

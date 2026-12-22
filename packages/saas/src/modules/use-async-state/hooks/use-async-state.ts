@@ -25,18 +25,13 @@ const DEFAULT_ASYNC_STATE = {
 
 export type State<T> = AsyncState<T> & BaseState<T>;
 
-export default function useAsyncState<T = unknown>({
-  onError,
-}: Props = {}): State<T> {
+export default function useAsyncState<T = unknown>({ onError }: Props = {}): State<T> {
   // States
-  const asyncEffectRef: RefObject<Promise<void> | undefined> =
-    useRef(undefined);
+  const asyncEffectRef: RefObject<Promise<void> | undefined> = useRef(undefined);
 
-  const lastGetRef: RefObject<(() => Promise<T>) | undefined> =
-    useRef(undefined);
+  const lastGetRef: RefObject<(() => Promise<T>) | undefined> = useRef(undefined);
 
-  const [asyncState, setAsyncState] =
-    useState<AsyncState<T>>(DEFAULT_ASYNC_STATE);
+  const [asyncState, setAsyncState] = useState<AsyncState<T>>(DEFAULT_ASYNC_STATE);
 
   // Callbacks
   const getState = useGetState<T>({
@@ -47,33 +42,18 @@ export default function useAsyncState<T = unknown>({
         onError?.(err);
 
         const errorStr: string = toString(err);
-        setAsyncState({
-          data: undefined,
-          error: errorStr,
-          initiated: true,
-          loading: false,
-        });
+        setAsyncState({ data: undefined, error: errorStr, initiated: true, loading: false });
       },
       [onError],
     ),
 
     onGetStart: useCallback((get: () => Promise<T>): void => {
       lastGetRef.current = get;
-      setAsyncState({
-        data: undefined,
-        error: undefined,
-        initiated: true,
-        loading: true,
-      });
+      setAsyncState({ data: undefined, error: undefined, initiated: true, loading: true });
     }, []),
 
     onSuccess: useCallback((data: T): void => {
-      setAsyncState({
-        data,
-        error: undefined,
-        initiated: true,
-        loading: false,
-      });
+      setAsyncState({ data, error: undefined, initiated: true, loading: false });
     }, []),
   });
 
@@ -109,12 +89,7 @@ export default function useAsyncState<T = unknown>({
     set: useCallback((data: T): void => {
       asyncEffectRef.current = undefined;
       lastGetRef.current = undefined;
-      setAsyncState({
-        data,
-        error: undefined,
-        initiated: true,
-        loading: false,
-      });
+      setAsyncState({ data, error: undefined, initiated: true, loading: false });
     }, []),
   };
 }

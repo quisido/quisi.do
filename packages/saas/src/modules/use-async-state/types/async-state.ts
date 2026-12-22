@@ -26,10 +26,6 @@ interface UninitiatedAsyncState {
   readonly loading: false;
 }
 
-type AsyncState<T> =
-  | ErrorAsyncState
-  | LoadingAsyncState<T>
-  | SuccessAsyncState<T>
-  | UninitiatedAsyncState;
+type AsyncState<T> = ErrorAsyncState | LoadingAsyncState<T> | SuccessAsyncState<T> | UninitiatedAsyncState;
 
 export type { AsyncState as default };

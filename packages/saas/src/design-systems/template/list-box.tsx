@@ -3,10 +3,7 @@ import useElementId from '../../hooks/use-element-id.js';
 import type { ListBoxOption, ListBoxProps } from '../core/list-box-props.js';
 import classes from './list-box.module.scss';
 
-const reduceOptionsToValues = (
-  values: Set<string>,
-  option: HTMLOptionElement,
-): Set<string> => {
+const reduceOptionsToValues = (values: Set<string>, option: HTMLOptionElement): Set<string> => {
   values.add(option.value);
   return values;
 };
@@ -28,9 +25,7 @@ export default function ListBox({
   values,
 }: ListBoxProps): ReactElement {
   const selectId: string = useElementId();
-  const handleChange = ({
-    currentTarget: { selectedOptions },
-  }: ChangeEvent<HTMLSelectElement>): void => {
+  const handleChange = ({ currentTarget: { selectedOptions } }: ChangeEvent<HTMLSelectElement>): void => {
     onChange([...selectedOptions].reduce(reduceOptionsToValues, new Set()));
   };
 

@@ -9,9 +9,7 @@ import validateString from '../utils/validate-string.js';
 const API_HOST: string = validateString(import.meta.env['POSTHOG_HOST']);
 const TOKEN: string = validateString(import.meta.env['POSTHOG_KEY']);
 
-export default function PostHog({
-  children,
-}: Readonly<PropsWithChildren>): ReactElement {
+export default function PostHog({ children }: Readonly<PropsWithChildren>): ReactElement {
   // Contexts
   const authn: AuthenticationState = useAuthentication();
 

@@ -15,9 +15,6 @@
   ],
   "references": [
     {
-      "path": "../authn-shared/tsconfig.build.json"
-    },
-    {
       "path": "../fmrs/tsconfig.build.json"
     },
     {

@@ -16,13 +16,7 @@ interface ProgressBarElementProps {
   readonly valueText: string | undefined;
 }
 
-const Machine = ({
-  id,
-  max,
-  min,
-  value,
-  valueText,
-}: ProgressBarElementProps): ReactElement => (
+const Machine = ({ id, max, min, value, valueText }: ProgressBarElementProps): ReactElement => (
   <span className={classes['machine']}>
     <span aria-hidden className={classes['track']}>
       <span className={classes['fill']} />
@@ -41,28 +35,17 @@ const Machine = ({
   </span>
 );
 
-const getPercentage = (
-  value: number | undefined,
-  min: number,
-  max: number,
-): number => {
+const getPercentage = (value: number | undefined, min: number, max: number): number => {
   if (value === undefined) {
     return INDETERMINATE_PERCENTAGE;
   }
   if (max === min) {
     return PERCENTAGE_MAX;
   }
-  return Math.min(
-    PERCENTAGE_MAX,
-    Math.max(0, ((value - min) / (max - min)) * PERCENTAGE_MAX),
-  );
+  return Math.min(PERCENTAGE_MAX, Math.max(0, ((value - min) / (max - min)) * PERCENTAGE_MAX));
 };
 
-const getReadout = (
-  value: number | undefined,
-  valueText: string | undefined,
-  percentage: number,
-): string => {
+const getReadout = (value: number | undefined, valueText: string | undefined, percentage: number): string => {
   if (valueText !== undefined) {
     return valueText;
   }
@@ -82,25 +65,13 @@ export default function ProgressBar({
   value,
   valueText,
 }: ProgressBarProps): ReactElement {
-  const { id } = useProgressBar({
-    busy,
-    describes,
-    id: idProp,
-    max,
-    min,
-    value,
-  });
+  const { id } = useProgressBar({ busy, describes, id: idProp, max, min, value });
 
   const percentage: number = getPercentage(value, min, max);
   const rootStyle: CssVars = { '--progress-value': `${String(percentage)}%` };
 
   return (
-    <label
-      className={classes['root']}
-      data-indeterminate={value === undefined}
-      htmlFor={id}
-      style={rootStyle}
-    >
+    <label className={classes['root']} data-indeterminate={value === undefined} htmlFor={id} style={rootStyle}>
       <span aria-hidden className={classes['orbit']} />
       <span aria-hidden className={classes['triangle']} />
       <span className={classes['heading']}>
@@ -109,13 +80,7 @@ export default function ProgressBar({
           {getReadout(value, valueText, percentage)}
         </span>
       </span>
-      <Machine
-        id={id}
-        max={max}
-        min={min}
-        value={value}
-        valueText={valueText}
-      />
+      <Machine id={id} max={max} min={min} value={value} valueText={valueText} />
       <span aria-hidden className={classes['zigzag']} />
       <span aria-hidden className={classes['dots']} />
     </label>

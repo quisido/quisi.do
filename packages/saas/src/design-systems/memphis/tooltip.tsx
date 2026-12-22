@@ -3,10 +3,7 @@ import type { TooltipProps } from '../core/tooltip-props.js';
 import useTooltip from '../core/use-tooltip.js';
 import classes from './tooltip.module.scss';
 
-export default function Tooltip({
-  children,
-  htmlFor,
-}: TooltipProps): ReactElement {
+export default function Tooltip({ children, htmlFor }: TooltipProps): ReactElement {
   const id: string = useTooltip(htmlFor);
 
   return (

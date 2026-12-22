@@ -13,11 +13,7 @@ const ScriptSubmittedSelect = (): ReactElement => {
   return (
     <label>
       <span>Delivery cadence</span>
-      <select
-        aria-describedby="delivery-cadence-submit-notice"
-        defaultValue="weekly"
-        onChange={handleChange}
-      >
+      <select aria-describedby="delivery-cadence-submit-notice" defaultValue="weekly" onChange={handleChange}>
         <option value="weekly">Weekly</option>
         <option value="daily">Daily</option>
       </select>
@@ -25,8 +21,7 @@ const ScriptSubmittedSelect = (): ReactElement => {
   );
 };
 
-const { Button, Form, Link, Region, Search, SearchBox, TextBox } =
-  await importTestedDesignSystem();
+const { Button, Form, Link, Region, Search, SearchBox, TextBox } = await importTestedDesignSystem();
 
 describe('Form', (): void => {
   it('should be a named native form landmark', (): void => {
@@ -102,11 +97,7 @@ describe('Form', (): void => {
   it('should contain form controls, scripted controls, and hyperlinks', (): void => {
     const { getByName } = render(
       <Form heading="Mixed controls" onSubmit={noop}>
-        <TextBox
-          label="Email address"
-          onChange={vi.fn<(value: string) => void>()}
-          value=""
-        />
+        <TextBox label="Email address" onChange={vi.fn<(value: string) => void>()} value="" />
         <Button onClick={vi.fn<VoidFunction>()}>Validate</Button>
         <Link href="/privacy">Privacy notice</Link>
       </Form>,
@@ -151,17 +142,12 @@ describe('Form', (): void => {
     const handleSubmit = vi.fn<VoidFunction>();
     const { getByDescription, getByName } = render(
       <Form heading="Notification settings" onSubmit={handleSubmit}>
-        <p id="delivery-cadence-submit-notice">
-          Changing delivery cadence submits this form.
-        </p>
+        <p id="delivery-cadence-submit-notice">Changing delivery cadence submits this form.</p>
         <ScriptSubmittedSelect />
       </Form>,
     );
 
-    const select: HTMLElement = getByDescription(
-      'combobox',
-      'Changing delivery cadence submits this form.',
-    );
+    const select: HTMLElement = getByDescription('combobox', 'Changing delivery cadence submits this form.');
 
     expect(getByName('form', 'Notification settings')).toContainElement(select);
 
@@ -173,11 +159,7 @@ describe('Form', (): void => {
   it('should leave search criteria to search landmarks', (): void => {
     const { getByName, getByRole, getOptionalByRole } = render(
       <Search>
-        <SearchBox
-          label="Search criteria"
-          onChange={vi.fn<VoidFunction>()}
-          value=""
-        />
+        <SearchBox label="Search criteria" onChange={vi.fn<VoidFunction>()} value="" />
       </Search>,
     );
 

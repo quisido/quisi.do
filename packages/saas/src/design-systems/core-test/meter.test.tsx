@@ -53,9 +53,7 @@ describe('Meter', (): void => {
 
     it('should reject values below the computed minimum', (): void => {
       const { expectToHaveThrown } = render(<Meter min={10} value={9} />);
-      expectToHaveThrown(
-        "A meter's value cannot be less than its minimum: 9 < 10",
-      );
+      expectToHaveThrown("A meter's value cannot be less than its minimum: 9 < 10");
     });
   });
 
@@ -90,9 +88,7 @@ describe('Meter', (): void => {
 
     it('should reject values above the computed maximum', (): void => {
       const { expectToHaveThrown } = render(<Meter max={10} value={11} />);
-      expectToHaveThrown(
-        "A meter's value cannot be greater than its maximum: 11 > 10",
-      );
+      expectToHaveThrown("A meter's value cannot be greater than its maximum: 11 > 10");
     });
   });
 
@@ -128,13 +124,7 @@ describe('Meter', (): void => {
       const { getByName } = render(
         <>
           <span id="test-threshold-label-id">Battery charge</span>
-          <Meter
-            high={80}
-            labelledBy="test-threshold-label-id"
-            low={20}
-            optimum={90}
-            value={60}
-          />
+          <Meter high={80} labelledBy="test-threshold-label-id" low={20} optimum={90} value={60} />
         </>,
       );
 
@@ -149,13 +139,9 @@ describe('Meter', (): void => {
     });
 
     it('should reject threshold values outside the meter range', (): void => {
-      const { expectToHaveThrown } = render(
-        <Meter high={101} low={-1} optimum={102} value={50} />,
-      );
+      const { expectToHaveThrown } = render(<Meter high={101} low={-1} optimum={102} value={50} />);
 
-      expectToHaveThrown(
-        "A meter's high threshold cannot be greater than its maximum value: 101 > 100",
-      );
+      expectToHaveThrown("A meter's high threshold cannot be greater than its maximum value: 101 > 100");
     });
   });
 });

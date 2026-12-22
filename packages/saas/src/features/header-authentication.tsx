@@ -47,11 +47,7 @@ const useAuthenticationState = (): State => {
     return true;
   };
 
-  return {
-    id: data?.id ?? null,
-    show: getShow(),
-    showLoading: loading && showLoading,
-  };
+  return { id: data?.id ?? null, show: getShow(), showLoading: loading && showLoading };
 };
 
 export default function Authentication(): ReactElement | null {

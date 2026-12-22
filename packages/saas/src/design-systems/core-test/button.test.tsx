@@ -7,9 +7,7 @@ const { Button } = await importTestedDesignSystem();
 
 describe('Button', (): void => {
   it('should be a command button', (): void => {
-    const { getByName } = render(
-      <Button onClick={vi.fn<VoidFunction>()}>Command button</Button>,
-    );
+    const { getByName } = render(<Button onClick={vi.fn<VoidFunction>()}>Command button</Button>);
 
     const button: HTMLElement = getByName('button', 'Command button');
 
@@ -17,9 +15,7 @@ describe('Button', (): void => {
   });
 
   it('should be tabbable', async (): Promise<void> => {
-    const { getByName, tab } = render(
-      <Button onClick={noop}>Tab button</Button>,
-    );
+    const { getByName, tab } = render(<Button onClick={noop}>Tab button</Button>);
 
     const button: HTMLElement = getByName('button', 'Tab button');
     await tab();
@@ -29,9 +25,7 @@ describe('Button', (): void => {
 
   it('should support click events', async (): Promise<void> => {
     const handleClick = vi.fn<VoidFunction>();
-    const { clickButton, getByName } = render(
-      <Button onClick={handleClick}>Click me</Button>,
-    );
+    const { clickButton, getByName } = render(<Button onClick={handleClick}>Click me</Button>);
 
     await clickButton('Click me');
 
@@ -51,9 +45,7 @@ describe('Button', (): void => {
 
   it('should support the Enter key', async (): Promise<void> => {
     const handleClick = vi.fn<VoidFunction>();
-    const { enter, getByName, tab } = render(
-      <Button onClick={handleClick}>Enter button</Button>,
-    );
+    const { enter, getByName, tab } = render(<Button onClick={handleClick}>Enter button</Button>);
 
     const button: HTMLElement = getByName('button', 'Enter button');
     await tab();
@@ -67,9 +59,7 @@ describe('Button', (): void => {
 
   it('should support the Space key', async (): Promise<void> => {
     const handleClick = vi.fn<VoidFunction>();
-    const { getByName, space, tab } = render(
-      <Button onClick={handleClick}>Space button</Button>,
-    );
+    const { getByName, space, tab } = render(<Button onClick={handleClick}>Space button</Button>);
 
     const button: HTMLElement = getByName('button', 'Space button');
     await tab();

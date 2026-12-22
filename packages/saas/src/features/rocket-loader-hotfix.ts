@@ -3,8 +3,7 @@
  * script and before any other scripts that may add unload event listeners.
  */
 
-const addWindowEventListener: Window['addEventListener'] =
-  Window.prototype.addEventListener.bind(window);
+const addWindowEventListener: Window['addEventListener'] = Window.prototype.addEventListener.bind(window);
 
 window.addEventListener = function addEventListener(
   type: string,

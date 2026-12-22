@@ -9,6 +9,7 @@ model_verbosity = "low"
 personality = "pragmatic"
 plan_mode_reasoning_effort = "high"
 sandbox_mode = "workspace-write"
+suppress_unstable_features_warning = true
 web_search = "live"
 
 [features]

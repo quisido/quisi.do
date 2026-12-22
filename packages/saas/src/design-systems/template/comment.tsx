@@ -14,14 +14,7 @@ import classes from './comment.module.scss';
  * region.
  * @see {@link https://w3c.github.io/aria/#comment | WAI-ARIA `comment` role}
  */
-export default function Comment({
-  children,
-  id,
-  label,
-  level,
-  positionInSet,
-  setSize,
-}: CommentProps): ReactElement {
+export default function Comment({ children, id, label, level, positionInSet, setSize }: CommentProps): ReactElement {
   return (
     <div
       aria-label={label}

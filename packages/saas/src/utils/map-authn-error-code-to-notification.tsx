@@ -13,20 +13,14 @@ import {
 } from './authn-error-messages.js';
 import { PATREON_NOTIFICATIONS } from './patreon-notifications.js';
 
-const NOTIFICATIONS_BY_ERROR_CODE: Partial<
-  Record<ErrorCode, NotificationHeaderAndMessage>
-> = {
+const NOTIFICATIONS_BY_ERROR_CODE: Partial<Record<ErrorCode, NotificationHeaderAndMessage>> = {
   [ErrorCode.CSRF]: {
     Header(): ReactElement {
       return <I18n>Cross-site request forgery</I18n>;
     },
 
     Message(): ReactElement {
-      return (
-        <I18n>
-          The authentication attempt could not be trusted and was rejected.
-        </I18n>
-      );
+      return <I18n>The authentication attempt could not be trusted and was rejected.</I18n>;
     },
   },
 
@@ -120,8 +114,7 @@ const NOTIFICATIONS_BY_ERROR_CODE: Partial<
     Message(): ReactElement {
       return (
         <>
-          Ensure cookies are enabled. To prevent <CsrfLink />, authentication
-          requires visiting this website first.
+          Ensure cookies are enabled. To prevent <CsrfLink />, authentication requires visiting this website first.
         </>
       );
     },
@@ -186,8 +179,6 @@ const NOTIFICATIONS_BY_ERROR_CODE: Partial<
   },
 };
 
-export default function mapAuthnErrorCodeToNotification(
-  code: ErrorCode,
-): NotificationHeaderAndMessage {
+export default function mapAuthnErrorCodeToNotification(code: ErrorCode): NotificationHeaderAndMessage {
   return NOTIFICATIONS_BY_ERROR_CODE[code] ?? { Message: UnknownErrorMessage };
 }

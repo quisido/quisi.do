@@ -20,11 +20,7 @@ describe('Search', (): void => {
     const handleClick = vi.fn<VoidFunction>();
     const { getByName, getByRole } = render(
       <Search>
-        <SearchBox
-          label="Search terms"
-          onChange={handleChange}
-          value="observability"
-        />
+        <SearchBox label="Search terms" onChange={handleChange} value="observability" />
         <Button onClick={handleClick}>Search</Button>
         <Link href="/search-help">Search help</Link>
       </Search>,
@@ -57,27 +53,17 @@ describe('Search', (): void => {
 
     const search: HTMLElement = getByRole('search');
 
-    expect(search).toMatchTextContent(
-      'CategoryAll resultsDocumentationFilterAdvanced search',
-    );
+    expect(search).toMatchTextContent('CategoryAll resultsDocumentationFilterAdvanced search');
   });
 
   it('should allow multiple search landmarks', (): void => {
     const { getRoleCount } = render(
       <>
         <Search>
-          <SearchBox
-            label="Site search"
-            onChange={vi.fn<(value: string) => void>()}
-            value=""
-          />
+          <SearchBox label="Site search" onChange={vi.fn<(value: string) => void>()} value="" />
         </Search>
         <Search>
-          <SearchBox
-            label="Documentation search"
-            onChange={vi.fn<(value: string) => void>()}
-            value=""
-          />
+          <SearchBox label="Documentation search" onChange={vi.fn<(value: string) => void>()} value="" />
         </Search>
       </>,
     );

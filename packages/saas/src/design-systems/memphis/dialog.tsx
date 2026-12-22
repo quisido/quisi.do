@@ -32,8 +32,11 @@ export default function Dialog({
   modal = false,
   onDismiss,
 }: DialogProps): ReactElement {
-  const { descriptionId, handleDismiss, headingId, labelledBy, ref } =
-    useDialog({ labelledBy: labelledByProp, modal, onDismiss });
+  const { descriptionId, handleDismiss, headingId, labelledBy, ref } = useDialog({
+    labelledBy: labelledByProp,
+    modal,
+    onDismiss,
+  });
 
   return (
     <dialog
@@ -58,11 +61,7 @@ export default function Dialog({
             {description}
           </Paragraph>
         </div>
-        <button
-          className={classes['close-button']}
-          onClick={handleDismiss}
-          type="button"
-        >
+        <button className={classes['close-button']} onClick={handleDismiss} type="button">
           <span aria-hidden="true">×</span>
           <span>Close</span>
         </button>

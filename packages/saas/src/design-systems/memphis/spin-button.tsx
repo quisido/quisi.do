@@ -32,15 +32,7 @@ const Footer = (): ReactElement => (
   </span>
 );
 
-export default function SpinButton({
-  label,
-  max,
-  min,
-  name,
-  onChange,
-  step,
-  value,
-}: SpinButtonProps): ReactElement {
+export default function SpinButton({ label, max, min, name, onChange, step, value }: SpinButtonProps): ReactElement {
   const id: string = useId();
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const newValue: number = parseFloat(event.target.value);

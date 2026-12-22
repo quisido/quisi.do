@@ -22,14 +22,10 @@ const LOADING_NOTIFICATION: NotificationProps = {
   type: 'info',
 };
 
-export default function LazyNotification({
-  children,
-}: LazyNotificationProps): ReactElement | null {
+export default function LazyNotification({ children }: LazyNotificationProps): ReactElement | null {
   // States
   const isMountedRef: RefObject<boolean> = useMountedRef();
-  const [notification, setNotification] = useState<NotificationProps | null>(
-    LOADING_NOTIFICATION,
-  );
+  const [notification, setNotification] = useState<NotificationProps | null>(LOADING_NOTIFICATION);
 
   // Effects
   useEffect((): void => {

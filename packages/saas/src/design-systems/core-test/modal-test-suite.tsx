@@ -10,10 +10,7 @@ interface Options {
 const KEYBOARD_INTERACTIONS = 100;
 const RADIX = 36;
 
-export default function itShouldBeModal(
-  modal: ReactNode,
-  { getElement }: Options,
-): void {
+export default function itShouldBeModal(modal: ReactNode, { getElement }: Options): void {
   it('should be modal', (): void => {
     const renderTest: RenderTest = render(modal);
     const element: HTMLElement = getElement(renderTest);

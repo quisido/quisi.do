@@ -46,7 +46,6 @@
   "eslint.lintTask.options": "--config eslint.config.js .",
   "eslint.options": {
     "cache": true,
-    "cacheLocation": "./.cache/",
   },
   "eslint.probe": [
     "html",

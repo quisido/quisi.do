@@ -10,9 +10,7 @@ import classes from './superscript.module.scss';
  * the superscript would change the meaning of the content.
  * @see {@link https://w3c.github.io/aria/#superscript | WAI-ARIA `superscript` role}
  */
-export default function Superscript({
-  children,
-}: SuperscriptProps): ReactElement {
+export default function Superscript({ children }: SuperscriptProps): ReactElement {
   return (
     <sup className={classes['superscript']} role="superscript">
       {children}

@@ -16,11 +16,7 @@ export default class ErrorBoundary extends Component<PropsWithChildren, State> {
 
     this.render = (): ReactElement => {
       if (this.state.error) {
-        return (
-          <span data-testid="error-boundary-error-message">
-            {this.state.error.message}
-          </span>
-        );
+        return <span data-testid="error-boundary-error-message">{this.state.error.message}</span>;
       }
 
       return <>{this.props.children}</>;

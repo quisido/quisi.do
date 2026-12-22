@@ -9,22 +9,13 @@ interface Props {
   readonly value: number;
 }
 
-export default function useMeter({
-  high,
-  low,
-  max,
-  min,
-  optimum,
-  value,
-}: Props): void {
+export default function useMeter({ high, low, max, min, optimum, value }: Props): void {
   useEffect((): void => {
     if (high === undefined || high <= max) {
       return;
     }
 
-    throw new Error(
-      `A meter's high threshold cannot be greater than its maximum value: ${high} > ${max}`,
-    );
+    throw new Error(`A meter's high threshold cannot be greater than its maximum value: ${high} > ${max}`);
   }, [high, max]);
 
   useEffect((): void => {
@@ -32,9 +23,7 @@ export default function useMeter({
       return;
     }
 
-    throw new Error(
-      `A meter's high threshold cannot be less than its minimum value: ${high} < ${min}`,
-    );
+    throw new Error(`A meter's high threshold cannot be less than its minimum value: ${high} < ${min}`);
   }, [high, min]);
 
   useEffect((): void => {
@@ -42,9 +31,7 @@ export default function useMeter({
       return;
     }
 
-    throw new Error(
-      `A meter's low threshold cannot be greater than its maximum value: ${low} > ${max}`,
-    );
+    throw new Error(`A meter's low threshold cannot be greater than its maximum value: ${low} > ${max}`);
   }, [low, max]);
 
   useEffect((): void => {
@@ -52,9 +39,7 @@ export default function useMeter({
       return;
     }
 
-    throw new Error(
-      `A meter's low threshold cannot be less than its minimum value: ${low} < ${min}`,
-    );
+    throw new Error(`A meter's low threshold cannot be less than its minimum value: ${low} < ${min}`);
   }, [low, min]);
 
   useEffect((): void => {
@@ -62,9 +47,7 @@ export default function useMeter({
       return;
     }
 
-    throw new Error(
-      `A meter's optimum value cannot be greater than its maximum: ${optimum} > ${max}`,
-    );
+    throw new Error(`A meter's optimum value cannot be greater than its maximum: ${optimum} > ${max}`);
   }, [max, optimum]);
 
   useEffect((): void => {
@@ -72,9 +55,7 @@ export default function useMeter({
       return;
     }
 
-    throw new Error(
-      `A meter's optimum value cannot be less than its minimum: ${optimum} < ${min}`,
-    );
+    throw new Error(`A meter's optimum value cannot be less than its minimum: ${optimum} < ${min}`);
   }, [min, optimum]);
 
   useEffect((): void => {
@@ -82,9 +63,7 @@ export default function useMeter({
       return;
     }
 
-    throw new Error(
-      `A meter's value cannot be greater than its maximum: ${value} > ${max}`,
-    );
+    throw new Error(`A meter's value cannot be greater than its maximum: ${value} > ${max}`);
   }, [max, value]);
 
   useEffect((): void => {
@@ -92,8 +71,6 @@ export default function useMeter({
       return;
     }
 
-    throw new Error(
-      `A meter's value cannot be less than its minimum: ${value} < ${min}`,
-    );
+    throw new Error(`A meter's value cannot be less than its minimum: ${value} < ${min}`);
   }, [min, value]);
 }

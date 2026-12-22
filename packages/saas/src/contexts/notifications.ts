@@ -8,14 +8,11 @@ interface BaseNotificationProps {
 }
 
 type Notifications = readonly [
-  ReadonlyArray<
-    Promise<WithKey<NotificationProps>> | WithKey<NotificationProps>
-  >,
+  ReadonlyArray<Promise<WithKey<NotificationProps>> | WithKey<NotificationProps>>,
   (notification: Notification) => VoidFunction,
 ];
 
-const { ContextProvider, useContextValue } =
-  createContextUtils<Notifications>();
+const { ContextProvider, useContextValue } = createContextUtils<Notifications>();
 
 export type NotificationProps = BaseNotificationProps & Notification;
 

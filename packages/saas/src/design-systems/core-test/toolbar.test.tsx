@@ -24,9 +24,7 @@ describe('Toolbar', (): void => {
   });
 
   it('should support a direct accessible label', (): void => {
-    const { getByName } = render(
-      <Toolbar label="Canvas tools">Test children</Toolbar>,
-    );
+    const { getByName } = render(<Toolbar label="Canvas tools">Test children</Toolbar>);
 
     const toolbar: HTMLElement = getByName('toolbar', 'Canvas tools');
 
@@ -60,12 +58,8 @@ describe('Toolbar', (): void => {
       </>,
     );
 
-    expect(getByName('toolbar', 'Text formatting')).toContainElement(
-      getByName('button', 'Bold'),
-    );
-    expect(getByName('toolbar', 'History')).toContainElement(
-      getByName('button', 'Undo'),
-    );
+    expect(getByName('toolbar', 'Text formatting')).toContainElement(getByName('button', 'Bold'));
+    expect(getByName('toolbar', 'History')).toContainElement(getByName('button', 'Undo'));
     expect(getRoleCount('toolbar')).toBe(2);
   });
 
@@ -110,14 +104,9 @@ describe('Toolbar', (): void => {
 
   describe('orientation', (): void => {
     it('should default to horizontal', (): void => {
-      const { getByName } = render(
-        <Toolbar label="Test default orientation">Test children</Toolbar>,
-      );
+      const { getByName } = render(<Toolbar label="Test default orientation">Test children</Toolbar>);
 
-      const toolbar: HTMLElement = getByName(
-        'toolbar',
-        'Test default orientation',
-      );
+      const toolbar: HTMLElement = getByName('toolbar', 'Test default orientation');
 
       expect(toolbar).toHaveAttribute('aria-orientation', 'horizontal');
     });
@@ -129,10 +118,7 @@ describe('Toolbar', (): void => {
         </Toolbar>,
       );
 
-      const toolbar: HTMLElement = getByName(
-        'toolbar',
-        'Test vertical orientation',
-      );
+      const toolbar: HTMLElement = getByName('toolbar', 'Test vertical orientation');
 
       expect(toolbar).toHaveAttribute('aria-orientation', 'vertical');
     });

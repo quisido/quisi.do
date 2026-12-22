@@ -17,52 +17,26 @@ import classes from './text-box.module.scss';
  *
  * @see {@link https://w3c.github.io/aria/#textbox | WAI-ARIA `textbox` role}
  */
-export default function TextBox({
-  label,
-  multiline = false,
-  onChange,
-  value,
-}: TextBoxProps): ReactElement {
+export default function TextBox({ label, multiline = false, onChange, value }: TextBoxProps): ReactElement {
   const [Component, props] = ((): [
     'input' | 'textarea',
     InputHTMLAttributes<HTMLInputElement | HTMLTextAreaElement>,
   ] => {
     if (multiline) {
-      return [
-        'textarea',
-        {
-          children: value,
-          className: `${classes['text-box']} ${classes['textarea']}`,
-          value,
-        },
-      ];
+      return ['textarea', { children: value, className: `${classes['text-box']} ${classes['textarea']}`, value }];
     }
 
-    return [
-      'input',
-      {
-        className: `${classes['text-box']} classes['input']`,
-        type: 'text',
-        value,
-      },
-    ];
+    return ['input', { className: `${classes['text-box']} classes['input']`, type: 'text', value }];
   })();
 
-  const handleChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ): void => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
     onChange(event.currentTarget.value);
   };
 
   return (
     <label className={classes['root']}>
       <span className={classes['label']}>{label}</span>
-      <Component
-        aria-multiline={multiline}
-        onChange={handleChange}
-        role="textbox"
-        {...props}
-      />
+      <Component aria-multiline={multiline} onChange={handleChange} role="textbox" {...props} />
     </label>
   );
 }

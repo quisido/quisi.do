@@ -5,26 +5,14 @@ const CONFIG: Config = {
   rules: {
     'at-rule-empty-line-before': [
       'always',
-      {
-        except: [
-          'blockless-after-blockless',
-          'blockless-after-same-name-blockless',
-          'first-nested',
-        ],
-      },
+      { except: ['blockless-after-blockless', 'blockless-after-same-name-blockless', 'first-nested'] },
     ],
 
-    'font-family-no-missing-generic-family-keyword': [
-      true,
-      { ignoreFontFamilies: 'Noto Color Emoji' },
-    ],
+    'font-family-no-missing-generic-family-keyword': [true, { ignoreFontFamilies: 'Noto Color Emoji' }],
 
     'scss/dollar-variable-empty-line-before': [
       'always',
-      {
-        disableFix: false,
-        except: ['first-nested', 'after-comment', 'after-dollar-variable'],
-      },
+      { disableFix: false, except: ['first-nested', 'after-comment', 'after-dollar-variable'] },
     ],
   },
 };

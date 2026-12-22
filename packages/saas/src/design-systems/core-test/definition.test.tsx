@@ -6,9 +6,7 @@ const { Definition, Term } = await importTestedDesignSystem();
 
 describe('Definition', (): void => {
   it('should be a definition', (): void => {
-    const { getByRole } = render(
-      <Definition id="test-definition-id">Definition content</Definition>,
-    );
+    const { getByRole } = render(<Definition id="test-definition-id">Definition content</Definition>);
 
     const definition: HTMLElement = getByRole('definition');
 

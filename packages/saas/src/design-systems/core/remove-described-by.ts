@@ -1,7 +1,4 @@
-export default function removeDescribedBy(
-  element: HTMLElement,
-  id: string,
-): void {
+export default function removeDescribedBy(element: HTMLElement, id: string): void {
   const attr: string | null = element.getAttribute('aria-describedby');
   if (attr === null) {
     return;

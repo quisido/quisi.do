@@ -23,10 +23,7 @@ const ArtWork = (): ReactElement => (
   </>
 );
 
-const PickerLabel = ({
-  htmlFor,
-  label,
-}: Readonly<{ htmlFor: string; label: RequiredReactNode }>): ReactElement => (
+const PickerLabel = ({ htmlFor, label }: Readonly<{ htmlFor: string; label: RequiredReactNode }>): ReactElement => (
   <label className={classes['label']} htmlFor={htmlFor}>
     <span aria-hidden="true" className={classes['label-mark']}>
       PICK!
@@ -35,14 +32,7 @@ const PickerLabel = ({
   </label>
 );
 
-const Stage = ({
-  handleChange,
-  labelledBy,
-  options,
-  orientation,
-  selectId,
-  values,
-}: StageProps): ReactElement => (
+const Stage = ({ handleChange, labelledBy, options, orientation, selectId, values }: StageProps): ReactElement => (
   <div className={classes['stage']}>
     <span aria-hidden="true" className={classes['stage-shadow']} />
     <span aria-hidden="true" className={classes['stage-stripes']} />
@@ -75,17 +65,8 @@ export default function ListBox({
 }: ListBoxProps): ReactElement {
   const selectId: string = useElementId();
 
-  const handleChange = ({
-    currentTarget: { selectedOptions },
-  }: ChangeEvent<HTMLSelectElement>): void => {
-    onChange(
-      new Set(
-        Array.from(
-          selectedOptions,
-          (option: HTMLOptionElement): string => option.value,
-        ),
-      ),
-    );
+  const handleChange = ({ currentTarget: { selectedOptions } }: ChangeEvent<HTMLSelectElement>): void => {
+    onChange(new Set(Array.from(selectedOptions, (option: HTMLOptionElement): string => option.value)));
   };
 
   return (

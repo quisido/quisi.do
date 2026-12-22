@@ -2,10 +2,7 @@ import type { ReactElement } from 'react';
 import type { ApplicationProps } from '../core/application-props.js';
 import classes from './application.module.scss';
 
-const getAriaLabel = (
-  label: string | undefined,
-  labelledBy: string | undefined,
-): string | undefined => {
+const getAriaLabel = (label: string | undefined, labelledBy: string | undefined): string | undefined => {
   if (labelledBy === undefined) {
     return label;
   }

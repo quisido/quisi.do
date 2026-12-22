@@ -36,5 +36,4 @@ interface LabelledByFigureProps extends BaseFigureProps {
   readonly labelledBy: string;
 }
 
-export type FigureProps =
-  CaptionFigureProps | LabelFigureProps | LabelledByFigureProps;
+export type FigureProps = CaptionFigureProps | LabelFigureProps | LabelledByFigureProps;

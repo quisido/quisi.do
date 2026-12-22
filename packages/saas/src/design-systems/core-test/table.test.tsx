@@ -5,9 +5,7 @@ import render from './render.js';
 const { Table } = await importTestedDesignSystem();
 
 const getCaption = (table: HTMLElement): HTMLTableCaptionElement => {
-  const caption: HTMLTableCaptionElement | null = table
-    .getElementsByTagName('caption')
-    .item(0);
+  const caption: HTMLTableCaptionElement | null = table.getElementsByTagName('caption').item(0);
 
   if (caption === null) {
     throw new Error('Expected table to have a caption.');
@@ -29,10 +27,7 @@ describe('Table', (): void => {
 
   it('should render the caption as the first non-generic descendant', (): void => {
     const { getByName } = render(
-      <Table
-        caption="Ordered caption"
-        rows={[{ cells: [{ content: 'Ordered cell', key: 1 }], key: 1 }]}
-      />,
+      <Table caption="Ordered caption" rows={[{ cells: [{ content: 'Ordered cell', key: 1 }], key: 1 }]} />,
     );
 
     const table: HTMLElement = getByName('table', 'Ordered caption');
@@ -72,10 +67,7 @@ describe('Table', (): void => {
 
   it('should reuse native table elements for the table structure', (): void => {
     const { getByName } = render(
-      <Table
-        caption="Native table"
-        rows={[{ cells: [{ content: 'Native cell', key: 1 }], key: 1 }]}
-      />,
+      <Table caption="Native table" rows={[{ cells: [{ content: 'Native cell', key: 1 }], key: 1 }]} />,
     );
 
     const table: HTMLElement = getByName('table', 'Native table');
@@ -91,10 +83,7 @@ describe('Table', (): void => {
 
   it('should not expose grid behavior or selection state', (): void => {
     const { getByName, getOptionalByRole } = render(
-      <Table
-        caption="Static table"
-        rows={[{ cells: [{ content: 'Static cell', key: 1 }], key: 1 }]}
-      />,
+      <Table caption="Static table" rows={[{ cells: [{ content: 'Static cell', key: 1 }], key: 1 }]} />,
     );
 
     const table: HTMLElement = getByName('table', 'Static table');

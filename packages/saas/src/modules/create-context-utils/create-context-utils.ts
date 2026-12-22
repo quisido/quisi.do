@@ -11,8 +11,5 @@ interface ContextUtils<T> {
 export default function createContextUtils<T>(): ContextUtils<T> {
   const Context: Context<T | null> = createContext<T | null>(null);
 
-  return {
-    ContextProvider: mapContextToProvider(Context),
-    useContextValue: mapContextToHook(Context),
-  };
+  return { ContextProvider: mapContextToProvider(Context), useContextValue: mapContextToHook(Context) };
 }

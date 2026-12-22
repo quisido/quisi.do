@@ -13,18 +13,11 @@ import classes from './region.module.scss';
  * forms, main landmarks, navigation landmarks, or searches.
  * @see {@link https://w3c.github.io/aria/#region | WAI-ARIA `region` role}
  */
-export default function Region({
-  children,
-  heading,
-}: RegionProps): ReactElement {
+export default function Region({ children, heading }: RegionProps): ReactElement {
   const { headingId, labelledBy } = useRegion();
 
   return (
-    <section
-      aria-labelledby={labelledBy}
-      className={classes['region']}
-      role="region"
-    >
+    <section aria-labelledby={labelledBy} className={classes['region']} role="region">
       <header>
         <Heading id={headingId}>{heading}</Heading>
       </header>

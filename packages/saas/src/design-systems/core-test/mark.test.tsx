@@ -16,10 +16,7 @@ describe('Mark', (): void => {
     const mark: HTMLElement = getByDescription('mark', 'Test description');
 
     expect(mark.tagName).toBe('MARK');
-    expect(mark).toHaveAttribute(
-      'aria-describedby',
-      'test-mark-description-id',
-    );
+    expect(mark).toHaveAttribute('aria-describedby', 'test-mark-description-id');
     expect(mark).toMatchTextContent('Test mark');
     expect(getRoleCount('mark')).toBe(1);
   });
@@ -28,45 +25,31 @@ describe('Mark', (): void => {
     const { getByDescription, getByRole } = render(
       <>
         <blockquote>
-          This quotation includes{' '}
-          <Mark describedBy="quotation-interest-description">
-            relevant source text
-          </Mark>{' '}
-          for comparison.
+          This quotation includes <Mark describedBy="quotation-interest-description">relevant source text</Mark> for
+          comparison.
         </blockquote>
-        <span id="quotation-interest-description">
-          Passage of special interest in the quotation
-        </span>
+        <span id="quotation-interest-description">Passage of special interest in the quotation</span>
       </>,
     );
 
-    const mark: HTMLElement = getByDescription(
-      'mark',
-      'Passage of special interest in the quotation',
-    );
+    const mark: HTMLElement = getByDescription('mark', 'Passage of special interest in the quotation');
 
     expect(mark).toMatchTextContent('relevant source text');
-    expect(getByRole('blockquote')).toMatchTextContent(
-      'This quotation includes relevant source text for comparison.',
-    );
+    expect(getByRole('blockquote')).toMatchTextContent('This quotation includes relevant source text for comparison.');
   });
 
   it('should support marking search matches that are relevant to the current activity', (): void => {
     const { getByDescription, getRoleCount } = render(
       <Paragraph>
-        Found <Mark describedBy="first-match-description">browser</Mark> APIs
-        and <Mark describedBy="second-match-description">browser</Mark> tests.
+        Found <Mark describedBy="first-match-description">browser</Mark> APIs and{' '}
+        <Mark describedBy="second-match-description">browser</Mark> tests.
         <span id="first-match-description">Search match 1 of 2</span>
         <span id="second-match-description">Search match 2 of 2</span>
       </Paragraph>,
     );
 
-    expect(getByDescription('mark', 'Search match 1 of 2')).toMatchTextContent(
-      'browser',
-    );
-    expect(getByDescription('mark', 'Search match 2 of 2')).toMatchTextContent(
-      'browser',
-    );
+    expect(getByDescription('mark', 'Search match 1 of 2')).toMatchTextContent('browser');
+    expect(getByDescription('mark', 'Search match 2 of 2')).toMatchTextContent('browser');
     expect(getRoleCount('mark')).toBe(2);
   });
 
@@ -74,20 +57,13 @@ describe('Mark', (): void => {
     const { click, getByDescription, tab } = render(
       <>
         <button type="button">Before mark</button>
-        <Mark describedBy="non-interactive-description">
-          Referenced passage
-        </Mark>
+        <Mark describedBy="non-interactive-description">Referenced passage</Mark>
         <button type="button">After mark</button>
-        <span id="non-interactive-description">
-          Highlighted only for reference
-        </span>
+        <span id="non-interactive-description">Highlighted only for reference</span>
       </>,
     );
 
-    const mark: HTMLElement = getByDescription(
-      'mark',
-      'Highlighted only for reference',
-    );
+    const mark: HTMLElement = getByDescription('mark', 'Highlighted only for reference');
     const before: Element | null = mark.previousElementSibling;
     const after: Element | null = mark.nextElementSibling;
 

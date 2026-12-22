@@ -2,14 +2,11 @@ import { describe, expect, it } from 'vitest';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
-const { Complementary, Document, Link, Main, Navigation, Region, Search } =
-  await importTestedDesignSystem();
+const { Complementary, Document, Link, Main, Navigation, Region, Search } = await importTestedDesignSystem();
 
 describe('Region', (): void => {
   it('should expose a named region landmark for important content', (): void => {
-    const { getByName, getRoleCount } = render(
-      <Region heading="Service health">All systems operational.</Region>,
-    );
+    const { getByName, getRoleCount } = render(<Region heading="Service health">All systems operational.</Region>);
 
     const region: HTMLElement = getByName('region', 'Service health');
 
@@ -19,9 +16,7 @@ describe('Region', (): void => {
   });
 
   it('should use its visible heading as the accessible name', (): void => {
-    const { getByName, getHeadingByLevel } = render(
-      <Region heading="Release notes">Version details</Region>,
-    );
+    const { getByName, getHeadingByLevel } = render(<Region heading="Release notes">Version details</Region>);
 
     const region: HTMLElement = getByName('region', 'Release notes');
     const heading: HTMLElement = getHeadingByLevel('Release notes', 1);
@@ -39,12 +34,8 @@ describe('Region', (): void => {
       </>,
     );
 
-    expect(getByName('region', 'Account security')).toMatchTextContent(
-      'Security content',
-    );
-    expect(getByName('region', 'Billing summary')).toMatchTextContent(
-      'Billing content',
-    );
+    expect(getByName('region', 'Account security')).toMatchTextContent('Security content');
+    expect(getByName('region', 'Billing summary')).toMatchTextContent('Billing content');
     expect(getRoleCount('region')).toBe(2);
   });
 
@@ -70,9 +61,7 @@ describe('Region', (): void => {
 
   describe('heading', (): void => {
     it('should default to level 1', (): void => {
-      const { getHeadingByLevel } = render(
-        <Region heading="Default heading">Content</Region>,
-      );
+      const { getHeadingByLevel } = render(<Region heading="Default heading">Content</Region>);
       getHeadingByLevel('Default heading', 1);
     });
 

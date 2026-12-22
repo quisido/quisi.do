@@ -10,10 +10,7 @@ interface TreeKeyHandlerContext extends TreeItemActions {
   readonly visibleItems: readonly VisibleTreeItem[];
 }
 
-type TreeKeyHandler = (
-  event: KeyboardEvent<HTMLDivElement>,
-  context: TreeKeyHandlerContext,
-) => void;
+type TreeKeyHandler = (event: KeyboardEvent<HTMLDivElement>, context: TreeKeyHandlerContext) => void;
 
 const getAccessibleName = (item: TreeGroup | TreeItem): string | undefined => {
   const { content, label } = item;
@@ -28,9 +25,7 @@ const getAccessibleName = (item: TreeGroup | TreeItem): string | undefined => {
   return undefined;
 };
 
-const getExpandedChildItems = (
-  item: TreeGroup | TreeItem,
-): readonly TreeItem[] | undefined => {
+const getExpandedChildItems = (item: TreeGroup | TreeItem): readonly TreeItem[] | undefined => {
   if (!hasChildItems(item) || item.expanded === false) {
     return undefined;
   }
@@ -58,10 +53,7 @@ const getToggleMark = (item: TreeGroup | TreeItem): string => {
   return '▼';
 };
 
-const getTreeItemTabIndex = (
-  activeKey: TreeItemKey | undefined,
-  itemKey: TreeItemKey,
-): number => {
+const getTreeItemTabIndex = (activeKey: TreeItemKey | undefined, itemKey: TreeItemKey): number => {
   if (activeKey === itemKey) {
     return 0;
   }
@@ -69,19 +61,12 @@ const getTreeItemTabIndex = (
   return -1;
 };
 
-const handleSelectKey = (
-  event: KeyboardEvent<HTMLDivElement>,
-  context: TreeKeyHandlerContext,
-): void => {
+const handleSelectKey = (event: KeyboardEvent<HTMLDivElement>, context: TreeKeyHandlerContext): void => {
   event.preventDefault();
   context.onSelect?.(context.item.key);
 };
 
-const handleMoveKey = (
-  event: KeyboardEvent<HTMLDivElement>,
-  context: TreeKeyHandlerContext,
-  offset: number,
-): void => {
+const handleMoveKey = (event: KeyboardEvent<HTMLDivElement>, context: TreeKeyHandlerContext, offset: number): void => {
   event.preventDefault();
   context.focusItemAtOffset(context.item.key, offset);
 };
@@ -156,10 +141,7 @@ const KEY_HANDLERS: ReadonlyMap<string, TreeKeyHandler> = new Map([
   ['Home', handleHomeKey],
 ]);
 
-const handleTreeItemKeyDown = (
-  event: KeyboardEvent<HTMLDivElement>,
-  context: TreeKeyHandlerContext,
-): void => {
+const handleTreeItemKeyDown = (event: KeyboardEvent<HTMLDivElement>, context: TreeKeyHandlerContext): void => {
   event.stopPropagation();
 
   const handler: TreeKeyHandler | undefined = KEY_HANDLERS.get(event.key);
@@ -215,12 +197,7 @@ const TreeItemComponent = ({
         actions.focusItem(item.key);
       }}
       onKeyDown={(event: KeyboardEvent<HTMLDivElement>): void => {
-        handleTreeItemKeyDown(event, {
-          ...actions,
-          item,
-          parentKey,
-          visibleItems,
-        });
+        handleTreeItemKeyDown(event, { ...actions, item, parentKey, visibleItems });
       }}
       role="treeitem"
       tabIndex={getTreeItemTabIndex(activeKey, item.key)}

@@ -3,9 +3,7 @@ import { useLayoutEffect, useState } from 'react';
 import { SessionIdProvider } from '../contexts/session-id.js';
 import getSessionId from '../utils/get-session-id.js';
 
-export default function SessionIdProviderFeature({
-  children,
-}: Readonly<PropsWithChildren>): ReactElement {
+export default function SessionIdProviderFeature({ children }: Readonly<PropsWithChildren>): ReactElement {
   // States
   const [sessionId, setSessionId] = useState<string>();
 

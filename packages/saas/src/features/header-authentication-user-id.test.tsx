@@ -17,9 +17,7 @@ const TestAuthentication = ({ fetch }: Props): ReactElement => {
   return (
     <AuthenticationProvider value={state}>
       <HeaderAuthenticationUserId fetch={fetch}>{1}</HeaderAuthenticationUserId>
-      <output aria-label="Authentication status">
-        {state.data?.id === null ? 'Signed out' : 'Signed in'}
-      </output>
+      <output aria-label="Authentication status">{state.data?.id === null ? 'Signed out' : 'Signed in'}</output>
     </AuthenticationProvider>
   );
 };
@@ -27,18 +25,12 @@ const TestAuthentication = ({ fetch }: Props): ReactElement => {
 describe('Unauthenticate', (): void => {
   it('waits for cookie deletion before signing out and prevents repeated requests', async (): Promise<void> => {
     const response = Promise.withResolvers<Response>();
-    const fetch = vi
-      .fn<typeof globalThis.fetch>()
-      .mockReturnValue(response.promise);
-    const { clickButton, getByName } = render(
-      <TestAuthentication fetch={fetch} />,
-    );
+    const fetch = vi.fn<typeof globalThis.fetch>().mockReturnValue(response.promise);
+    const { clickButton, getByName } = render(<TestAuthentication fetch={fetch} />);
     await clickButton('Unauthenticate');
 
     expect(getByName('button', 'Unauthenticate')).toBeDisabled();
-    expect(getByName('status', 'Authentication status')).toMatchTextContent(
-      'Signed in',
-    );
+    expect(getByName('status', 'Authentication status')).toMatchTextContent('Signed in');
     expect(fetch).toHaveBeenCalledExactlyOnceWith(WHOAMI, {
       credentials: 'include',
       method: 'DELETE',
@@ -50,9 +42,7 @@ describe('Unauthenticate', (): void => {
       await response.promise;
     });
 
-    expect(getByName('status', 'Authentication status')).toMatchTextContent(
-      'Signed out',
-    );
+    expect(getByName('status', 'Authentication status')).toMatchTextContent('Signed out');
   });
 
   it.each(['http', 'network', 'legacy-worker'])(
@@ -66,25 +56,17 @@ describe('Unauthenticate', (): void => {
       } else {
         fetch.mockRejectedValue(new Error('Network failure'));
       }
-      const { clickButton, getByName, getByRole } = render(
-        <TestAuthentication fetch={fetch} />,
-      );
+      const { clickButton, getByName, getByRole } = render(<TestAuthentication fetch={fetch} />);
       await clickButton('Unauthenticate');
 
-      expect(getByRole('alert')).toMatchTextContent(
-        'Unable to sign out. Please try again.',
-      );
-      expect(getByName('status', 'Authentication status')).toMatchTextContent(
-        'Signed in',
-      );
+      expect(getByRole('alert')).toMatchTextContent('Unable to sign out. Please try again.');
+      expect(getByName('status', 'Authentication status')).toMatchTextContent('Signed in');
       expect(getByName('button', 'Unauthenticate')).not.toBeDisabled();
 
       fetch.mockResolvedValue(new Response(null, { status: 204 }));
       await clickButton('Unauthenticate');
 
-      expect(getByName('status', 'Authentication status')).toMatchTextContent(
-        'Signed out',
-      );
+      expect(getByName('status', 'Authentication status')).toMatchTextContent('Signed out');
     },
   );
 });

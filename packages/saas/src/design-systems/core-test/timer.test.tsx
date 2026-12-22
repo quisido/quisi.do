@@ -43,9 +43,7 @@ describe('Timer', (): void => {
   });
 
   it('should allow non-machine-parsable visible time text', (): void => {
-    const { getByRole } = render(
-      <Timer>about 1 minute and 30 seconds remaining</Timer>,
-    );
+    const { getByRole } = render(<Timer>about 1 minute and 30 seconds remaining</Timer>);
 
     const timer: HTMLElement = getByRole('timer');
 

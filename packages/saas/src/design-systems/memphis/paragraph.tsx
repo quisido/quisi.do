@@ -2,14 +2,8 @@ import type { ReactElement } from 'react';
 import type { ParagraphProps } from '../core/paragraph-props.js';
 import classes from './paragraph.module.scss';
 
-export default function Paragraph({
-  children,
-  className: classNameProp,
-  id,
-}: ParagraphProps): ReactElement {
-  const className: string = [classes['paragraph'], classNameProp]
-    .filter(Boolean)
-    .join(' ');
+export default function Paragraph({ children, className: classNameProp, id }: ParagraphProps): ReactElement {
+  const className: string = [classes['paragraph'], classNameProp].filter(Boolean).join(' ');
 
   return (
     <p className={className} id={id}>

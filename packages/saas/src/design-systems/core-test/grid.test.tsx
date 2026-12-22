@@ -6,9 +6,7 @@ import render from './render.js';
 const { Grid } = await importTestedDesignSystem();
 
 const getCaption = (grid: HTMLElement): HTMLTableCaptionElement => {
-  const caption: HTMLTableCaptionElement | null = grid
-    .getElementsByTagName('caption')
-    .item(0);
+  const caption: HTMLTableCaptionElement | null = grid.getElementsByTagName('caption').item(0);
 
   if (caption === null) {
     throw new Error('Expected grid to have a caption.');
@@ -30,10 +28,7 @@ describe('Grid', (): void => {
 
   it('should render the caption as the first non-generic descendant', (): void => {
     const { getByName } = render(
-      <Grid
-        caption="Ordered caption"
-        rows={[{ cells: [{ content: 'Ordered cell', key: 1 }], key: 1 }]}
-      />,
+      <Grid caption="Ordered caption" rows={[{ cells: [{ content: 'Ordered cell', key: 1 }], key: 1 }]} />,
     );
 
     const grid: HTMLElement = getByName('grid', 'Ordered caption');
@@ -67,19 +62,13 @@ describe('Grid', (): void => {
       const gridCell: HTMLElement = getByName('gridcell', name);
 
       expect(gridCell.parentElement).toHaveAttribute('role', 'row');
-      expect(gridCell.parentElement?.parentElement).toHaveAttribute(
-        'role',
-        'rowgroup',
-      );
+      expect(gridCell.parentElement?.parentElement).toHaveAttribute('role', 'rowgroup');
     }
   });
 
   it('should reuse native table elements for the grid structure', (): void => {
     const { getByName } = render(
-      <Grid
-        caption="Native grid"
-        rows={[{ cells: [{ content: 'Native cell', key: 1 }], key: 1 }]}
-      />,
+      <Grid caption="Native grid" rows={[{ cells: [{ content: 'Native cell', key: 1 }], key: 1 }]} />,
     );
 
     const grid: HTMLElement = getByName('grid', 'Native grid');
@@ -156,10 +145,7 @@ describe('Grid', (): void => {
 
   it('should preserve focus when arrow navigation reaches a grid edge', async (): Promise<void> => {
     const { getByName, tab } = render(
-      <Grid
-        caption="Bounded grid"
-        rows={[{ cells: [{ content: 'Only cell', key: 1 }], key: 1 }]}
-      />,
+      <Grid caption="Bounded grid" rows={[{ cells: [{ content: 'Only cell', key: 1 }], key: 1 }]} />,
     );
 
     const gridCell: HTMLElement = getByName('gridcell', 'Only cell');
@@ -187,10 +173,7 @@ describe('Grid', (): void => {
 
   it('should not imply editability or selection when neither state is specified', (): void => {
     const { getByName } = render(
-      <Grid
-        caption="Static grid"
-        rows={[{ cells: [{ content: 'Static cell', key: 1 }], key: 1 }]}
-      />,
+      <Grid caption="Static grid" rows={[{ cells: [{ content: 'Static cell', key: 1 }], key: 1 }]} />,
     );
 
     const grid: HTMLElement = getByName('grid', 'Static grid');
@@ -204,11 +187,7 @@ describe('Grid', (): void => {
 
   it('should propagate read only state to grid cells', (): void => {
     const { getByName } = render(
-      <Grid
-        caption="Read only grid"
-        readOnly
-        rows={[{ cells: [{ content: 'Read only cell', key: 1 }], key: 1 }]}
-      />,
+      <Grid caption="Read only grid" readOnly rows={[{ cells: [{ content: 'Read only cell', key: 1 }], key: 1 }]} />,
     );
 
     const grid: HTMLElement = getByName('grid', 'Read only grid');
@@ -237,10 +216,7 @@ describe('Grid', (): void => {
 
     const grid: HTMLElement = getByName('grid', 'Single selection grid');
     const selectedCell: HTMLElement = getByName('gridcell', 'Selected cell');
-    const unselectedCell: HTMLElement = getByName(
-      'gridcell',
-      'Unselected cell',
-    );
+    const unselectedCell: HTMLElement = getByName('gridcell', 'Unselected cell');
 
     expect(grid).not.toHaveAttribute('aria-multiselectable');
     expect(selectedCell).toHaveAttribute('aria-selected', 'true');
@@ -266,10 +242,7 @@ describe('Grid', (): void => {
 
     const grid: HTMLElement = getByName('grid', 'Multiple selection grid');
     const firstCell: HTMLElement = getByName('gridcell', 'First selected cell');
-    const secondCell: HTMLElement = getByName(
-      'gridcell',
-      'Second selected cell',
-    );
+    const secondCell: HTMLElement = getByName('gridcell', 'Second selected cell');
 
     expect(grid).toHaveAttribute('aria-multiselectable', 'true');
     expect(firstCell).toHaveAttribute('aria-selected', 'true');

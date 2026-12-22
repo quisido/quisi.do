@@ -33,9 +33,7 @@ export const PatreonAccountInfoUnavailableMessage = (): ReactElement => (
 
 export const PatreonAccessTokenRefusedMessage = (): ReactElement => (
   <>
-    <I18n>
-      Patreon refused to issue an access token, but did not disclose why.
-    </I18n>
+    <I18n>Patreon refused to issue an access token, but did not disclose why.</I18n>
     <AlarmExistsMessage />
   </>
 );

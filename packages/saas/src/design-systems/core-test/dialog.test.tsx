@@ -30,10 +30,7 @@ describe('Dialog', (): void => {
     const { getByName } = render(
       <>
         <span id="test-dialog-label-id">Test labelled by</span>
-        <Dialog
-          description="Test description"
-          labelledBy="test-dialog-label-id"
-        >
+        <Dialog description="Test description" labelledBy="test-dialog-label-id">
           Test content
         </Dialog>
       </>,
@@ -48,10 +45,7 @@ describe('Dialog', (): void => {
       heading: 'Described dialog',
     });
 
-    const dialog: HTMLElement = getByDescription(
-      'dialog',
-      'Visible instructions',
-    );
+    const dialog: HTMLElement = getByDescription('dialog', 'Visible instructions');
 
     expect(dialog).toBe(getByName('dialog', 'Described dialog'));
     expect(dialog).toHaveAttribute('aria-describedby');
@@ -115,18 +109,10 @@ describe('Dialog', (): void => {
   });
 
   itShouldBeModal(
-    <Dialog
-      description="Modal description"
-      heading="Modal"
-      modal
-      onDismiss={noop}
-    >
+    <Dialog description="Modal description" heading="Modal" modal onDismiss={noop}>
       Modal content
     </Dialog>,
-    {
-      getElement: ({ getByName }: RenderTest): HTMLElement =>
-        getByName('dialog', 'Modal'),
-    },
+    { getElement: ({ getByName }: RenderTest): HTMLElement => getByName('dialog', 'Modal') },
   );
 
   it('should focus a descendant when displayed as modal', (): void => {

@@ -15,11 +15,7 @@ describe('TextBox', (): void => {
 
   it('should expose a named single-line text input by default', (): void => {
     const { getByName, getRoleCount } = render(
-      <TextBox
-        label="Single-line"
-        onChange={handleChange}
-        value="Initial value"
-      />,
+      <TextBox label="Single-line" onChange={handleChange} value="Initial value" />,
     );
 
     const textBox: HTMLElement = getByName('textbox', 'Single-line');
@@ -32,43 +28,26 @@ describe('TextBox', (): void => {
   });
 
   it('should emit free-form text changes from a single-line input', (): void => {
-    const { getByName } = render(
-      <TextBox label="Name" onChange={handleChange} value="" />,
-    );
+    const { getByName } = render(<TextBox label="Name" onChange={handleChange} value="" />);
 
-    fireEvent.change(getByName('textbox', 'Name'), {
-      target: { value: 'Ada Lovelace' },
-    });
+    fireEvent.change(getByName('textbox', 'Name'), { target: { value: 'Ada Lovelace' } });
 
     expect(handleChange).toHaveBeenCalledExactlyOnceWith('Ada Lovelace');
   });
 
   it('should update its displayed single-line value from its controlled value', (): void => {
-    const { getByName, rerender } = render(
-      <TextBox label="Controlled name" onChange={handleChange} value="" />,
-    );
+    const { getByName, rerender } = render(<TextBox label="Controlled name" onChange={handleChange} value="" />);
 
     const textBox: HTMLElement = getByName('textbox', 'Controlled name');
 
-    rerender(
-      <TextBox
-        label="Controlled name"
-        onChange={handleChange}
-        value="Grace Hopper"
-      />,
-    );
+    rerender(<TextBox label="Controlled name" onChange={handleChange} value="Grace Hopper" />);
 
     expect(textBox).toHaveValue('Grace Hopper');
   });
 
   it('should expose a named multiline textarea when multiline is true', (): void => {
     const { getByName } = render(
-      <TextBox
-        label="Multiline"
-        multiline
-        onChange={handleChange}
-        value={'Line one\nLine two'}
-      />,
+      <TextBox label="Multiline" multiline onChange={handleChange} value={'Line one\nLine two'} />,
     );
 
     const textBox: HTMLElement = getByName('textbox', 'Multiline');
@@ -79,13 +58,9 @@ describe('TextBox', (): void => {
   });
 
   it('should emit free-form text changes with line breaks from a multiline textarea', (): void => {
-    const { getByName } = render(
-      <TextBox label="Notes" multiline onChange={handleChange} value="" />,
-    );
+    const { getByName } = render(<TextBox label="Notes" multiline onChange={handleChange} value="" />);
 
-    fireEvent.change(getByName('textbox', 'Notes'), {
-      target: { value: 'Line one\nLine two' },
-    });
+    fireEvent.change(getByName('textbox', 'Notes'), { target: { value: 'Line one\nLine two' } });
 
     expect(handleChange).toHaveBeenCalledExactlyOnceWith('Line one\nLine two');
   });
@@ -128,12 +103,7 @@ describe('TextBox', (): void => {
   it('should not submit a form when Enter is pressed in multiline', async (): Promise<void> => {
     const { enter, getByName, tab } = render(
       <Form heading="Unsubmittable form" onSubmit={handleSubmit}>
-        <TextBox
-          label="Press Enter or don't"
-          multiline
-          onChange={handleChange}
-          value=""
-        />
+        <TextBox label="Press Enter or don't" multiline onChange={handleChange} value="" />
       </Form>,
     );
 

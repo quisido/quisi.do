@@ -10,16 +10,9 @@ interface ComboboxKeyHandlerContext {
   readonly value: string;
 }
 
-type ComboboxKeyHandler = (
-  event: KeyboardEvent<HTMLInputElement>,
-  context: ComboboxKeyHandlerContext,
-) => void;
+type ComboboxKeyHandler = (event: KeyboardEvent<HTMLInputElement>, context: ComboboxKeyHandlerContext) => void;
 
-const getNextOptionIndex = (
-  activeOptionIndex: number,
-  offset: number,
-  optionCount: number,
-): number => {
+const getNextOptionIndex = (activeOptionIndex: number, offset: number, optionCount: number): number => {
   if (activeOptionIndex === INITIAL_ACTIVE_OPTION_INDEX) {
     if (offset > 0) {
       return 0;
@@ -31,10 +24,7 @@ const getNextOptionIndex = (
   return (activeOptionIndex + offset + optionCount) % optionCount;
 };
 
-const getVisibleOption = (
-  filteredOptions: readonly string[],
-  state: ComboboxState,
-): string | undefined => {
+const getVisibleOption = (filteredOptions: readonly string[], state: ComboboxState): string | undefined => {
   if (!state.expanded || filteredOptions.length === 0) {
     return undefined;
   }
@@ -54,21 +44,14 @@ const handleMoveKey = (
 
   event.preventDefault();
 
-  const index: number = getNextOptionIndex(
-    state.activeOptionIndex,
-    offset,
-    filteredOptions.length,
-  );
+  const index: number = getNextOptionIndex(state.activeOptionIndex, offset, filteredOptions.length);
   const activeOption: string = filteredOptions.at(index) ?? '';
 
   context.dispatch({ activeOption, index, type: 'move' });
 };
 
 const handleEnterKey: ComboboxKeyHandler = (event, context) => {
-  const activeOption: string | undefined = getVisibleOption(
-    context.filteredOptions,
-    context.state,
-  );
+  const activeOption: string | undefined = getVisibleOption(context.filteredOptions, context.state);
 
   if (activeOption === undefined) {
     return;
@@ -84,10 +67,7 @@ const handleEscapeKey: ComboboxKeyHandler = (event, context) => {
 };
 
 const handleTabKey: ComboboxKeyHandler = (_event, context) => {
-  const activeOption: string | undefined = getVisibleOption(
-    context.filteredOptions,
-    context.state,
-  );
+  const activeOption: string | undefined = getVisibleOption(context.filteredOptions, context.state);
 
   if (activeOption === undefined) {
     return;
@@ -114,10 +94,7 @@ const KEY_HANDLERS: ReadonlyMap<string, ComboboxKeyHandler> = new Map([
   ['Tab', handleTabKey],
 ]);
 
-const handleComboboxKeyDown = (
-  event: KeyboardEvent<HTMLInputElement>,
-  context: ComboboxKeyHandlerContext,
-): void => {
+const handleComboboxKeyDown = (event: KeyboardEvent<HTMLInputElement>, context: ComboboxKeyHandlerContext): void => {
   const handler: ComboboxKeyHandler | undefined = KEY_HANDLERS.get(event.key);
 
   if (handler !== undefined) {

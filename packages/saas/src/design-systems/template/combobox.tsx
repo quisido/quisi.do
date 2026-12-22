@@ -1,19 +1,9 @@
-import type {
-  ChangeEvent,
-  FocusEvent,
-  KeyboardEvent,
-  MouseEvent,
-  ReactElement,
-} from 'react';
+import type { ChangeEvent, FocusEvent, KeyboardEvent, MouseEvent, ReactElement } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComboboxProps } from '../core/combobox-props.js';
 import useId from '../core/use-id.js';
 import classes from './combobox.module.scss';
-import {
-  useActiveOptionScroll,
-  useClampedActiveOptionIndex,
-  useOutsidePointerDown,
-} from './combobox-effects.js';
+import { useActiveOptionScroll, useClampedActiveOptionIndex, useOutsidePointerDown } from './combobox-effects.js';
 import { filterOptions } from './combobox-filter.js';
 import { handleComboboxKeyDown } from './combobox-key-nav.js';
 import { ComboboxOption, ComboboxToggleIcon } from './combobox-parts.js';
@@ -52,10 +42,7 @@ export default function Combobox({
   const [inputValue, setInputValue] = useState(value);
   const [filterValue, setFilterValue] = useState(value);
   const [activeOptionIndex, setActiveOptionIndex] = useState(-1);
-  const filteredOptions: readonly string[] = filterOptions(
-    options,
-    filterValue,
-  );
+  const filteredOptions: readonly string[] = filterOptions(options, filterValue);
   const activeOption: string | undefined = filteredOptions[activeOptionIndex];
   const listboxVisible: boolean = expanded && filteredOptions.length > 0;
   const activeDescendant = (() => {
@@ -94,12 +81,9 @@ export default function Combobox({
     closeListBox();
   };
 
-  const setOptionRef = useCallback(
-    (index: number, node: HTMLLIElement | null): void => {
-      optionRefs.current[index] = node;
-    },
-    [],
-  );
+  const setOptionRef = useCallback((index: number, node: HTMLLIElement | null): void => {
+    optionRefs.current[index] = node;
+  }, []);
 
   useEffect((): void => {
     setInputValue(value);
@@ -107,13 +91,7 @@ export default function Combobox({
     setActiveOptionIndex(-1);
   }, [value]);
 
-  useClampedActiveOptionIndex(
-    activeOptionIndex,
-    expanded,
-    filteredOptions.length,
-    setActiveOptionIndex,
-    setExpanded,
-  );
+  useClampedActiveOptionIndex(activeOptionIndex, expanded, filteredOptions.length, setActiveOptionIndex, setExpanded);
 
   useEffect((): void => {
     const selectionRange = selectionRangeRef.current;
@@ -127,12 +105,7 @@ export default function Combobox({
     selectionRangeRef.current = null;
   }, [inputValue]);
 
-  useActiveOptionScroll(
-    activeOption,
-    activeOptionIndex,
-    listboxVisible,
-    optionRefs,
-  );
+  useActiveOptionScroll(activeOption, activeOptionIndex, listboxVisible, optionRefs);
 
   useOutsidePointerDown(closeListBox, rootRef);
 
@@ -142,10 +115,7 @@ export default function Combobox({
 
   const onInputChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const nextFilterValue: string = event.currentTarget.value;
-    const nextFilteredOptions: readonly string[] = filterOptions(
-      options,
-      nextFilterValue,
-    );
+    const nextFilteredOptions: readonly string[] = filterOptions(options, nextFilterValue);
     const nextActiveOption: string | undefined = nextFilteredOptions[0];
 
     setFilterValue(nextFilterValue);
@@ -173,10 +143,7 @@ export default function Combobox({
     }
 
     setInputValue(nextActiveOption);
-    selectionRangeRef.current = {
-      end: nextActiveOption.length,
-      start: nextFilterValue.length,
-    };
+    selectionRangeRef.current = { end: nextActiveOption.length, start: nextFilterValue.length };
   };
 
   const onInputFocus = (): void => {

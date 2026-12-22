@@ -10,18 +10,6 @@ import classes from './image.module.scss';
  * formed by a collection of drawing objects.
  * @see {@link https://w3c.github.io/aria/#image | WAI-ARIA `image` role}
  */
-export default function Image({
-  alt,
-  labelledBy,
-  src,
-}: ImageProps): ReactElement {
-  return (
-    <img
-      alt={alt}
-      aria-labelledby={labelledBy}
-      className={classes['image']}
-      role="image"
-      src={src}
-    />
-  );
+export default function Image({ alt, labelledBy, src }: ImageProps): ReactElement {
+  return <img alt={alt} aria-labelledby={labelledBy} className={classes['image']} role="image" src={src} />;
 }

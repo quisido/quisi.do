@@ -2,11 +2,7 @@ import type { ReactElement } from 'react';
 import type { ButtonProps } from '../core/button-props.js';
 import classes from './button.module.scss';
 
-export default function Button({
-  children,
-  disabled,
-  onClick,
-}: ButtonProps): ReactElement {
+export default function Button({ children, disabled, onClick }: ButtonProps): ReactElement {
   const handleClick = (): void => {
     onClick();
   };

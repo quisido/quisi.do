@@ -52,10 +52,7 @@ describe('ListBox', (): void => {
       />,
     );
 
-    expect(getByName('listbox', 'Horizontal choices')).toHaveAttribute(
-      'aria-orientation',
-      'horizontal',
-    );
+    expect(getByName('listbox', 'Horizontal choices')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
   it('should emit a change event', async (): Promise<void> => {

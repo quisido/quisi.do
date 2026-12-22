@@ -1,9 +1,7 @@
 import type { Context } from 'react';
 import { useContext } from 'react';
 
-export default function mapContextToHook<T>(
-  Context: Context<T | null>,
-): () => T {
+export default function mapContextToHook<T>(Context: Context<T | null>): () => T {
   return function useValue(): T {
     const value: T | null = useContext(Context);
 

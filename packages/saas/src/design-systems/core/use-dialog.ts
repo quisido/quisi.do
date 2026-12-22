@@ -18,11 +18,7 @@ export interface DialogState {
   readonly ref: Ref<HTMLDialogElement>;
 }
 
-export default function useDialog({
-  labelledBy,
-  modal,
-  onDismiss,
-}: Props): DialogState {
+export default function useDialog({ labelledBy, modal, onDismiss }: Props): DialogState {
   const descriptionId: string = useId();
   const headingId: string = useId();
   const ref: RefObject<HTMLDialogElement | null> = useRef(null);
@@ -53,11 +49,5 @@ export default function useDialog({
     };
   }, [modal]);
 
-  return {
-    descriptionId,
-    handleDismiss,
-    headingId,
-    labelledBy: labelledBy ?? headingId,
-    ref,
-  };
+  return { descriptionId, handleDismiss, headingId, labelledBy: labelledBy ?? headingId, ref };
 }

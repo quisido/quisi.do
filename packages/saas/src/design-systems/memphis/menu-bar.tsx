@@ -2,16 +2,9 @@ import type { ReactElement } from 'react';
 import type { MenuBarProps } from '../core/menu-bar-props.js';
 import classes from './menu-bar.module.scss';
 
-export default function MenuBar({
-  children,
-  orientation = 'horizontal',
-}: MenuBarProps): ReactElement {
+export default function MenuBar({ children, orientation = 'horizontal' }: MenuBarProps): ReactElement {
   return (
-    <div
-      aria-orientation={orientation}
-      className={classes['menu-bar']}
-      role="menubar"
-    >
+    <div aria-orientation={orientation} className={classes['menu-bar']} role="menubar">
       <span aria-hidden="true" className={classes['confetti']}>
         <span className={classes['dot']} />
         <span className={classes['triangle']} />

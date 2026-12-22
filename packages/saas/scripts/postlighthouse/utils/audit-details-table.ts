@@ -13,9 +13,7 @@ export default class AuditDetailsTable {
     this.#items = items;
   }
 
-  readonly #mapItemToRow = (
-    item: AuditDetails.TableItem,
-  ): Record<string, string> => {
+  readonly #mapItemToRow = (item: AuditDetails.TableItem): Record<string, string> => {
     const reduceHeadingsToRow = new HeadingsToRowReducer(item).run;
     return this.#headings.reduce(reduceHeadingsToRow, {});
   };

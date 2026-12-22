@@ -10,10 +10,7 @@ import render from './render.js';
 
 const { AlertDialog } = await importTestedDesignSystem();
 
-const renderAlertDialog = ({
-  children = 'Content',
-  ...props
-}: Partial<AlertDialogProps>): RenderTest =>
+const renderAlertDialog = ({ children = 'Content', ...props }: Partial<AlertDialogProps>): RenderTest =>
   render(
     <AlertDialog heading="Heading" onDismiss={noop} {...props}>
       {children}
@@ -112,10 +109,7 @@ describe('AlertDialog', (): void => {
   });
 
   it('should contain the alert message', (): void => {
-    const { getByName } = renderAlertDialog({
-      children: 'Alert message',
-      heading: 'Container',
-    });
+    const { getByName } = renderAlertDialog({ children: 'Alert message', heading: 'Container' });
 
     const alertDialog: HTMLElement = getByName('alertdialog', 'Container');
     within(alertDialog).getByText('Alert message');
@@ -132,9 +126,6 @@ describe('AlertDialog', (): void => {
     <AlertDialog heading="Modal" onDismiss={noop}>
       Content
     </AlertDialog>,
-    {
-      getElement: ({ getByName }: RenderTest): HTMLElement =>
-        getByName('alertdialog', 'Modal'),
-    },
+    { getElement: ({ getByName }: RenderTest): HTMLElement => getByName('alertdialog', 'Modal') },
   );
 });

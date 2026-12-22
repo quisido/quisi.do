@@ -6,31 +6,20 @@ import type { TreeGridBounds } from './tree-grid-cell.js';
 import { TreeGridRowComponent } from './tree-grid-cell.js';
 import { useActiveGridCell } from './use-active-grid-cell.js';
 
-export default function TreeGrid({
-  caption,
-  readOnly: isTreeGridReadOnly = true,
-  rows,
-}: TreeGridProps): ReactElement {
+export default function TreeGrid({ caption, readOnly: isTreeGridReadOnly = true, rows }: TreeGridProps): ReactElement {
   const treeGridRef = useRef<HTMLTableElement>(null);
   const { activeCell, moveCellTo } = useActiveGridCell(treeGridRef);
 
   const bounds: TreeGridBounds = useMemo(
     (): TreeGridBounds => ({
-      lastColumns: rows.map(
-        ({ cells }: TreeGridRow): number => cells.length - 1,
-      ),
+      lastColumns: rows.map(({ cells }: TreeGridRow): number => cells.length - 1),
       rowCount: rows.length,
     }),
     [rows],
   );
 
   return (
-    <table
-      aria-readonly={isTreeGridReadOnly}
-      className={classes['tree-grid']}
-      ref={treeGridRef}
-      role="treegrid"
-    >
+    <table aria-readonly={isTreeGridReadOnly} className={classes['tree-grid']} ref={treeGridRef} role="treegrid">
       <caption className={classes['caption']}>
         <span aria-hidden="true" className={classes['caption-kicker']}>
           ROOT / BRANCH / BLOOM

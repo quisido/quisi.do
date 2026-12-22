@@ -41,19 +41,7 @@ export const ComboboxOption = ({
 );
 
 export const ComboboxToggleIcon = (): ReactElement => (
-  <svg
-    aria-hidden="true"
-    focusable="false"
-    height="16"
-    style={{ forcedColorAdjust: 'auto' }}
-    width="18"
-  >
-    <polygon
-      className="arrow"
-      fill="currentcolor"
-      fillOpacity="0.75"
-      points="3,6 15,6 9,14"
-      strokeWidth="0"
-    />
+  <svg aria-hidden="true" focusable="false" height="16" style={{ forcedColorAdjust: 'auto' }} width="18">
+    <polygon className="arrow" fill="currentcolor" fillOpacity="0.75" points="3,6 15,6 9,14" strokeWidth="0" />
   </svg>
 );

@@ -2,11 +2,7 @@ import type { ChangeEvent, ReactElement } from 'react';
 import type { SwitchProps } from '../core/switch-props.js';
 import classes from './switch.module.scss';
 
-export default function Switch({
-  label,
-  on,
-  onToggle,
-}: SwitchProps): ReactElement {
+export default function Switch({ label, on, onToggle }: SwitchProps): ReactElement {
   const handleChange = (ev: ChangeEvent<HTMLInputElement>): void => {
     onToggle(ev.currentTarget.checked);
   };

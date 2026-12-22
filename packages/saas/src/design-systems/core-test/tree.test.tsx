@@ -9,11 +9,7 @@ const { Tree } = await importTestedDesignSystem();
 describe('Tree', (): void => {
   it('should expose a named vertical tree of tree items', (): void => {
     const { getByName, getRoleCount } = render(
-      <Tree
-        label="File browser"
-        required
-        items={[{ content: 'README', key: 'readme' }]}
-      />,
+      <Tree label="File browser" required items={[{ content: 'README', key: 'readme' }]} />,
     );
 
     const tree: HTMLElement = getByName('tree', 'File browser');
@@ -31,32 +27,18 @@ describe('Tree', (): void => {
     const { getByName } = render(
       <>
         <span id="tree-label">Repository outline</span>
-        <Tree
-          labelledBy="tree-label"
-          orientation="horizontal"
-          items={[{ content: 'Packages', key: 'packages' }]}
-        />
+        <Tree labelledBy="tree-label" orientation="horizontal" items={[{ content: 'Packages', key: 'packages' }]} />
       </>,
     );
 
-    expect(getByName('tree', 'Repository outline')).toHaveAttribute(
-      'aria-orientation',
-      'horizontal',
-    );
+    expect(getByName('tree', 'Repository outline')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
   it('should make child groups accessibility children of expandable tree items', (): void => {
     const { getByName, getByRole, getRoleCount } = render(
       <Tree
         label="Project files"
-        items={[
-          {
-            content: 'Source',
-            expanded: true,
-            items: [{ content: 'index.ts', key: 'index' }],
-            key: 'source',
-          },
-        ]}
+        items={[{ content: 'Source', expanded: true, items: [{ content: 'index.ts', key: 'index' }], key: 'source' }]}
       />,
     );
 
@@ -77,21 +59,11 @@ describe('Tree', (): void => {
     const { getByName, getRoleCount } = render(
       <Tree
         label="Collapsed files"
-        items={[
-          {
-            content: 'Source',
-            expanded: false,
-            items: [{ content: 'index.ts', key: 'index' }],
-            key: 'source',
-          },
-        ]}
+        items={[{ content: 'Source', expanded: false, items: [{ content: 'index.ts', key: 'index' }], key: 'source' }]}
       />,
     );
 
-    expect(getByName('treeitem', 'Source')).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
+    expect(getByName('treeitem', 'Source')).toHaveAttribute('aria-expanded', 'false');
     expect(getRoleCount('group')).toBe(0);
     expect(getRoleCount('treeitem')).toBe(1);
   });
@@ -156,14 +128,7 @@ describe('Tree', (): void => {
       <Tree
         label="Expandable tree"
         onToggle={handleToggle}
-        items={[
-          {
-            content: 'Parent',
-            expanded: true,
-            items: [{ content: 'Child', key: 'child' }],
-            key: 'parent',
-          },
-        ]}
+        items={[{ content: 'Parent', expanded: true, items: [{ content: 'Child', key: 'child' }], key: 'parent' }]}
       />,
     );
 
@@ -192,14 +157,7 @@ describe('Tree', (): void => {
       <Tree
         label="Collapsed tree"
         onToggle={handleToggle}
-        items={[
-          {
-            content: 'Parent',
-            expanded: false,
-            items: [{ content: 'Child', key: 'child' }],
-            key: 'parent',
-          },
-        ]}
+        items={[{ content: 'Parent', expanded: false, items: [{ content: 'Child', key: 'child' }], key: 'parent' }]}
       />,
     );
 

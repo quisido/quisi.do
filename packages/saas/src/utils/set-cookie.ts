@@ -1,7 +1,4 @@
-import {
-  MILLISECONDS_PER_SECOND,
-  MILLISECONDS_PER_YEAR,
-} from '../constants/time.js';
+import { MILLISECONDS_PER_SECOND, MILLISECONDS_PER_YEAR } from '../constants/time.js';
 
 interface Options {
   readonly expiresMs?: number | undefined;
@@ -24,12 +21,7 @@ const mapExpiresMsToMaxAge = (expiresMs: number): number => {
 export default function setCookie(
   key: string,
   value: string,
-  {
-    expiresMs = SESSION,
-    partitioned = false,
-    path = '/',
-    subdomains = false,
-  }: Options = DEFAULT_OPTIONS,
+  { expiresMs = SESSION, partitioned = false, path = '/', subdomains = false }: Options = DEFAULT_OPTIONS,
 ): void {
   const maxAge: number = mapExpiresMsToMaxAge(expiresMs);
   const attributes = [

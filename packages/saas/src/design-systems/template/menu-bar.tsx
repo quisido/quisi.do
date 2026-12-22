@@ -10,16 +10,9 @@ import classes from './menu-bar.module.scss';
  * frequently used commands. Ensure that menu bar interaction is similar to the
  * typical menu bar interaction in a desktop graphical user interface.
  */
-export default function MenuBar({
-  children,
-  orientation = 'horizontal',
-}: MenuBarProps): ReactElement {
+export default function MenuBar({ children, orientation = 'horizontal' }: MenuBarProps): ReactElement {
   return (
-    <div
-      aria-orientation={orientation}
-      className={classes['menu-bar']}
-      role="menubar"
-    >
+    <div aria-orientation={orientation} className={classes['menu-bar']} role="menubar">
       {children}
     </div>
   );

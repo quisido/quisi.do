@@ -21,12 +21,7 @@ const getMarkerText = (ordered: boolean, index: number): string => {
   return String(index + 1).padStart(MARKER_WIDTH, '0');
 };
 
-export default function List({
-  items,
-  label,
-  labelledBy,
-  ordered = false,
-}: ListProps): ReactElement {
+export default function List({ items, label, labelledBy, ordered = false }: ListProps): ReactElement {
   const Component: 'ol' | 'ul' = getListTag(ordered);
 
   return (
@@ -36,24 +31,19 @@ export default function List({
       className={classes['list']}
       data-ordered={ordered || undefined}
     >
-      {items.map(
-        (
-          { children, key }: Readonly<ListItem>,
-          index: number,
-        ): ReactElement => {
-          const style: CssVars = { '--item-index': index };
+      {items.map(({ children, key }: Readonly<ListItem>, index: number): ReactElement => {
+        const style: CssVars = { '--item-index': index };
 
-          return (
-            <li className={classes['list-item']} key={key} style={style}>
-              <span aria-hidden="true" className={classes['marker']}>
-                {getMarkerText(ordered, index)}
-              </span>
-              <span className={classes['content']}>{children}</span>
-              <span aria-hidden="true" className={classes['confetti']} />
-            </li>
-          );
-        },
-      )}
+        return (
+          <li className={classes['list-item']} key={key} style={style}>
+            <span aria-hidden="true" className={classes['marker']}>
+              {getMarkerText(ordered, index)}
+            </span>
+            <span className={classes['content']}>{children}</span>
+            <span aria-hidden="true" className={classes['confetti']} />
+          </li>
+        );
+      })}
     </Component>
   );
 }

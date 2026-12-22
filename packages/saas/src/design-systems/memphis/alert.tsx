@@ -5,10 +5,7 @@ import useAlert from '../core/use-alert.js';
 import classes from './alert.module.scss';
 import Heading from './heading.js';
 
-const getAlertIcon = (
-  icon: string | undefined,
-  type: AlertProps['type'],
-): string | undefined => {
+const getAlertIcon = (icon: string | undefined, type: AlertProps['type']): string | undefined => {
   if (icon !== undefined) {
     return icon;
   }

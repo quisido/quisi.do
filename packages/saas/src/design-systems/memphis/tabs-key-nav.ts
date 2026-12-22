@@ -13,11 +13,7 @@ const VERTICAL_KEY_OFFSETS: ReadonlyMap<string, number> = new Map([
   ['ArrowUp', -1],
 ]);
 
-const getTabAtOffset = (
-  index: number,
-  offset: number,
-  tabs: readonly Tab[],
-): Tab | undefined => {
+const getTabAtOffset = (index: number, offset: number, tabs: readonly Tab[]): Tab | undefined => {
   if (tabs.length === 0) {
     return;
   }
@@ -25,10 +21,7 @@ const getTabAtOffset = (
   return tabs.at((index + offset + tabs.length) % tabs.length);
 };
 
-const getKeyOffset = (
-  eventKey: string,
-  orientation: 'horizontal' | 'vertical',
-): number | undefined => {
+const getKeyOffset = (eventKey: string, orientation: 'horizontal' | 'vertical'): number | undefined => {
   if (orientation === 'vertical') {
     return VERTICAL_KEY_OFFSETS.get(eventKey);
   }
@@ -36,10 +29,7 @@ const getKeyOffset = (
   return HORIZONTAL_KEY_OFFSETS.get(eventKey);
 };
 
-const getEdgeKey = (
-  eventKey: string,
-  tabs: readonly Tab[],
-): TabKey | undefined => {
+const getEdgeKey = (eventKey: string, tabs: readonly Tab[]): TabKey | undefined => {
   if (eventKey === 'Home') {
     return tabs.at(0)?.key;
   }
@@ -60,34 +50,21 @@ interface TabKeyHandlerContext {
   readonly tabs: readonly Tab[];
 }
 
-const handleMoveKey = (
-  event: KeyboardEvent<HTMLButtonElement>,
-  context: TabKeyHandlerContext,
-): boolean => {
-  const offset: number | undefined = getKeyOffset(
-    event.key,
-    context.orientation,
-  );
+const handleMoveKey = (event: KeyboardEvent<HTMLButtonElement>, context: TabKeyHandlerContext): boolean => {
+  const offset: number | undefined = getKeyOffset(event.key, context.orientation);
   if (offset === undefined) {
     return false;
   }
 
   event.preventDefault();
-  const nextTab: Tab | undefined = getTabAtOffset(
-    context.index,
-    offset,
-    context.tabs,
-  );
+  const nextTab: Tab | undefined = getTabAtOffset(context.index, offset, context.tabs);
   if (nextTab !== undefined) {
     context.onMove(nextTab.key);
   }
   return true;
 };
 
-const handleActivationKey = (
-  event: KeyboardEvent<HTMLButtonElement>,
-  context: TabKeyHandlerContext,
-): boolean => {
+const handleActivationKey = (event: KeyboardEvent<HTMLButtonElement>, context: TabKeyHandlerContext): boolean => {
   if (!ACTIVATION_KEYS.has(event.key)) {
     return false;
   }
@@ -97,10 +74,7 @@ const handleActivationKey = (
   return true;
 };
 
-export const handleTabKeyDown = (
-  event: KeyboardEvent<HTMLButtonElement>,
-  context: TabKeyHandlerContext,
-): void => {
+export const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, context: TabKeyHandlerContext): void => {
   if (handleMoveKey(event, context) || handleActivationKey(event, context)) {
     return;
   }

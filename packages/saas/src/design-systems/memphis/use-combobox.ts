@@ -4,10 +4,7 @@ import type { ComboboxProps } from '../core/combobox-props.js';
 import useId from '../core/use-id.js';
 import { comboboxReducer } from './combobox-reducer.js';
 import type { ComboboxAction, ComboboxState } from './combobox-state.js';
-import {
-  getFilteredOptions,
-  INITIAL_ACTIVE_OPTION_INDEX,
-} from './combobox-state.js';
+import { getFilteredOptions, INITIAL_ACTIVE_OPTION_INDEX } from './combobox-state.js';
 
 interface ComboboxIds {
   readonly inputId: string;
@@ -38,8 +35,7 @@ interface ComboboxSyncContext {
 }
 
 const useComboboxSync = (context: ComboboxSyncContext): void => {
-  const { dispatch, filteredOptions, inputRef, listBoxRef, state, value } =
-    context;
+  const { dispatch, filteredOptions, inputRef, listBoxRef, state, value } = context;
 
   useEffect((): void => {
     dispatch({ type: 'reset', value });
@@ -65,10 +61,7 @@ const useComboboxSync = (context: ComboboxSyncContext): void => {
       return;
     }
 
-    inputRef.current.setSelectionRange(
-      selectionRange.start,
-      selectionRange.end,
-    );
+    inputRef.current.setSelectionRange(selectionRange.start, selectionRange.end);
     dispatch({ type: 'clear-selection' });
   }, [dispatch, inputRef, state]);
 
@@ -77,10 +70,9 @@ const useComboboxSync = (context: ComboboxSyncContext): void => {
       return;
     }
 
-    const option: HTMLElement | null | undefined =
-      listBoxRef.current?.querySelector(
-        `[data-option-index="${String(state.activeOptionIndex)}"]`,
-      );
+    const option: HTMLElement | null | undefined = listBoxRef.current?.querySelector(
+      `[data-option-index="${String(state.activeOptionIndex)}"]`,
+    );
 
     option?.scrollIntoView({ block: 'nearest' });
   }, [listBoxRef, state]);
@@ -95,19 +87,8 @@ const getInitialState = (value: string): ComboboxState => ({
 });
 
 export const useCombobox = (props: ComboboxProps): ComboboxView => {
-  const {
-    disabled = false,
-    onChange,
-    options,
-    readOnly = false,
-    value,
-  } = props;
-  const ids: ComboboxIds = {
-    inputId: useId(),
-    labelId: useId(),
-    listBoxId: useId(),
-    optionIdPrefix: useId(),
-  };
+  const { disabled = false, onChange, options, readOnly = false, value } = props;
+  const ids: ComboboxIds = { inputId: useId(), labelId: useId(), listBoxId: useId(), optionIdPrefix: useId() };
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listBoxRef = useRef<HTMLUListElement>(null);
@@ -117,14 +98,7 @@ export const useCombobox = (props: ComboboxProps): ComboboxView => {
     [options, state.filterValue],
   );
 
-  useComboboxSync({
-    dispatch,
-    filteredOptions,
-    inputRef,
-    listBoxRef,
-    state,
-    value,
-  });
+  useComboboxSync({ dispatch, filteredOptions, inputRef, listBoxRef, state, value });
 
   const commitValue = (nextValue: string): void => {
     dispatch({ type: 'commit', value: nextValue });

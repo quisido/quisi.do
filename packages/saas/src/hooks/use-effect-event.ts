@@ -1,9 +1,7 @@
 import type { RefObject } from 'react';
 import { useCallback, useLayoutEffect, useRef } from 'react';
 
-export default function useEffectEvent<A extends readonly unknown[], T>(
-  fn: (...args: A) => T,
-): (...args: A) => T {
+export default function useEffectEvent<A extends readonly unknown[], T>(fn: (...args: A) => T): (...args: A) => T {
   const fnRef: RefObject<(...args: A) => T> = useRef(fn);
 
   useLayoutEffect((): void => {

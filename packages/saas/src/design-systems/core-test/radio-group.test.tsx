@@ -9,13 +9,7 @@ describe('RadioGroup', (): void => {
   describe('label', (): void => {
     it('should provide a visible accessible name', (): void => {
       const handleChange = vi.fn<(value: number | string) => void>();
-      const { getByName } = render(
-        <RadioGroup
-          label="Shipping speed"
-          onChange={handleChange}
-          radios={[]}
-        />,
-      );
+      const { getByName } = render(<RadioGroup label="Shipping speed" onChange={handleChange} radios={[]} />);
 
       const radioGroup: HTMLElement = getByName('radiogroup', 'Shipping speed');
       const labelId: string | null = radioGroup.getAttribute('aria-labelledby');
@@ -24,9 +18,7 @@ describe('RadioGroup', (): void => {
         throw new Error('Expected radio group to reference a visible label.');
       }
 
-      expect(window.document.getElementById(labelId)).toMatchTextContent(
-        'Shipping speed',
-      );
+      expect(window.document.getElementById(labelId)).toMatchTextContent('Shipping speed');
       expect(radioGroup).not.toHaveAttribute('aria-label');
     });
   });
@@ -37,20 +29,13 @@ describe('RadioGroup', (): void => {
       const { getByName } = render(
         <>
           <span id="test-radio-group-labelled-by-id">Payment method</span>
-          <RadioGroup
-            labelledBy="test-radio-group-labelled-by-id"
-            onChange={handleChange}
-            radios={[]}
-          />
+          <RadioGroup labelledBy="test-radio-group-labelled-by-id" onChange={handleChange} radios={[]} />
         </>,
       );
 
       const radioGroup: HTMLElement = getByName('radiogroup', 'Payment method');
 
-      expect(radioGroup).toHaveAttribute(
-        'aria-labelledby',
-        'test-radio-group-labelled-by-id',
-      );
+      expect(radioGroup).toHaveAttribute('aria-labelledby', 'test-radio-group-labelled-by-id');
     });
   });
 
@@ -58,12 +43,7 @@ describe('RadioGroup', (): void => {
     it('should support strings', (): void => {
       const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
-        <RadioGroup
-          label="Owned radios"
-          onChange={handleChange}
-          owns="first second"
-          radios={[]}
-        />,
+        <RadioGroup label="Owned radios" onChange={handleChange} owns="first second" radios={[]} />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
 
@@ -73,12 +53,7 @@ describe('RadioGroup', (): void => {
     it('should support arrays', (): void => {
       const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
-        <RadioGroup
-          label="Owned radios"
-          onChange={handleChange}
-          owns={['first', 'second']}
-          radios={[]}
-        />,
+        <RadioGroup label="Owned radios" onChange={handleChange} owns={['first', 'second']} radios={[]} />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
 
@@ -88,12 +63,7 @@ describe('RadioGroup', (): void => {
     it('should support sets', (): void => {
       const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
-        <RadioGroup
-          label="Owned radios"
-          onChange={handleChange}
-          owns={new Set(['first', 'second'])}
-          radios={[]}
-        />,
+        <RadioGroup label="Owned radios" onChange={handleChange} owns={new Set(['first', 'second'])} radios={[]} />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
 
@@ -104,13 +74,7 @@ describe('RadioGroup', (): void => {
       const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
         <>
-          <input
-            aria-checked="false"
-            aria-label="Externally owned"
-            id="external-radio"
-            role="radio"
-            type="radio"
-          />
+          <input aria-checked="false" aria-label="Externally owned" id="external-radio" role="radio" type="radio" />
           <RadioGroup
             label="Mixed ownership"
             onChange={handleChange}
@@ -120,10 +84,7 @@ describe('RadioGroup', (): void => {
         </>,
       );
 
-      const radioGroup: HTMLElement = getByName(
-        'radiogroup',
-        'Mixed ownership',
-      );
+      const radioGroup: HTMLElement = getByName('radiogroup', 'Mixed ownership');
       const internal: HTMLElement = getByName('radio', 'Internal');
       const external: HTMLElement = getByName('radio', 'Externally owned');
 
@@ -235,14 +196,7 @@ describe('RadioGroup', (): void => {
           label="Mixed positions"
           onChange={handleChange}
           owns="external-radio"
-          radios={[
-            {
-              key: 'internal',
-              label: 'Internal',
-              positionInSet: 2,
-              value: 'internal',
-            },
-          ]}
+          radios={[{ key: 'internal', label: 'Internal', positionInSet: 2, value: 'internal' }]}
         />,
       );
 

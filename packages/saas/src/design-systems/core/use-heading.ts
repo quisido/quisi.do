@@ -13,9 +13,7 @@ export interface HeadingState<T> {
   readonly ref: RefCallback<T>;
 }
 
-export default function useHeading<T extends HTMLElement>({
-  level: explicitLevel,
-}: Props): HeadingState<T> {
+export default function useHeading<T extends HTMLElement>({ level: explicitLevel }: Props): HeadingState<T> {
   const [implicitLevel, setImplicitLevel] = useState<number>();
 
   useLayoutEffect((): void => {

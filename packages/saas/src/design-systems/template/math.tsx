@@ -7,19 +7,10 @@ import classes from './math.module.scss';
  * Math represents a mathematical expression.
  * @see {@link https://w3c.github.io/aria/#math | WAI-ARIA `math` role}
  */
-export default function MathComponent({
-  children,
-  label,
-  labelledBy,
-}: MathProps): ReactElement {
+export default function MathComponent({ children, label, labelledBy }: MathProps): ReactElement {
   return createElement(
     'math',
-    {
-      'aria-label': label,
-      'aria-labelledby': labelledBy,
-      className: classes['math'],
-      role: 'math',
-    },
+    { 'aria-label': label, 'aria-labelledby': labelledBy, className: classes['math'], role: 'math' },
     children,
   );
 }

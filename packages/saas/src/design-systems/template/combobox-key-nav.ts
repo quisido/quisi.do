@@ -12,11 +12,7 @@ interface ComboboxKeyNav {
   readonly setExpanded: (expanded: boolean) => void;
 }
 
-const handleArrowKey = (
-  delta: number,
-  event: KeyboardEvent<HTMLInputElement>,
-  keyNav: ComboboxKeyNav,
-): void => {
+const handleArrowKey = (delta: number, event: KeyboardEvent<HTMLInputElement>, keyNav: ComboboxKeyNav): void => {
   const { activeOptionIndex, filteredOptions } = keyNav;
   const optionCount: number = filteredOptions.length;
 
@@ -30,8 +26,7 @@ const handleArrowKey = (
   let nextOptionIndex: number = optionCount - 1;
 
   if (delta > 0) {
-    nextOptionIndex =
-      activeOptionIndex < 0 ? 0 : (activeOptionIndex + 1) % optionCount;
+    nextOptionIndex = activeOptionIndex < 0 ? 0 : (activeOptionIndex + 1) % optionCount;
   } else if (activeOptionIndex >= 0) {
     nextOptionIndex = (activeOptionIndex - 1 + optionCount) % optionCount;
   }
@@ -40,10 +35,7 @@ const handleArrowKey = (
   keyNav.previewOption(filteredOptions[nextOptionIndex] ?? '');
 };
 
-export const handleComboboxKeyDown = (
-  event: KeyboardEvent<HTMLInputElement>,
-  keyNav: ComboboxKeyNav,
-): void => {
+export const handleComboboxKeyDown = (event: KeyboardEvent<HTMLInputElement>, keyNav: ComboboxKeyNav): void => {
   const { activeOption, commitValue, listboxVisible } = keyNav;
 
   switch (event.key) {

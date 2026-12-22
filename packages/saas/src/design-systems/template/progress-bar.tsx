@@ -27,14 +27,7 @@ export default function ProgressBar({
   value,
   valueText,
 }: ProgressBarProps): ReactElement {
-  const { id } = useProgressBar({
-    busy,
-    describes,
-    id: idProp,
-    max,
-    min,
-    value,
-  });
+  const { id } = useProgressBar({ busy, describes, id: idProp, max, min, value });
 
   return (
     <label className={classes['root']}>

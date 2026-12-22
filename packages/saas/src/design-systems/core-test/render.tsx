@@ -1,7 +1,4 @@
-import {
-  fireEvent,
-  render as testingLibraryRender,
-} from '@testing-library/react';
+import { fireEvent, render as testingLibraryRender } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 import { userEvent } from '@testing-library/user-event';
 import type { ReactNode } from 'react';
@@ -25,26 +22,15 @@ export interface RenderTest {
   /** returns the element with the given alternative text */
   readonly getByAltText: (text: string) => HTMLElement;
   /** returns the element with the given role and description */
-  readonly getByDescription: (
-    role: DesignSystemRole,
-    description: string,
-  ) => HTMLElement;
+  readonly getByDescription: (role: DesignSystemRole, description: string) => HTMLElement;
   /**
    * returns the element with the given role, accessible name, and maximum value
    */
-  readonly getByMaxValue: (
-    role: DesignSystemRole,
-    name: string,
-    max: number,
-  ) => HTMLElement;
+  readonly getByMaxValue: (role: DesignSystemRole, name: string, max: number) => HTMLElement;
   /**
    * returns the element with the given role, accessible name, and minimum value
    */
-  readonly getByMinValue: (
-    role: DesignSystemRole,
-    name: string,
-    min: number,
-  ) => HTMLElement;
+  readonly getByMinValue: (role: DesignSystemRole, name: string, min: number) => HTMLElement;
   /** returns the element with the given role and accessible name */
   readonly getByName: (role: DesignSystemRole, name: string) => HTMLElement;
   /**
@@ -54,11 +40,7 @@ export interface RenderTest {
    */
   readonly getByRole: (role: DesignSystemRole) => HTMLElement;
   /** returns the element with the given role, accessible name, and value */
-  readonly getByValue: (
-    role: DesignSystemRole,
-    name: string,
-    value: number,
-  ) => HTMLElement;
+  readonly getByValue: (role: DesignSystemRole, name: string, value: number) => HTMLElement;
   /** returns the heading element with the given accessible name and level */
   readonly getHeadingByLevel: (name: string, level: number) => HTMLElement;
   /**
@@ -93,14 +75,13 @@ export default function render(node: ReactNode): RenderTest {
    * not share the same one (`document.body`). Otherwise, `getBy*` queries will
    * fail when an element exists in a parallel test (e.g. a "Dismiss" button).
    */
-  const { getByAltText, getByRole, getByTestId, queryAllByRole, rerender } =
-    testingLibraryRender(node, {
-      container,
-      onCaughtError: noop,
-      onRecoverableError: noop,
-      reactStrictMode: true,
-      wrapper: RenderWrapper,
-    });
+  const { getByAltText, getByRole, getByTestId, queryAllByRole, rerender } = testingLibraryRender(node, {
+    container,
+    onCaughtError: noop,
+    onRecoverableError: noop,
+    reactStrictMode: true,
+    wrapper: RenderWrapper,
+  });
 
   return {
     click: async (element: HTMLElement): Promise<void> => {
@@ -125,35 +106,27 @@ export default function render(node: ReactNode): RenderTest {
       fireEvent.focus(element);
     },
 
-    getByAltText: (text: string): HTMLElement =>
-      getByAltText(text, { exact: true }),
+    getByAltText: (text: string): HTMLElement => getByAltText(text, { exact: true }),
 
-    getByDescription: (role: string, description: string): HTMLElement =>
-      getByRole(role, { description }),
+    getByDescription: (role: string, description: string): HTMLElement => getByRole(role, { description }),
 
-    getByMaxValue: (role: string, name: string, max: number): HTMLElement =>
-      getByRole(role, { name, value: { max } }),
+    getByMaxValue: (role: string, name: string, max: number): HTMLElement => getByRole(role, { name, value: { max } }),
 
-    getByMinValue: (role: string, name: string, min: number): HTMLElement =>
-      getByRole(role, { name, value: { min } }),
+    getByMinValue: (role: string, name: string, min: number): HTMLElement => getByRole(role, { name, value: { min } }),
 
-    getByName: (role: string, name: string): HTMLElement =>
-      getByRole(role, { name }),
+    getByName: (role: string, name: string): HTMLElement => getByRole(role, { name }),
 
     getByRole,
 
     getByValue: (role: string, name: string, value: number): HTMLElement =>
       getByRole(role, { name, value: { now: value } }),
 
-    getHeadingByLevel: (name: string, level: number): HTMLElement =>
-      getByRole('heading', { level, name }),
+    getHeadingByLevel: (name: string, level: number): HTMLElement => getByRole('heading', { level, name }),
 
     getOptionalByRole: (role: string): HTMLElement | null => {
       const [element, ...elements] = queryAllByRole(role);
       if (elements.length > 0) {
-        throw new Error(
-          `Expected at most one element with role ${role}, but found ${elements.length + 1}.`,
-        );
+        throw new Error(`Expected at most one element with role ${role}, but found ${elements.length + 1}.`);
       }
       return element ?? null;
     },

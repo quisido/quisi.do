@@ -12,8 +12,7 @@ export const useActiveOptionScroll = (
       return;
     }
 
-    const option: HTMLLIElement | null | undefined =
-      optionRefs.current[activeOptionIndex];
+    const option: HTMLLIElement | null | undefined = optionRefs.current[activeOptionIndex];
 
     if (typeof option?.scrollIntoView !== 'function') {
       return;
@@ -46,19 +45,10 @@ export const useClampedActiveOptionIndex = (
     if (activeOptionIndex >= optionCount) {
       setActiveOptionIndex(optionCount - 1);
     }
-  }, [
-    activeOptionIndex,
-    expanded,
-    optionCount,
-    setActiveOptionIndex,
-    setExpanded,
-  ]);
+  }, [activeOptionIndex, expanded, optionCount, setActiveOptionIndex, setExpanded]);
 };
 
-export const useOutsidePointerDown = (
-  closeListBox: VoidFunction,
-  rootRef: RefObject<HTMLDivElement | null>,
-): void => {
+export const useOutsidePointerDown = (closeListBox: VoidFunction, rootRef: RefObject<HTMLDivElement | null>): void => {
   useEffect((): VoidFunction => {
     const onDocumentPointerDown = (event: PointerEvent): void => {
       const { target } = event;

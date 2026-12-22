@@ -1,7 +1,4 @@
-export {
-  type AlertDialogProps,
-  type AlertDialogType,
-} from './alert-dialog-props.js';
+export { type AlertDialogProps, type AlertDialogType } from './alert-dialog-props.js';
 export { type AlertProps } from './alert-props.js';
 export { type ApplicationProps } from './application-props.js';
 export { type ArticleProps } from './article-props.js';
@@ -66,16 +63,7 @@ export { type TimerProps } from './timer-props.js';
 export { type ToggleButtonProps } from './toggle-button-props.js';
 export { type ToolbarProps } from './toolbar-props.js';
 export { type TooltipProps } from './tooltip-props.js';
-export {
-  type TreeGridCell,
-  type TreeGridProps,
-  type TreeGridRow,
-} from './tree-grid-props.js';
-export {
-  type TreeGroup,
-  type TreeItem,
-  type TreeItemKey,
-  type TreeProps,
-} from './tree-props.js';
+export { type TreeGridCell, type TreeGridProps, type TreeGridRow } from './tree-grid-props.js';
+export { type TreeGroup, type TreeItem, type TreeItemKey, type TreeProps } from './tree-props.js';
 export { type DocumentState, default as useDocument } from './use-document.js';
 export { type TreeState, default as useTree } from './use-tree.js';

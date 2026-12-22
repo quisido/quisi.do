@@ -1,9 +1,5 @@
 import type { User } from '@sentry/browser';
-import {
-  browserProfilingIntegration,
-  init,
-  replayIntegration,
-} from '@sentry/browser';
+import { browserProfilingIntegration, init, replayIntegration } from '@sentry/browser';
 import type { DataCollection } from '@sentry/core';
 import { setUser } from '@sentry/core';
 import { useEffect, useMemo } from 'react';
@@ -13,43 +9,25 @@ import { useAuthentication } from '../contexts/authentication.js';
 import validateString from '../utils/validate-string.js';
 
 const BROWSER_PROFILING_INTEGRATION = browserProfilingIntegration();
-const ENVIRONMENT: string = validateString(
-  import.meta.env['SENTRY_ENVIRONMENT'],
-);
+const ENVIRONMENT: string = validateString(import.meta.env['SENTRY_ENVIRONMENT']);
 const RELEASE: string = GITHUB_SHA ?? 'unknown';
 
 const DATA_COLLECTION: DataCollection = {
   cookies: true,
   frameContextLines: 7,
   genAI: { inputs: true, outputs: true },
-  httpBodies: [
-    'incomingRequest',
-    'outgoingRequest',
-    'incomingResponse',
-    'outgoingResponse',
-  ],
+  httpBodies: ['incomingRequest', 'outgoingRequest', 'incomingResponse', 'outgoingResponse'],
   httpHeaders: { request: true, response: true },
   stackFrameVariables: true,
   urlQueryParams: true,
   userInfo: true,
 };
 
-const IGNORE_ERRORS: RegExp[] = [
-  /^Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+$/u,
-];
+const IGNORE_ERRORS: RegExp[] = [/^Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+$/u];
 
-const REPLAY_INTEGRATION = replayIntegration({
-  blockAllMedia: false,
-  maskAllText: false,
-});
+const REPLAY_INTEGRATION = replayIntegration({ blockAllMedia: false, maskAllText: false });
 
-const TRACE_PROPAGATION_TARGETS: string[] = [
-  'api.quisi.do',
-  'api.quisido.dev',
-  'localhost',
-  'quisi.do',
-  'quisido.dev',
-];
+const TRACE_PROPAGATION_TARGETS: string[] = ['api.quisi.do', 'api.quisido.dev', 'localhost', 'quisi.do', 'quisido.dev'];
 
 export default function useSentry(): void {
   // Contexts

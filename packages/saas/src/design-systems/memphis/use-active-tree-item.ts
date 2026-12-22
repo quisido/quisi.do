@@ -13,9 +13,7 @@ export const useActiveTreeItem = (
   treeRef: RefObject<HTMLDivElement | null>,
   items: ReadonlyArray<TreeGroup | TreeItem>,
 ): TreeNavigation => {
-  const [activeKey, setActiveKey] = useState<TreeItemKey | undefined>(
-    getFirstItemKey(items),
-  );
+  const [activeKey, setActiveKey] = useState<TreeItemKey | undefined>(getFirstItemKey(items));
   const visibleItems: readonly VisibleTreeItem[] = useMemo(
     (): readonly VisibleTreeItem[] => getVisibleItems(items),
     [items],
@@ -29,9 +27,7 @@ export const useActiveTreeItem = (
     const itemIndex: number = visibleItems.findIndex(
       (visibleItem: VisibleTreeItem): boolean => visibleItem.item.key === key,
     );
-    const nextItem: VisibleTreeItem | undefined = visibleItems.at(
-      itemIndex + offset,
-    );
+    const nextItem: VisibleTreeItem | undefined = visibleItems.at(itemIndex + offset);
 
     if (nextItem !== undefined) {
       setActiveKey(nextItem.item.key);
@@ -43,15 +39,8 @@ export const useActiveTreeItem = (
       return;
     }
 
-    treeRef.current
-      .querySelector<HTMLElement>(`[data-key="${String(activeKey)}"]`)
-      ?.focus();
+    treeRef.current.querySelector<HTMLElement>(`[data-key="${String(activeKey)}"]`)?.focus();
   }, [activeKey, treeRef]);
 
-  return {
-    activeKey: activeKey ?? getFirstItemKey(items),
-    focusItem,
-    focusItemAtOffset,
-    visibleItems,
-  };
+  return { activeKey: activeKey ?? getFirstItemKey(items), focusItem, focusItemAtOffset, visibleItems };
 };

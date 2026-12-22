@@ -13,13 +13,9 @@ const HORIZONTAL_KEY_OFFSETS: ReadonlyMap<string, number> = new Map([
   ['ArrowRight', 1],
 ]);
 
-const getKeyOffset = (
-  key: string,
-  orientation: 'horizontal' | 'vertical',
-): number | undefined => {
+const getKeyOffset = (key: string, orientation: 'horizontal' | 'vertical'): number | undefined => {
   if (orientation === 'horizontal') {
-    const horizontalOffset: number | undefined =
-      HORIZONTAL_KEY_OFFSETS.get(key);
+    const horizontalOffset: number | undefined = HORIZONTAL_KEY_OFFSETS.get(key);
     if (horizontalOffset !== undefined) {
       return horizontalOffset;
     }
@@ -28,10 +24,7 @@ const getKeyOffset = (
   return KEY_OFFSETS.get(key);
 };
 
-const getTabIndex = (
-  active: boolean,
-  disabled: boolean | undefined,
-): number => {
+const getTabIndex = (active: boolean, disabled: boolean | undefined): number => {
   if (active && disabled !== true) {
     return 0;
   }
@@ -44,19 +37,13 @@ const getNextEnabledKey = (
   key: MenuItem['key'],
   offset: number,
 ): MenuItem['key'] | undefined => {
-  const index: number = enabledItems.findIndex(
-    ({ key: itemKey }: MenuItem): boolean => itemKey === key,
-  );
-  const nextIndex: number =
-    (index + offset + enabledItems.length) % enabledItems.length;
+  const index: number = enabledItems.findIndex(({ key: itemKey }: MenuItem): boolean => itemKey === key);
+  const nextIndex: number = (index + offset + enabledItems.length) % enabledItems.length;
 
   return enabledItems.at(nextIndex)?.key;
 };
 
-const activateItem = (
-  item: MenuItem,
-  onDismiss: VoidFunction | undefined,
-): void => {
+const activateItem = (item: MenuItem, onDismiss: VoidFunction | undefined): void => {
   if (item.disabled !== true) {
     item.onSelect?.();
     onDismiss?.();
@@ -89,14 +76,8 @@ interface MenuKeyHandlerContext {
   readonly orientation: 'horizontal' | 'vertical';
 }
 
-const handleArrowKey = (
-  event: KeyboardEvent<HTMLLIElement>,
-  context: MenuKeyHandlerContext,
-): boolean => {
-  const offset: number | undefined = getKeyOffset(
-    event.key,
-    context.orientation,
-  );
+const handleArrowKey = (event: KeyboardEvent<HTMLLIElement>, context: MenuKeyHandlerContext): boolean => {
+  const offset: number | undefined = getKeyOffset(event.key, context.orientation);
   if (offset === undefined) {
     return false;
   }
@@ -106,10 +87,7 @@ const handleArrowKey = (
   return true;
 };
 
-const handleActivationKey = (
-  event: KeyboardEvent<HTMLLIElement>,
-  context: MenuKeyHandlerContext,
-): boolean => {
+const handleActivationKey = (event: KeyboardEvent<HTMLLIElement>, context: MenuKeyHandlerContext): boolean => {
   if (ACTIVATION_KEYS.has(event.key)) {
     event.preventDefault();
     activateItem(context.item, context.onDismiss);
@@ -125,19 +103,12 @@ const handleActivationKey = (
   return true;
 };
 
-const handleMenuKeyDown = (
-  event: KeyboardEvent<HTMLLIElement>,
-  context: MenuKeyHandlerContext,
-): void => {
+const handleMenuKeyDown = (event: KeyboardEvent<HTMLLIElement>, context: MenuKeyHandlerContext): void => {
   if (handleArrowKey(event, context) || handleActivationKey(event, context)) {
     return;
   }
 
-  const edgeKey: MenuItem['key'] | undefined = getEdgeKey(
-    event.key,
-    context.firstEnabledKey,
-    context.lastEnabledKey,
-  );
+  const edgeKey: MenuItem['key'] | undefined = getEdgeKey(event.key, context.firstEnabledKey, context.lastEnabledKey);
   if (edgeKey !== undefined) {
     event.preventDefault();
     context.onFocusKey(edgeKey);
@@ -229,9 +200,7 @@ interface MenuNavigation {
 
 const useMenuNavigation = (menuItems: readonly MenuItem[]): MenuNavigation => {
   const enabledItems: readonly MenuItem[] = menuItems.filter(isItemEnabled);
-  const [activeKey, setActiveKey] = useState<MenuItem['key'] | undefined>(
-    enabledItems.at(0)?.key,
-  );
+  const [activeKey, setActiveKey] = useState<MenuItem['key'] | undefined>(enabledItems.at(0)?.key);
   const menuRef = useRef<HTMLUListElement>(null);
 
   const focusItem = (key: MenuItem['key']): void => {
@@ -241,11 +210,7 @@ const useMenuNavigation = (menuItems: readonly MenuItem[]): MenuNavigation => {
   };
 
   const focusRelative = (key: MenuItem['key'], offset: number): void => {
-    const nextKey: MenuItem['key'] | undefined = getNextEnabledKey(
-      enabledItems,
-      key,
-      offset,
-    );
+    const nextKey: MenuItem['key'] | undefined = getNextEnabledKey(enabledItems, key, offset);
     if (nextKey !== undefined) {
       focusItem(nextKey);
     }
@@ -254,21 +219,11 @@ const useMenuNavigation = (menuItems: readonly MenuItem[]): MenuNavigation => {
   return { activeKey, enabledItems, focusItem, focusRelative, menuRef };
 };
 
-export default function Menu({
-  items: menuItems,
-  onDismiss,
-  orientation = 'vertical',
-}: MenuProps): ReactElement {
-  const { activeKey, enabledItems, focusItem, focusRelative, menuRef } =
-    useMenuNavigation(menuItems);
+export default function Menu({ items: menuItems, onDismiss, orientation = 'vertical' }: MenuProps): ReactElement {
+  const { activeKey, enabledItems, focusItem, focusRelative, menuRef } = useMenuNavigation(menuItems);
 
   return (
-    <ul
-      aria-orientation={orientation}
-      className={classes['menu']}
-      ref={menuRef}
-      role="menu"
-    >
+    <ul aria-orientation={orientation} className={classes['menu']} ref={menuRef} role="menu">
       <Decor />
       {menuItems.map((item: MenuItem): ReactElement => (
         <MenuItemComponent

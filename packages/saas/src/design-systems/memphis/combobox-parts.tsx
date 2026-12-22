@@ -1,9 +1,4 @@
-import type {
-  ChangeEvent,
-  KeyboardEvent,
-  MouseEvent,
-  ReactElement,
-} from 'react';
+import type { ChangeEvent, KeyboardEvent, MouseEvent, ReactElement } from 'react';
 import type { ComboboxProps } from '../core/combobox-props.js';
 import classes from './combobox.module.scss';
 import { handleComboboxKeyDown } from './combobox-key-nav.js';
@@ -16,15 +11,8 @@ interface ComboboxPartProps {
   readonly view: ComboboxView;
 }
 
-const applyFilter = (
-  props: ComboboxProps,
-  view: ComboboxView,
-  filterValue: string,
-): void => {
-  const activeOption: string | undefined = getFilteredOptions(
-    props.options,
-    filterValue,
-  ).at(0);
+const applyFilter = (props: ComboboxProps, view: ComboboxView, filterValue: string): void => {
+  const activeOption: string | undefined = getFilteredOptions(props.options, filterValue).at(0);
 
   view.dispatch({ activeOption, filterValue, type: 'filter' });
 };
@@ -34,27 +22,16 @@ const getActiveDescendant = (
   optionIdPrefix: string,
   state: ComboboxState,
 ): string | undefined => {
-  if (
-    !state.expanded ||
-    filteredOptions.length === 0 ||
-    state.activeOptionIndex < 0
-  ) {
+  if (!state.expanded || filteredOptions.length === 0 || state.activeOptionIndex < 0) {
     return undefined;
   }
 
   return getActiveOptionId(optionIdPrefix, state.activeOptionIndex);
 };
 
-const getListboxVisible = (
-  state: ComboboxState,
-  optionCount: number,
-): boolean => state.expanded && optionCount > 0;
+const getListboxVisible = (state: ComboboxState, optionCount: number): boolean => state.expanded && optionCount > 0;
 
-const handleInputKeyDown = (
-  event: KeyboardEvent<HTMLInputElement>,
-  props: ComboboxProps,
-  view: ComboboxView,
-): void => {
+const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>, props: ComboboxProps, view: ComboboxView): void => {
   if (!view.interactive) {
     return;
   }
@@ -68,20 +45,13 @@ const handleInputKeyDown = (
   });
 };
 
-export const ComboboxInput = ({
-  props,
-  view,
-}: ComboboxPartProps): ReactElement => {
+export const ComboboxInput = ({ props, view }: ComboboxPartProps): ReactElement => {
   const { disabled, readOnly } = props;
   const { dispatch, filteredOptions, ids, inputRef, interactive, state } = view;
 
   return (
     <input
-      aria-activedescendant={getActiveDescendant(
-        filteredOptions,
-        ids.optionIdPrefix,
-        state,
-      )}
+      aria-activedescendant={getActiveDescendant(filteredOptions, ids.optionIdPrefix, state)}
       aria-autocomplete="both"
       aria-controls={ids.listBoxId}
       aria-expanded={getListboxVisible(state, filteredOptions.length)}
@@ -114,10 +84,7 @@ export const ComboboxInput = ({
   );
 };
 
-export const ComboboxListbox = ({
-  props,
-  view,
-}: ComboboxPartProps): ReactElement => {
+export const ComboboxListbox = ({ props, view }: ComboboxPartProps): ReactElement => {
   const { disabled, readOnly } = props;
   const { dispatch, filteredOptions, ids, inputRef, listBoxRef, state } = view;
 

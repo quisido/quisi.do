@@ -13,8 +13,7 @@ const mapMessageToString = (value: IcuMessage | string): string => {
 };
 
 export default function mapAuditDetailsToString(
-  details:
-    AuditDetails | AuditDetails.ListSectionItem | AuditDetails.ListableDetail,
+  details: AuditDetails | AuditDetails.ListSectionItem | AuditDetails.ListableDetail,
 ): string {
   switch (details.type) {
     case 'checklist':
@@ -24,9 +23,7 @@ export default function mapAuditDetailsToString(
     case 'opportunity':
     case 'screenshot':
     case 'treemap-data': {
-      throw new Error(`Unsupported audit detail type: ${details.type}`, {
-        cause: details,
-      });
+      throw new Error(`Unsupported audit detail type: ${details.type}`, { cause: details });
     }
 
     case 'debugdata':

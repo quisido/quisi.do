@@ -21,9 +21,7 @@ const { Figure } = await importTestedDesignSystem();
 describe('Figure', (): void => {
   describe('caption', (): void => {
     it('should be supported', (): void => {
-      const { getByName, getByRole } = render(
-        <Figure caption="Test caption">Test content</Figure>,
-      );
+      const { getByName, getByRole } = render(<Figure caption="Test caption">Test content</Figure>);
 
       const figure: HTMLElement = getByName('figure', 'Test caption');
       const figureCaption: HTMLElement = getFigureCaption(figure);
@@ -33,14 +31,11 @@ describe('Figure', (): void => {
     });
 
     it('should be referenced as the accessible name when no label is provided', (): void => {
-      const { getByName } = render(
-        <Figure caption="Visible figure caption">Test content</Figure>,
-      );
+      const { getByName } = render(<Figure caption="Visible figure caption">Test content</Figure>);
 
       const figure: HTMLElement = getByName('figure', 'Visible figure caption');
       const figureCaption: HTMLElement = getFigureCaption(figure);
-      const [captionLabel]: HTMLCollectionOf<HTMLElement> =
-        figureCaption.getElementsByTagName('div');
+      const [captionLabel]: HTMLCollectionOf<HTMLElement> = figureCaption.getElementsByTagName('div');
       assert(captionLabel !== undefined);
 
       expect(figure).toHaveAttribute('aria-labelledby', captionLabel.id);
@@ -64,19 +59,12 @@ describe('Figure', (): void => {
 
     describe('position', (): void => {
       it('should default to start or end', (): void => {
-        const { getByName } = render(
-          <Figure caption="Test default caption position">Test content</Figure>,
-        );
+        const { getByName } = render(<Figure caption="Test default caption position">Test content</Figure>);
 
-        const figure: HTMLElement = getByName(
-          'figure',
-          'Test default caption position',
-        );
+        const figure: HTMLElement = getByName('figure', 'Test default caption position');
 
         const figureCaption: HTMLElement = getFigureCaption(figure);
-        const nonGenericChildren: Element[] = [...figure.children].filter(
-          isNonGenericRole,
-        );
+        const nonGenericChildren: Element[] = [...figure.children].filter(isNonGenericRole);
 
         const firstChild: Element | undefined = nonGenericChildren.shift();
         const lastChild: Element | undefined = nonGenericChildren.pop();
@@ -91,10 +79,7 @@ describe('Figure', (): void => {
           </Figure>,
         );
 
-        const figure: HTMLElement = getByName(
-          'figure',
-          'Test start caption position',
-        );
+        const figure: HTMLElement = getByName('figure', 'Test start caption position');
 
         const figureCaption: HTMLElement = getFigureCaption(figure);
 
@@ -108,16 +93,11 @@ describe('Figure', (): void => {
           </Figure>,
         );
 
-        const figure: HTMLElement = getByName(
-          'figure',
-          'Test end caption position',
-        );
+        const figure: HTMLElement = getByName('figure', 'Test end caption position');
 
         const figureCaption: HTMLElement = getFigureCaption(figure);
 
-        expect(figureCaption).toBe(
-          [...figure.children].findLast(isNonGenericRole),
-        );
+        expect(figureCaption).toBe([...figure.children].findLast(isNonGenericRole));
       });
     });
   });
@@ -140,14 +120,12 @@ describe('Figure', (): void => {
     );
 
     const figure: HTMLElement = getByDescription('figure', 'Visible summary');
-    const descriptionId: string | null =
-      figure.getAttribute('aria-describedby');
+    const descriptionId: string | null = figure.getAttribute('aria-describedby');
     if (descriptionId === null) {
       throw new Error('Expected figure to reference a description.');
     }
 
-    const description: HTMLElement | null =
-      window.document.getElementById(descriptionId);
+    const description: HTMLElement | null = window.document.getElementById(descriptionId);
     if (description === null) {
       throw new Error('Expected figure description element.');
     }
@@ -176,8 +154,7 @@ describe('Figure', (): void => {
       throw new Error('Expected figure to reference detailed content.');
     }
 
-    const details: HTMLElement | null =
-      window.document.getElementById(detailsId);
+    const details: HTMLElement | null = window.document.getElementById(detailsId);
     if (details === null) {
       throw new Error('Expected figure details element.');
     }
@@ -188,9 +165,7 @@ describe('Figure', (): void => {
   });
 
   it('should support labels', (): void => {
-    const { getByName } = render(
-      <Figure label="Test label">Test content</Figure>,
-    );
+    const { getByName } = render(<Figure label="Test label">Test content</Figure>);
 
     getByName('figure', 'Test label');
   });

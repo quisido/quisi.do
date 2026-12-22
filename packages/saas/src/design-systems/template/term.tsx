@@ -10,10 +10,7 @@ import classes from './term.module.scss';
  * _Do not_ use interactive elements such as links within a term.
  * @see {@link https://w3c.github.io/aria/#term | WAI-ARIA `term` role}
  */
-export default function Term({
-  children,
-  definitionId,
-}: TermProps): ReactElement {
+export default function Term({ children, definitionId }: TermProps): ReactElement {
   return (
     <dfn aria-details={definitionId} className={classes['term']} role="term">
       {children}

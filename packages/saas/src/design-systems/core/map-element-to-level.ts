@@ -24,10 +24,7 @@ interface State {
   readonly shouldCheckPreviousSiblings: boolean;
 }
 
-const getParent = ({
-  checked,
-  element,
-}: Pick<State, 'checked' | 'element'>): HTMLElement | null => {
+const getParent = ({ checked, element }: Pick<State, 'checked' | 'element'>): HTMLElement | null => {
   const parent: HTMLElement | null = element.parentElement;
   if (parent === null) {
     return null;
@@ -40,10 +37,7 @@ const getParent = ({
   return parent;
 };
 
-const getPreviousSibling = ({
-  checked,
-  element,
-}: Pick<State, 'checked' | 'element'>): Element | null => {
+const getPreviousSibling = ({ checked, element }: Pick<State, 'checked' | 'element'>): Element | null => {
   const previousSibling: Element | null = element.previousElementSibling;
   if (previousSibling === null) {
     return null;
@@ -56,11 +50,7 @@ const getPreviousSibling = ({
   return previousSibling;
 };
 
-const getElementLevel = ({
-  checked,
-  element,
-  shouldCheckPreviousSiblings,
-}: State): number | undefined => {
+const getElementLevel = ({ checked, element, shouldCheckPreviousSiblings }: State): number | undefined => {
   checked.add(element);
 
   // If this element has an explicit level,
@@ -69,10 +59,7 @@ const getElementLevel = ({
     try {
       return safeParseInt(levelAttribute);
     } catch (err: unknown) {
-      throw new Error(
-        `Invalid level for ${element.nodeName} element: ${levelAttribute}`,
-        { cause: err },
-      );
+      throw new Error(`Invalid level for ${element.nodeName} element: ${levelAttribute}`, { cause: err });
     }
   }
 
@@ -81,25 +68,14 @@ const getElementLevel = ({
   if (labelId !== null) {
     const label: HTMLElement | null = window.document.getElementById(labelId);
     if (label !== null && !checked.has(label)) {
-      return getElementLevel({
-        checked,
-        element: label,
-        shouldCheckPreviousSiblings,
-      });
+      return getElementLevel({ checked, element: label, shouldCheckPreviousSiblings });
     }
   }
 
   if (shouldCheckPreviousSiblings) {
-    const previousSibling: Element | null = getPreviousSibling({
-      checked,
-      element,
-    });
+    const previousSibling: Element | null = getPreviousSibling({ checked, element });
     if (previousSibling !== null) {
-      return getElementLevel({
-        checked,
-        element: previousSibling,
-        shouldCheckPreviousSiblings: true,
-      });
+      return getElementLevel({ checked, element: previousSibling, shouldCheckPreviousSiblings: true });
     }
   }
 
@@ -126,11 +102,5 @@ const getElementLevel = ({
 };
 
 export default function mapElementToLevel(element: Element): number {
-  return (
-    getElementLevel({
-      checked: new Set(),
-      element,
-      shouldCheckPreviousSiblings: true,
-    }) ?? 1
-  );
+  return getElementLevel({ checked: new Set(), element, shouldCheckPreviousSiblings: true }) ?? 1;
 }

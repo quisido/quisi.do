@@ -5,9 +5,7 @@ import classes from './page.module.scss';
 
 const YEAR: number = new Date().getFullYear();
 
-export default function Page({
-  children,
-}: Readonly<PropsWithChildren>): ReactElement {
+export default function Page({ children }: Readonly<PropsWithChildren>): ReactElement {
   return (
     <Document
       banner={

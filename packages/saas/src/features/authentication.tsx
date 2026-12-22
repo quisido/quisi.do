@@ -13,19 +13,14 @@ const isUnauthenticatedResponseCode = (code: unknown): boolean =>
   code === WhoAmIResponseCode.MissingAuthnId ||
   code === WhoAmIResponseCode.Throttled;
 
-export default function AuthenticationFeature({
-  children,
-}: Readonly<PropsWithChildren>): ReactElement {
+export default function AuthenticationFeature({ children }: Readonly<PropsWithChildren>): ReactElement {
   // States
   const state = useAsyncState<AuthenticationType>();
 
   const requestEvent = useEffectEvent(state.request);
   useEffect((): void => {
     void requestEvent(async (): Promise<AuthenticationType> => {
-      const response: Response = await fetch(WHOAMI, {
-        credentials: 'include',
-        redirect: 'error',
-      });
+      const response: Response = await fetch(WHOAMI, { credentials: 'include', redirect: 'error' });
 
       /**
        * Technical debt: We want to emit the following errors, but our
@@ -53,7 +48,5 @@ export default function AuthenticationFeature({
     });
   }, []);
 
-  return (
-    <AuthenticationProvider value={state}>{children}</AuthenticationProvider>
-  );
+  return <AuthenticationProvider value={state}>{children}</AuthenticationProvider>;
 }

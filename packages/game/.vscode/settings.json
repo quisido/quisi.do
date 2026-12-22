@@ -8,7 +8,6 @@
     ".cache/": true,
     ".tests/": true,
     "node_modules/": true,
-    "vitest.config.ts.timestamp-*-*.mjs": true,
   },
   "search.exclude": {
     "_site/": true,

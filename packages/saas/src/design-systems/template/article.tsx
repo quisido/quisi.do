@@ -25,20 +25,11 @@ import Heading from './heading.js';
  * position-in-set and set-size.
  * @see {@link https://w3c.github.io/aria/#article | WAI-ARIA `article` role}
  */
-export default function Article({
-  children,
-  heading,
-  labelledBy,
-  tabbable = false,
-}: ArticleProps): ReactElement {
+export default function Article({ children, heading, labelledBy, tabbable = false }: ArticleProps): ReactElement {
   const headingId: string = useId();
 
   return (
-    <article
-      aria-labelledby={labelledBy ?? headingId}
-      className={classes['article']}
-      tabIndex={tabbable ? 0 : -1}
-    >
+    <article aria-labelledby={labelledBy ?? headingId} className={classes['article']} tabIndex={tabbable ? 0 : -1}>
       <Heading id={headingId}>{heading}</Heading>
       {children}
     </article>

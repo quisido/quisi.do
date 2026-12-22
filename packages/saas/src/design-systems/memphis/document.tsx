@@ -5,12 +5,7 @@ import Banner from './banner.js';
 import ContentInfo from './content-info.js';
 import classes from './document.module.scss';
 
-export default function Document({
-  banner,
-  children,
-  contentInfo,
-  tabbable = false,
-}: DocumentProps): ReactElement {
+export default function Document({ banner, children, contentInfo, tabbable = false }: DocumentProps): ReactElement {
   const { tabIndex } = useDocument({ tabbable });
 
   return (

@@ -25,14 +25,6 @@
       "path": "packages/csp",
     },
     {
-      "name": "📦 authn-shared",
-      "path": "packages/authn-shared",
-    },
-    {
-      "name": "📦 csp-shared",
-      "path": "packages/csp-shared",
-    },
-    {
       "name": "📦 fmrs",
       "path": "packages/fmrs",
     },

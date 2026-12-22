@@ -7,10 +7,7 @@ import classes from './navigation.module.scss';
  * (usually links) for navigating the document or related documents.
  * @see {@link https://w3c.github.io/aria/#navigation | WAI-ARIA `navigation` role}
  */
-export default function Navigation({
-  children,
-  label,
-}: NavigationProps): ReactElement {
+export default function Navigation({ children, label }: NavigationProps): ReactElement {
   return (
     <nav aria-label={label} className={classes['navigation']}>
       {children}

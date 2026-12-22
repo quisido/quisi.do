@@ -110,9 +110,6 @@ describe('ToggleButton', (): void => {
       </ToggleButton>,
     );
 
-    expect(getByName('button', 'Pin message')).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(getByName('button', 'Pin message')).toHaveAttribute('aria-pressed', 'true');
   });
 });

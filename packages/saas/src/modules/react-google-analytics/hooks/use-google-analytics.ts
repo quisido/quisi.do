@@ -12,13 +12,9 @@ interface Props {
   readonly userData?: UserData | undefined;
 }
 
-export default function useGoogleAnalytics({
-  trackingId,
-  userData,
-}: Props): void {
+export default function useGoogleAnalytics({ trackingId, userData }: Props): void {
   // States
-  const googleAnalyticsUserData: GoogleAnalyticsUserData | undefined =
-    useUserData(userData);
+  const googleAnalyticsUserData: GoogleAnalyticsUserData | undefined = useUserData(userData);
 
   // Effects
   useScript(trackingId);

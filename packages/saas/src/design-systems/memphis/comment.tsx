@@ -2,14 +2,7 @@ import type { ReactElement } from 'react';
 import type { CommentProps } from '../core/comment-props.js';
 import classes from './comment.module.scss';
 
-export default function Comment({
-  children,
-  id,
-  label,
-  level,
-  positionInSet,
-  setSize,
-}: CommentProps): ReactElement {
+export default function Comment({ children, id, label, level, positionInSet, setSize }: CommentProps): ReactElement {
   return (
     <div
       aria-label={label}

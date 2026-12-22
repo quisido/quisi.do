@@ -10,9 +10,6 @@ const navigate = (route: string, method: 'push' | 'replace' = 'push'): void => {
   }
 };
 
-export default function useNavigation(): (
-  route: string,
-  method?: 'push' | 'replace',
-) => void {
+export default function useNavigation(): (route: string, method?: 'push' | 'replace') => void {
   return navigate;
 }

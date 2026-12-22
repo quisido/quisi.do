@@ -6,9 +6,7 @@ const { Comment } = await importTestedDesignSystem();
 
 describe('Comment', (): void => {
   it('should be a comment', (): void => {
-    const { getByName } = render(
-      <Comment label="Test comment">Test comment content</Comment>,
-    );
+    const { getByName } = render(<Comment label="Test comment">Test comment content</Comment>);
 
     const comment: HTMLElement = getByName('comment', 'Test comment');
 
@@ -45,9 +43,7 @@ describe('Comment', (): void => {
   });
 
   it('should defer missing hierarchy metadata to user agents', (): void => {
-    const { getByName } = render(
-      <Comment label="Implicit hierarchy">Implicit hierarchy content</Comment>,
-    );
+    const { getByName } = render(<Comment label="Implicit hierarchy">Implicit hierarchy content</Comment>);
 
     const comment: HTMLElement = getByName('comment', 'Implicit hierarchy');
 

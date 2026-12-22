@@ -13,16 +13,9 @@ import classes from './mark.module.scss';
  *   activity, such as highlighting text matches found by a search feature.
  * @see {@link https://w3c.github.io/aria/#mark | WAI-ARIA `mark` role}
  */
-export default function Mark({
-  children,
-  describedBy,
-}: MarkProps): ReactElement {
+export default function Mark({ children, describedBy }: MarkProps): ReactElement {
   return (
-    <mark
-      aria-describedby={describedBy}
-      className={classes['mark']}
-      role="mark"
-    >
+    <mark aria-describedby={describedBy} className={classes['mark']} role="mark">
       {children}
     </mark>
   );

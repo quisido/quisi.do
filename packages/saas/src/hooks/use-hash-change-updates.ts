@@ -21,10 +21,7 @@ export default function useHashChangeUpdates(): void {
       // Delay update until `window.location.hash` has updated.
       forceUpdateTimeout = window.setTimeout(forceUpdate, HASH_CHANGE_DELAY);
     };
-    window.addEventListener('hashchange', handler, {
-      once: false,
-      passive: true,
-    });
+    window.addEventListener('hashchange', handler, { once: false, passive: true });
     return (): void => {
       window.clearTimeout(forceUpdateTimeout);
       window.removeEventListener('hashchange', handler);

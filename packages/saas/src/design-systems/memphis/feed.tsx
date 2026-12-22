@@ -83,10 +83,7 @@ const FeedArticles = ({
           onNearStart();
         }
 
-        if (
-          index >= articles.length - END_THRESHOLD_COUNT &&
-          onNearEnd !== undefined
-        ) {
+        if (index >= articles.length - END_THRESHOLD_COUNT && onNearEnd !== undefined) {
           onNearEnd();
         }
       };
@@ -104,11 +101,7 @@ const FeedArticles = ({
   </>
 );
 
-const FeedControlArticle = ({
-  buttonText,
-  disabled,
-  onClick,
-}: FeedControlArticleProps): ReactElement => {
+const FeedControlArticle = ({ buttonText, disabled, onClick }: FeedControlArticleProps): ReactElement => {
   const buttonId: string = useId();
 
   const handleFocus = (event: FocusEvent<HTMLElement>): void => {
@@ -116,20 +109,9 @@ const FeedControlArticle = ({
   };
 
   return (
-    <article
-      aria-labelledby={buttonId}
-      className={classes['article']}
-      onFocus={handleFocus}
-      tabIndex={0}
-    >
+    <article aria-labelledby={buttonId} className={classes['article']} onFocus={handleFocus} tabIndex={0}>
       <span aria-hidden="true" className={classes['control-sun']} />
-      <button
-        className={classes['load-button']}
-        disabled={disabled}
-        id={buttonId}
-        onClick={onClick}
-        type="button"
-      >
+      <button className={classes['load-button']} disabled={disabled} id={buttonId} onClick={onClick} type="button">
         <span aria-hidden="true">✦</span>
         {buttonText}
         <span aria-hidden="true">→</span>
@@ -164,11 +146,7 @@ export default function Feed({
         role="feed"
       >
         {feed.handlePrepend !== undefined && (
-          <FeedControlArticle
-            buttonText="Prepend articles"
-            disabled={feed.prepending}
-            onClick={feed.handlePrepend}
-          />
+          <FeedControlArticle buttonText="Prepend articles" disabled={feed.prepending} onClick={feed.handlePrepend} />
         )}
         <FeedArticles
           articles={articles}
@@ -178,11 +156,7 @@ export default function Feed({
           setSize={setSize}
         />
         {feed.handleAppend !== undefined && (
-          <FeedControlArticle
-            buttonText="Append articles"
-            disabled={feed.appending}
-            onClick={feed.handleAppend}
-          />
+          <FeedControlArticle buttonText="Append articles" disabled={feed.appending} onClick={feed.handleAppend} />
         )}
       </section>
     </>

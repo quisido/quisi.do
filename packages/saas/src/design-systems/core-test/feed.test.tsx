@@ -65,13 +65,7 @@ describe('Feed', (): void => {
     const append: HTMLElement = getByName('article', 'Append articles');
 
     expect(getRoleCount('article')).toBe(5);
-    expect(Array.from(feed.children)).toStrictEqual([
-      prepend,
-      first,
-      second,
-      third,
-      append,
-    ]);
+    expect(Array.from(feed.children)).toStrictEqual([prepend, first, second, third, append]);
     expect(prepend).toHaveAttribute('tabindex', '0');
     expect(append).toHaveAttribute('tabindex', '0');
     expect(getByName('button', 'Prepend articles')).toBeInTheDocument();
@@ -103,11 +97,7 @@ describe('Feed', (): void => {
     const { clickButton, getByName } = render(
       <>
         <span id="test-feed-label-id">News feed</span>
-        <Feed
-          articles={ARTICLES}
-          labelledBy="test-feed-label-id"
-          onAppend={handleAppend}
-        />
+        <Feed articles={ARTICLES} labelledBy="test-feed-label-id" onAppend={handleAppend} />
       </>,
     );
 
@@ -138,11 +128,7 @@ describe('Feed', (): void => {
     const { clickButton, getByName, rerender } = render(
       <>
         <span id="test-feed-label-id">News feed</span>
-        <Feed
-          articles={ARTICLES}
-          labelledBy="test-feed-label-id"
-          onAppend={handleAppend}
-        />
+        <Feed articles={ARTICLES} labelledBy="test-feed-label-id" onAppend={handleAppend} />
       </>,
     );
 
@@ -155,14 +141,7 @@ describe('Feed', (): void => {
       <>
         <span id="test-feed-label-id">News feed</span>
         <Feed
-          articles={[
-            ...ARTICLES,
-            {
-              children: 'Fourth content',
-              heading: 'Fourth article',
-              key: 'fourth',
-            },
-          ]}
+          articles={[...ARTICLES, { children: 'Fourth content', heading: 'Fourth article', key: 'fourth' }]}
           labelledBy="test-feed-label-id"
           onAppend={handleAppend}
         />
@@ -193,11 +172,7 @@ describe('Feed', (): void => {
     const { clickButton, getByName } = render(
       <>
         <span id="test-feed-label-id">News feed</span>
-        <Feed
-          articles={ARTICLES}
-          labelledBy="test-feed-label-id"
-          onPrepend={handlePrepend}
-        />
+        <Feed articles={ARTICLES} labelledBy="test-feed-label-id" onPrepend={handlePrepend} />
       </>,
     );
 
@@ -228,11 +203,7 @@ describe('Feed', (): void => {
     const { clickButton, getByName, rerender } = render(
       <>
         <span id="test-feed-label-id">News feed</span>
-        <Feed
-          articles={ARTICLES}
-          labelledBy="test-feed-label-id"
-          onPrepend={handlePrepend}
-        />
+        <Feed articles={ARTICLES} labelledBy="test-feed-label-id" onPrepend={handlePrepend} />
       </>,
     );
 
@@ -245,14 +216,7 @@ describe('Feed', (): void => {
       <>
         <span id="test-feed-label-id">News feed</span>
         <Feed
-          articles={[
-            {
-              children: 'Intro content',
-              heading: 'Intro article',
-              key: 'intro',
-            },
-            ...ARTICLES,
-          ]}
+          articles={[{ children: 'Intro content', heading: 'Intro article', key: 'intro' }, ...ARTICLES]}
           labelledBy="test-feed-label-id"
           onPrepend={handlePrepend}
         />
@@ -263,10 +227,7 @@ describe('Feed', (): void => {
     const intro: HTMLElement = getByName('article', 'Intro article');
 
     expect(feed).toHaveAttribute('aria-busy', 'true');
-    expect(Array.from(feed.children).slice(0, 2)).toStrictEqual([
-      prepend,
-      intro,
-    ]);
+    expect(Array.from(feed.children).slice(0, 2)).toStrictEqual([prepend, intro]);
 
     resolvePrepend();
     await waitFor((): void => {
@@ -283,11 +244,7 @@ describe('Feed', (): void => {
     const { clickButton, getByDescription, getByName, getByRole } = render(
       <>
         <span id="load-failures-not-busy">News feed</span>
-        <Feed
-          articles={ARTICLES}
-          labelledBy="load-failures-not-busy"
-          onAppend={handleAppend}
-        />
+        <Feed articles={ARTICLES} labelledBy="load-failures-not-busy" onAppend={handleAppend} />
       </>,
     );
 
@@ -360,13 +317,7 @@ describe('Feed', (): void => {
         <>
           <span id="test-feed-label-id">Test feed</span>
           <Feed
-            articles={[
-              {
-                children: 'First content',
-                heading: 'First article',
-                key: 'first',
-              },
-            ]}
+            articles={[{ children: 'First content', heading: 'First article', key: 'first' }]}
             labelledBy="test-feed-label-id"
           />
         </>,
@@ -378,9 +329,7 @@ describe('Feed', (): void => {
     });
 
     it('should scroll an article into view when focused', (): void => {
-      const scrollIntoView = vi
-        .spyOn(HTMLElement.prototype, 'scrollIntoView')
-        .mockReturnValue(undefined);
+      const scrollIntoView = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockReturnValue(undefined);
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
@@ -433,13 +382,7 @@ describe('Feed', (): void => {
           <span id="test-feed-label-id">Test feed</span>
           <span id="external-article-label-id">Externally labelled story</span>
           <Feed
-            articles={[
-              {
-                children: 'Story content',
-                key: 'story',
-                labelledBy: 'external-article-label-id',
-              },
-            ]}
+            articles={[{ children: 'Story content', key: 'story', labelledBy: 'external-article-label-id' }]}
             labelledBy="test-feed-label-id"
           />
         </>,
@@ -476,16 +419,8 @@ describe('Feed', (): void => {
           <span id="test-feed-label-id">Test feed</span>
           <Feed
             articles={[
-              {
-                children: 'First content',
-                heading: 'First article',
-                key: 'first',
-              },
-              {
-                children: 'Second content',
-                heading: 'Second article',
-                key: 'second',
-              },
+              { children: 'First content', heading: 'First article', key: 'first' },
+              { children: 'Second content', heading: 'Second article', key: 'second' },
             ]}
             articlesOffset={2}
             labelledBy="test-feed-label-id"
@@ -517,17 +452,11 @@ describe('Feed', (): void => {
     });
 
     it('should request prepended articles before focus reaches the start', (): void => {
-      const handlePrepend = vi.fn<() => Promise<void>>(
-        async (): Promise<void> => Promise.resolve(),
-      );
+      const handlePrepend = vi.fn<() => Promise<void>>(async (): Promise<void> => Promise.resolve());
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
-          <Feed
-            articles={ARTICLES}
-            labelledBy="test-feed-label-id"
-            onPrepend={handlePrepend}
-          />
+          <Feed articles={ARTICLES} labelledBy="test-feed-label-id" onPrepend={handlePrepend} />
         </>,
       );
 
@@ -537,17 +466,11 @@ describe('Feed', (): void => {
     });
 
     it('should request appended articles before focus reaches the end', (): void => {
-      const handleAppend = vi.fn<() => Promise<void>>(async (): Promise<void> =>
-        Promise.resolve(),
-      );
+      const handleAppend = vi.fn<() => Promise<void>>(async (): Promise<void> => Promise.resolve());
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
-          <Feed
-            articles={ARTICLES}
-            labelledBy="test-feed-label-id"
-            onAppend={handleAppend}
-          />
+          <Feed articles={ARTICLES} labelledBy="test-feed-label-id" onAppend={handleAppend} />
         </>,
       );
 
@@ -557,37 +480,19 @@ describe('Feed', (): void => {
     });
 
     it('should request more articles when focus reaches a descendant', (): void => {
-      const handleAppend = vi.fn<() => Promise<void>>(async (): Promise<void> =>
-        Promise.resolve(),
-      );
+      const handleAppend = vi.fn<() => Promise<void>>(async (): Promise<void> => Promise.resolve());
 
-      const handlePrepend = vi.fn<() => Promise<void>>(
-        async (): Promise<void> => Promise.resolve(),
-      );
+      const handlePrepend = vi.fn<() => Promise<void>>(async (): Promise<void> => Promise.resolve());
 
-      const scrollIntoView = vi
-        .spyOn(HTMLElement.prototype, 'scrollIntoView')
-        .mockReturnValue(undefined);
+      const scrollIntoView = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockReturnValue(undefined);
       const { focus, getByName } = render(
         <>
           <span id="test-feed-label-id">Test feed</span>
           <Feed
             articles={[
-              {
-                children: 'First content',
-                heading: 'First article',
-                key: 'first',
-              },
-              {
-                children: <button type="button">Read second</button>,
-                heading: 'Second article',
-                key: 'second',
-              },
-              {
-                children: 'Third content',
-                heading: 'Third article',
-                key: 'third',
-              },
+              { children: 'First content', heading: 'First article', key: 'first' },
+              { children: <button type="button">Read second</button>, heading: 'Second article', key: 'second' },
+              { children: 'Third content', heading: 'Third article', key: 'third' },
             ]}
             labelledBy="test-feed-label-id"
             onAppend={handleAppend}

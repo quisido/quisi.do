@@ -10,12 +10,7 @@ interface FigureCaptionProps {
   readonly nameId: string;
 }
 
-const FigureCaption = ({
-  description,
-  descriptionId,
-  name,
-  nameId,
-}: FigureCaptionProps): ReactElement | null => {
+const FigureCaption = ({ description, descriptionId, name, nameId }: FigureCaptionProps): ReactElement | null => {
   if (description === undefined && name === undefined) {
     return null;
   }
@@ -37,9 +32,11 @@ export default function Figure({
   label,
   labelledBy: labelledByProp,
 }: FigureProps): ReactElement {
-  const { describedBy, descriptionId, details, labelledBy, nameId } = useFigure(
-    { description, label, labelledBy: labelledByProp },
-  );
+  const { describedBy, descriptionId, details, labelledBy, nameId } = useFigure({
+    description,
+    label,
+    labelledBy: labelledByProp,
+  });
 
   return (
     <figure
@@ -51,12 +48,7 @@ export default function Figure({
       id={id}
     >
       {captionPosition === 'start' && (
-        <FigureCaption
-          description={description}
-          descriptionId={descriptionId}
-          name={caption}
-          nameId={nameId}
-        />
+        <FigureCaption description={description} descriptionId={descriptionId} name={caption} nameId={nameId} />
       )}
       <div aria-hidden="true" className={classes['orbit']} />
       <div aria-hidden="true" className={classes['confetti']} />
@@ -64,12 +56,7 @@ export default function Figure({
       <div aria-hidden="true" className={classes['squiggle']} />
       <div className={classes['content']}>{children}</div>
       {captionPosition === 'end' && (
-        <FigureCaption
-          description={description}
-          descriptionId={descriptionId}
-          name={caption}
-          nameId={nameId}
-        />
+        <FigureCaption description={description} descriptionId={descriptionId} name={caption} nameId={nameId} />
       )}
     </figure>
   );

@@ -40,7 +40,4 @@ interface Props {
 }
 
 export type SuggestionProps = Props &
-  (
-    | (DeletionProps & OptionalInsertionProps)
-    | (InsertionProps & OptionalDeletionProps)
-  );
+  ((DeletionProps & OptionalInsertionProps) | (InsertionProps & OptionalDeletionProps));

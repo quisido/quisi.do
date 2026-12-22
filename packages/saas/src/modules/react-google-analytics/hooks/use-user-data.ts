@@ -5,9 +5,7 @@ import type GoogleAnalyticsUserData from '../types/google-analytics-user-data.js
 import type GoogleAnalyticsUserDataAddress from '../types/google-analytics-user-data-address.js';
 import type UserData from '../types/user-data.js';
 
-export default function useUserData(
-  userData: UserData = EMPTY_OBJECT,
-): GoogleAnalyticsUserData | undefined {
+export default function useUserData(userData: UserData = EMPTY_OBJECT): GoogleAnalyticsUserData | undefined {
   const {
     address: userDataAddress = EMPTY_OBJECT,
     email,
@@ -16,21 +14,11 @@ export default function useUserData(
     phoneNumberSha256,
   } = userData;
 
-  const {
-    city,
-    country,
-    firstName,
-    firstNameSha256,
-    lastName,
-    lastNameSha256,
-    postalCode,
-    region,
-    street,
-  } = userDataAddress;
+  const { city, country, firstName, firstNameSha256, lastName, lastNameSha256, postalCode, region, street } =
+    userDataAddress;
 
   // States
-  const googleAnalyticsUserDataAddress:
-    GoogleAnalyticsUserDataAddress | undefined = useMemo(():
+  const googleAnalyticsUserDataAddress: GoogleAnalyticsUserDataAddress | undefined = useMemo(():
     GoogleAnalyticsUserDataAddress | undefined => {
     const newGoogleAnalyticsUserDataAddress: GoogleAnalyticsUserDataAddress = {
       city,
@@ -49,17 +37,7 @@ export default function useUserData(
     }
 
     return newGoogleAnalyticsUserDataAddress;
-  }, [
-    city,
-    country,
-    firstName,
-    firstNameSha256,
-    lastName,
-    lastNameSha256,
-    postalCode,
-    region,
-    street,
-  ]);
+  }, [city, country, firstName, firstNameSha256, lastName, lastNameSha256, postalCode, region, street]);
 
   return useMemo((): GoogleAnalyticsUserData | undefined => {
     const newGoogleAnalyticsUserData: GoogleAnalyticsUserData = {
@@ -75,11 +53,5 @@ export default function useUserData(
     }
 
     return newGoogleAnalyticsUserData;
-  }, [
-    email,
-    emailAddressSha256,
-    googleAnalyticsUserDataAddress,
-    phoneNumber,
-    phoneNumberSha256,
-  ]);
+  }, [email, emailAddressSha256, googleAnalyticsUserDataAddress, phoneNumber, phoneNumberSha256]);
 }

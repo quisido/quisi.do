@@ -10,14 +10,6 @@ import classes from './separator.module.scss';
  * sections of a page.
  *@see {@link https://w3c.github.io/aria/#separator | WAI-ARIA `separator` role}
  */
-export default function Separator({
-  orientation,
-}: SeparatorProps): ReactElement {
-  return (
-    <hr
-      aria-orientation={orientation}
-      className={classes['separator']}
-      role="separator"
-    />
-  );
+export default function Separator({ orientation }: SeparatorProps): ReactElement {
+  return <hr aria-orientation={orientation} className={classes['separator']} role="separator" />;
 }

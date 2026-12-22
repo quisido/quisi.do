@@ -6,9 +6,7 @@ const { Link } = await importTestedDesignSystem();
 
 describe('Link', (): void => {
   it('should expose an internal resource as a native link', (): void => {
-    const { getByName, getRoleCount } = render(
-      <Link href="/vitest">Internal resource</Link>,
-    );
+    const { getByName, getRoleCount } = render(<Link href="/vitest">Internal resource</Link>);
 
     const link: HTMLElement = getByName('link', 'Internal resource');
 
@@ -18,9 +16,7 @@ describe('Link', (): void => {
   });
 
   it('should expose an external resource as a native link', (): void => {
-    const { getByName } = render(
-      <Link href="https://quisido.dev/vitest">External resource</Link>,
-    );
+    const { getByName } = render(<Link href="https://quisido.dev/vitest">External resource</Link>);
 
     const link: HTMLElement = getByName('link', 'External resource');
 
@@ -92,10 +88,7 @@ describe('Link', (): void => {
 
     try {
       const link: HTMLElement = getByName('link', 'Tracked resource');
-      const event = new MouseEvent('click', {
-        bubbles: true,
-        cancelable: true,
-      });
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
 
       expect(link.dispatchEvent(event)).toBe(true);
       expect(event.defaultPrevented).toBe(false);

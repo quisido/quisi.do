@@ -16,21 +16,13 @@ describe('MenuBar', (): void => {
   it('should default to horizontal orientation', (): void => {
     const { getByRole } = render(<MenuBar>Commands</MenuBar>);
 
-    expect(getByRole('menubar')).toHaveAttribute(
-      'aria-orientation',
-      'horizontal',
-    );
+    expect(getByRole('menubar')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
   it('should support vertical orientation', (): void => {
-    const { getByRole } = render(
-      <MenuBar orientation="vertical">Commands</MenuBar>,
-    );
+    const { getByRole } = render(<MenuBar orientation="vertical">Commands</MenuBar>);
 
-    expect(getByRole('menubar')).toHaveAttribute(
-      'aria-orientation',
-      'vertical',
-    );
+    expect(getByRole('menubar')).toHaveAttribute('aria-orientation', 'vertical');
   });
 
   // [citation needed]

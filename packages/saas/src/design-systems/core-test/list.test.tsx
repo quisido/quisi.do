@@ -31,9 +31,7 @@ describe('List', (): void => {
   });
 
   it('should support ordered', (): void => {
-    const { getByName } = render(
-      <List items={[]} label="ordered list" ordered />,
-    );
+    const { getByName } = render(<List items={[]} label="ordered list" ordered />);
 
     const list: HTMLElement = getByName('list', 'ordered list');
 

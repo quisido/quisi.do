@@ -17,8 +17,5 @@ export default function reduceEnvironmentVariableNamesToRecord(
   record: Record<string, string | undefined>,
   name: string,
 ): Record<string, string | undefined> {
-  return {
-    ...record,
-    [`import.meta.env.${name}`]: JSON.stringify(processEnv[name]),
-  };
+  return { ...record, [`import.meta.env.${name}`]: JSON.stringify(processEnv[name]) };
 }

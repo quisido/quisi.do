@@ -6,7 +6,5 @@ export default function safeParseInt(value: string): number {
     return int;
   }
 
-  throw new Error(`Expected an integer but received: ${value}`, {
-    cause: value,
-  });
+  throw new Error(`Expected an integer but received: ${value}`, { cause: value });
 }

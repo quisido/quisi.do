@@ -5,14 +5,9 @@ import I18n from '../components/i18n.js';
 import MisconfiguredPatreonClientMessage from '../components/misconfigured-patreon-client-message.js';
 import UnknownErrorMessage from '../components/unknown-error-message.js';
 import type NotificationHeaderAndMessage from '../types/notification-header-and-message.js';
-import {
-  PatreonAccessTokenRefusedMessage,
-  PatreonAccountInfoUnavailableMessage,
-} from './authn-error-messages.js';
+import { PatreonAccessTokenRefusedMessage, PatreonAccountInfoUnavailableMessage } from './authn-error-messages.js';
 
-export const PATREON_NOTIFICATIONS: Partial<
-  Record<ErrorCode, NotificationHeaderAndMessage>
-> = {
+export const PATREON_NOTIFICATIONS: Partial<Record<ErrorCode, NotificationHeaderAndMessage>> = {
   [ErrorCode.InvalidPatreonClientId]: {
     Header(): ReactElement {
       return <I18n>Invalid client ID</I18n>;

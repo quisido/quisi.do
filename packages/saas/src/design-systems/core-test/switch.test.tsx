@@ -12,9 +12,7 @@ describe('Switch', (): void => {
   });
 
   it('should expose an on switch with a true checked state', (): void => {
-    const { getByName, getRoleCount } = render(
-      <Switch label="Airplane mode" on onToggle={handleToggle} />,
-    );
+    const { getByName, getRoleCount } = render(<Switch label="Airplane mode" on onToggle={handleToggle} />);
 
     const switchElement: HTMLElement = getByName('switch', 'Airplane mode');
 
@@ -29,9 +27,7 @@ describe('Switch', (): void => {
   });
 
   it('should expose an off switch with a false checked state', (): void => {
-    const { getByName } = render(
-      <Switch label="Notifications" on={false} onToggle={handleToggle} />,
-    );
+    const { getByName } = render(<Switch label="Notifications" on={false} onToggle={handleToggle} />);
 
     const switchElement: HTMLElement = getByName('switch', 'Notifications');
 
@@ -42,9 +38,7 @@ describe('Switch', (): void => {
   });
 
   it('should never expose the invalid mixed switch state', (): void => {
-    const { getByName, rerender } = render(
-      <Switch label="Power" on={false} onToggle={handleToggle} />,
-    );
+    const { getByName, rerender } = render(<Switch label="Power" on={false} onToggle={handleToggle} />);
 
     const switchElement: HTMLElement = getByName('switch', 'Power');
 
@@ -57,9 +51,7 @@ describe('Switch', (): void => {
   });
 
   it('should emit an off value when an on switch is clicked', async (): Promise<void> => {
-    const { click, getByName } = render(
-      <Switch label="Togglable" on onToggle={handleToggle} />,
-    );
+    const { click, getByName } = render(<Switch label="Togglable" on onToggle={handleToggle} />);
 
     const switchElement: HTMLElement = getByName('switch', 'Togglable');
     await click(switchElement);
@@ -68,9 +60,7 @@ describe('Switch', (): void => {
   });
 
   it('should emit an on value when an off switch is clicked', async (): Promise<void> => {
-    const { click, getByName } = render(
-      <Switch label="Dark mode" on={false} onToggle={handleToggle} />,
-    );
+    const { click, getByName } = render(<Switch label="Dark mode" on={false} onToggle={handleToggle} />);
 
     await click(getByName('switch', 'Dark mode'));
 
@@ -78,9 +68,7 @@ describe('Switch', (): void => {
   });
 
   it('should toggle with the Space key when focused', async (): Promise<void> => {
-    const { getByName } = render(
-      <Switch label="Keyboard switch" on={false} onToggle={handleToggle} />,
-    );
+    const { getByName } = render(<Switch label="Keyboard switch" on={false} onToggle={handleToggle} />);
 
     const switchElement: HTMLElement = getByName('switch', 'Keyboard switch');
     switchElement.focus();
@@ -93,9 +81,7 @@ describe('Switch', (): void => {
   });
 
   it('should be reachable in the primary tab ring', async (): Promise<void> => {
-    const { getByName, tab } = render(
-      <Switch label="Focusable switch" on={false} onToggle={handleToggle} />,
-    );
+    const { getByName, tab } = render(<Switch label="Focusable switch" on={false} onToggle={handleToggle} />);
 
     const switchElement: HTMLElement = getByName('switch', 'Focusable switch');
     await tab();

@@ -1,20 +1,10 @@
-const forEach = <T>(
-  start: T,
-  getNext: (value: T) => T | null,
-  act: (value: T) => void,
-): void => {
-  for (
-    let value: T | null = getNext(start);
-    value !== null;
-    value = getNext(value)
-  ) {
+const forEach = <T>(start: T, getNext: (value: T) => T | null, act: (value: T) => void): void => {
+  for (let value: T | null = getNext(start); value !== null; value = getNext(value)) {
     act(value);
   }
 };
 
-const getNextHtmlElementSibling = (
-  element: HTMLElement,
-): HTMLElement | null => {
+const getNextHtmlElementSibling = (element: HTMLElement): HTMLElement | null => {
   let next: Element | null = element.nextElementSibling;
   while (next !== null) {
     if (next instanceof HTMLElement) {
@@ -25,9 +15,7 @@ const getNextHtmlElementSibling = (
   return null;
 };
 
-const getPreviousHtmlElementSibling = (
-  element: HTMLElement,
-): HTMLElement | null => {
+const getPreviousHtmlElementSibling = (element: HTMLElement): HTMLElement | null => {
   let prev: Element | null = element.previousElementSibling;
   while (prev !== null) {
     if (prev instanceof HTMLElement) {

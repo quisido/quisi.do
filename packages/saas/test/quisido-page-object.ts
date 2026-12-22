@@ -8,9 +8,7 @@ export default class QuisidoPageObject {
   }
 
   public async appendArticles(feedName: string): Promise<void> {
-    await this.getFeed(feedName)
-      .getByRole('article', { exact: true, name: 'Append articles' })
-      .click();
+    await this.getFeed(feedName).getByRole('article', { exact: true, name: 'Append articles' }).click();
   }
 
   public async checkCheckbox(name: string): Promise<void> {
@@ -34,15 +32,11 @@ export default class QuisidoPageObject {
   }
 
   public async dismissAlertDialog(name: string): Promise<void> {
-    await this.getAlertDialog(name)
-      .getByRole('button', { exact: true, name: 'Dismiss' })
-      .click();
+    await this.getAlertDialog(name).getByRole('button', { exact: true, name: 'Dismiss' }).click();
   }
 
   public async dismissDialog(name: string): Promise<void> {
-    await this.getDialog(name)
-      .getByRole('button', { exact: true, name: 'Close' })
-      .click();
+    await this.getDialog(name).getByRole('button', { exact: true, name: 'Close' }).click();
   }
 
   public async expandCombobox(name: string): Promise<void> {
@@ -162,9 +156,7 @@ export default class QuisidoPageObject {
   }
 
   public async prependArticles(feedName: string): Promise<void> {
-    await this.getFeed(feedName)
-      .getByRole('article', { exact: true, name: 'Preppend articles' })
-      .click();
+    await this.getFeed(feedName).getByRole('article', { exact: true, name: 'Preppend articles' }).click();
   }
 
   public async uncheckCheckbox(name: string): Promise<void> {

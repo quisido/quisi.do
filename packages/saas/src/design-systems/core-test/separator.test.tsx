@@ -41,20 +41,12 @@ describe('Separator', (): void => {
   it('should support vertical static separators', (): void => {
     const { getByRole } = render(<Separator orientation="vertical" />);
 
-    expect(getByRole('separator')).toHaveAttribute(
-      'aria-orientation',
-      'vertical',
-    );
+    expect(getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical');
   });
 
   it('should expose a focusable separator widget with a current value', (): void => {
     const { getByName, getRoleCount } = render(
-      <SeparatorWidget
-        label="Resize navigation"
-        max={300}
-        min={100}
-        value={180}
-      />,
+      <SeparatorWidget label="Resize navigation" max={300} min={100} value={180} />,
     );
 
     const separator: HTMLElement = getByName('separator', 'Resize navigation');
@@ -81,51 +73,31 @@ describe('Separator', (): void => {
     const { getByName } = render(
       <>
         <span id="resize-label">Resize editor panes</span>
-        <SeparatorWidget
-          labelledBy="resize-label"
-          value={60}
-          valueText="Primary pane is wider"
-        />
+        <SeparatorWidget labelledBy="resize-label" value={60} valueText="Primary pane is wider" />
       </>,
     );
 
-    const separator: HTMLElement = getByName(
-      'separator',
-      'Resize editor panes',
-    );
+    const separator: HTMLElement = getByName('separator', 'Resize editor panes');
 
     expect(separator).toHaveAttribute('aria-labelledby', 'resize-label');
-    expect(separator).toHaveAttribute(
-      'aria-valuetext',
-      'Primary pane is wider',
-    );
+    expect(separator).toHaveAttribute('aria-valuetext', 'Primary pane is wider');
   });
 
   it('should reject widget values below the computed minimum', (): void => {
-    const { expectToHaveThrown } = render(
-      <SeparatorWidget min={10} value={9} />,
-    );
+    const { expectToHaveThrown } = render(<SeparatorWidget min={10} value={9} />);
 
-    expectToHaveThrown(
-      "A separator's value cannot be less than its minimum: 9 < 10",
-    );
+    expectToHaveThrown("A separator's value cannot be less than its minimum: 9 < 10");
   });
 
   it('should reject widget values above the computed maximum', (): void => {
-    const { expectToHaveThrown } = render(
-      <SeparatorWidget max={10} value={11} />,
-    );
+    const { expectToHaveThrown } = render(<SeparatorWidget max={10} value={11} />);
 
-    expectToHaveThrown(
-      "A separator's value cannot be greater than its maximum: 11 > 10",
-    );
+    expectToHaveThrown("A separator's value cannot be greater than its maximum: 11 > 10");
   });
 
   it('should move horizontal separator widgets with arrow keys', async (): Promise<void> => {
     const handleChange = vi.fn<(value: number) => void>();
-    const { getByRole, tab } = render(
-      <SeparatorWidget onChange={handleChange} value={50} />,
-    );
+    const { getByRole, tab } = render(<SeparatorWidget onChange={handleChange} value={50} />);
 
     const separator: HTMLElement = getByRole('separator');
     await tab();
@@ -141,13 +113,7 @@ describe('Separator', (): void => {
 
   it('should move vertical separator widgets with arrow keys', async (): Promise<void> => {
     const handleChange = vi.fn<(value: number) => void>();
-    const { getByRole, tab } = render(
-      <SeparatorWidget
-        onChange={handleChange}
-        orientation="vertical"
-        value={50}
-      />,
-    );
+    const { getByRole, tab } = render(<SeparatorWidget onChange={handleChange} orientation="vertical" value={50} />);
 
     const separator: HTMLElement = getByRole('separator');
     await tab();
@@ -163,9 +129,7 @@ describe('Separator', (): void => {
 
   it('should clamp separator widget keyboard changes to the configured range', async (): Promise<void> => {
     const handleChange = vi.fn<(value: number) => void>();
-    const { getByRole, tab } = render(
-      <SeparatorWidget max={10} min={0} onChange={handleChange} value={10} />,
-    );
+    const { getByRole, tab } = render(<SeparatorWidget max={10} min={0} onChange={handleChange} value={10} />);
 
     const separator: HTMLElement = getByRole('separator');
     await tab();
@@ -179,9 +143,7 @@ describe('Separator', (): void => {
 
   it('should expose disabled separator widgets without moving them', async (): Promise<void> => {
     const handleChange = vi.fn<(value: number) => void>();
-    const { getByRole } = render(
-      <SeparatorWidget disabled onChange={handleChange} value={50} />,
-    );
+    const { getByRole } = render(<SeparatorWidget disabled onChange={handleChange} value={50} />);
 
     const separator: HTMLElement = getByRole('separator');
 
