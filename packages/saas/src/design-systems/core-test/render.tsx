@@ -1,4 +1,4 @@
-import { fireEvent, render as testingLibraryRender } from '@testing-library/react';
+import { render as testingLibraryRender } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 import { userEvent } from '@testing-library/user-event';
 import type { ReactNode } from 'react';
@@ -103,7 +103,7 @@ export default function render(node: ReactNode): RenderTest {
     },
 
     focus: (element: HTMLElement): void => {
-      fireEvent.focus(element);
+      element.focus();
     },
 
     getByAltText: (text: string): HTMLElement => getByAltText(text, { exact: true }),

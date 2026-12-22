@@ -26,7 +26,7 @@ describe('MenuBar', (): void => {
   });
 
   it('should preserve keyboard focus for interactive descendants', async (): Promise<void> => {
-    const { getByName, tab } = render(
+    const { focus, getByName, tab } = render(
       <MenuBar>
         <button type="button">First command</button>
         <button type="button">Second command</button>
@@ -34,12 +34,14 @@ describe('MenuBar', (): void => {
     );
 
     const firstCommand: HTMLElement = getByName('button', 'First command');
-    firstCommand.focus();
+    focus(firstCommand);
+
     expect(firstCommand).toHaveFocus();
 
     await tab();
 
     const secondCommand: HTMLElement = getByName('button', 'Second command');
+
     expect(secondCommand).toHaveFocus();
   });
 });

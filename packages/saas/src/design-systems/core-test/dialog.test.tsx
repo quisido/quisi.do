@@ -81,7 +81,7 @@ describe('Dialog', (): void => {
   });
 
   it('should allow keyboard navigation to leave a modeless dialog', async (): Promise<void> => {
-    const { getByName, tab } = render(
+    const { focus, getByName, tab } = render(
       <>
         <button type="button">Before button</button>
         <Dialog description="Modeless description" heading="Modeless">
@@ -95,7 +95,7 @@ describe('Dialog', (): void => {
     const closeButton: HTMLElement = getByName('button', 'Close');
     const afterButton: HTMLElement = getByName('button', 'After button');
 
-    await tab();
+    focus(childButton);
 
     expect(childButton).toHaveFocus();
 
