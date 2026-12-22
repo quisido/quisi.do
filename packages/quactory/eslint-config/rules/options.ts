@@ -70,12 +70,7 @@ const STYLISTIC_MAX_LEN_OPTIONS = {
   tabWidth: 2,
 } as const;
 
-const UNUSED_MODULES = {
-  ignoreUnusedTypeExports: false,
-  missingExports: true,
-  suppressMissingFileEnumeratorAPIWarning: true,
-  unusedExports: true,
-} as const;
+const UNUSED_MODULES = { ignoreUnusedTypeExports: false, unusedExports: true } as const;
 
 const UNUSED_VARS = {
   args: 'all',
