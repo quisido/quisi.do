@@ -89,7 +89,9 @@ runs:
       uses: actions/cache@v6
       with:
         key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-        path: node_modules
+        path: |
+          node_modules
+          packages/*/node_modules
 
     - name: Install NPM dependencies
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
