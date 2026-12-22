@@ -46,7 +46,7 @@
     "cloudflare-utils": "^1.0.4",
     "fmrs": "^3.0.0",
     "form-urlencoded": "^6.1.8",
-    "jose": "^6.2.18"
+    "jose": "^6.3.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261122.2",
@@ -61,7 +61,7 @@
     "quisido": "^0.0.5",
     "rimraf": "^6.1.4",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vitest": "^5.0.1",
+    "vitest": "^5.1.2",
     "wrangler": "^4.168.0"
   }
 }
