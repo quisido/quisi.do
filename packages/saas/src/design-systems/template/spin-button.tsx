@@ -17,15 +17,7 @@ import classes from './spin-button.module.scss';
  * much better performance than a select widget representing the same values.
  * @see {@link https://w3c.github.io/aria/#spinbutton | WAI-ARIA `spinbutton` role}
  */
-export default function SpinButton({
-  label,
-  max,
-  min,
-  name,
-  onChange,
-  step,
-  value,
-}: SpinButtonProps): ReactElement {
+export default function SpinButton({ label, max, min, name, onChange, step, value }: SpinButtonProps): ReactElement {
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const newValue: number = parseFloat(event.target.value);
     if (isNaN(newValue)) {

@@ -18,23 +18,12 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
     rules: {
       'no-restricted-properties': [
         'error',
-        {
-          message: "Use the engine's timestamp.",
-          object: 'Date',
-          property: 'now',
-        },
-        {
-          message: "Use the engine's random number generator.",
-          object: 'Math',
-          property: 'random',
-        },
+        { message: "Use the engine's timestamp.", object: 'Date', property: 'now' },
+        { message: "Use the engine's random number generator.", object: 'Math', property: 'random' },
       ],
       'no-restricted-syntax': [
         'error',
-        {
-          message: 'Use deterministic engine math.',
-          selector: "BinaryExpression[operator='**']",
-        },
+        { message: 'Use deterministic engine math.', selector: "BinaryExpression[operator='**']" },
       ],
     },
   },

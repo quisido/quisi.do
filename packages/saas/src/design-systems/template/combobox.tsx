@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import type {
-  ChangeEvent,
-  FocusEvent,
-  KeyboardEvent,
-  MouseEvent,
-  ReactElement,
-} from 'react';
+import type { ChangeEvent, FocusEvent, KeyboardEvent, MouseEvent, ReactElement } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComboboxProps } from '../core/combobox-props.js';
 import useId from '../core/use-id.js';
 import classes from './combobox.module.scss';
+import { useActiveOptionScroll, useClampedActiveOptionIndex, useOutsidePointerDown } from './combobox-effects.js';
+import { filterOptions } from './combobox-filter.js';
+import { handleComboboxKeyDown } from './combobox-key-nav.js';
+import { ComboboxOption, ComboboxToggleIcon } from './combobox-parts.js';
 
 /**
  * A combobox is an input that controls another element, such as a list box or
@@ -44,16 +42,7 @@ export default function Combobox({
   const [inputValue, setInputValue] = useState(value);
   const [filterValue, setFilterValue] = useState(value);
   const [activeOptionIndex, setActiveOptionIndex] = useState(-1);
-  const filter: string = filterValue.toLocaleLowerCase();
-  const filteredOptions: readonly string[] = options.filter(
-    (option: string): boolean => {
-      if (filter.length === 0) {
-        return true;
-      }
-
-      return option.toLocaleLowerCase().startsWith(filter);
-    },
-  );
+  const filteredOptions: readonly string[] = filterOptions(options, filterValue);
   const activeOption: string | undefined = filteredOptions[activeOptionIndex];
   const listboxVisible: boolean = expanded && filteredOptions.length > 0;
   const activeDescendant = (() => {
@@ -65,16 +54,15 @@ export default function Combobox({
   })();
   const interactive: boolean = !disabled && !readOnly;
 
-  const closeListBox = (): void => {
+  const closeListBox = useCallback((): void => {
     setExpanded(false);
     setActiveOptionIndex(-1);
-  };
+  }, []);
 
   const commitValue = (nextValue: string): void => {
     setInputValue(nextValue);
     setFilterValue(nextValue);
-    setExpanded(false);
-    setActiveOptionIndex(-1);
+    closeListBox();
     onChange(nextValue);
   };
 
@@ -82,29 +70,28 @@ export default function Combobox({
     inputRef.current?.focus();
   };
 
+  const previewOption = (option: string): void => {
+    setInputValue(option);
+    selectionRangeRef.current = { end: option.length, start: option.length };
+  };
+
+  const revertValue = (): void => {
+    setInputValue(value);
+    setFilterValue(value);
+    closeListBox();
+  };
+
+  const setOptionRef = useCallback((index: number, node: HTMLLIElement | null): void => {
+    optionRefs.current[index] = node;
+  }, []);
+
   useEffect((): void => {
     setInputValue(value);
     setFilterValue(value);
     setActiveOptionIndex(-1);
   }, [value]);
 
-  useEffect((): void => {
-    if (filteredOptions.length === 0) {
-      if (expanded) {
-        setExpanded(false);
-      }
-
-      if (activeOptionIndex !== -1) {
-        setActiveOptionIndex(-1);
-      }
-
-      return;
-    }
-
-    if (activeOptionIndex >= filteredOptions.length) {
-      setActiveOptionIndex(filteredOptions.length - 1);
-    }
-  }, [activeOptionIndex, expanded, filteredOptions.length]);
+  useClampedActiveOptionIndex(activeOptionIndex, expanded, filteredOptions.length, setActiveOptionIndex, setExpanded);
 
   useEffect((): void => {
     const selectionRange = selectionRangeRef.current;
@@ -118,42 +105,9 @@ export default function Combobox({
     selectionRangeRef.current = null;
   }, [inputValue]);
 
-  useEffect((): void => {
-    if (!listboxVisible || activeOption === undefined) {
-      return;
-    }
+  useActiveOptionScroll(activeOption, activeOptionIndex, listboxVisible, optionRefs);
 
-    const option: HTMLLIElement | null | undefined =
-      optionRefs.current[activeOptionIndex];
-
-    if (typeof option?.scrollIntoView !== 'function') {
-      return;
-    }
-
-    option.scrollIntoView({ block: 'nearest' });
-  }, [activeOption, activeOptionIndex, listboxVisible]);
-
-  useEffect((): VoidFunction => {
-    const onDocumentPointerDown = (event: PointerEvent): void => {
-      const { target } = event;
-
-      if (!(target instanceof Node)) {
-        return;
-      }
-
-      if (rootRef.current?.contains(target)) {
-        return;
-      }
-
-      closeListBox();
-    };
-
-    document.addEventListener('pointerdown', onDocumentPointerDown);
-
-    return (): void => {
-      document.removeEventListener('pointerdown', onDocumentPointerDown);
-    };
-  }, []);
+  useOutsidePointerDown(closeListBox, rootRef);
 
   const onInputBlur = (_event: FocusEvent<HTMLInputElement>): void => {
     closeListBox();
@@ -161,17 +115,7 @@ export default function Combobox({
 
   const onInputChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const nextFilterValue: string = event.currentTarget.value;
-    const nextFilteredOptions: readonly string[] = options.filter(
-      (option: string): boolean => {
-        if (nextFilterValue.length === 0) {
-          return true;
-        }
-
-        return option
-          .toLocaleLowerCase()
-          .startsWith(nextFilterValue.toLocaleLowerCase());
-      },
-    );
+    const nextFilteredOptions: readonly string[] = filterOptions(options, nextFilterValue);
     const nextActiveOption: string | undefined = nextFilteredOptions[0];
 
     setFilterValue(nextFilterValue);
@@ -199,10 +143,7 @@ export default function Combobox({
     }
 
     setInputValue(nextActiveOption);
-    selectionRangeRef.current = {
-      end: nextActiveOption.length,
-      start: nextFilterValue.length,
-    };
+    selectionRangeRef.current = { end: nextActiveOption.length, start: nextFilterValue.length };
   };
 
   const onInputFocus = (): void => {
@@ -222,101 +163,17 @@ export default function Combobox({
       return;
     }
 
-    switch (event.key) {
-      case 'ArrowDown': {
-        if (filteredOptions.length === 0) {
-          return;
-        }
-
-        event.preventDefault();
-        setExpanded(true);
-        setActiveOptionIndex((currentActiveOptionIndex: number): number => {
-          if (currentActiveOptionIndex < 0) {
-            return 0;
-          }
-
-          return (currentActiveOptionIndex + 1) % filteredOptions.length;
-        });
-
-        let nextOptionIndex: number = 0;
-
-        if (activeOptionIndex >= 0) {
-          nextOptionIndex = (activeOptionIndex + 1) % filteredOptions.length;
-        }
-
-        const nextOption: string = filteredOptions[nextOptionIndex] ?? '';
-        setInputValue(nextOption);
-        selectionRangeRef.current = {
-          end: nextOption.length,
-          start: nextOption.length,
-        };
-        break;
-      }
-
-      case 'ArrowUp': {
-        if (filteredOptions.length === 0) {
-          return;
-        }
-
-        event.preventDefault();
-        setExpanded(true);
-        setActiveOptionIndex((currentActiveOptionIndex: number): number => {
-          if (currentActiveOptionIndex < 0) {
-            return filteredOptions.length - 1;
-          }
-
-          return (
-            (currentActiveOptionIndex - 1 + filteredOptions.length) %
-            filteredOptions.length
-          );
-        });
-
-        let nextOptionIndex: number = filteredOptions.length - 1;
-
-        if (activeOptionIndex >= 0) {
-          nextOptionIndex =
-            (activeOptionIndex - 1 + filteredOptions.length) %
-            filteredOptions.length;
-        }
-
-        const nextOption: string = filteredOptions[nextOptionIndex] ?? '';
-        setInputValue(nextOption);
-        selectionRangeRef.current = {
-          end: nextOption.length,
-          start: nextOption.length,
-        };
-        break;
-      }
-
-      case 'Enter': {
-        if (!listboxVisible || activeOption === undefined) {
-          return;
-        }
-
-        event.preventDefault();
-        commitValue(activeOption);
-        break;
-      }
-
-      case 'Escape': {
-        event.preventDefault();
-        setInputValue(value);
-        setFilterValue(value);
-        closeListBox();
-        break;
-      }
-
-      case 'Tab': {
-        if (listboxVisible && activeOption !== undefined) {
-          commitValue(activeOption);
-        }
-
-        break;
-      }
-
-      default:
-        break;
-    }
+    handleComboboxKeyDown(event, {
+      activeOption,
+      activeOptionIndex,
+      commitValue,
+      filteredOptions,
+      listboxVisible,
+      previewOption,
+      revertValue,
+      setActiveOptionIndex,
+      setExpanded,
+    });
   };
 
   const onButtonMouseDown = (event: MouseEvent<HTMLButtonElement>): void => {
@@ -377,21 +234,7 @@ export default function Combobox({
           tabIndex={-1}
           type="button"
         >
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            height="16"
-            style={{ forcedColorAdjust: 'auto' }}
-            width="18"
-          >
-            <polygon
-              className="arrow"
-              fill="currentcolor"
-              fillOpacity="0.75"
-              points="3,6 15,6 9,14"
-              strokeWidth="0"
-            />
-          </svg>
+          <ComboboxToggleIcon />
         </button>
       </div>
       <ul
@@ -404,25 +247,19 @@ export default function Combobox({
         role="listbox"
       >
         {filteredOptions.map((option: string, index: number): ReactElement => (
-          <li
-            aria-selected={index === activeOptionIndex}
-            className={classes['option']}
-            id={`${optionIdPrefix}-${index}`}
+          <ComboboxOption
+            ariaSelected={index === activeOptionIndex}
             key={option}
-            onClick={(): void => {
-              onOptionClick(option);
-            }}
-            onMouseDown={onOptionMouseDown}
-            onPointerEnter={(): void => {
+            onOptionClick={onOptionClick}
+            onOptionMouseDown={onOptionMouseDown}
+            onOptionPointerEnter={(): void => {
               setActiveOptionIndex(index);
             }}
-            ref={(node: HTMLLIElement | null): void => {
-              optionRefs.current[index] = node;
-            }}
-            role="option"
-          >
-            {option}
-          </li>
+            option={option}
+            optionId={`${optionIdPrefix}-${index}`}
+            optionIndex={index}
+            setOptionRef={setOptionRef}
+          />
         ))}
       </ul>
     </div>

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import type { ReactElement, RefObject } from 'react';
+import { useEffect, useState } from 'react';
 import type { NotificationProps } from '../contexts/notifications.js';
 import useMountedRef from '../hooks/use-mounted-ref.js';
 import type NotificationType from '../types/notification.js';
@@ -22,14 +22,10 @@ const LOADING_NOTIFICATION: NotificationProps = {
   type: 'info',
 };
 
-export default function LazyNotification({
-  children,
-}: LazyNotificationProps): ReactElement | null {
+export default function LazyNotification({ children }: LazyNotificationProps): ReactElement | null {
   // States
   const isMountedRef: RefObject<boolean> = useMountedRef();
-  const [notification, setNotification] = useState<NotificationProps | null>(
-    LOADING_NOTIFICATION,
-  );
+  const [notification, setNotification] = useState<NotificationProps | null>(LOADING_NOTIFICATION);
 
   // Effects
   useEffect((): void => {

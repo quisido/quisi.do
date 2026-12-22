@@ -19,8 +19,7 @@ const QUOTES = [
 ] as const;
 
 export default function Home(): ReactElement {
-  const quote: string | undefined =
-    QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  const quote: string | undefined = QUOTES[Math.floor(Math.random() * QUOTES.length)];
 
   return (
     <Page>

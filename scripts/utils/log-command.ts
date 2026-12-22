@@ -6,14 +6,8 @@ const INDENTATION_LENGTH = '  '.length;
 const MAX_LINE_LENGTH = 120;
 const SPACE_LENGTH = ' '.length;
 
-export default function logCommand(
-  commandParam: string,
-  ...wordsParams: readonly string[]
-): void {
-  const words: readonly string[] = stripCommandPaths(
-    commandParam,
-    ...wordsParams,
-  );
+export default function logCommand(commandParam: string, ...wordsParams: readonly string[]): void {
+  const words: readonly string[] = stripCommandPaths(commandParam, ...wordsParams);
 
   const logLineChunks: string[] = [];
   let logLineLength = EMPTY;
@@ -25,18 +19,13 @@ export default function logCommand(
       continue;
     }
 
-    if (
-      logLineLength + SPACE_LENGTH + word.length + END_OF_LINE_LENGTH <=
-      MAX_LINE_LENGTH
-    ) {
-      logLineChunks.push(' ');
-      logLineChunks.push(word);
+    if (logLineLength + SPACE_LENGTH + word.length + END_OF_LINE_LENGTH <= MAX_LINE_LENGTH) {
+      logLineChunks.push(' ', word);
       logLineLength += SPACE_LENGTH + word.length;
       continue;
     }
 
-    logLineChunks.push(' \\\n  ');
-    logLineChunks.push(word);
+    logLineChunks.push(' \\\n  ', word);
     logLineLength = INDENTATION_LENGTH + word.length;
   }
 

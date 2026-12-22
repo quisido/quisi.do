@@ -1,7 +1,6 @@
 {
   "eslint.options": {
     "cache": true,
-    "cacheLocation": "./.cache/",
   },
   "files.associations": {
     "hintrc.*.json": "jsonc",
@@ -10,20 +9,13 @@
     ".cache/": true,
     ".tests/": true,
     "_site/": true,
-    "graphify-out/": true,
-    "lighthouse-0.devtoolslog.json": true,
-    "lighthouse-0.trace.json": true,
-    "lighthouse.report.html": true,
-    "lighthouse.report.json": true,
     "node_modules/": true,
-    "vitest.config.ts.timestamp-*-*.mjs": true,
   },
   "scss.validate": false,
   "search.exclude": {
     ".cache/": true,
     ".tests/": true,
     "_site": true,
-    "graphify-out/": true,
     "lighthouse-0.devtoolslog.json": true,
     "lighthouse-0.trace.json": true,
     "lighthouse.report.html": true,

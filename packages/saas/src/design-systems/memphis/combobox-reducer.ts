@@ -1,9 +1,5 @@
+import type { ComboboxAction, ComboboxState, SelectionRange } from './combobox-state.js';
 import { INITIAL_ACTIVE_OPTION_INDEX } from './combobox-state.js';
-import type {
-  ComboboxAction,
-  ComboboxState,
-  SelectionRange,
-} from './combobox-state.js';
 
 const isExactMatch = (filterValue: string, activeOption: string): boolean =>
   filterValue.length === 0 || filterValue === activeOption;
@@ -16,11 +12,7 @@ const getHighlightIndex = (exact: boolean): number => {
   return 0;
 };
 
-const getInputValue = (
-  exact: boolean,
-  activeOption: string,
-  filterValue: string,
-): string => {
+const getInputValue = (exact: boolean, activeOption: string, filterValue: string): string => {
   if (exact) {
     return filterValue;
   }
@@ -28,11 +20,7 @@ const getInputValue = (
   return activeOption;
 };
 
-const getAutofillRange = (
-  exact: boolean,
-  activeOption: string,
-  filterValue: string,
-): SelectionRange | null => {
+const getAutofillRange = (exact: boolean, activeOption: string, filterValue: string): SelectionRange | null => {
   if (exact) {
     return null;
   }
@@ -40,11 +28,7 @@ const getAutofillRange = (
   return { end: activeOption.length, start: filterValue.length };
 };
 
-const getFilterState = (
-  state: ComboboxState,
-  activeOption: string | undefined,
-  filterValue: string,
-): ComboboxState => {
+const getFilterState = (state: ComboboxState, activeOption: string | undefined, filterValue: string): ComboboxState => {
   if (activeOption === undefined) {
     return {
       activeOptionIndex: INITIAL_ACTIVE_OPTION_INDEX,
@@ -67,16 +51,12 @@ const getFilterState = (
   };
 };
 
-const getHighlightState = (
-  state: ComboboxState,
-  index: number,
-): ComboboxState => ({ ...state, activeOptionIndex: index });
+const getHighlightState = (state: ComboboxState, index: number): ComboboxState => ({
+  ...state,
+  activeOptionIndex: index,
+});
 
-const getMoveState = (
-  state: ComboboxState,
-  activeOption: string,
-  index: number,
-): ComboboxState => ({
+const getMoveState = (state: ComboboxState, activeOption: string, index: number): ComboboxState => ({
   activeOptionIndex: index,
   expanded: true,
   filterValue: state.filterValue,
@@ -93,10 +73,7 @@ const getResetState = (state: ComboboxState, value: string): ComboboxState => ({
   selectionRange: null,
 });
 
-const getPatchState = (
-  state: ComboboxState,
-  action: PatchAction,
-): ComboboxState => {
+const getPatchState = (state: ComboboxState, action: PatchAction): ComboboxState => {
   if (action.type === 'commit') {
     return {
       activeOptionIndex: INITIAL_ACTIVE_OPTION_INDEX,
@@ -115,19 +92,10 @@ const getPatchState = (
     return { ...state, selectionRange: null };
   }
 
-  return {
-    ...state,
-    activeOptionIndex: INITIAL_ACTIVE_OPTION_INDEX,
-    expanded: false,
-  };
+  return { ...state, activeOptionIndex: INITIAL_ACTIVE_OPTION_INDEX, expanded: false };
 };
 
-const PATCH_TYPES: ReadonlySet<string> = new Set([
-  'clamp',
-  'clear-selection',
-  'close',
-  'commit',
-]);
+const PATCH_TYPES: ReadonlySet<string> = new Set(['clamp', 'clear-selection', 'close', 'commit']);
 
 type PatchAction =
   | Extract<ComboboxAction, { type: 'close' }>
@@ -135,13 +103,9 @@ type PatchAction =
   | Extract<ComboboxAction, { type: 'clear-selection' }>
   | Extract<ComboboxAction, { type: 'commit' }>;
 
-const isPatchAction = (action: ComboboxAction): action is PatchAction =>
-  PATCH_TYPES.has(action.type);
+const isPatchAction = (action: ComboboxAction): action is PatchAction => PATCH_TYPES.has(action.type);
 
-const comboboxReducer = (
-  state: ComboboxState,
-  action: ComboboxAction,
-): ComboboxState => {
+const comboboxReducer = (state: ComboboxState, action: ComboboxAction): ComboboxState => {
   if (isPatchAction(action)) {
     return getPatchState(state, action);
   }

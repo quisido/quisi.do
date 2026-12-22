@@ -21,9 +21,7 @@ const loadImage = (image: HTMLImageElement): Promise<HTMLImageElement> => {
 
 const HtmlImageElements = new SyncMap(createHtmlImageElement);
 
-const mapSrcToCanvasImageSource = async (
-  src: string,
-): Promise<CanvasImageSource> => {
+const mapSrcToCanvasImageSource = async (src: string): Promise<CanvasImageSource> => {
   const element: HTMLImageElement = HtmlImageElements.get(src);
   try {
     await loadImage(element);
@@ -36,9 +34,7 @@ const mapSrcToCanvasImageSource = async (
 
 const IMAGE_PRELOADER = new AsyncMap(mapSrcToCanvasImageSource);
 
-export const getImage = (
-  src: string,
-): CanvasImageSource | Promise<CanvasImageSource> => {
+export const getImage = (src: string): CanvasImageSource | Promise<CanvasImageSource> => {
   return IMAGE_PRELOADER.get(src);
 };
 

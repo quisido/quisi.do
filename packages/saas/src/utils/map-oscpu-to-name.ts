@@ -20,9 +20,7 @@ const NAMES_BY_OSCPU: Readonly<Record<string, string>> = {
   X11: 'Linux',
 };
 
-export default function mapOscpuToName(
-  oscpu: string | undefined,
-): string | undefined {
+export default function mapOscpuToName(oscpu: string | undefined): string | undefined {
   if (typeof oscpu === 'undefined') {
     return;
   }

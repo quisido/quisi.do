@@ -32,19 +32,11 @@ interface ValueChange {
 
 const assertValueRange = (max: number, min: number, value: number): void => {
   if (value < min) {
-    throw new Error(
-      `A separator's value cannot be less than its minimum: ${String(
-        value,
-      )} < ${String(min)}`,
-    );
+    throw new Error(`A separator's value cannot be less than its minimum: ${String(value)} < ${String(min)}`);
   }
 
   if (value > max) {
-    throw new Error(
-      `A separator's value cannot be greater than its maximum: ${String(
-        value,
-      )} > ${String(max)}`,
-    );
+    throw new Error(`A separator's value cannot be greater than its maximum: ${String(value)} > ${String(max)}`);
   }
 };
 
@@ -53,10 +45,7 @@ const changeValue = (change: ValueChange): void => {
     return;
   }
 
-  const nextValue: number = Math.min(
-    change.max,
-    Math.max(change.min, change.value + change.offset),
-  );
+  const nextValue: number = Math.min(change.max, Math.max(change.min, change.value + change.offset));
 
   change.onChange(nextValue);
 };
@@ -69,19 +58,17 @@ const getTabIndex = (disabled: boolean): -1 | 0 => {
   return 0;
 };
 
-function Decor(): ReactElement {
-  return (
-    <>
-      <span aria-hidden="true" className={classes['zigzag']} />
-      <span aria-hidden="true" className={classes['orb']} />
-      <span aria-hidden="true" className={classes['handle']}>
-        <span className={classes['handle-dots']} />
-      </span>
-      <span aria-hidden="true" className={classes['triangle']} />
-      <span aria-hidden="true" className={classes['squiggle']} />
-    </>
-  );
-}
+const Decor = (): ReactElement => (
+  <>
+    <span aria-hidden="true" className={classes['zigzag']} />
+    <span aria-hidden="true" className={classes['orb']} />
+    <span aria-hidden="true" className={classes['handle']}>
+      <span className={classes['handle-dots']} />
+    </span>
+    <span aria-hidden="true" className={classes['triangle']} />
+    <span aria-hidden="true" className={classes['squiggle']} />
+  </>
+);
 
 export default function SeparatorWidget({
   disabled = false,
@@ -98,9 +85,7 @@ export default function SeparatorWidget({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
     const offset: number | undefined = KEY_OFFSETS.get(event.key);
-    const keyOrientation: Orientation | undefined = KEY_ORIENTATIONS.get(
-      event.key,
-    );
+    const keyOrientation: Orientation | undefined = KEY_ORIENTATIONS.get(event.key);
 
     if (offset === undefined || keyOrientation !== orientation) {
       return;

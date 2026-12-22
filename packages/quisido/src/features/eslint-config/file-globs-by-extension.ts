@@ -12,8 +12,6 @@ const mapExtensionToGlobs = (extension: string): string[] => [
   `**/*.${extension}`,
 ];
 
-export default function fileGlobsByExtension(
-  ...extensions: readonly string[]
-): string[] {
+export default function fileGlobsByExtension(...extensions: readonly string[]): string[] {
   return extensions.flatMap(mapExtensionToGlobs);
 }

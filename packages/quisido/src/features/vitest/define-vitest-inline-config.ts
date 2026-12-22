@@ -1,4 +1,3 @@
-/* eslint-disable sort-keys-custom-order/object-keys */
 import { cpus } from 'node:os';
 import process from 'node:process';
 
@@ -33,9 +32,7 @@ export default function defineVitestInlineConfig({
   typecheck,
   ...vitestInlineConfig
 }: Options): QuisidoVitestInlineConfig {
-  const getReporters = (): NonNullable<
-    QuisidoVitestInlineConfig['reporters']
-  > => {
+  const getReporters = (): NonNullable<QuisidoVitestInlineConfig['reporters']> => {
     if (disableReports) {
       return [];
     }
@@ -66,10 +63,11 @@ export default function defineVitestInlineConfig({
     maxWorkers: MAX_WORKERS,
     mockReset: true,
     name: 'Vitest',
-    restoreMocks: true,
     // pool: 'typescript',
     reporters: getReporters(),
+    restoreMocks: true,
     setupFiles: ['quisido/vitest-setup-file.js', ...getSetupFiles()],
+    silent: 'passed-only',
     typecheck: { ...typecheck, enabled: false },
     ...vitestInlineConfig,
   };

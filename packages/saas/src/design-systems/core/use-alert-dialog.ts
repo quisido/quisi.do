@@ -1,6 +1,6 @@
 import { useOverlay, usePreventScroll } from '@react-aria/overlays';
-import { useRef } from 'react';
 import type { HTMLAttributes, RefObject } from 'react';
+import { useRef } from 'react';
 import useId from './use-id.js';
 import useModal from './use-modal.js';
 
@@ -17,9 +17,7 @@ export interface AlertDialogState<T extends HTMLElement> {
   readonly underlayProps: HTMLAttributes<HTMLElement>;
 }
 
-export default function useAlertDialog<T extends HTMLElement>({
-  onDismiss,
-}: Props): AlertDialogState<T> {
+export default function useAlertDialog<T extends HTMLElement>({ onDismiss }: Props): AlertDialogState<T> {
   const descriptionId: string = useId();
   const headingId: string = useId();
   usePreventScroll();
@@ -38,12 +36,5 @@ export default function useAlertDialog<T extends HTMLElement>({
 
   useModal(ref);
 
-  return {
-    descriptionId,
-    headingId,
-    labelledBy: headingId,
-    overlayProps,
-    ref,
-    underlayProps,
-  };
+  return { descriptionId, headingId, labelledBy: headingId, overlayProps, ref, underlayProps };
 }

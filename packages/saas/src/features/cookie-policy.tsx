@@ -8,10 +8,7 @@ export default function CookiePolicy(): ReactElement {
     <Page>
       <Main>
         <Region heading={<I18n>Cookie policy</I18n>}>
-          <Paragraph>
-            quisi.do&apos;s cookie policy will be documented after its services
-            are finalized.
-          </Paragraph>
+          <Paragraph>quisi.do&apos;s cookie policy will be documented after its services are finalized.</Paragraph>
         </Region>
       </Main>
     </Page>

@@ -1,6 +1,6 @@
 import cloudflare from '@cloudflare/oxlint-config';
-import { defineConfig } from 'oxlint';
 import type { OxlintConfig } from 'oxlint';
+import { defineConfig } from 'oxlint';
 
 const CONFIG: Readonly<OxlintConfig> = defineConfig({
   env: cloudflare.env,

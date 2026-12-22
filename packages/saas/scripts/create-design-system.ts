@@ -8,27 +8,18 @@ const ARGV_PREFIX_LENGTH = 2;
 const RELATIVE_DESIGN_SYSTEMS_DIR = '../src/design-systems';
 const VALID_SLUG = /^[a-z0-9][a-z0-9-]+[a-z0-9]$/u;
 
-const [model = '', designSystemSlug = '', description = '', screenshotPath] =
-  argv.slice(ARGV_PREFIX_LENGTH);
+const [model = '', designSystemSlug = '', description = '', screenshotPath] = argv.slice(ARGV_PREFIX_LENGTH);
 
 if (!isModel(model)) {
-  throw new Error('Expected a valid model as the first argument.', {
-    cause: model,
-  });
+  throw new Error('Expected a valid model as the first argument.', { cause: model });
 }
 
 if (!VALID_SLUG.test(designSystemSlug)) {
-  throw new Error(
-    'Expected a valid design system slug as the second argument.',
-    { cause: designSystemSlug },
-  );
+  throw new Error('Expected a valid design system slug as the second argument.', { cause: designSystemSlug });
 }
 
 if (description.trim().length === 0) {
-  throw new Error(
-    'Expected a design system description as the third argument.',
-    { cause: description },
-  );
+  throw new Error('Expected a design system description as the third argument.', { cause: description });
 }
 
 await createDesignSystem({

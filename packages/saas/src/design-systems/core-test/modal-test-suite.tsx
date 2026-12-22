@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { expect, it } from 'vitest';
-import render from './render.js';
 import type { RenderTest } from './render.js';
+import render from './render.js';
 
 interface Options {
   readonly getElement: (renderTest: RenderTest) => HTMLElement;
@@ -10,10 +10,7 @@ interface Options {
 const KEYBOARD_INTERACTIONS = 100;
 const RADIX = 36;
 
-export default function itShouldBeModal(
-  modal: ReactNode,
-  { getElement }: Options,
-): void {
+export default function itShouldBeModal(modal: ReactNode, { getElement }: Options): void {
   it('should be modal', (): void => {
     const renderTest: RenderTest = render(modal);
     const element: HTMLElement = getElement(renderTest);

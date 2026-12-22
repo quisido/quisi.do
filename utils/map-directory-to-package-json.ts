@@ -7,21 +7,13 @@ import type PackageJson from '../types/package-json.js';
 import isPackageJson from './is-package-json.js';
 import mapDirectoryToEntries from './map-directory-to-entries.js';
 
-export default async function mapDirectoryToPackageJson(
-  entry: Dirent,
-): Promise<PackageJson> {
+export default async function mapDirectoryToPackageJson(entry: Dirent): Promise<PackageJson> {
   const entries: readonly Dirent[] = await mapDirectoryToEntries(entry);
   const packageJson: Dirent | undefined = entries.find(isPackageJson);
 
-  assert(
-    typeof packageJson !== 'undefined',
-    'Expected a package.json file to exist.',
-  );
+  assert(typeof packageJson !== 'undefined', 'Expected a package.json file to exist.');
 
-  const packageJsonStr: string = await readFile(
-    join(packageJson.parentPath, packageJson.name),
-    'utf8',
-  );
+  const packageJsonStr: string = await readFile(join(packageJson.parentPath, packageJson.name), 'utf8');
 
   return JSON.parse(packageJsonStr) as PackageJson;
 }

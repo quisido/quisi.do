@@ -8,8 +8,8 @@ describe('Toolbar', (): void => {
   it('should expose a named collection of function controls', (): void => {
     const { getByName, getRoleCount } = render(
       <Toolbar label="Formatting">
-        <Button onClick={vi.fn()}>Bold</Button>
-        <Button onClick={vi.fn()}>Italic</Button>
+        <Button onClick={vi.fn<VoidFunction>()}>Bold</Button>
+        <Button onClick={vi.fn<VoidFunction>()}>Italic</Button>
       </Toolbar>,
     );
 
@@ -24,9 +24,7 @@ describe('Toolbar', (): void => {
   });
 
   it('should support a direct accessible label', (): void => {
-    const { getByName } = render(
-      <Toolbar label="Canvas tools">Test children</Toolbar>,
-    );
+    const { getByName } = render(<Toolbar label="Canvas tools">Test children</Toolbar>);
 
     const toolbar: HTMLElement = getByName('toolbar', 'Canvas tools');
 
@@ -52,26 +50,22 @@ describe('Toolbar', (): void => {
     const { getByName, getRoleCount } = render(
       <>
         <Toolbar label="Text formatting">
-          <Button onClick={vi.fn()}>Bold</Button>
+          <Button onClick={vi.fn<VoidFunction>()}>Bold</Button>
         </Toolbar>
         <Toolbar label="History">
-          <Button onClick={vi.fn()}>Undo</Button>
+          <Button onClick={vi.fn<VoidFunction>()}>Undo</Button>
         </Toolbar>
       </>,
     );
 
-    expect(getByName('toolbar', 'Text formatting')).toContainElement(
-      getByName('button', 'Bold'),
-    );
-    expect(getByName('toolbar', 'History')).toContainElement(
-      getByName('button', 'Undo'),
-    );
+    expect(getByName('toolbar', 'Text formatting')).toContainElement(getByName('button', 'Bold'));
+    expect(getByName('toolbar', 'History')).toContainElement(getByName('button', 'Undo'));
     expect(getRoleCount('toolbar')).toBe(2);
   });
 
   it('should preserve click behavior of controls inside the toolbar', async (): Promise<void> => {
-    const handleBold = vi.fn();
-    const handleItalic = vi.fn();
+    const handleBold = vi.fn<VoidFunction>();
+    const handleItalic = vi.fn<VoidFunction>();
     const { clickButton } = render(
       <Toolbar label="Clickable formatting">
         <Button onClick={handleBold}>Bold</Button>
@@ -88,8 +82,8 @@ describe('Toolbar', (): void => {
   it('should allow native focus movement among descendant controls', async (): Promise<void> => {
     const { getByName, tab } = render(
       <Toolbar label="Focusable formatting">
-        <Button onClick={vi.fn()}>Bold</Button>
-        <Button onClick={vi.fn()}>Italic</Button>
+        <Button onClick={vi.fn<VoidFunction>()}>Bold</Button>
+        <Button onClick={vi.fn<VoidFunction>()}>Italic</Button>
       </Toolbar>,
     );
 
@@ -110,14 +104,9 @@ describe('Toolbar', (): void => {
 
   describe('orientation', (): void => {
     it('should default to horizontal', (): void => {
-      const { getByName } = render(
-        <Toolbar label="Test default orientation">Test children</Toolbar>,
-      );
+      const { getByName } = render(<Toolbar label="Test default orientation">Test children</Toolbar>);
 
-      const toolbar: HTMLElement = getByName(
-        'toolbar',
-        'Test default orientation',
-      );
+      const toolbar: HTMLElement = getByName('toolbar', 'Test default orientation');
 
       expect(toolbar).toHaveAttribute('aria-orientation', 'horizontal');
     });
@@ -129,10 +118,7 @@ describe('Toolbar', (): void => {
         </Toolbar>,
       );
 
-      const toolbar: HTMLElement = getByName(
-        'toolbar',
-        'Test vertical orientation',
-      );
+      const toolbar: HTMLElement = getByName('toolbar', 'Test vertical orientation');
 
       expect(toolbar).toHaveAttribute('aria-orientation', 'vertical');
     });

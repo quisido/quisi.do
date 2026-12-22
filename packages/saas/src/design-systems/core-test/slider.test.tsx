@@ -7,10 +7,8 @@ const { Slider } = await importTestedDesignSystem();
 
 describe('Slider', (): void => {
   it('should expose a named horizontal slider with the default range', (): void => {
-    const handleChange = vi.fn();
-    const { getByName } = render(
-      <Slider label="Volume" onChange={handleChange} value={50} />,
-    );
+    const handleChange = vi.fn<(value: number) => void>();
+    const { getByName } = render(<Slider label="Volume" onChange={handleChange} value={50} />);
 
     const slider: HTMLElement = getByName('slider', 'Volume');
 
@@ -24,16 +22,9 @@ describe('Slider', (): void => {
   });
 
   it('should support custom range values and vertical orientation', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number) => void>();
     const { getByName } = render(
-      <Slider
-        label="Zoom"
-        onChange={handleChange}
-        max={3}
-        min={1}
-        orientation="vertical"
-        value={2}
-      />,
+      <Slider label="Zoom" onChange={handleChange} max={3} min={1} orientation="vertical" value={2} />,
     );
 
     const slider: HTMLElement = getByName('slider', 'Zoom');
@@ -48,22 +39,15 @@ describe('Slider', (): void => {
   });
 
   it('should use the visible label as the accessible name', (): void => {
-    const handleChange = vi.fn();
-    const { getByName } = render(
-      <Slider label="Search radius" onChange={handleChange} value={25} />,
-    );
+    const handleChange = vi.fn<(value: number) => void>();
+    const { getByName } = render(<Slider label="Search radius" onChange={handleChange} value={25} />);
 
-    expect(getByName('slider', 'Search radius')).toHaveAttribute(
-      'aria-valuenow',
-      '25',
-    );
+    expect(getByName('slider', 'Search radius')).toHaveAttribute('aria-valuenow', '25');
   });
 
   it('should be keyboard focusable', async (): Promise<void> => {
-    const handleChange = vi.fn();
-    const { getByName, tab } = render(
-      <Slider label="Brightness" onChange={handleChange} value={50} />,
-    );
+    const handleChange = vi.fn<(value: number) => void>();
+    const { getByName, tab } = render(<Slider label="Brightness" onChange={handleChange} value={50} />);
 
     const slider: HTMLElement = getByName('slider', 'Brightness');
     await tab();
@@ -72,10 +56,8 @@ describe('Slider', (): void => {
   });
 
   it('should add to and subtract from the value with directional keys', async (): Promise<void> => {
-    const handleChange = vi.fn();
-    const { getByName, rerender, tab } = render(
-      <Slider label="Balance" onChange={handleChange} value={50} />,
-    );
+    const handleChange = vi.fn<(value: number) => void>();
+    const { getByName, rerender, tab } = render(<Slider label="Balance" onChange={handleChange} value={50} />);
 
     const slider: HTMLElement = getByName('slider', 'Balance');
     await tab();
@@ -93,10 +75,8 @@ describe('Slider', (): void => {
   });
 
   it('should report numeric change values from direct input changes', async (): Promise<void> => {
-    const handleChange = vi.fn();
-    const { getByName } = render(
-      <Slider label="Threshold" onChange={handleChange} value={40} />,
-    );
+    const handleChange = vi.fn<(value: number) => void>();
+    const { getByName } = render(<Slider label="Threshold" onChange={handleChange} value={40} />);
 
     await userEvent.fill(getByName('slider', 'Threshold'), '65');
 

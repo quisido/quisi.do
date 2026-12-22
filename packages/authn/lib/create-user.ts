@@ -1,8 +1,8 @@
 import { env } from 'cloudflare:workers';
 import { assert } from './assert.js';
-import type { OAuthProvider } from './oauth-provider.js';
 import type { Gender } from './gender.js';
 import { now } from './now.js';
+import type { OAuthProvider } from './oauth-provider.js';
 
 interface User {
   readonly email: string;
@@ -45,11 +45,7 @@ export async function createUser({
 
   await env.AUTHN_DB.batch([
     env.AUTHN_DB.prepare(INSERT_INTO_EMAILS).bind(email, userId),
-    env.AUTHN_DB.prepare(INSERT_INTO_OAUTH).bind(
-      userId,
-      oAuthProvider,
-      oAuthId,
-    ),
+    env.AUTHN_DB.prepare(INSERT_INTO_OAUTH).bind(userId, oAuthProvider, oAuthId),
   ]);
 
   return userId;

@@ -1,6 +1,6 @@
 import { identity } from 'fmrs';
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import SetMap from './set-map.js';
 import useLocalStorageWindow from './use-local-storage-window.js';
 
@@ -8,8 +8,7 @@ type StateSetter = (value: unknown) => void;
 
 const STATE_SETTERS = new SetMap<StateSetter>();
 
-const isState = <T>(value: SetStateAction<T>): value is T =>
-  typeof value !== 'function';
+const isState = <T>(value: SetStateAction<T>): value is T => typeof value !== 'function';
 
 export default function useLocalStorage(
   key: string,
@@ -80,10 +79,7 @@ export default function useLocalStorage<T = string>(
       return;
     }
 
-    const handleStorage = ({
-      key: eventKey,
-      newValue: newStorageValue,
-    }: StorageEvent): void => {
+    const handleStorage = ({ key: eventKey, newValue: newStorageValue }: StorageEvent): void => {
       if (eventKey !== key) {
         return;
       }

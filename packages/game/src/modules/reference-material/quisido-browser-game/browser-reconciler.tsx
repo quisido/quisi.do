@@ -6,12 +6,7 @@ import { type BrowserFamily } from './browser-family.js';
 import BrowserTextInstance from './browser-text-instance.js';
 import DrawImageInstance from './draw-image-instance.js';
 import LayerInstance from './layer-instance.js';
-import {
-  type DrawImageProps,
-  type LayerProps,
-  type Props,
-  type TextProps,
-} from './props.js';
+import { type DrawImageProps, type LayerProps, type Props, type TextProps } from './props.js';
 import TextInstance from './text-instance.js';
 import { Type } from './type.js';
 
@@ -19,10 +14,7 @@ const cancelTimeout = (id: number): void => {
   window.clearTimeout(id);
 };
 
-const createInstance = <T extends Type>(
-  type: T,
-  props: Props[T],
-): BrowserFamily => {
+const createInstance = <T extends Type>(type: T, props: Props[T]): BrowserFamily => {
   switch (type) {
     case Type.Audio:
       return new AudioInstance();
@@ -35,13 +27,9 @@ const createInstance = <T extends Type>(
   }
 };
 
-const createTextInstance = (text: string): BrowserTextInstance =>
-  new BrowserTextInstance(text);
+const createTextInstance = (text: string): BrowserTextInstance => new BrowserTextInstance(text);
 
-const maySuspendCommit = <T extends Type>(
-  type: T,
-  _props: Props[T],
-): boolean => {
+const maySuspendCommit = <T extends Type>(type: T, _props: Props[T]): boolean => {
   switch (type) {
     case Type.Audio:
     case Type.DrawImage:
@@ -57,10 +45,8 @@ const scheduleMicrotask = (fn: VoidFunction): void => {
   window.queueMicrotask(fn);
 };
 
-const scheduleTimeout = (
-  fn: (...args: unknown[]) => unknown,
-  delay?: number | undefined,
-): number => window.setTimeout(fn, delay);
+const scheduleTimeout = (fn: (...args: unknown[]) => unknown, delay?: number | undefined): number =>
+  window.setTimeout(fn, delay);
 
 const shouldSetTextContent = (type: Type): boolean => type === Type.Text;
 
@@ -86,8 +72,7 @@ export default class BrowserReconciler extends QuisidoReconciler<
   }
 
   #getContainer(canvas: HTMLCanvasElement): BrowserContainer {
-    const container: BrowserContainer | undefined =
-      this.#containers.get(canvas);
+    const container: BrowserContainer | undefined = this.#containers.get(canvas);
     if (typeof container !== 'undefined') {
       return container;
     }

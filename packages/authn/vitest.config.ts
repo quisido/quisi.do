@@ -1,11 +1,13 @@
 import { cpus } from 'node:os';
+
+import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin';
+import type { UserConfig } from 'vite';
 import { defineConfig } from 'vitest/config';
 import type { InlineConfig } from 'vitest/node';
-import type { UserConfig } from 'vite';
-import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin';
 import { random } from './lib/random.js';
 
 const CPU_COUNT: number = cpus().length;
+const MAX_PORT = 9999;
 const REPORTERS: InlineConfig['reporters'] = [['agent', { summary: false }]];
 
 if (process.env['GITHUB_ACTIONS'] === 'true') {
@@ -15,43 +17,22 @@ if (process.env['GITHUB_ACTIONS'] === 'true') {
 const CONFIG: Readonly<UserConfig> = defineConfig({
   plugins: [],
   test: {
-    /**
-     * `clearMocks` is incompatible with `sequence.concurrent`, because it will
-     * clear mocks that sibling tests are actively using.
-     */
-    clearMocks: false,
+    clearMocks: true,
     coverage: {
       enabled: true,
-      exclude: [
-        '.ruff_cache/**',
-        '.wrangler/**',
-        'coverage/**',
-        'node_modules/**',
-        'worker-configuration.d.ts',
-      ],
+      exclude: ['.ruff_cache/**', '.wrangler/**', 'coverage/**', 'node_modules/**', 'worker-configuration.d.ts'],
       include: ['**/*.ts'],
       provider: 'istanbul',
       reporter: ['cobertura', 'html-spa', 'text'],
       skipFull: true,
       thresholds: { '100': true },
     },
-    forceRerunTriggers: [
-      'config/',
-      'lib/',
-      'src/',
-      'package.json',
-      'vitest.config.ts',
-      'wrangler.jsonc',
-    ],
+    forceRerunTriggers: ['config/', 'lib/', 'src/', 'package.json', 'vitest.config.ts', 'wrangler.jsonc'],
     hideSkippedTests: true,
     isolate: true,
     logHeapUsage: true,
     maxWorkers: CPU_COUNT,
-    /**
-     * `mockReset` is incompatible with `sequence.concurrent`, because it will
-     * clear and restore mocks that sibling tests are actively using.
-     */
-    mockReset: false,
+    mockReset: true,
     name: 'Authentication',
     projects: [
       {
@@ -67,11 +48,11 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
                 COOKIE_DOMAIN: `cookie.${crypto.randomUUID()}.domain`,
                 JWT_AUDIENCE: `https://test.${crypto.randomUUID()}.jwt.${crypto.randomUUID()}.audience`,
                 JWT_ISSUER: `https://test.${crypto.randomUUID()}.jwt.${crypto.randomUUID()}.issuer`,
-                ORIGIN: `https://test.${crypto.randomUUID()}.origin:${random(1, 9999)}`,
+                ORIGIN: `https://test.${crypto.randomUUID()}.origin:${random(1, MAX_PORT)}`,
                 PATREON_OAUTH_CLIENT_ID: crypto.randomUUID(),
                 PATREON_OAUTH_CLIENT_SECRET: `test-${crypto.randomUUID()}-patreon-oauth-client-secret`,
                 PATREON_OAUTH_HOST: `patreon.${crypto.randomUUID()}.oauth.${crypto.randomUUID()}.host`,
-                PATREON_OAUTH_REDIRECT_URI: `https://localhost:${random(1, 9999)}/patreon/${crypto.randomUUID()}/`,
+                PATREON_OAUTH_REDIRECT_URI: `https://localhost:${random(1, MAX_PORT)}/patreon/${crypto.randomUUID()}/`,
                 TEST_MIGRATIONS: await readD1Migrations('migrations'),
                 VERSION: crypto.randomUUID(),
               },
@@ -86,26 +67,12 @@ const CONFIG: Readonly<UserConfig> = defineConfig({
           setupFiles: ['./config/vitest-config/workerd-setup-file.ts'],
         },
       },
-      {
-        test: {
-          environment: 'node',
-          include: ['config/**/*.test.ts', '*.test.ts'],
-          name: 'Node',
-        },
-      },
+      { test: { environment: 'node', include: ['config/**/*.test.ts', '*.test.ts'], name: 'Node' } },
     ],
     reporters: REPORTERS,
-    /**
-     * `restoreMocks` is incompatible with `sequence.concurrent`, because it
-     * will restore mocks that sibling tests are actively using.
-     */
-    restoreMocks: false,
-    sequence: {
-      concurrent: true,
-      hooks: 'parallel',
-      setupFiles: 'parallel',
-      shuffle: { files: true, tests: true },
-    },
+    restoreMocks: true,
+    sequence: { concurrent: false, hooks: 'parallel', setupFiles: 'parallel', shuffle: { files: true, tests: true } },
+    silent: 'passed-only',
     typecheck: { build: false, enabled: true, only: false },
     unstubEnvs: true,
     unstubGlobals: true,

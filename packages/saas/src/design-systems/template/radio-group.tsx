@@ -12,9 +12,7 @@ import classes from './radio-group.module.scss';
  * @see {@link https://w3c.github.io/aria/#radiogroup | WAI-ARIA `radiogroup` role}
  * @see {@link https://w3c.github.io/aria/#radio | WAI-ARIA `radio` role}
  */
-export default function RadioGroup<
-  T extends string | number = string | number,
->({
+export default function RadioGroup<T extends string | number = string | number>({
   children,
   label,
   labelledBy: labelledByProp,
@@ -55,27 +53,17 @@ export default function RadioGroup<
       role="radiogroup"
     >
       {label && (
-        <label
-          className={classes['radio-group-label']}
-          htmlFor={labelledBy}
-          id={labelledBy}
-        >
+        <div className={classes['radio-group-label']} id={labelledBy}>
           {label}
-        </label>
+        </div>
       )}
       {radios.map(
         (
-          {
-            key,
-            label: buttonLabel,
-            positionInSet: positionInSetProp,
-            value,
-          }: Radio<T>,
+          { key, label: buttonLabel, positionInSet: positionInSetProp, value }: Radio<T>,
           index: number,
         ): ReactElement => {
           const checked: boolean = value === groupValue;
-          const positionInSet: number | undefined =
-            positionInSetProp ?? getPositionInSet(index);
+          const positionInSet: number | undefined = positionInSetProp ?? getPositionInSet(index);
 
           const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
             if (readOnly) {
@@ -93,14 +81,11 @@ export default function RadioGroup<
               <input
                 aria-checked={checked}
                 aria-posinset={positionInSet}
-                aria-readonly={readOnly}
-                aria-required={required}
                 aria-setsize={setSize}
                 checked={checked}
                 className={classes['radio']}
                 name={id}
                 onChange={handleChange}
-                readOnly={readOnly}
                 required={required}
                 role="radio"
                 type="radio"

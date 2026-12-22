@@ -16,11 +16,7 @@ export type ComboboxAction =
   | Readonly<{ type: 'clear-selection' }>
   | Readonly<{ type: 'close' }>
   | Readonly<{ type: 'commit'; value: string }>
-  | Readonly<{
-      activeOption: string | undefined;
-      filterValue: string;
-      type: 'filter';
-    }>
+  | Readonly<{ activeOption: string | undefined; filterValue: string; type: 'filter' }>
   | Readonly<{ index: number; type: 'highlight' }>
   | Readonly<{ activeOption: string; index: number; type: 'move' }>
   | Readonly<{ type: 'reset'; value: string }>
@@ -29,20 +25,14 @@ export type ComboboxAction =
 
 export const INITIAL_ACTIVE_OPTION_INDEX = -1;
 
-export const getFilteredOptions = (
-  options: readonly string[],
-  filterValue: string,
-): readonly string[] => {
+export const getFilteredOptions = (options: readonly string[], filterValue: string): readonly string[] => {
   if (filterValue.length === 0) {
     return options;
   }
 
   const filter: string = filterValue.toLocaleLowerCase();
 
-  return options.filter((option: string): boolean =>
-    option.toLocaleLowerCase().startsWith(filter),
-  );
+  return options.filter((option: string): boolean => option.toLocaleLowerCase().startsWith(filter));
 };
 
-export const getActiveOptionId = (prefix: string, index: number): string =>
-  `${prefix}-${String(index)}`;
+export const getActiveOptionId = (prefix: string, index: number): string => `${prefix}-${String(index)}`;

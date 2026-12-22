@@ -6,9 +6,7 @@ const { Link } = await importTestedDesignSystem();
 
 describe('Link', (): void => {
   it('should expose an internal resource as a native link', (): void => {
-    const { getByName, getRoleCount } = render(
-      <Link href="/vitest">Internal resource</Link>,
-    );
+    const { getByName, getRoleCount } = render(<Link href="/vitest">Internal resource</Link>);
 
     const link: HTMLElement = getByName('link', 'Internal resource');
 
@@ -18,9 +16,7 @@ describe('Link', (): void => {
   });
 
   it('should expose an external resource as a native link', (): void => {
-    const { getByName } = render(
-      <Link href="https://quisido.dev/vitest">External resource</Link>,
-    );
+    const { getByName } = render(<Link href="https://quisido.dev/vitest">External resource</Link>);
 
     const link: HTMLElement = getByName('link', 'External resource');
 
@@ -41,7 +37,7 @@ describe('Link', (): void => {
 
   it('should support the Enter key', async (): Promise<void> => {
     const initialUrl: string = window.location.href;
-    const handleClick = vi.fn();
+    const handleClick = vi.fn<VoidFunction>();
     const { enter, getByName, tab } = render(
       <Link href="#keyboard-link" onClick={handleClick}>
         Keyboard resource
@@ -64,7 +60,7 @@ describe('Link', (): void => {
   });
 
   it('should not support the Space key', async (): Promise<void> => {
-    const handleClick = vi.fn();
+    const handleClick = vi.fn<VoidFunction>();
     const { getByName, space, tab } = render(
       <Link href="#space-link" onClick={handleClick}>
         Space resource
@@ -83,7 +79,7 @@ describe('Link', (): void => {
 
   it('should preserve native navigation when click handlers run', (): void => {
     const initialUrl: string = window.location.href;
-    const handleClick = vi.fn();
+    const handleClick = vi.fn<VoidFunction>();
     const { getByName } = render(
       <Link href="#tracked-resource" onClick={handleClick}>
         Tracked resource
@@ -92,13 +88,10 @@ describe('Link', (): void => {
 
     try {
       const link: HTMLElement = getByName('link', 'Tracked resource');
-      const event = new MouseEvent('click', {
-        bubbles: true,
-        cancelable: true,
-      });
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
 
-      expect(link.dispatchEvent(event)).toBeTruthy();
-      expect(event.defaultPrevented).toBeFalsy();
+      expect(link.dispatchEvent(event)).toBe(true);
+      expect(event.defaultPrevented).toBe(false);
       expect(handleClick).toHaveBeenCalledExactlyOnceWith();
       expect(window.location.hash).toBe('#tracked-resource');
     } finally {

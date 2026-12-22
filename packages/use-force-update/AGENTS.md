@@ -19,4 +19,4 @@ Run commands from `packages/use-force-update` unless you need a full monorepo ch
 
 ## Coding Style & Naming Conventions
 
-Use TypeScript for new code and prefer immutable values (`const`, `readonly`) and functional patterns. Follow the repo formatting: 2-space indentation, LF endings, semicolons, single quotes, trailing commas, and 80-column print width. Use PascalCase for types, interfaces, classes, components, and enums; use camelCase for variables and functions; use ALL_CAPS for constants. Do not prefix interfaces with `I`. Keep React hook code compatible with the Rules of Hooks and the configured React compiler checks.
+Use TypeScript for new code and prefer immutable values (`const`, `readonly`) and functional patterns. Follow the repo formatting: 2-space indentation, LF endings, semicolons, single quotes, trailing commas, and 120-column print width. Use PascalCase for types, interfaces, classes, components, and enums; use camelCase for variables and functions; use ALL_CAPS for constants. Do not prefix interfaces with `I`. Keep React hook code compatible with the Rules of Hooks and the configured React compiler checks.

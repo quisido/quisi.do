@@ -2,7 +2,7 @@ import { defineESLintConfig, type ESLintConfig } from 'quisido';
 
 const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
   {
-    files: ['.github/actions/*/*.mjs', 'scripts/**', 'utils/**', '*.test.ts'],
+    files: ['**/*.test.ts', '.github/actions/*/*.mjs', 'scripts/**', 'utils/**'],
     rules: { 'import-x/no-nodejs-modules': 'off' },
   },
   { ignores: ['packages/**'] },

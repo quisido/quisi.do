@@ -1,11 +1,7 @@
 import { useLayoutEffect } from 'react';
 import useId from './use-id.js';
 
-const setProperty = (
-  element: HTMLElement,
-  property: string,
-  value: string | null,
-): VoidFunction => {
+const setProperty = (element: HTMLElement, property: string, value: string | null): VoidFunction => {
   const previousValue: string | null = element.getAttribute(property);
 
   if (value === null) {
@@ -29,8 +25,7 @@ export default function useTooltip(htmlFor: string): string {
   const id: string = useId();
 
   useLayoutEffect((): VoidFunction => {
-    const described: HTMLElement | null =
-      window.document.getElementById(htmlFor);
+    const described: HTMLElement | null = window.document.getElementById(htmlFor);
 
     if (described === null) {
       throw new Error('A tooltip must describe an element.', { cause: id });

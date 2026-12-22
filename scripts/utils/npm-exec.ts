@@ -1,20 +1,26 @@
-import {
-  type ChildProcess,
-  type Serializable,
-  spawn,
-} from 'node:child_process';
+import assert from 'node:assert';
+import { type ChildProcess, type Serializable, spawn } from 'node:child_process';
 
 import getScriptCommand from './get-script-command.js';
 import handleNpmExecError from './handle-npm-exec-error.js';
 import logCommand from './log-command.js';
 
 const [FILE, ...ARGS] = getScriptCommand();
-const MAX_CONSOLE_LENGTH = 80;
+const MAX_CONSOLE_LENGTH = 120;
 
-const spawnAsync = async (
-  command: string,
-  args: readonly string[],
-): Promise<string> => {
+const toReason = (code: number | null, signal: NodeJS.Signals | null): string => {
+  if (code !== null) {
+    return `exit code ${code}`;
+  }
+
+  if (signal !== null) {
+    return `signal ${signal}`;
+  }
+
+  return 'unknown reason';
+};
+
+const spawnAsync = async (command: string, args: readonly string[]): Promise<string> => {
   const childProcess: ChildProcess = spawn(command, args, {
     shell: false,
     stdio: ['inherit', 'pipe', 'pipe'],
@@ -22,17 +28,8 @@ const spawnAsync = async (
   });
 
   const { stderr, stdout } = childProcess;
-  if (stderr === null) {
-    throw new Error(
-      `Expected child process to have an error stream for ${command} ${args.join(' ')}.`,
-    );
-  }
-
-  if (stdout === null) {
-    throw new Error(
-      `Expected child process to have an output stream for ${command} ${args.join(' ')}.`,
-    );
-  }
+  assert(stderr !== null, `Expected child process to have an error stream for ${command} ${args.join(' ')}.`);
+  assert(stdout !== null, `Expected child process to have an output stream for ${command} ${args.join(' ')}.`);
 
   const stderrChunks: string[] = [];
   const stdoutChunks: string[] = [];
@@ -54,39 +51,26 @@ const spawnAsync = async (
   return new Promise((resolve, reject): void => {
     childProcess.on('error', reject);
 
-    childProcess.on(
-      'exit',
-      (code: number | null, signal: NodeJS.Signals | null) => {
-        stderr.destroy();
-        stdout.destroy();
+    childProcess.on('exit', (code: number | null, signal: NodeJS.Signals | null) => {
+      stderr.destroy();
+      stdout.destroy();
 
-        if (code === 0) {
-          resolve(stdoutChunks.join(''));
-        } else {
-          const getReason = (): string => {
-            if (code !== null) {
-              return `exit code ${code}`;
-            }
+      const stdoutStr: string = stdoutChunks.join('');
 
-            if (signal !== null) {
-              return `signal ${signal}`;
-            }
+      if (code === 0) {
+        resolve(stdoutStr);
+      } else {
+        const reason: string = toReason(code, signal);
 
-            return 'unknown reason';
-          };
-
-          const reason: string = getReason();
-
-          reject(
-            new Error(
-              `Command "${command} ${args.join(' ')}" failed (${reason}):
-${stdoutChunks.join('')}
+        reject(
+          new Error(
+            `Command "${command} ${args.join(' ')}" failed (${reason}):
+${stdoutStr}
 ${stderrChunks.join('')}`,
-            ),
-          );
-        }
-      },
-    );
+          ),
+        );
+      }
+    });
   });
 };
 

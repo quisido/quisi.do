@@ -8,9 +8,5 @@ export const D_TS_CONFIG: Config = defineConfig({
   ignores: [],
   name: '@quisido/d-ts',
 
-  rules: {
-    ...TS_CONFIG.rules,
-    'import-x/unambiguous': 'off',
-    'init-declarations': 'off',
-  },
+  rules: { ...TS_CONFIG.rules, 'import-x/unambiguous': 'off', 'init-declarations': 'off' },
 });

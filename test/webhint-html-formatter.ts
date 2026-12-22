@@ -7,9 +7,6 @@ export default class PatchedHTMLFormatter extends HTMLFormatter.default {
     problems: Problem[],
     options: FormatterOptions = {},
   ): ReturnType<InstanceType<typeof HTMLFormatter.default>['format']> {
-    return super.format(problems, {
-      ...options,
-      output: options.output ?? '.tests/webhint',
-    });
+    return super.format(problems, { ...options, output: options.output ?? '.tests/webhint' });
   }
 }

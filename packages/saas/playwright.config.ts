@@ -1,26 +1,17 @@
 import { cpus } from 'node:os';
 import process from 'node:process';
 
+import type { PlaywrightTestConfig, ReporterDescription } from '@playwright/test';
 import { defineConfig, devices } from '@playwright/test';
-import type {
-  PlaywrightTestConfig,
-  ReporterDescription,
-} from '@playwright/test';
 import type { TestArgs, WorkerArgs } from './test/playwright.js';
 
-const {
-  BASE_URL = 'http://localhost:3000',
-  CI = 'false',
-  COLOR_SCHEME = 'light',
-  ENVIRONMENT = 'local',
-} = process.env;
+const { BASE_URL = 'http://localhost:3000', CI = 'false', COLOR_SCHEME = 'light', ENVIRONMENT = 'local' } = process.env;
 
 const CPU_COUNT: number = cpus().length;
 const IS_CI: boolean = CI !== 'false';
 
 const COLOR_SCHEMES = new Set<unknown>(['dark', 'light']);
-const isColorScheme = (value: unknown): value is 'dark' | 'light' =>
-  COLOR_SCHEMES.has(value);
+const isColorScheme = (value: unknown): value is 'dark' | 'light' => COLOR_SCHEMES.has(value);
 
 if (!isColorScheme(COLOR_SCHEME)) {
   throw new Error(`Invalid color scheme: ${COLOR_SCHEME}`);
@@ -56,14 +47,9 @@ const CI_REPORTERS: readonly ReporterDescription[] = [
   ],
 ];
 
-const LOCAL_REPORTERS: readonly ReporterDescription[] = [
-  ['list', { printFailuresInline: true, printSteps: true }],
-];
+const LOCAL_REPORTERS: readonly ReporterDescription[] = [['list', { printFailuresInline: true, printSteps: true }]];
 
-const CONFIG: PlaywrightTestConfig<TestArgs, WorkerArgs> = defineConfig<
-  TestArgs,
-  WorkerArgs
->({
+const CONFIG: PlaywrightTestConfig<TestArgs, WorkerArgs> = defineConfig<TestArgs, WorkerArgs>({
   captureGitInfo: { commit: true, diff: true },
   failOnFlakyTests: true,
   forbidOnly: IS_CI,
@@ -87,12 +73,7 @@ const CONFIG: PlaywrightTestConfig<TestArgs, WorkerArgs> = defineConfig<
   testDir: 'src/',
   testMatch: /.\.e2e\.ts$/u,
   timeout: 30_000,
-  use: {
-    baseURL: BASE_URL,
-    colorScheme: COLOR_SCHEME,
-    locale: 'en-US',
-    trace: 'on-first-retry',
-  },
+  use: { baseURL: BASE_URL, colorScheme: COLOR_SCHEME, locale: 'en-US', trace: 'on-first-retry' },
   /*
    * This is only beneficial for localhost, but we want our configuration to
    * support deployed environments too.

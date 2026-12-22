@@ -13,15 +13,8 @@ const mapChildrenToNumber = (children: number | string): number => {
   return children;
 };
 
-export default function NumberFormat({
-  children,
-  locale,
-  ...options
-}: Props): ReactElement {
-  const numberFormat: Intl.NumberFormat = new Intl.NumberFormat(
-    locale,
-    options,
-  );
+export default function NumberFormat({ children, locale, ...options }: Props): ReactElement {
+  const numberFormat: Intl.NumberFormat = new Intl.NumberFormat(locale, options);
 
   return <>{numberFormat.format(mapChildrenToNumber(children))}</>;
 }

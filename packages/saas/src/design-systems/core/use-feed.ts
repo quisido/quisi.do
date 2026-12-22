@@ -42,6 +42,7 @@ export default function useFeed({ onAppend, onPrepend }: Props): FeedState {
       }
 
       return (): void => {
+        setErrorMessage(undefined);
         setAppending(true);
 
         const loadItems = async (): Promise<void> => {
@@ -64,6 +65,7 @@ export default function useFeed({ onAppend, onPrepend }: Props): FeedState {
       }
 
       return (): void => {
+        setErrorMessage(undefined);
         setPrepending(true);
 
         const loadItems = async (): Promise<void> => {

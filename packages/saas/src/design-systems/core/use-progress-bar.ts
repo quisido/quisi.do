@@ -16,14 +16,7 @@ interface State {
   readonly id: string;
 }
 
-export default function useProgressBar({
-  busy,
-  describes,
-  id: idProp,
-  max,
-  min,
-  value,
-}: Props): State {
+export default function useProgressBar({ busy, describes, id: idProp, max, min, value }: Props): State {
   const idState: string = useId();
   const id: string = idProp ?? idState;
 
@@ -32,12 +25,9 @@ export default function useProgressBar({
       return;
     }
 
-    const described: HTMLElement | null =
-      window.document.getElementById(describes);
+    const described: HTMLElement | null = window.document.getElementById(describes);
     if (described === null) {
-      throw new Error(
-        `Progress bar (#${id}) cannot describe missing element (#${describes}).`,
-      );
+      throw new Error(`Progress bar (#${id}) cannot describe missing element (#${describes}).`);
     }
 
     described.setAttribute('aria-busy', toString(busy));
@@ -53,9 +43,7 @@ export default function useProgressBar({
       return;
     }
 
-    throw new Error(
-      `A progress bar's value cannot be greater than its maximum: ${value} > ${max}`,
-    );
+    throw new Error(`A progress bar's value cannot be greater than its maximum: ${value} > ${max}`);
   }, [max, value]);
 
   useLayoutEffect((): void => {
@@ -63,9 +51,7 @@ export default function useProgressBar({
       return;
     }
 
-    throw new Error(
-      `A progress bar's value cannot be less than its minimum: ${value} < ${min}`,
-    );
+    throw new Error(`A progress bar's value cannot be less than its minimum: ${value} < ${min}`);
   }, [min, value]);
 
   return { id };

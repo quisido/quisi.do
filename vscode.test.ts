@@ -18,9 +18,7 @@ describe('quisido.code-workspace', (): void => {
       assert('files.associations' in settings);
       assert(typeof vsCodeSettings === 'object' && vsCodeSettings !== null);
       assert('files.associations' in vsCodeSettings);
-      expect(settings['files.associations']).toEqual(
-        vsCodeSettings['files.associations'],
-      );
+      expect(settings['files.associations']).toEqual(vsCodeSettings['files.associations']);
     });
   });
 });

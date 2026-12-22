@@ -6,10 +6,7 @@ import CspResponse from '../utils/csp-response.js';
 import InvalidOriginResponse from '../utils/invalid-origin-response.js';
 import MissingOriginResponse from '../utils/missing-origin-response.js';
 
-export default async function handleOptions(
-  this: CspFetchHandler,
-  projectId: number,
-): Promise<Response> {
+export default async function handleOptions(this: CspFetchHandler, projectId: number): Promise<Response> {
   // Origin
   if (this.origin === null) {
     this.emitPublicMetric(MetricName.MissingOrigin);
@@ -19,31 +16,22 @@ export default async function handleOptions(
   // Query
   const {
     results: [firstResult],
-  } = await this.getD1Results('CSP_DB', SELECT_ORIGINS_USER_ID_FROM_PROJECTS, [
-    projectId,
-  ]);
+  } = await this.getD1Results('CSP_DB', SELECT_ORIGINS_USER_ID_FROM_PROJECTS, [projectId]);
 
   // Not found
   if (typeof firstResult === 'undefined') {
     const projectIdStr: string = projectId.toString();
     this.emitPublicMetric(MetricName.InvalidOptionsProjectId, { projectId });
 
-    return new CspResponse(
-      StatusCode.NotFound,
-      `Project "${projectIdStr}" does not exist.`,
-    );
+    return new CspResponse(StatusCode.NotFound, `Project "${projectIdStr}" does not exist.`);
   }
 
   // Bad gateway
   const { origins, userId } = firstResult;
   if (typeof origins !== 'string' || typeof userId !== 'number') {
-    this.emitPrivateMetric(MetricName.InvalidDatabaseProjectsRow, {
-      row: JSON.stringify(firstResult),
-    });
+    this.emitPrivateMetric(MetricName.InvalidDatabaseProjectsRow, { row: JSON.stringify(firstResult) });
 
-    this.emitPublicMetric(MetricName.InvalidDatabaseProjectsRow, {
-      keys: Object.keys(firstResult).join(', '),
-    });
+    this.emitPublicMetric(MetricName.InvalidDatabaseProjectsRow, { keys: Object.keys(firstResult).join(', ') });
 
     return new CspResponse(StatusCode.BadGateway);
   }

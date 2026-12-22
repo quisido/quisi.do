@@ -1,4 +1,4 @@
-import { assert, expect } from 'vitest';
+import { assert, expect, vi } from 'vitest';
 
 export type ExpectedRequest = readonly [
   ((url: string) => void) | string,
@@ -7,44 +7,42 @@ export type ExpectedRequest = readonly [
   Readonly<ResponseInit>,
 ];
 
-const REQUEST_QUEUE: Set<ExpectedRequest> = new Set<ExpectedRequest>();
-
 const toLine = ([expectedInput, expectedInit]: ExpectedRequest): string =>
   `URL:  ${JSON.stringify(expectedInput)}\nInit: ${JSON.stringify(expectedInit)}`;
 
-async function mockFetch(
-  input: Readonly<RequestInfo> | Readonly<URL>,
-  init?: Readonly<RequestInit>,
-): Promise<Response> {
-  assert(typeof input === 'string', 'Cannot fetch non-string URLs.');
+export function mockFetch(...expectedRequests: readonly ExpectedRequest[]): void {
+  const requestQueue: Set<ExpectedRequest> = new Set<ExpectedRequest>(expectedRequests);
 
-  for (const expectedRequest of REQUEST_QUEUE) {
-    const [expectedInput, expectedInit, mockedBody, mockedResponse] =
-      expectedRequest;
-    try {
-      if (typeof expectedInput === 'string') {
-        expect(input).toBe(expectedInput);
-      } else {
-        expectedInput(input);
+  vi.spyOn(globalThis, 'fetch').mockImplementation(
+    async (input: Readonly<RequestInfo> | Readonly<URL>, init?: Readonly<RequestInit>): Promise<Response> => {
+      assert(typeof input === 'string', 'Cannot fetch non-string URLs.');
+
+      for (const expectedRequest of requestQueue) {
+        const [expectedInput, expectedInit, mockedBody, mockedResponse] = expectedRequest;
+        try {
+          if (typeof expectedInput === 'string') {
+            expect(input).toBe(expectedInput);
+          } else {
+            expectedInput(input);
+          }
+
+          if (typeof expectedInit === 'function') {
+            assert(init !== undefined, `Expected a RequestInit for ${input}.`);
+            expectedInit(init);
+          } else {
+            expect(init).toMatchObject(expectedInit);
+          }
+        } catch {
+          continue;
+        }
+
+        requestQueue.delete(expectedRequest);
+        return Promise.resolve(new Response(mockedBody, mockedResponse));
       }
 
-      if (typeof expectedInit === 'function') {
-        assert(init !== undefined, `Expected a RequestInit for ${input}.`);
-        expectedInit(init);
-      } else {
-        expect(init).toMatchObject(expectedInit);
-      }
-    } catch {
-      continue;
-    }
-
-    REQUEST_QUEUE.delete(expectedRequest);
-    return Promise.resolve(new Response(mockedBody, mockedResponse));
-  }
-
-  throw new Error(
-    `Unexpected fetch call:\nURL:  ${JSON.stringify(input)}\nInit: ${JSON.stringify(init)}\n\nExpected one of:\n\n${[...REQUEST_QUEUE].map(toLine).join('\n\n')}`,
+      throw new Error(
+        `Unexpected fetch call:\nURL:  ${JSON.stringify(input)}\nInit: ${JSON.stringify(init)}\n\nExpected one of:\n\n${[...requestQueue].map(toLine).join('\n\n')}`,
+      );
+    },
   );
 }
-
-export { mockFetch, REQUEST_QUEUE };

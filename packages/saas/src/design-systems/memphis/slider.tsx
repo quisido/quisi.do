@@ -6,8 +6,7 @@ import classes from './slider.module.scss';
 const DEFAULT_MAX = 100;
 const PERCENT_FULL = 100;
 
-const clampPercent = (percent: number): number =>
-  Math.min(PERCENT_FULL, Math.max(0, percent));
+const clampPercent = (percent: number): number => Math.min(PERCENT_FULL, Math.max(0, percent));
 
 const getProgress = (max: number, min: number, value: number): number => {
   const range: number = max - min;
@@ -26,13 +25,7 @@ interface SliderInputProps {
   readonly value: number;
 }
 
-const SliderInput = ({
-  handleChange,
-  max,
-  min,
-  orientation,
-  value,
-}: SliderInputProps): ReactElement => (
+const SliderInput = ({ handleChange, max, min, orientation, value }: SliderInputProps): ReactElement => (
   <input
     aria-orientation={orientation}
     aria-valuemax={max}
@@ -48,15 +41,13 @@ const SliderInput = ({
   />
 );
 
-function Decor(): ReactElement {
-  return (
-    <>
-      <span aria-hidden="true" className={classes['piano']} />
-      <span aria-hidden="true" className={classes['sun']} />
-      <span aria-hidden="true" className={classes['triangle']} />
-    </>
-  );
-}
+const Decor = (): ReactElement => (
+  <>
+    <span aria-hidden="true" className={classes['piano']} />
+    <span aria-hidden="true" className={classes['sun']} />
+    <span aria-hidden="true" className={classes['triangle']} />
+  </>
+);
 
 export default function Slider({
   label,
@@ -66,9 +57,7 @@ export default function Slider({
   orientation = 'horizontal',
   value,
 }: SliderProps): ReactElement {
-  const sliderStyle: CssVars = {
-    '--slider-progress': `${String(getProgress(max, min, value))}%`,
-  };
+  const sliderStyle: CssVars = { '--slider-progress': `${String(getProgress(max, min, value))}%` };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const nextValue: number = parseFloat(event.currentTarget.value);
@@ -80,11 +69,7 @@ export default function Slider({
   };
 
   return (
-    <label
-      className={classes['root']}
-      data-orientation={orientation}
-      style={sliderStyle}
-    >
+    <label className={classes['root']} data-orientation={orientation} style={sliderStyle}>
       <Decor />
       <span className={classes['header']}>
         <span className={classes['label']}>{label}</span>
@@ -94,13 +79,7 @@ export default function Slider({
       </span>
       <span className={classes['stage']}>
         <span aria-hidden="true" className={classes['squiggle']} />
-        <SliderInput
-          handleChange={handleChange}
-          max={max}
-          min={min}
-          orientation={orientation}
-          value={value}
-        />
+        <SliderInput handleChange={handleChange} max={max} min={min} orientation={orientation} value={value} />
         <span aria-hidden="true" className={classes['ticks']} />
       </span>
       <span aria-hidden="true" className={classes['checker']} />

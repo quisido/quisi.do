@@ -1,10 +1,7 @@
 import { getBaseHeaders } from './base-headers.js';
 import { CROSS_ORIGIN_POLICY } from './cross-origin-resource-policy.js';
 
-export function getRobotsTxtResponse(
-  origin: Env['ORIGIN'],
-  isPreflight: boolean,
-): Response {
+export function getRobotsTxtResponse(origin: Env['ORIGIN'], isPreflight: boolean): Response {
   return new Response(isPreflight ? null : 'User-agent: *\nDisallow: /\n', {
     headers: {
       ...getBaseHeaders(isPreflight, CROSS_ORIGIN_POLICY),
@@ -12,10 +9,7 @@ export function getRobotsTxtResponse(
       'access-control-max-age': '31536000',
       ...(isPreflight
         ? {}
-        : {
-            'cache-control': 'immutable, max-age=31536000, public',
-            'content-type': 'text/plain; charset=utf-8',
-          }),
+        : { 'cache-control': 'immutable, max-age=31536000, public', 'content-type': 'text/plain; charset=utf-8' }),
     },
   });
 }

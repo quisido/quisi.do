@@ -1,11 +1,7 @@
 import type { Key, KeyboardEvent, ReactElement } from 'react';
 import type { GridCell, GridRow } from '../core/grid-props.js';
+import type { CellCoordinate, CellCounts, CellState } from './grid-cell-state.js';
 import { getGridCellTabIndex } from './grid-cell-state.js';
-import type {
-  CellCoordinate,
-  CellCounts,
-  CellState,
-} from './grid-cell-state.js';
 
 type ArrowOffset = readonly number[];
 
@@ -16,10 +12,7 @@ const ARROW_OFFSETS: ReadonlyMap<string, ArrowOffset> = new Map([
   ['ArrowUp', [-1, 0]],
 ]);
 
-const getGridCellSelected = (
-  selectionEnabled: boolean,
-  isSelected: boolean,
-): boolean | undefined => {
+const getGridCellSelected = (selectionEnabled: boolean, isSelected: boolean): boolean | undefined => {
   if (!selectionEnabled) {
     return undefined;
   }
@@ -43,12 +36,7 @@ const handleGridCellKeyDown = (
   const [rowOffset, cellOffset] = offset;
   const nextRowIndex: number = context.rowIndex + (rowOffset ?? 0);
   const nextCellIndex: number = context.cellIndex + (cellOffset ?? 0);
-  if (
-    nextRowIndex < 0 ||
-    nextCellIndex < 0 ||
-    nextRowIndex >= context.rowCount ||
-    nextCellIndex >= context.cellCount
-  ) {
+  if (nextRowIndex < 0 || nextCellIndex < 0 || nextRowIndex >= context.rowCount || nextCellIndex >= context.cellCount) {
     return;
   }
 
@@ -84,13 +72,7 @@ const GridCellComponent = ({
     data-row-index={rowIndex}
     key={cell.key}
     onKeyDown={(event: KeyboardEvent<HTMLTableCellElement>): void => {
-      handleGridCellKeyDown(event, {
-        cellCount,
-        cellIndex,
-        onMove,
-        rowCount,
-        rowIndex,
-      });
+      handleGridCellKeyDown(event, { cellCount, cellIndex, onMove, rowCount, rowIndex });
     }}
     role="gridcell"
     tabIndex={getGridCellTabIndex({ activeCell, cellIndex, rowIndex })}

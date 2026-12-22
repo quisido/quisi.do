@@ -16,38 +16,32 @@ describe('MenuBar', (): void => {
   it('should default to horizontal orientation', (): void => {
     const { getByRole } = render(<MenuBar>Commands</MenuBar>);
 
-    expect(getByRole('menubar')).toHaveAttribute(
-      'aria-orientation',
-      'horizontal',
-    );
+    expect(getByRole('menubar')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
   it('should support vertical orientation', (): void => {
-    const { getByRole } = render(
-      <MenuBar orientation="vertical">Commands</MenuBar>,
-    );
+    const { getByRole } = render(<MenuBar orientation="vertical">Commands</MenuBar>);
 
-    expect(getByRole('menubar')).toHaveAttribute(
-      'aria-orientation',
-      'vertical',
-    );
+    expect(getByRole('menubar')).toHaveAttribute('aria-orientation', 'vertical');
   });
 
-  // [citation needed]
   it('should preserve keyboard focus for interactive descendants', async (): Promise<void> => {
-    const { getByName, tab } = render(
+    const { focus, getByName, tab } = render(
       <MenuBar>
-        <button autoFocus type="button">
-          First command
-        </button>
+        <button type="button">First command</button>
         <button type="button">Second command</button>
       </MenuBar>,
     );
 
-    expect(getByName('button', 'First command')).toHaveFocus();
+    const firstCommand: HTMLElement = getByName('button', 'First command');
+    focus(firstCommand);
+
+    expect(firstCommand).toHaveFocus();
 
     await tab();
 
-    expect(getByName('button', 'Second command')).toHaveFocus();
+    const secondCommand: HTMLElement = getByName('button', 'Second command');
+
+    expect(secondCommand).toHaveFocus();
   });
 });

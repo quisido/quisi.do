@@ -2,9 +2,7 @@ import type { ReactElement } from 'react';
 import type { ComplementaryProps } from '../core/complementary-props.js';
 import classes from './complementary.module.scss';
 
-export default function Complementary({
-  children,
-}: ComplementaryProps): ReactElement {
+export default function Complementary({ children }: ComplementaryProps): ReactElement {
   return (
     <aside className={classes['complementary']}>
       <div aria-hidden="true" className={classes['sun']} />

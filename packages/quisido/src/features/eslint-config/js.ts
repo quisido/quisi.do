@@ -1,9 +1,6 @@
 import js from '@eslint/js';
 import prettierConfig from 'eslint-config-prettier';
-import {
-  flatConfigs as importXFlatConfigs,
-  importX as importXPlugin,
-} from 'eslint-plugin-import-x';
+import { flatConfigs as importXFlatConfigs, importX as importXPlugin } from 'eslint-plugin-import-x';
 import prettierPlugin from 'eslint-plugin-prettier';
 import prettierPluginRecommended from 'eslint-plugin-prettier/recommended';
 import simpleImportSortPlugin from 'eslint-plugin-simple-import-sort';
@@ -13,16 +10,7 @@ import fileGlobsByExtension from './file-globs-by-extension.js';
 import { LANGUAGE_OPTIONS } from './language-options.js';
 import { LINTER_OPTIONS } from './linter-options.js';
 
-const IGNORED_EXTENSIONS = [
-  'code-workspace',
-  'css',
-  'gif',
-  'jpg',
-  'json',
-  'jsonc',
-  'png',
-  'scss',
-] as const;
+const IGNORED_EXTENSIONS = ['code-workspace', 'css', 'gif', 'jpg', 'json', 'jsonc', 'png', 'scss'] as const;
 
 const toDot = (ext: string): string => `.${ext}`;
 
@@ -56,10 +44,7 @@ export const JS_CONFIG: Config = defineConfig({
     // Too many false positives.
     'consistent-return': 'off',
     'func-name-matching': 'off',
-    'id-length': [
-      'error',
-      { exceptions: ['_', 'x', 'y'], properties: 'never' },
-    ],
+    'id-length': ['error', { exceptions: ['_', 'x', 'y'], properties: 'never' }],
     'import-x/consistent-type-specifier-style': ['error', 'prefer-inline'],
     'import-x/default': 'error',
     'import-x/dynamic-import-chunkname': ['error', { allowEmpty: true }],
@@ -104,17 +89,10 @@ export const JS_CONFIG: Config = defineConfig({
     'import-x/no-rename-default': 'off',
     'import-x/no-restricted-paths': 'error',
     'import-x/no-self-import': 'error',
-    'import-x/no-unassigned-import': [
-      'error',
-      { allow: ['**/*.css', '**/*.scss'] },
-    ],
+    'import-x/no-unassigned-import': ['error', { allow: ['**/*.css', '**/*.scss'] }],
     'import-x/no-unresolved': [
       'error',
-      {
-        amd: false,
-        commonjs: false,
-        ignore: [`\\.(?:${IGNORED_EXTENSIONS.join('|')})$`],
-      },
+      { amd: false, commonjs: false, ignore: [`\\.(?:${IGNORED_EXTENSIONS.join('|')})$`] },
     ],
     'import-x/no-unused-modules': [
       'error',
@@ -143,10 +121,7 @@ export const JS_CONFIG: Config = defineConfig({
     // Disable in favor of `simple-import-sort/imports`.
     'import/order': 'off',
     'max-lines': 'warn',
-    'max-lines-per-function': [
-      'warn',
-      { IIFEs: true, skipBlankLines: true, skipComments: true },
-    ],
+    'max-lines-per-function': ['warn', { IIFEs: true, skipBlankLines: true, skipComments: true }],
     'max-params': 'warn',
     'max-statements': 'warn',
     'no-bitwise': 'off',
@@ -204,7 +179,5 @@ export const JS_CONFIG: Config = defineConfig({
     'sort-keys-custom-order/object-keys': ['error', { sorting: 'asc' }],
   },
 
-  settings: {
-    'import-x/extensions': ['.js', '.jsx', ...IGNORED_EXTENSIONS.map(toDot)],
-  },
+  settings: { 'import-x/extensions': ['.js', '.jsx', ...IGNORED_EXTENSIONS.map(toDot)] },
 });

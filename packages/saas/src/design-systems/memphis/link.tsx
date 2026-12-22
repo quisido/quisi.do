@@ -8,8 +8,7 @@ const textClassName: string = validateString(classes['text']);
 const arrowClassName: string = validateString(classes['arrow']);
 const confettiClassName: string = validateString(classes['confetti']);
 
-const isExternalHref = (href: string): boolean =>
-  href.startsWith('//') || /^https?:\/\//u.test(href);
+const isExternalHref = (href: string): boolean => href.startsWith('//') || /^https?:\/\//u.test(href);
 
 const getClickHandler = (
   onClick: VoidFunction | undefined,

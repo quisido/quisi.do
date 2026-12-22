@@ -11,14 +11,9 @@ const custom = (slug: string, instructions: string): Component => ({
   slug,
 });
 
-const floating = (
-  slug: string,
-  instructions?: string | undefined,
-): Component => ({
+const floating = (slug: string, instructions?: string | undefined): Component => ({
   descriptionFile: `core/${slug}.md`,
-  instructions: `This element is floating. Visually enclose it.${
-    instructions ? ` ${instructions}` : ''
-  }`,
+  instructions: `This element is floating. Visually enclose it.${instructions ? [' ', instructions].join('') : ''}`,
   slug,
 });
 
@@ -49,10 +44,7 @@ export const COMPONENTS: Component[] = [
   ),
   canvas('application'),
   canvas('article'),
-  custom(
-    'banner',
-    'This element represents the canvas. Style it as a bookend that anchors the top of the experience.',
-  ),
+  custom('banner', 'This element represents the canvas. Style it as a bookend that anchors the top of the experience.'),
   custom(
     'block-quote',
     'This element represents the ink on the canvas, not the canvas itself. As a pull-quote, it should have a subtle background tint or a strong left border, but it should not look like an interactive card.',
@@ -116,10 +108,7 @@ export const COMPONENTS: Component[] = [
   canvas('search'),
   widget('search-box'),
   custom('separator', "This element's entire job is to be a visual line."),
-  custom(
-    'separator-widget',
-    "This element's entire job is to be a visual line.",
-  ),
+  custom('separator-widget', "This element's entire job is to be a visual line."),
   widget('slider'),
   widget('spin-button'),
   floating('status'),

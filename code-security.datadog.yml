@@ -1,0 +1,55 @@
+schema-version: v1.8
+iac:
+  global-config:
+    ignore-paths:
+      - '**/_site/**'
+      - '**/.cache/**'
+      - '**/.tests/**'
+      - '**/.ruff_cache/**'
+      - '**/.wrangler/**'
+      - '**/coverage/**'
+      - '**/dist/**'
+      - '**/node_modules/**'
+  rules-config:
+    dockerfile-use-only-an-allowed-registry-in-the-from-image:
+      allow:
+        - 'mcr.microsoft.com/devcontainers/'
+sast:
+  global-config:
+    ignore-paths:
+      - '**/_site/**'
+      - '**/.cache/**'
+      - '**/.tests/**'
+      - '**/.ruff_cache/**'
+      - '**/.wrangler/**'
+      - '**/coverage/**'
+      - '**/dist/**'
+      - '**/node_modules/**'
+  ruleset-configs:
+    typescript-code-style:
+      rule-configs:
+        array-type:
+          ignore-paths:
+          - '**/*.ts' # Conflicts with `@typescript-eslint/array-type`.
+  use-rulesets:
+    - github-actions
+    - javascript-ai_sast
+    - typescript-ai_sast
+    - tsx-react
+    - typescript-best-practices
+    - typescript-browser-security
+    - typescript-code-style
+    - typescript-common-security
+    - typescript-express
+    - typescript-inclusive
+    - typescript-node-security
+sca:
+  ignore-paths:
+    - '**/_site/**'
+    - '**/.cache/**'
+    - '**/.tests/**'
+    - '**/.ruff_cache/**'
+    - '**/.wrangler/**'
+    - '**/coverage/**'
+    - '**/dist/**'
+    - '**/node_modules/**'

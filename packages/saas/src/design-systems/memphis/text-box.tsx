@@ -22,9 +22,7 @@ interface FieldProps {
 }
 
 const Field = ({ multiline, onChange, value }: FieldProps): ReactElement => {
-  const handleChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ): void => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
     onChange(event.currentTarget.value);
   };
 
@@ -52,12 +50,7 @@ const Field = ({ multiline, onChange, value }: FieldProps): ReactElement => {
   );
 };
 
-export default function TextBox({
-  label,
-  multiline = false,
-  onChange,
-  value,
-}: TextBoxProps): ReactElement {
+export default function TextBox({ label, multiline = false, onChange, value }: TextBoxProps): ReactElement {
   return (
     <label className={classes['root']} data-multiline={multiline}>
       <span aria-hidden="true" className={classes['dot-grid']} />

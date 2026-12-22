@@ -3,8 +3,8 @@ import noop from '../../utils/noop.js';
 import type { DialogProps } from '../core/dialog-props.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import itShouldBeModal from './modal-test-suite.js';
-import render from './render.js';
 import type { RenderTest } from './render.js';
+import render from './render.js';
 
 const { Dialog } = await importTestedDesignSystem();
 
@@ -30,10 +30,7 @@ describe('Dialog', (): void => {
     const { getByName } = render(
       <>
         <span id="test-dialog-label-id">Test labelled by</span>
-        <Dialog
-          description="Test description"
-          labelledBy="test-dialog-label-id"
-        >
+        <Dialog description="Test description" labelledBy="test-dialog-label-id">
           Test content
         </Dialog>
       </>,
@@ -48,10 +45,7 @@ describe('Dialog', (): void => {
       heading: 'Described dialog',
     });
 
-    const dialog: HTMLElement = getByDescription(
-      'dialog',
-      'Visible instructions',
-    );
+    const dialog: HTMLElement = getByDescription('dialog', 'Visible instructions');
 
     expect(dialog).toBe(getByName('dialog', 'Described dialog'));
     expect(dialog).toHaveAttribute('aria-describedby');
@@ -87,7 +81,7 @@ describe('Dialog', (): void => {
   });
 
   it('should allow keyboard navigation to leave a modeless dialog', async (): Promise<void> => {
-    const { getByName, tab } = render(
+    const { focus, getByName, tab } = render(
       <>
         <button type="button">Before button</button>
         <Dialog description="Modeless description" heading="Modeless">
@@ -101,7 +95,7 @@ describe('Dialog', (): void => {
     const closeButton: HTMLElement = getByName('button', 'Close');
     const afterButton: HTMLElement = getByName('button', 'After button');
 
-    await tab();
+    focus(childButton);
 
     expect(childButton).toHaveFocus();
 
@@ -115,18 +109,10 @@ describe('Dialog', (): void => {
   });
 
   itShouldBeModal(
-    <Dialog
-      description="Modal description"
-      heading="Modal"
-      modal
-      onDismiss={noop}
-    >
+    <Dialog description="Modal description" heading="Modal" modal onDismiss={noop}>
       Modal content
     </Dialog>,
-    {
-      getElement: ({ getByName }: RenderTest): HTMLElement =>
-        getByName('dialog', 'Modal'),
-    },
+    { getElement: ({ getByName }: RenderTest): HTMLElement => getByName('dialog', 'Modal') },
   );
 
   it('should focus a descendant when displayed as modal', (): void => {
@@ -143,7 +129,7 @@ describe('Dialog', (): void => {
   });
 
   it('should be dismissible', async (): Promise<void> => {
-    const handleDismiss = vi.fn();
+    const handleDismiss = vi.fn<VoidFunction>();
     const { clickButton } = renderDialog({ onDismiss: handleDismiss });
 
     await clickButton('Close');

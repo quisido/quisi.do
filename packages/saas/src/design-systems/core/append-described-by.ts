@@ -2,10 +2,7 @@ import removeDescribedBy from './remove-described-by.js';
 
 const toString = (set: ReadonlySet<string>): string => [...set].join(' ');
 
-export default function appendDescribedBy(
-  element: HTMLElement,
-  id: string,
-): VoidFunction {
+export default function appendDescribedBy(element: HTMLElement, id: string): VoidFunction {
   const attr: string | null = element.getAttribute('aria-describedby');
   if (attr === null) {
     element.setAttribute('aria-describedby', id);

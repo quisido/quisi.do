@@ -13,10 +13,7 @@ export const SETTINGS = {
         },
         to: 'ReadonlyDeep',
       },
-      {
-        to: 'Immutable',
-        type: { from: 'lib', name: ['Promise', 'ReadonlyArray', 'RegExp'] },
-      },
+      { to: 'Immutable', type: { from: 'lib', name: ['Promise', 'ReadonlyArray', 'RegExp'] } },
     ],
   },
   'import-x/extensions': ['.js', '.json', '.jsonc'],

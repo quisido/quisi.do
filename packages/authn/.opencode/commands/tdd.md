@@ -14,7 +14,7 @@ This package uses test-driven-development and contains failing tests. Run
 
 Your constraints (e.g. the environment, library, tests, library, etc.) may be
 misconfigured. If a test can't pass, a branch can't be covered, a solution/value
-can't be determined, or any other blocker is encountered,
+can't be determined, or any other blocker is encountered, **stop executing** and
 **ask for clarification**. Accurate constraints and tests are _more important_
 than a solution.
 
@@ -28,9 +28,7 @@ process.
 
 ## Response
 
-- Do not explain why tests _were_ failing or what the fix is. This is test
-  driven development, so the user already knows both.
-- Do not summarize changes to `src/`. **You own the files in `src/`**; the user
-  does not know and does not need to know its contents.
 - If you had to assume or research, state what could have been present in
   `AGENTS.md` to use less tokens in future sessions.
+- If you could not handle an edge case because the branch was uncovered, inform
+  the user to add that test.

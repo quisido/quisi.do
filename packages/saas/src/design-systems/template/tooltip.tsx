@@ -24,10 +24,7 @@ import classes from './tooltip.module.scss';
  * 'described by' detailed information; the tool or control is.
  * @see {@link https://w3c.github.io/aria/#tooltip | WAI-ARIA `tooltip` role}
  */
-export default function Tooltip({
-  children,
-  htmlFor,
-}: TooltipProps): ReactElement {
+export default function Tooltip({ children, htmlFor }: TooltipProps): ReactElement {
   const id: string = useTooltip(htmlFor);
 
   return (

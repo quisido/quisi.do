@@ -27,7 +27,4 @@ export interface Radio<T extends string | number = string | number> {
   readonly value: T;
 }
 
-export type RadioGroupProps<T extends string | number = string | number> = (
-  LabelProps | LabelledByProps
-) &
-  Props<T>;
+export type RadioGroupProps<T extends string | number = string | number> = (LabelProps | LabelledByProps) & Props<T>;

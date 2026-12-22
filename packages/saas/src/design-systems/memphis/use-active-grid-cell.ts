@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-import { focusGridCell, getNextCell } from './grid-cell-state.js';
+import { useEffect, useState } from 'react';
 import type { CellState } from './grid-cell-state.js';
+import { focusGridCell, getNextCell } from './grid-cell-state.js';
 
 interface GridFocusResult {
   readonly activeCell: CellState;
@@ -9,15 +9,11 @@ interface GridFocusResult {
   readonly moveCellTo: (rowIndex: number, cellIndex: number) => void;
 }
 
-export const useActiveGridCell = (
-  gridRef: RefObject<HTMLTableElement | null>,
-): GridFocusResult => {
+export const useActiveGridCell = (gridRef: RefObject<HTMLTableElement | null>): GridFocusResult => {
   const [activeCell, setActiveCell] = useState<CellState>(undefined);
 
   const moveCell = (rowOffset: number, cellOffset: number): void => {
-    setActiveCell((current: CellState): CellState =>
-      getNextCell(current, cellOffset, rowOffset),
-    );
+    setActiveCell((current: CellState): CellState => getNextCell(current, cellOffset, rowOffset));
   };
 
   const moveCellTo = (rowIndex: number, cellIndex: number): void => {

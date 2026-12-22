@@ -42,10 +42,7 @@ const getFeedDirectionOffset = (direction: 'after' | 'before'): number => {
   return 1;
 };
 
-const focusOutsideFeed = (
-  feed: HTMLElement,
-  direction: 'after' | 'before',
-): void => {
+const focusOutsideFeed = (feed: HTMLElement, direction: 'after' | 'before'): void => {
   const focusableElements: readonly HTMLElement[] = Array.from(
     document.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
   );
@@ -58,10 +55,7 @@ const focusOutsideFeed = (
       return [];
     },
   );
-  const boundaryIndex: number | undefined = getFeedBoundaryIndex(
-    feedElementIndexes,
-    direction,
-  );
+  const boundaryIndex: number | undefined = getFeedBoundaryIndex(feedElementIndexes, direction);
 
   if (boundaryIndex === undefined) {
     return;
@@ -103,11 +97,7 @@ const FeedArticleComponent = ({
   );
 };
 
-const FeedControlArticle = ({
-  buttonText,
-  disabled,
-  onClick,
-}: FeedControlArticleProps): ReactElement => {
+const FeedControlArticle = ({ buttonText, disabled, onClick }: FeedControlArticleProps): ReactElement => {
   const buttonId: string = useId();
 
   const handleFocus = (event: FocusEvent<HTMLElement>): void => {
@@ -115,12 +105,7 @@ const FeedControlArticle = ({
   };
 
   return (
-    <article
-      aria-labelledby={buttonId}
-      className={classes['article']}
-      onFocus={handleFocus}
-      tabIndex={0}
-    >
+    <article aria-labelledby={buttonId} className={classes['article']} onFocus={handleFocus} tabIndex={0}>
       <button disabled={disabled} id={buttonId} onClick={onClick} type="button">
         {buttonText}
       </button>
@@ -157,15 +142,10 @@ export default function Feed({
   onPrepend,
   setSize = UNKNOWN_SET_SIZE,
 }: FeedProps): ReactElement {
-  const {
-    appending,
-    busy,
-    errorMessage,
-    errorMessageId,
-    handleAppend,
-    handlePrepend,
-    prepending,
-  } = useFeed({ onAppend, onPrepend });
+  const { appending, busy, errorMessage, errorMessageId, handleAppend, handlePrepend, prepending } = useFeed({
+    onAppend,
+    onPrepend,
+  });
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>): void => {
     if (!(event.target instanceof Element)) {
@@ -174,12 +154,9 @@ export default function Feed({
 
     const eventTarget: Element = event.target;
     const feed: HTMLElement = event.currentTarget;
-    const articleElements: readonly HTMLElement[] = Array.from(
-      feed.querySelectorAll<HTMLElement>(':scope > article'),
-    );
-    const article: HTMLElement | undefined = articleElements.find(
-      (articleElement: HTMLElement): boolean =>
-        articleElement.contains(eventTarget),
+    const articleElements: readonly HTMLElement[] = Array.from(feed.querySelectorAll<HTMLElement>(':scope > article'));
+    const article: HTMLElement | undefined = articleElements.find((articleElement: HTMLElement): boolean =>
+      articleElement.contains(eventTarget),
     );
     if (article === undefined) {
       return;
@@ -212,29 +189,24 @@ export default function Feed({
   };
 
   return (
-    <section
-      aria-busy={busy}
-      aria-errormessage={errorMessageId}
-      aria-labelledby={labelledBy}
-      className={classes['feed']}
-      onKeyDown={handleKeyDown}
-      role="feed"
-    >
+    <>
       {errorMessage !== undefined && (
-        <div id={errorMessageId}>{errorMessage}</div>
+        <div id={errorMessageId} role="alert">
+          {errorMessage}
+        </div>
       )}
-      {handlePrepend !== undefined && (
-        <FeedControlArticle
-          buttonText="Prepend articles"
-          disabled={prepending}
-          onClick={handlePrepend}
-        />
-      )}
-      {articles.map(
-        (
-          { key, ...articleProps }: FeedArticle,
-          index: number,
-        ): ReactElement => {
+      <section
+        aria-busy={busy}
+        aria-describedby={errorMessageId}
+        aria-labelledby={labelledBy}
+        className={classes['feed']}
+        onKeyDown={handleKeyDown}
+        role="feed"
+      >
+        {handlePrepend !== undefined && (
+          <FeedControlArticle buttonText="Prepend articles" disabled={prepending} onClick={handlePrepend} />
+        )}
+        {articles.map(({ key, ...articleProps }: FeedArticle, index: number): ReactElement => {
           const handleFocus = (): void => {
             // At the second article, prepend more.
             if (index <= 1 && handlePrepend) {
@@ -243,10 +215,7 @@ export default function Feed({
 
             // At the second-to-last article, append more.
 
-            if (
-              index >= articles.length - APPEND_TRIGGER_DISTANCE &&
-              handleAppend
-            ) {
+            if (index >= articles.length - APPEND_TRIGGER_DISTANCE && handleAppend) {
               handleAppend();
             }
           };
@@ -260,15 +229,11 @@ export default function Feed({
               setSize={setSize}
             />
           );
-        },
-      )}
-      {handleAppend !== undefined && (
-        <FeedControlArticle
-          buttonText="Append articles"
-          disabled={appending}
-          onClick={handleAppend}
-        />
-      )}
-    </section>
+        })}
+        {handleAppend !== undefined && (
+          <FeedControlArticle buttonText="Append articles" disabled={appending} onClick={handleAppend} />
+        )}
+      </section>
+    </>
   );
 }

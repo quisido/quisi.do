@@ -1,9 +1,6 @@
 import GoogleFontsSearchParams from './google-fonts-search-params.js';
 
-export default function appendGoogleFonts(
-  fonts: Record<string, number | readonly number[]>,
-  nonce: string,
-): void {
+export default function appendGoogleFonts(fonts: Record<string, number | readonly number[]>, nonce: string): void {
   const params: URLSearchParams = new GoogleFontsSearchParams(fonts);
   const paramsStr: string = params.toString();
 

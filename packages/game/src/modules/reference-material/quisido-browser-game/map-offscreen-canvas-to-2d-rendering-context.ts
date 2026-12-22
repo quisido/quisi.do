@@ -10,13 +10,13 @@ const CANVAS_RENDERING_CONTEXT_2D_SETTINGS: CanvasRenderingContext2DSettings = {
 export default function mapOffscreenCanvasTo2DRenderingContext(
   canvas: OffscreenCanvas,
 ): OffscreenCanvasRenderingContext2D {
-  const renderingContext: OffscreenCanvasRenderingContext2D | null =
-    canvas.getContext('2d', CANVAS_RENDERING_CONTEXT_2D_SETTINGS);
+  const renderingContext: OffscreenCanvasRenderingContext2D | null = canvas.getContext(
+    '2d',
+    CANVAS_RENDERING_CONTEXT_2D_SETTINGS,
+  );
 
   if (renderingContext === null) {
-    throw new Error('Offscreen canvas does not have a 2D rendering context.', {
-      cause: canvas,
-    });
+    throw new Error('Offscreen canvas does not have a 2D rendering context.', { cause: canvas });
   }
 
   return renderingContext;

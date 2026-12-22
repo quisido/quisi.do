@@ -1,14 +1,9 @@
 import { type MockInstance, vi } from 'vitest';
 import toString from '../../utils/to-string.js';
 
-type Procedure<
-  A extends readonly unknown[] = readonly unknown[],
-  R = unknown,
-> = (...args: A) => R;
+type Procedure<A extends readonly unknown[] = readonly unknown[], R = unknown> = (...args: A) => R;
 
-const createThrowyFunction = <A extends readonly unknown[]>(
-  name: string,
-): Procedure<A, never> => {
+const createThrowyFunction = <A extends readonly unknown[]>(name: string): Procedure<A, never> => {
   return (...messages: A): never => {
     const message: string = messages.map(toString).join(' ');
     throw new Error(message, { cause: name });

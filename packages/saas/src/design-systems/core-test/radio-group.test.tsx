@@ -8,14 +8,8 @@ const { Link, RadioGroup } = await importTestedDesignSystem();
 describe('RadioGroup', (): void => {
   describe('label', (): void => {
     it('should provide a visible accessible name', (): void => {
-      const handleChange = vi.fn();
-      const { getByName } = render(
-        <RadioGroup
-          label="Shipping speed"
-          onChange={handleChange}
-          radios={[]}
-        />,
-      );
+      const handleChange = vi.fn<(value: number | string) => void>();
+      const { getByName } = render(<RadioGroup label="Shipping speed" onChange={handleChange} radios={[]} />);
 
       const radioGroup: HTMLElement = getByName('radiogroup', 'Shipping speed');
       const labelId: string | null = radioGroup.getAttribute('aria-labelledby');
@@ -24,46 +18,32 @@ describe('RadioGroup', (): void => {
         throw new Error('Expected radio group to reference a visible label.');
       }
 
-      expect(window.document.getElementById(labelId)).toMatchTextContent(
-        'Shipping speed',
-      );
+      expect(window.document.getElementById(labelId)).toMatchTextContent('Shipping speed');
       expect(radioGroup).not.toHaveAttribute('aria-label');
     });
   });
 
   describe('labelledBy', (): void => {
     it('should reference an external visible label', (): void => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
         <>
           <span id="test-radio-group-labelled-by-id">Payment method</span>
-          <RadioGroup
-            labelledBy="test-radio-group-labelled-by-id"
-            onChange={handleChange}
-            radios={[]}
-          />
+          <RadioGroup labelledBy="test-radio-group-labelled-by-id" onChange={handleChange} radios={[]} />
         </>,
       );
 
       const radioGroup: HTMLElement = getByName('radiogroup', 'Payment method');
 
-      expect(radioGroup).toHaveAttribute(
-        'aria-labelledby',
-        'test-radio-group-labelled-by-id',
-      );
+      expect(radioGroup).toHaveAttribute('aria-labelledby', 'test-radio-group-labelled-by-id');
     });
   });
 
   describe('owns', (): void => {
     it('should support strings', (): void => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
-        <RadioGroup
-          label="Owned radios"
-          onChange={handleChange}
-          owns="first second"
-          radios={[]}
-        />,
+        <RadioGroup label="Owned radios" onChange={handleChange} owns="first second" radios={[]} />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
 
@@ -71,14 +51,9 @@ describe('RadioGroup', (): void => {
     });
 
     it('should support arrays', (): void => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
-        <RadioGroup
-          label="Owned radios"
-          onChange={handleChange}
-          owns={['first', 'second']}
-          radios={[]}
-        />,
+        <RadioGroup label="Owned radios" onChange={handleChange} owns={['first', 'second']} radios={[]} />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
 
@@ -86,14 +61,9 @@ describe('RadioGroup', (): void => {
     });
 
     it('should support sets', (): void => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
-        <RadioGroup
-          label="Owned radios"
-          onChange={handleChange}
-          owns={new Set(['first', 'second'])}
-          radios={[]}
-        />,
+        <RadioGroup label="Owned radios" onChange={handleChange} owns={new Set(['first', 'second'])} radios={[]} />,
       );
       const radioGroup: HTMLElement = getByName('radiogroup', 'Owned radios');
 
@@ -101,16 +71,10 @@ describe('RadioGroup', (): void => {
     });
 
     it('should use aria-owns when radios are not DOM children', (): void => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
         <>
-          <input
-            aria-checked="false"
-            aria-label="Externally owned"
-            id="external-radio"
-            role="radio"
-            type="radio"
-          />
+          <input aria-checked="false" aria-label="Externally owned" id="external-radio" role="radio" type="radio" />
           <RadioGroup
             label="Mixed ownership"
             onChange={handleChange}
@@ -120,10 +84,7 @@ describe('RadioGroup', (): void => {
         </>,
       );
 
-      const radioGroup: HTMLElement = getByName(
-        'radiogroup',
-        'Mixed ownership',
-      );
+      const radioGroup: HTMLElement = getByName('radiogroup', 'Mixed ownership');
       const internal: HTMLElement = getByName('radio', 'Internal');
       const external: HTMLElement = getByName('radio', 'Externally owned');
 
@@ -137,7 +98,7 @@ describe('RadioGroup', (): void => {
 
   describe('radios', (): void => {
     it('should group radio buttons as DOM children', (): void => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName, getRoleCount } = render(
         <RadioGroup
           label="Fruit"
@@ -162,7 +123,7 @@ describe('RadioGroup', (): void => {
     });
 
     it('should expose exactly one checked radio at a time', async (): Promise<void> => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { click, getByName, rerender } = render(
         <RadioGroup
           label="Fruit"
@@ -206,7 +167,7 @@ describe('RadioGroup', (): void => {
     });
 
     it('should expose radio set metadata', (): void => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
         <RadioGroup
           label="Fruit"
@@ -229,20 +190,13 @@ describe('RadioGroup', (): void => {
     });
 
     it('should support explicit position metadata when external ownership prevents inference', (): void => {
-      const handleChange = vi.fn();
+      const handleChange = vi.fn<(value: number | string) => void>();
       const { getByName } = render(
         <RadioGroup
           label="Mixed positions"
           onChange={handleChange}
           owns="external-radio"
-          radios={[
-            {
-              key: 'internal',
-              label: 'Internal',
-              positionInSet: 2,
-              value: 'internal',
-            },
-          ]}
+          radios={[{ key: 'internal', label: 'Internal', positionInSet: 2, value: 'internal' }]}
         />,
       );
 
@@ -254,7 +208,7 @@ describe('RadioGroup', (): void => {
   });
 
   it('should support read-only state', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number | string) => void>();
     const { click, getByName } = render(
       <RadioGroup
         label="Read only"
@@ -268,15 +222,16 @@ describe('RadioGroup', (): void => {
     const radio: HTMLElement = getByName('radio', 'Locked');
 
     expect(radioGroup).toHaveAttribute('aria-readonly', 'true');
-    expect(radio).toHaveAttribute('aria-readonly', 'true');
+    expect(radio).not.toHaveAttribute('aria-readonly');
 
     await click(radio);
 
+    expect(radio).not.toBeChecked();
     expect(handleChange).not.toHaveBeenCalled();
   });
 
   it('should support required state', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number | string) => void>();
     const { getByName } = render(
       <RadioGroup
         label="Required"
@@ -290,12 +245,12 @@ describe('RadioGroup', (): void => {
     const radio: HTMLElement = getByName('radio', 'Required option');
 
     expect(radioGroup).toHaveAttribute('aria-required', 'true');
-    expect(radio).toHaveAttribute('aria-required', 'true');
+    expect(radio).not.toHaveAttribute('aria-required');
     expect(radio).toBeRequired();
   });
 
   it('should move focus and selection between radios with arrow keys', async (): Promise<void> => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number | string) => void>();
     const { getByName, tab } = render(
       <RadioGroup
         label="Arrow keys"
@@ -322,7 +277,7 @@ describe('RadioGroup', (): void => {
   });
 
   it('should allow non-radio supplemental content inside the group', (): void => {
-    const handleChange = vi.fn();
+    const handleChange = vi.fn<(value: number | string) => void>();
     const { getByName, getRoleCount } = render(
       <RadioGroup
         label="Plan"

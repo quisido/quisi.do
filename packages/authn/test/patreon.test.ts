@@ -1,11 +1,14 @@
-import { describe, it } from 'vitest';
 import { env } from 'cloudflare:workers';
-import { OAuthProvider } from '../lib/oauth-provider.js';
+import { describe, it } from 'vitest';
 import { createUser } from '../lib/create-user.js';
 import { Gender } from '../lib/gender.js';
-import { fetch } from './utils/fetch.js';
+import { OAuthProvider } from '../lib/oauth-provider.js';
 import { createPatreonRequest } from './utils/create-patreon-request.js';
+import { expectNoQueries, expectQueryCountToBe, expectQueryMetaToBe } from './utils/env-spy.js';
 import { expectStringMatching } from './utils/expect-string-matching.js';
+import { fetch } from './utils/fetch.js';
+import { mockFetch } from './utils/mock-fetch.js';
+
 import { StatusCode } from '#lib/status-code.js';
 
 const { ORIGIN } = env;
@@ -14,24 +17,14 @@ describe('Patreon OAuth', (): void => {
   it('supports OPTIONS', async (): Promise<void> => {
     const { expectStatus } = await fetch('/patreon/', { method: 'OPTIONS' });
     expectStatus(StatusCode.OK);
+    expectNoQueries();
   });
 
   it('handles new users', async (): Promise<void> => {
-    const {
-      cookieHeader,
-      expectedIdentityRequest,
-      expectedTokenRequest,
-      returnPath,
-      url,
-    } = createPatreonRequest();
+    const { cookieHeader, expectedIdentityRequest, expectedTokenRequest, returnPath, url } = createPatreonRequest();
 
-    const {
-      expectAuthCookie,
-      expectCrossOriginResourcePolicy,
-      expectRedirect,
-      expectUncacheable,
-    } = await fetch(url, {
-      expectedRequests: [expectedTokenRequest, expectedIdentityRequest],
+    mockFetch(expectedTokenRequest, expectedIdentityRequest);
+    const { expectAuthCookie, expectCrossOriginResourcePolicy, expectRedirect, expectUncacheable } = await fetch(url, {
       headers: { Cookie: cookieHeader },
     });
 
@@ -39,6 +32,8 @@ describe('Patreon OAuth', (): void => {
     expectUncacheable();
     await expectAuthCookie(expectStringMatching(/^\d+$/u));
     await expectRedirect(`${ORIGIN}${returnPath}`);
+    expectQueryCountToBe(3);
+    await expectQueryMetaToBe({ changed_db: true, changes: 2, rows_read: 2, rows_written: 5 });
   });
 
   it('handles existing users', async (): Promise<void> => {
@@ -50,21 +45,12 @@ describe('Patreon OAuth', (): void => {
       oAuthProvider: OAuthProvider.Patreon,
     });
 
-    const {
-      cookieHeader,
-      expectedIdentityRequest,
-      expectedTokenRequest,
-      returnPath,
-      url,
-    } = createPatreonRequest({ oAuthId: testOAuthId });
+    const { cookieHeader, expectedIdentityRequest, expectedTokenRequest, returnPath, url } = createPatreonRequest({
+      oAuthId: testOAuthId,
+    });
 
-    const {
-      expectAuthCookie,
-      expectCrossOriginResourcePolicy,
-      expectRedirect,
-      expectUncacheable,
-    } = await fetch(url, {
-      expectedRequests: [expectedTokenRequest, expectedIdentityRequest],
+    mockFetch(expectedTokenRequest, expectedIdentityRequest);
+    const { expectAuthCookie, expectCrossOriginResourcePolicy, expectRedirect, expectUncacheable } = await fetch(url, {
       headers: { Cookie: cookieHeader },
     });
 
@@ -72,5 +58,7 @@ describe('Patreon OAuth', (): void => {
     expectUncacheable();
     await expectAuthCookie(testUserId);
     await expectRedirect(`${ORIGIN}${returnPath}`);
+    expectQueryCountToBe(3);
+    await expectQueryMetaToBe({ changed_db: true, changes: 4, rows_read: 5, rows_written: 14 });
   });
 });

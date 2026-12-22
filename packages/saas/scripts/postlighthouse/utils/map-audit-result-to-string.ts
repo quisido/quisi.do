@@ -1,12 +1,7 @@
 import type { AuditResult } from './audit-result.js';
 import mapAuditDetailsToString from './map-audit-details-to-string.js';
 
-export default function mapAuditResultToString({
-  description,
-  details,
-  id,
-  title,
-}: AuditResult): string {
+export default function mapAuditResultToString({ description, details, id, title }: AuditResult): string {
   const strings = [`${id}:`, title, description];
 
   if (details !== undefined) {

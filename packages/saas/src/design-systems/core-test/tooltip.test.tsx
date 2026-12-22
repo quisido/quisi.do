@@ -5,10 +5,7 @@ import render from './render.js';
 
 const { Tooltip } = await importTestedDesignSystem();
 
-const expectToReferenceTooltip = (
-  described: HTMLElement,
-  tooltip: HTMLElement,
-): void => {
+const expectToReferenceTooltip = (described: HTMLElement, tooltip: HTMLElement): void => {
   const describedBy: string | null = described.getAttribute('aria-describedby');
 
   if (describedBy === null) {
@@ -97,10 +94,7 @@ describe('Tooltip', (): void => {
 
     expect(copy).toBe(getByName('button', 'Copy'));
     expect(paste).toBe(getByName('button', 'Paste'));
-    expect(copy).not.toHaveAttribute(
-      'aria-describedby',
-      paste.getAttribute('aria-describedby'),
-    );
+    expect(copy).not.toHaveAttribute('aria-describedby', paste.getAttribute('aria-describedby'));
     expect(getRoleCount('tooltip')).toBe(2);
   });
 
@@ -108,11 +102,7 @@ describe('Tooltip', (): void => {
     const { getByName, rerender } = render(
       <>
         <span id="test-original-description-id">Original description</span>
-        <button
-          aria-describedby="test-original-description-id"
-          id="test-restored-button-id"
-          type="button"
-        >
+        <button aria-describedby="test-original-description-id" id="test-restored-button-id" type="button">
           Restore
         </button>
         <Tooltip htmlFor="test-restored-button-id">Temporary context</Tooltip>
@@ -121,34 +111,22 @@ describe('Tooltip', (): void => {
 
     const button: HTMLElement = getByName('button', 'Restore');
 
-    expect(button).not.toHaveAttribute(
-      'aria-describedby',
-      'test-original-description-id',
-    );
+    expect(button).not.toHaveAttribute('aria-describedby', 'test-original-description-id');
 
     rerender(
       <>
         <span id="test-original-description-id">Original description</span>
-        <button
-          aria-describedby="test-original-description-id"
-          id="test-restored-button-id"
-          type="button"
-        >
+        <button aria-describedby="test-original-description-id" id="test-restored-button-id" type="button">
           Restore
         </button>
       </>,
     );
 
-    expect(button).toHaveAttribute(
-      'aria-describedby',
-      'test-original-description-id',
-    );
+    expect(button).toHaveAttribute('aria-describedby', 'test-original-description-id');
   });
 
   it('should throw when not describing an element', (): void => {
-    const { expectToHaveThrown } = render(
-      <Tooltip htmlFor="non-existent-id">Test tooltip</Tooltip>,
-    );
+    const { expectToHaveThrown } = render(<Tooltip htmlFor="non-existent-id">Test tooltip</Tooltip>);
     expectToHaveThrown('A tooltip must describe an element.');
   });
 });

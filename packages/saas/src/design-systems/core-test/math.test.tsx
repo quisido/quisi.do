@@ -1,5 +1,5 @@
-import { createElement } from 'react';
 import type { ReactElement, ReactNode } from 'react';
+import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
@@ -54,44 +54,30 @@ describe('Math', (): void => {
                 createMathElement('mi', 'b'),
                 createMathElement('mo', '+-'),
                 createMathElement('msqrt', [
-                  createMathElement('msup', [
-                    createMathElement('mi', 'b'),
-                    createMathElement('mn', '2'),
-                  ]),
+                  createMathElement('msup', [createMathElement('mi', 'b'), createMathElement('mn', '2')]),
                   createMathElement('mo', '-'),
                   createMathElement('mn', '4'),
                   createMathElement('mi', 'a'),
                   createMathElement('mi', 'c'),
                 ]),
               ]),
-              createMathElement('mrow', [
-                createMathElement('mn', '2'),
-                createMathElement('mi', 'a'),
-              ]),
+              createMathElement('mrow', [createMathElement('mn', '2'), createMathElement('mi', 'a')]),
             ]),
           ]),
-          createMathElement('annotation', QUADRATIC_FORMULA_TEX, {
-            encoding: 'TeX',
-          }),
+          createMathElement('annotation', QUADRATIC_FORMULA_TEX, { encoding: 'TeX' }),
         ])}
       </MathComponent>,
     );
 
     const math: HTMLElement = getByRole('math');
-    const annotation: Element | null = math.querySelector(
-      'annotation[encoding="TeX"]',
-    );
+    const annotation: Element | null = math.querySelector('annotation[encoding="TeX"]');
 
     expect(annotation).not.toBeNull();
     expect(annotation).toMatchTextContent(QUADRATIC_FORMULA_TEX);
   });
 
   it('should support textual representations such as TeX', (): void => {
-    const { getByName } = render(
-      <MathComponent label="Quadratic formula">
-        {QUADRATIC_FORMULA_TEX}
-      </MathComponent>,
-    );
+    const { getByName } = render(<MathComponent label="Quadratic formula">{QUADRATIC_FORMULA_TEX}</MathComponent>);
 
     const math: HTMLElement = getByName('math', 'Quadratic formula');
 
@@ -102,9 +88,7 @@ describe('Math', (): void => {
     const { getByName } = render(
       <>
         <span id="spoken-quadratic-formula">{SPOKEN_QUADRATIC_FORMULA}</span>
-        <MathComponent labelledBy="spoken-quadratic-formula">
-          {QUADRATIC_FORMULA_TEX}
-        </MathComponent>
+        <MathComponent labelledBy="spoken-quadratic-formula">{QUADRATIC_FORMULA_TEX}</MathComponent>
       </>,
     );
 
@@ -116,11 +100,7 @@ describe('Math', (): void => {
   it('should support image fallbacks with text alternatives', (): void => {
     const { getByName } = render(
       <MathComponent label={SPOKEN_QUADRATIC_FORMULA}>
-        <img
-          alt=""
-          aria-hidden="true"
-          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
-        />
+        <img alt="" aria-hidden="true" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
       </MathComponent>,
     );
 

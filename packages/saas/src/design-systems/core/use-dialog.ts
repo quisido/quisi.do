@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
 import type { Ref, RefObject } from 'react';
+import { useEffect, useRef } from 'react';
 import validateNonNull from '../../utils/validate-non-null.js';
 import { setInertSiblings, unsetInertSiblings } from './inert.js';
 import useId from './use-id.js';
@@ -18,11 +18,7 @@ export interface DialogState {
   readonly ref: Ref<HTMLDialogElement>;
 }
 
-export default function useDialog({
-  labelledBy,
-  modal,
-  onDismiss,
-}: Props): DialogState {
+export default function useDialog({ labelledBy, modal, onDismiss }: Props): DialogState {
   const descriptionId: string = useId();
   const headingId: string = useId();
   const ref: RefObject<HTMLDialogElement | null> = useRef(null);
@@ -53,11 +49,5 @@ export default function useDialog({
     };
   }, [modal]);
 
-  return {
-    descriptionId,
-    handleDismiss,
-    headingId,
-    labelledBy: labelledBy ?? headingId,
-    ref,
-  };
+  return { descriptionId, handleDismiss, headingId, labelledBy: labelledBy ?? headingId, ref };
 }

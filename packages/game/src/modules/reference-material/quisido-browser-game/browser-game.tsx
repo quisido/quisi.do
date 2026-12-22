@@ -21,22 +21,12 @@ export default class BrowserGame<State extends StringifiableRecord, Action> {
   readonly #reconciler = new BrowserReconciler();
   #unsubscribe: VoidFunction | undefined;
 
-  public constructor({
-    canvas,
-    Game,
-    initialState,
-    reducer,
-  }: Options<State, Action>) {
+  public constructor({ canvas, Game, initialState, reducer }: Options<State, Action>) {
     this.#canvas = canvas;
     this.#Game = Game;
 
     // Replace this class with a QuisidoStore from Redux.
-    this.#store = new QuisidoStore({
-      initialState,
-      reducer,
-      seed: 1,
-      timestamp: Date.now(),
-    });
+    this.#store = new QuisidoStore({ initialState, reducer, seed: 1, timestamp: Date.now() });
 
     this.start();
   }
@@ -48,13 +38,9 @@ export default class BrowserGame<State extends StringifiableRecord, Action> {
   #render = (state: State): void => {
     const Game: FunctionComponent<State> = this.#Game;
 
-    this.#reconciler.render(
-      <Game {...state} />,
-      this.#canvas,
-      (error: Error): void => {
-        window.console.error(error);
-      },
-    );
+    this.#reconciler.render(<Game {...state} />, this.#canvas, (error: Error): void => {
+      window.console.error(error);
+    });
   };
 
   public start(): void {

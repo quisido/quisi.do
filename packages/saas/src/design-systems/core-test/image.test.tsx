@@ -8,9 +8,7 @@ const { Image } = await importTestedDesignSystem();
 
 describe('Image', (): void => {
   it('should support alt text', (): void => {
-    const { getByAltText } = render(
-      <Image alt="alternative text" src="file://test.png" />,
-    );
+    const { getByAltText } = render(<Image alt="alternative text" src="file://test.png" />);
     getByAltText('alternative text');
   });
 
@@ -18,11 +16,7 @@ describe('Image', (): void => {
     const { getByName } = render(
       <>
         <span id="test-image-label-id">Labelled image</span>
-        <Image
-          alt="Image"
-          labelledBy="test-image-label-id"
-          src="file://test.png"
-        />
+        <Image alt="Image" labelledBy="test-image-label-id" src="file://test.png" />
       </>,
     );
     getByName('image', 'Labelled image');

@@ -2,9 +2,7 @@ import type { ReactElement } from 'react';
 import type { ContentInfoProps } from '../core/content-info-props.js';
 import classes from './content-info.module.scss';
 
-export default function ContentInfo({
-  children,
-}: ContentInfoProps): ReactElement {
+export default function ContentInfo({ children }: ContentInfoProps): ReactElement {
   return (
     <footer className={classes['content-info']}>
       <div aria-hidden="true" className={classes['sunburst']} />

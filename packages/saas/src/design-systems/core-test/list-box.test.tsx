@@ -5,14 +5,12 @@ import render from './render.js';
 
 const { ListBox } = await importTestedDesignSystem();
 
-const handleChange = vi.fn();
-
 describe('ListBox', (): void => {
   it('should expose a named vertical listbox of options', (): void => {
     const { getByName, getRoleCount } = render(
       <ListBox
         label="Available colors"
-        onChange={vi.fn()}
+        onChange={vi.fn<(values: ReadonlySet<string>) => void>()}
         options={[
           { children: 'Red', value: 'red' },
           { children: 'Blue', value: 'blue' },
@@ -31,7 +29,7 @@ describe('ListBox', (): void => {
     const { getByName, tab } = render(
       <ListBox
         label="Focusable choices"
-        onChange={vi.fn()}
+        onChange={vi.fn<(values: ReadonlySet<string>) => void>()}
         options={[{ children: 'Choice', value: 'choice' }]}
         values={new Set()}
       />,
@@ -47,20 +45,18 @@ describe('ListBox', (): void => {
     const { getByName } = render(
       <ListBox
         label="Horizontal choices"
-        onChange={vi.fn()}
+        onChange={vi.fn<(values: ReadonlySet<string>) => void>()}
         options={[]}
         orientation="horizontal"
         values={new Set()}
       />,
     );
 
-    expect(getByName('listbox', 'Horizontal choices')).toHaveAttribute(
-      'aria-orientation',
-      'horizontal',
-    );
+    expect(getByName('listbox', 'Horizontal choices')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
   it('should emit a change event', async (): Promise<void> => {
+    const handleChange = vi.fn<(values: ReadonlySet<string>) => void>();
     const { getByName } = render(
       <>
         <span id="test-list-box-external-label-id">Changeable</span>

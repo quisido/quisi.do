@@ -27,7 +27,5 @@ export default function assert(
   }
 
   const property: string = context.join('.');
-  throw new Error(
-    `Expected property "${property}" to be ${type}, but received ${typeOfValue}.`,
-  );
+  throw new Error(`Expected property "${property}" to be ${type}, but received ${typeOfValue}.`);
 }

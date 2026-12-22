@@ -17,9 +17,7 @@ describe('ESLint config', (): void => {
    */
   it.skip('should use the Schema Store catalog', async (): Promise<void> => {
     const linter = new ESLint({ overrideConfig: DEFAULT_CONFIGS });
-    const [firstResult] = await linter.lintText('abcdefg: hijkl\n', {
-      filePath: '.github/workflows/test.yml',
-    });
+    const [firstResult] = await linter.lintText('abcdefg: hijkl\n', { filePath: '.github/workflows/test.yml' });
     assert(firstResult !== undefined);
     expect(firstResult.messages.length).toBeGreaterThan(0);
   });
@@ -32,25 +30,16 @@ describe('ESLint config', (): void => {
   it.skip('should lint GitHub workflows', async (): Promise<void> => {
     const linter = new ESLint({ overrideConfig: DEFAULT_CONFIGS });
 
-    const configForFile: unknown = await linter.calculateConfigForFile(
-      '.github/workflows/main.yml',
-    );
+    const configForFile: unknown = await linter.calculateConfigForFile('.github/workflows/main.yml');
 
-    expect(configForFile).toHaveProperty([
-      'rules',
-      'json-schema-validator/no-invalid',
-    ]);
+    expect(configForFile).toHaveProperty(['rules', 'json-schema-validator/no-invalid']);
   });
 
   it('should extend the default configuration', async (): Promise<void> => {
-    const linter = new ESLint({
-      overrideConfig: defineESLintConfig({ rules: { 'no-alert': 'error' } }),
-    });
+    const linter = new ESLint({ overrideConfig: defineESLintConfig({ rules: { 'no-alert': 'error' } }) });
 
     const [firstResult] = await linter.lintText('alert();');
     assert(firstResult !== undefined);
-    expect(firstResult.messages).toContainEqual(
-      expect.objectContaining({ ruleId: 'no-alert' }),
-    );
+    expect(firstResult.messages).toContainEqual(expect.objectContaining({ ruleId: 'no-alert' }));
   });
 });

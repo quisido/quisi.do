@@ -79,14 +79,10 @@ switch (command) {
   }
 }
 
-const settledReports: PromiseSettledResult<Report>[] =
-  await Promise.allSettled(eventualReports);
+const settledReports: PromiseSettledResult<Report>[] = await Promise.allSettled(eventualReports);
 
 if (settledReports.length > 0) {
-  await writeTestsFile(
-    `quisido.${command}.json`,
-    JSON.stringify(settledReports),
-  );
+  await writeTestsFile(`quisido.${command}.json`, JSON.stringify(settledReports));
 }
 
 for (const settledReport of settledReports) {
@@ -113,10 +109,7 @@ for (const settledReport of settledReports) {
      * with `status: 'failure'`, this case should not be possible.
      */
     case 'rejected': {
-      globalThis.console.error(
-        'Unexpected settled report error:',
-        settledReport.reason,
-      );
+      globalThis.console.error('Unexpected settled report error:', settledReport.reason);
       process.exitCode = 1;
       break;
     }

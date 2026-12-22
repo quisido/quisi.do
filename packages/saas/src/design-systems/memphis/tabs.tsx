@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import type { ReactElement, RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Tab, TabsProps } from '../core/tabs-props.js';
 import useTabs from '../core/use-tabs.js';
 import classes from './tabs.module.scss';
@@ -67,19 +67,10 @@ interface TabPanelsProps {
   readonly tabs: readonly Tab[];
 }
 
-const TabPanels = ({
-  idPrefix,
-  selectedKey,
-  tabs,
-}: TabPanelsProps): ReactElement => (
+const TabPanels = ({ idPrefix, selectedKey, tabs }: TabPanelsProps): ReactElement => (
   <>
     {tabs.map((tab: Tab): ReactElement => (
-      <TabPanel
-        idPrefix={idPrefix}
-        isSelected={tab.key === selectedKey}
-        key={tab.key}
-        tab={tab}
-      />
+      <TabPanel idPrefix={idPrefix} isSelected={tab.key === selectedKey} key={tab.key} tab={tab} />
     ))}
   </>
 );
@@ -94,9 +85,7 @@ export default function Tabs({
   const labelId: string = `${idPrefix}-label`;
   const labelledBy: string = labelledByProp ?? labelId;
   const tabListRef = useRef<HTMLDivElement>(null);
-  const [selectedKey, setSelectedKey] = useState<TabKey | undefined>(
-    getSelectedKey(tabs),
-  );
+  const [selectedKey, setSelectedKey] = useState<TabKey | undefined>(getSelectedKey(tabs));
 
   useEffect((): void => {
     setSelectedKey(getSelectedKey(tabs));

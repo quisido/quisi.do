@@ -30,15 +30,11 @@ export default function SeparatorWidget({
   valueText,
 }: SeparatorWidgetProps): ReactElement {
   if (value < min) {
-    throw new Error(
-      `A separator's value cannot be less than its minimum: ${value} < ${min}`,
-    );
+    throw new Error(`A separator's value cannot be less than its minimum: ${value} < ${min}`);
   }
 
   if (value > max) {
-    throw new Error(
-      `A separator's value cannot be greater than its maximum: ${value} > ${max}`,
-    );
+    throw new Error(`A separator's value cannot be greater than its maximum: ${value} > ${max}`);
   }
 
   const changeValue = (offset: number): void => {

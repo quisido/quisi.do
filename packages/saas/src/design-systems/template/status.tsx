@@ -10,20 +10,9 @@ import classes from './status.module.scss';
  * element's `controls` prop to the status's ID.
  * @see {@link https://w3c.github.io/aria/#status | WAI-ARIA `status` role}
  */
-export default function Status({
-  atomic = true,
-  children,
-  id,
-  live = 'polite',
-}: StatusProps): ReactElement {
+export default function Status({ atomic = true, children, id, live = 'polite' }: StatusProps): ReactElement {
   return (
-    <output
-      aria-atomic={atomic}
-      aria-live={live}
-      className={classes['status']}
-      id={id}
-      role="status"
-    >
+    <output aria-atomic={atomic} aria-live={live} className={classes['status']} id={id} role="status">
       {children}
     </output>
   );

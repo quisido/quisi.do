@@ -2,9 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import joinCwdPath from './join-path.js';
 
-export default async function readPackageFile(
-  path: string,
-): Promise<string | null> {
+export default async function readPackageFile(path: string): Promise<string | null> {
   try {
     return await readFile(joinCwdPath(path), 'utf8');
   } catch (err: unknown) {

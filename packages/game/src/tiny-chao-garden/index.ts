@@ -1,8 +1,7 @@
 import BrowserGame from '../modules/browser-game/src/index.js';
 import World from './features/world.js';
 
-const canvas: HTMLCanvasElement | undefined =
-  window.document.getElementsByTagName('canvas')[0];
+const canvas: HTMLCanvasElement | undefined = window.document.getElementsByTagName('canvas')[0];
 if (canvas === undefined) {
   throw new Error('Expected a canvas.');
 }

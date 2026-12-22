@@ -4,8 +4,7 @@ import render from './render.js';
 
 const { Log } = await importTestedDesignSystem();
 
-const mapElementToText = (element: Element): string | null =>
-  element.textContent;
+const mapElementToText = (element: Element): string | null => element.textContent;
 
 describe('Log', (): void => {
   it('should expose a log live region', (): void => {
@@ -94,9 +93,6 @@ describe('Log', (): void => {
       </Log>,
     );
 
-    expect(Array.from(log.children).map(mapElementToText)).toStrictEqual([
-      'Middle event',
-      'Newest event',
-    ]);
+    expect(Array.from(log.children).map(mapElementToText)).toStrictEqual(['Middle event', 'Newest event']);
   });
 });

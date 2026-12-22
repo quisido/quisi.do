@@ -17,17 +17,13 @@ export default function Table({ caption, rows }: TableProps): ReactElement {
   const { captionId } = useTable();
 
   return (
-    <table
-      aria-labelledby={captionId}
-      className={classes['table']}
-      role="table"
-    >
+    <table aria-labelledby={captionId} className={classes['table']} role="table">
       <caption id={captionId}>{caption}</caption>
       <tbody>
         {rows.map(({ cells, key: rowKey }: TableRow): ReactElement => (
           <tr className={classes['row']} key={rowKey} role="row">
             {cells.map(({ content, key: cellKey }: TableCell): ReactElement => (
-              <td className={classes['cell']} key={cellKey} role="cell">
+              <td className={classes['cell']} key={cellKey}>
                 {content}
               </td>
             ))}

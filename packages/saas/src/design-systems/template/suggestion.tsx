@@ -15,19 +15,9 @@ import classes from './suggestion.module.scss';
  * ```
  * @see {@link https://w3c.github.io/aria/#suggestion | WAI-ARIA `suggestion` role}
  */
-export default function Suggestion({
-  deletion,
-  description,
-  detailsId,
-  insertion,
-}: SuggestionProps): ReactElement {
+export default function Suggestion({ deletion, description, detailsId, insertion }: SuggestionProps): ReactElement {
   return (
-    <span
-      aria-description={description}
-      aria-details={detailsId}
-      className={classes['suggestion']}
-      role="suggestion"
-    >
+    <span aria-description={description} aria-details={detailsId} className={classes['suggestion']} role="suggestion">
       {insertion !== undefined && <ins role="insertion">{insertion}</ins>}
       {deletion !== undefined && <del role="deletion">{deletion}</del>}
     </span>

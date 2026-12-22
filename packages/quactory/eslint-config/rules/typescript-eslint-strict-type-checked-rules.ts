@@ -1,5 +1,5 @@
-import plugin from '@typescript-eslint/eslint-plugin/use-at-your-own-risk/raw-plugin';
 import type { ConfigObject, RulesConfig } from '@eslint/core';
+import plugin from '@typescript-eslint/eslint-plugin/use-at-your-own-risk/raw-plugin';
 
 const toRecord = (
   rules: Readonly<RulesConfig>,
@@ -10,8 +10,6 @@ const toRecord = (
   return rules;
 };
 
-export const TYPESCRIPT_ESLINT_STRICT_TYPE_CHECKED_RULES: Readonly<RulesConfig> =
-  plugin.flatConfigs['flat/strict-type-checked'].reduce<Readonly<RulesConfig>>(
-    toRecord,
-    {},
-  );
+export const TYPESCRIPT_ESLINT_STRICT_TYPE_CHECKED_RULES: Readonly<RulesConfig> = plugin.flatConfigs[
+  'flat/strict-type-checked'
+].reduce<Readonly<RulesConfig>>(toRecord, {});

@@ -3,12 +3,9 @@ import type { AuditDetails } from './audit-details.js';
 import mapNodeToString from './map-node-to-string.js';
 import mapSourceLocationToString from './map-source-location-to-string.js';
 
-const isNodeValue = (value: unknown): value is AuditDetails.NodeValue =>
-  isRecord(value) && value['type'] === 'node';
+const isNodeValue = (value: unknown): value is AuditDetails.NodeValue => isRecord(value) && value['type'] === 'node';
 
-const isSourceLocationValue = (
-  value: unknown,
-): value is AuditDetails.SourceLocationValue =>
+const isSourceLocationValue = (value: unknown): value is AuditDetails.SourceLocationValue =>
   isRecord(value) && value['type'] === 'source-location';
 
 const mapTableValueToString = (value: unknown): string => {
@@ -59,14 +56,11 @@ const mapMultiValueToString = (value: unknown): string => {
 export default class AuditDetailsTableHeadingsToRowReducer {
   readonly #item: AuditDetails.TableItem;
 
-  constructor(item: AuditDetails.TableItem) {
+  public constructor(item: AuditDetails.TableItem) {
     this.#item = item;
   }
 
-  readonly #mapHeadingToValue = ({
-    key,
-    valueType,
-  }: AuditDetails.TableColumnHeading): string => {
+  readonly #mapHeadingToValue = ({ key, valueType }: AuditDetails.TableColumnHeading): string => {
     if (key === null) {
       return '';
     }
@@ -105,7 +99,7 @@ export default class AuditDetailsTableHeadingsToRowReducer {
     }
   };
 
-  run = (
+  public run = (
     row: Record<string, string>,
     { key, ...heading }: AuditDetails.TableColumnHeading,
   ): Record<string, string> => {

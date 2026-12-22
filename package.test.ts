@@ -13,11 +13,11 @@ describe('package.json', (): void => {
    */
   describe('overrides', (): void => {
     it('should contain workspace overrides', async (): Promise<void> => {
-      const packageJsons: readonly PackageJson[] = await Promise.all(
-        WORKSPACES.map(mapDirectoryToPackageJson),
+      const packageJsons: readonly PackageJson[] = await Promise.all(WORKSPACES.map(mapDirectoryToPackageJson));
+      const rootOverrides: Record<string, Record<string, string> | string> = packageJsons.reduce(
+        reducePackageJsonsToOverrides,
+        {},
       );
-      const rootOverrides: Record<string, Record<string, string> | string> =
-        packageJsons.reduce(reducePackageJsonsToOverrides, {});
       expect(packageJson.overrides).toMatchObject(rootOverrides);
     });
   });

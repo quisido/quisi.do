@@ -1,7 +1,7 @@
-import i18next from 'i18next';
 import type { i18n, ResourceLanguage } from 'i18next';
-import { useEffect } from 'react';
+import i18next from 'i18next';
 import type { PropsWithChildren, ReactElement } from 'react';
+import { useEffect } from 'react';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import Locale from '../constants/locale.js';
 import useLocale from '../hooks/use-locale.js';
@@ -28,9 +28,7 @@ const initReactI18n = async (locale: Locale): Promise<void> => {
   });
 };
 
-export default function I18nProvider({
-  children,
-}: Readonly<PropsWithChildren>): ReactElement {
+export default function I18nProvider({ children }: Readonly<PropsWithChildren>): ReactElement {
   const [locale, setLocale] = useLocale();
 
   useEffect((): void => {
@@ -42,10 +40,7 @@ export default function I18nProvider({
       }
 
       // If a non-English locale failed to initialize, fallback to English.
-      window.console.error(
-        `Failed to initialize i18next for language "${locale}".`,
-        err,
-      );
+      window.console.error(`Failed to initialize i18next for language "${locale}".`, err);
       setLocale(Locale.English);
     };
 

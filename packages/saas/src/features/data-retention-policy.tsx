@@ -9,9 +9,8 @@ export default function DataRetentionPolicy(): ReactElement {
       <Main>
         <Region heading={<I18n>Data Retention &amp; Disposal Policy</I18n>}>
           <Paragraph>
-            quisi.do retains user data only as long as necessary to provide its
-            services. When user data is no longer needed, quisi.do securely
-            disposes of it in accordance with industry best practices.
+            quisi.do retains user data only as long as necessary to provide its services. When user data is no longer
+            needed, quisi.do securely disposes of it in accordance with industry best practices.
           </Paragraph>
         </Region>
       </Main>

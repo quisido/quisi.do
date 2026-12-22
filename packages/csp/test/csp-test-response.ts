@@ -12,7 +12,6 @@ export default class CspTestResponse implements TestResponse {
     this.expectHeaderToBe = testResponse.expectHeaderToBe.bind(testResponse);
     this.expectHeadersToBe = testResponse.expectHeadersToBe.bind(testResponse);
     this.expectNoBody = testResponse.expectNoBody.bind(testResponse);
-    this.expectStatusCodeToBe =
-      testResponse.expectStatusCodeToBe.bind(testResponse);
+    this.expectStatusCodeToBe = testResponse.expectStatusCodeToBe.bind(testResponse);
   }
 }

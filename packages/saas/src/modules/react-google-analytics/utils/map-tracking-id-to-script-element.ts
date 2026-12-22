@@ -1,8 +1,6 @@
 import mapTrackingIdToScriptSrc from './map-tracking-id-to-script-src.js';
 
-export default function mapTrackingIdToScriptElement(
-  trackingId: string,
-): HTMLScriptElement {
+export default function mapTrackingIdToScriptElement(trackingId: string): HTMLScriptElement {
   const script: HTMLScriptElement = document.createElement('script');
   script.setAttribute('async', '');
   script.setAttribute('crossorigin', 'anonymous');

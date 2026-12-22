@@ -22,12 +22,7 @@ import classes from './document.module.scss';
  * will be able to read the text with the screen reader's reading cursor.
  * @see {@link https://w3c.github.io/aria/#document | WAI-ARIA `document` role}
  */
-export default function Document({
-  banner,
-  children,
-  contentInfo,
-  tabbable = false,
-}: DocumentProps): ReactElement {
+export default function Document({ banner, children, contentInfo, tabbable = false }: DocumentProps): ReactElement {
   const { tabIndex } = useDocument({ tabbable });
 
   return (

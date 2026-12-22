@@ -1,9 +1,6 @@
 import type { ReactElement } from 'react';
 import { FocusScope } from 'react-aria';
-import type {
-  AlertDialogProps,
-  AlertDialogType,
-} from '../core/alert-dialog-props.js';
+import type { AlertDialogProps, AlertDialogType } from '../core/alert-dialog-props.js';
 import useAlertDialog from '../core/use-alert-dialog.js';
 import classes from './alert-dialog.module.scss';
 import Heading from './heading.js';
@@ -41,14 +38,9 @@ export default function AlertDialog({
   onDismiss,
   type = 'info',
 }: AlertDialogProps): ReactElement {
-  const {
-    descriptionId,
-    headingId,
-    labelledBy,
-    overlayProps,
-    ref,
-    underlayProps,
-  } = useAlertDialog<HTMLDivElement>({ onDismiss });
+  const { descriptionId, headingId, labelledBy, overlayProps, ref, underlayProps } = useAlertDialog<HTMLDivElement>({
+    onDismiss,
+  });
 
   const handleDismissClick = (): void => {
     onDismiss();
@@ -74,12 +66,7 @@ export default function AlertDialog({
             </Heading>
             <div id={descriptionId}>{children}</div>
           </div>
-          <button
-            aria-label="Dismiss"
-            className={classes['dismiss-button']}
-            onClick={handleDismissClick}
-            type="button"
-          >
+          <button aria-label="Dismiss" className={classes['dismiss-button']} onClick={handleDismissClick} type="button">
             &times;
           </button>
         </FocusScope>

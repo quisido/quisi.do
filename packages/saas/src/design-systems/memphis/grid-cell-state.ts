@@ -10,25 +10,15 @@ interface CellCounts {
   readonly rowCount: number;
 }
 
-const getNextCell = (
-  current: CellState,
-  cellOffset: number,
-  rowOffset: number,
-): CellState => {
+const getNextCell = (current: CellState, cellOffset: number, rowOffset: number): CellState => {
   if (current === undefined) {
     return { cellIndex: cellOffset, rowIndex: rowOffset };
   }
 
-  return {
-    cellIndex: current.cellIndex + cellOffset,
-    rowIndex: current.rowIndex + rowOffset,
-  };
+  return { cellIndex: current.cellIndex + cellOffset, rowIndex: current.rowIndex + rowOffset };
 };
 
-const focusGridCell = (
-  grid: HTMLTableElement,
-  activeCell: CellCoordinate,
-): void => {
+const focusGridCell = (grid: HTMLTableElement, activeCell: CellCoordinate): void => {
   const selector: string = `[data-row-index="${String(activeCell.rowIndex)}"][data-cell-index="${String(
     activeCell.cellIndex,
   )}"]`;
@@ -48,21 +38,11 @@ const getGridCellTabIndex = (context: GridCellTabIndexContext): number => {
     return -1;
   }
 
-  if (
-    context.activeCell.cellIndex === context.cellIndex &&
-    context.activeCell.rowIndex === context.rowIndex
-  ) {
+  if (context.activeCell.cellIndex === context.cellIndex && context.activeCell.rowIndex === context.rowIndex) {
     return 0;
   }
 
   return -1;
 };
 
-export {
-  type CellCoordinate,
-  type CellCounts,
-  type CellState,
-  focusGridCell,
-  getGridCellTabIndex,
-  getNextCell,
-};
+export { type CellCoordinate, type CellCounts, type CellState, focusGridCell, getGridCellTabIndex, getNextCell };

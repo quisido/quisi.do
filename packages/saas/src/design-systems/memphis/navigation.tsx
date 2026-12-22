@@ -2,10 +2,7 @@ import type { ReactElement } from 'react';
 import type { NavigationProps } from '../core/navigation-props.js';
 import classes from './navigation.module.scss';
 
-export default function Navigation({
-  children,
-  label,
-}: NavigationProps): ReactElement {
+export default function Navigation({ children, label }: NavigationProps): ReactElement {
   return (
     <nav aria-label={label} className={classes['navigation']}>
       <span aria-hidden="true" className={classes['portal']} />

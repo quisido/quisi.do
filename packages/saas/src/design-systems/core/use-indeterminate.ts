@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
 import type { Ref, RefObject } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import assert from './assert.js';
 
 /**
@@ -7,9 +7,7 @@ import assert from './assert.js';
  * attribute.
  * For non-native checkboxes, use `aria-checked` instead.
  */
-export default function useIndeterminate(
-  value: boolean | 'mixed',
-): Ref<HTMLInputElement> {
+export default function useIndeterminate(value: boolean | 'mixed'): Ref<HTMLInputElement> {
   const ref: RefObject<HTMLInputElement | null> = useRef(null);
 
   useLayoutEffect((): void => {

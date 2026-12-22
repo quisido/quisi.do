@@ -46,19 +46,10 @@ export default class Game<GameState, Action extends GameAction> {
     this.#now = now;
     this.#random = random;
     this.#maxLag = maxLag;
-    this.#world = {
-      component: world,
-      id: 0,
-      subentities: new Set(),
-      timeReducers: new Set(),
-      value: initialState,
-    };
+    this.#world = { component: world, id: 0, subentities: new Set(), timeReducers: new Set(), value: initialState };
 
     world({
-      listen: <A extends Action>(
-        type: A['type'],
-        callback: (value: GameState, action: A) => GameState,
-      ): void => {
+      listen: <A extends Action>(type: A['type'], callback: (value: GameState, action: A) => GameState): void => {
         this.listen(type, (action: A): void => {
           this.#world.value = callback(this.#world.value, action);
         });
@@ -67,10 +58,7 @@ export default class Game<GameState, Action extends GameAction> {
         return value;
       },
       random: this.#random,
-      register: <U>(
-        component: GameComponent<U, Action>,
-        selector: Selector<GameState, U>,
-      ): void => {
+      register: <U>(component: GameComponent<U, Action>, selector: Selector<GameState, U>): void => {
         const entity: GameEntity<U, Action> = {
           component,
           id: this.#createEntityId(),
@@ -109,10 +97,7 @@ export default class Game<GameState, Action extends GameAction> {
     return [];
   }
 
-  public listen<A extends Action>(
-    type: A['type'],
-    callback: (action: A) => void,
-  ): void {
+  public listen<A extends Action>(type: A['type'], callback: (action: A) => void): void {
     this.#listeners.add(type, callback);
   }
 
@@ -128,10 +113,7 @@ export default class Game<GameState, Action extends GameAction> {
     const dt: number = now - this.#lastTick;
 
     this.#world.value = [...this.#world.timeReducers].reduce(
-      (
-        value: GameState,
-        reduce: (value: GameState, dt: number) => GameState,
-      ): GameState => reduce(value, dt),
+      (value: GameState, reduce: (value: GameState, dt: number) => GameState): GameState => reduce(value, dt),
       this.#world.value,
     );
 

@@ -30,7 +30,7 @@ describe('ToggleButton', (): void => {
   });
 
   it('should support press events', async (): Promise<void> => {
-    const handlePress = vi.fn();
+    const handlePress = vi.fn<VoidFunction>();
     const { clickButton, getByName } = render(
       <ToggleButton onPress={handlePress} onUnpress={noop} pressed={false}>
         Press me
@@ -47,7 +47,7 @@ describe('ToggleButton', (): void => {
   });
 
   it('should support the Enter key', async (): Promise<void> => {
-    const handlePress = vi.fn();
+    const handlePress = vi.fn<VoidFunction>();
     const { enter, focus, getByName } = render(
       <ToggleButton onPress={handlePress} onUnpress={noop} pressed={false}>
         Enter button
@@ -62,7 +62,7 @@ describe('ToggleButton', (): void => {
   });
 
   it('should support the Space key', async (): Promise<void> => {
-    const handlePress = vi.fn();
+    const handlePress = vi.fn<VoidFunction>();
     const { focus, getByName, space } = render(
       <ToggleButton onPress={handlePress} onUnpress={noop} pressed={false}>
         Space button
@@ -77,7 +77,7 @@ describe('ToggleButton', (): void => {
   });
 
   it('should support unpress events', async (): Promise<void> => {
-    const handleUnpress = vi.fn();
+    const handleUnpress = vi.fn<VoidFunction>();
     const { clickButton, getByName } = render(
       <ToggleButton onPress={noop} onUnpress={handleUnpress} pressed>
         Unpress me
@@ -110,9 +110,6 @@ describe('ToggleButton', (): void => {
       </ToggleButton>,
     );
 
-    expect(getByName('button', 'Pin message')).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(getByName('button', 'Pin message')).toHaveAttribute('aria-pressed', 'true');
   });
 });

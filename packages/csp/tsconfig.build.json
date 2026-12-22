@@ -14,9 +14,6 @@
   ],
   "references": [
     {
-      "path": "../csp-shared/tsconfig.build.json"
-    },
-    {
       "path": "../fmrs/tsconfig.build.json"
     },
     {

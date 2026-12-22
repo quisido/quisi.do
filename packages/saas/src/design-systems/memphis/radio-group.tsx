@@ -56,14 +56,11 @@ const RadioInput = <T extends string | number>({
       <input
         aria-checked={checked}
         aria-posinset={positionInSet}
-        aria-readonly={readOnly}
-        aria-required={required}
         aria-setsize={setSize}
         checked={checked}
         className={classes['radio']}
         name={groupName}
         onChange={handleChange}
-        readOnly={readOnly}
         required={required}
         role="radio"
         type="radio"
@@ -110,33 +107,26 @@ const Choices = <T extends string | number>({
 
   return (
     <div className={classes['choices']}>
-      {radios.map(
-        (
-          { key, label, positionInSet: positionInSetProp, value }: Radio<T>,
-          index: number,
-        ): ReactElement => (
-          <RadioInput<T>
-            key={key}
-            checked={value === groupValue}
-            groupName={groupName}
-            index={index}
-            label={label}
-            onChange={onChange}
-            positionInSet={positionInSetProp ?? getPositionInSet(index)}
-            readOnly={readOnly}
-            required={required}
-            setSize={setSize}
-            value={value}
-          />
-        ),
-      )}
+      {radios.map(({ key, label, positionInSet: positionInSetProp, value }: Radio<T>, index: number): ReactElement => (
+        <RadioInput<T>
+          key={key}
+          checked={value === groupValue}
+          groupName={groupName}
+          index={index}
+          label={label}
+          onChange={onChange}
+          positionInSet={positionInSetProp ?? getPositionInSet(index)}
+          readOnly={readOnly}
+          required={required}
+          setSize={setSize}
+          value={value}
+        />
+      ))}
     </div>
   );
 };
 
-export default function RadioGroup<
-  T extends string | number = string | number,
->({
+export default function RadioGroup<T extends string | number = string | number>({
   children,
   label,
   labelledBy: labelledByProp,

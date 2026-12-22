@@ -1,11 +1,8 @@
-import { useMemo } from 'react';
 import type { ReactElement } from 'react';
+import { useMemo } from 'react';
 import { Link } from '../components/design-system.js';
 import I18n from '../components/i18n.js';
-import {
-  PATREON_OAUTH_CLIENT_ID,
-  PATREON_OAUTH_REDIRECT_URI,
-} from '../constants/patreon-oauth.js';
+import { PATREON_OAUTH_CLIENT_ID, PATREON_OAUTH_REDIRECT_URI } from '../constants/patreon-oauth.js';
 import { useSessionId } from '../contexts/session-id.js';
 import usePathname from '../hooks/use-pathname.js';
 import useSearch from '../hooks/use-search.js';
@@ -46,10 +43,7 @@ const useAuthenticateLink = (): State => {
         redirect_uri: PATREON_OAUTH_REDIRECT_URI,
         response_type: 'code',
         scope: SCOPES.join(' '),
-        state: JSON.stringify({
-          returnPath: `${pathname}${search}`,
-          sessionId,
-        }),
+        state: JSON.stringify({ returnPath: `${pathname}${search}`, sessionId }),
       }).toString();
 
       return `https://www.patreon.com/oauth2/authorize?${authSearch}`;

@@ -7,10 +7,7 @@ import classes from './definition.module.scss';
  * Set the `Term` component's `definitionId` prop to this component's `id`.
  * @see {@link https://w3c.github.io/aria/#definition | WAI-ARIA `definition` role}
  */
-export default function Definition({
-  children,
-  id,
-}: DefinitionProps): ReactElement {
+export default function Definition({ children, id }: DefinitionProps): ReactElement {
   return (
     <dfn className={classes['definition']} id={id} role="definition">
       {children}

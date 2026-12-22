@@ -16,31 +16,21 @@ const KEY_OFFSETS: ReadonlyMap<string, number> = new Map([
 
 const validateValue = (max: number, min: number, value: number): void => {
   if (value < min) {
-    throw new Error(
-      `A scrollbar's value cannot be less than its minimum: ${String(value)} < ${String(min)}`,
-    );
+    throw new Error(`A scrollbar's value cannot be less than its minimum: ${String(value)} < ${String(min)}`);
   }
 
   if (value > max) {
-    throw new Error(
-      `A scrollbar's value cannot be greater than its maximum: ${String(value)} > ${String(max)}`,
-    );
+    throw new Error(`A scrollbar's value cannot be greater than its maximum: ${String(value)} > ${String(max)}`);
   }
 };
 
-const getKeyOffset = (
-  eventKey: string,
-  orientation: 'horizontal' | 'vertical',
-): number | undefined => {
+const getKeyOffset = (eventKey: string, orientation: 'horizontal' | 'vertical'): number | undefined => {
   const offset: number | undefined = KEY_OFFSETS.get(eventKey);
   if (offset === undefined) {
     return undefined;
   }
 
-  if (
-    (eventKey === 'ArrowDown' || eventKey === 'ArrowUp') ===
-    (orientation === 'vertical')
-  ) {
+  if ((eventKey === 'ArrowDown' || eventKey === 'ArrowUp') === (orientation === 'vertical')) {
     return offset;
   }
 
@@ -56,27 +46,14 @@ interface ScrollbarKeyHandlerContext {
   readonly value: number;
 }
 
-const handleScrollbarKeyDown = (
-  event: KeyboardEvent<HTMLDivElement>,
-  context: ScrollbarKeyHandlerContext,
-): void => {
-  const offset: number | undefined = getKeyOffset(
-    event.key,
-    context.orientation,
-  );
-  if (
-    offset === undefined ||
-    context.disabled ||
-    context.onChange === undefined
-  ) {
+const handleScrollbarKeyDown = (event: KeyboardEvent<HTMLDivElement>, context: ScrollbarKeyHandlerContext): void => {
+  const offset: number | undefined = getKeyOffset(event.key, context.orientation);
+  if (offset === undefined || context.disabled || context.onChange === undefined) {
     return;
   }
 
   event.preventDefault();
-  const nextValue: number = Math.min(
-    context.max,
-    Math.max(context.min, context.value + offset * STEP),
-  );
+  const nextValue: number = Math.min(context.max, Math.max(context.min, context.value + offset * STEP));
   context.onChange(nextValue);
 };
 
@@ -132,14 +109,7 @@ export default function Scrollbar({
       data-orientation={orientation}
       data-value-position={getValuePosition(progress)}
       onKeyDown={(event: KeyboardEvent<HTMLDivElement>): void => {
-        handleScrollbarKeyDown(event, {
-          disabled,
-          max,
-          min,
-          onChange,
-          orientation,
-          value,
-        });
+        handleScrollbarKeyDown(event, { disabled, max, min, onChange, orientation, value });
       }}
       role="scrollbar"
       style={artStyle}

@@ -14,11 +14,7 @@ const mapToBody = (body: unknown): string | null => {
 };
 
 export default class CspResponse extends Response {
-  public constructor(
-    status: StatusCode,
-    body: unknown = null,
-    headers: Record<string, string> | undefined = {},
-  ) {
+  public constructor(status: StatusCode, body: unknown = null, headers: Record<string, string> | undefined = {}) {
     const newBody: string | null = mapToBody(body);
     super(newBody, { headers: new CspHeaders(headers), status });
   }

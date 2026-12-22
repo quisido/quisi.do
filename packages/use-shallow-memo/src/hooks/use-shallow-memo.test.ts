@@ -6,9 +6,7 @@ const INITIAL_OBJECT = { boolean: true, number: 1234, string: 'string' };
 
 describe('useShallowMemo', (): void => {
   it('should memoize shallow objects', (): void => {
-    const { rerender, result } = renderHook(useShallowMemo, {
-      initialProps: INITIAL_OBJECT,
-    });
+    const { rerender, result } = renderHook(useShallowMemo, { initialProps: INITIAL_OBJECT });
 
     expect(result.current).toBe(INITIAL_OBJECT);
 
@@ -29,9 +27,7 @@ describe('useShallowMemo', (): void => {
       ...{ string: INITIAL_OBJECT.string },
       ...{ boolean: INITIAL_OBJECT.boolean },
     };
-    const { rerender, result } = renderHook(useShallowMemo, {
-      initialProps: INITIAL_OBJECT,
-    });
+    const { rerender, result } = renderHook(useShallowMemo, { initialProps: INITIAL_OBJECT });
 
     rerender(REORDERED_OBJECT);
 
@@ -41,9 +37,7 @@ describe('useShallowMemo', (): void => {
   it('should update when object keys change but values remain equal', (): void => {
     const INITIAL_KEY_OBJECT: object = { first: 'shared value' };
     const CHANGED_KEY_OBJECT: object = { second: 'shared value' };
-    const { rerender, result } = renderHook(useShallowMemo, {
-      initialProps: INITIAL_KEY_OBJECT,
-    });
+    const { rerender, result } = renderHook(useShallowMemo, { initialProps: INITIAL_KEY_OBJECT });
 
     rerender(CHANGED_KEY_OBJECT);
 

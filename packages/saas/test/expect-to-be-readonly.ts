@@ -4,9 +4,7 @@ export default function expectToBeReadOnly(element: HTMLElement): void {
       return;
     }
 
-    throw new Error('Expected input element to be read-only.', {
-      cause: element,
-    });
+    throw new Error('Expected input element to be read-only.', { cause: element });
   }
 
   if (element.getAttribute('aria-readonly') === 'true') {

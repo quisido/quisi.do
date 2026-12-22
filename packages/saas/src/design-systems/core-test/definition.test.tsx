@@ -6,9 +6,7 @@ const { Definition, Term } = await importTestedDesignSystem();
 
 describe('Definition', (): void => {
   it('should be a definition', (): void => {
-    const { getByRole } = render(
-      <Definition id="test-definition-id">Definition content</Definition>,
-    );
+    const { getByRole } = render(<Definition id="test-definition-id">Definition content</Definition>);
 
     const definition: HTMLElement = getByRole('definition');
 
@@ -44,7 +42,7 @@ describe('Definition', (): void => {
 
     expect(definition).not.toBe(button);
     expect(definition).not.toHaveAttribute('tabindex');
-    expect(definition.matches('button, input, select, textarea')).toBeFalsy();
+    expect(definition.matches('button, input, select, textarea')).toBe(false);
     expect(button).toMatchTextContent('Interactive control');
   });
 });

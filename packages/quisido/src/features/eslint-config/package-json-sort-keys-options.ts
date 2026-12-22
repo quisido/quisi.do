@@ -27,10 +27,7 @@ export const PACKAGE_JSON_SORT_KEYS_OPTIONS: readonly JsoncSortKeysOption[] = [
     order: [
       'name',
       'version',
-      {
-        keyPattern: `^(?!(?:${TRAILING_ROOT_KEYS.join('|')})$)`,
-        order: { type: 'asc' },
-      },
+      { keyPattern: `^(?!(?:${TRAILING_ROOT_KEYS.join('|')})$)`, order: { type: 'asc' } },
       ...TRAILING_ROOT_KEYS,
     ],
     pathPattern: '^$',
@@ -38,11 +35,7 @@ export const PACKAGE_JSON_SORT_KEYS_OPTIONS: readonly JsoncSortKeysOption[] = [
 
   {
     allowLineSeparatedGroups: false,
-    order: [
-      'types',
-      { keyPattern: '^(?!(default)$)', order: { type: 'asc' } },
-      'default',
-    ],
+    order: ['types', { keyPattern: '^(?!(default)$)', order: { type: 'asc' } }, 'default'],
     pathPattern: 'exports',
   },
 

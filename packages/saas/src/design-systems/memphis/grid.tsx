@@ -1,5 +1,5 @@
-import { useRef } from 'react';
 import type { Key, ReactElement } from 'react';
+import { useRef } from 'react';
 import useElementId from '../../hooks/use-element-id.js';
 import type { GridProps, GridRow } from '../core/grid-props.js';
 import classes from './grid.module.scss';
@@ -23,9 +23,7 @@ const getSelectedMap = (selected: GridProps['selected']): SelectedMap => {
   return new Map<Key, ReadonlySet<Key>>();
 };
 
-const getAriaMultiSelectable = (
-  selected: GridProps['selected'],
-): boolean | undefined => {
+const getAriaMultiSelectable = (selected: GridProps['selected']): boolean | undefined => {
   if (selected instanceof Map) {
     return true;
   }
@@ -33,12 +31,7 @@ const getAriaMultiSelectable = (
   return undefined;
 };
 
-export default function Grid({
-  caption,
-  readOnly,
-  rows,
-  selected,
-}: GridProps): ReactElement {
+export default function Grid({ caption, readOnly, rows, selected }: GridProps): ReactElement {
   const captionId: string = useElementId();
   const gridRef = useRef<HTMLTableElement>(null);
   const { activeCell, moveCell } = useActiveGridCell(gridRef);

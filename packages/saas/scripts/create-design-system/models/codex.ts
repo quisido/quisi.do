@@ -56,10 +56,7 @@ export const codex = (model: string): readonly string[] => [
 export const formatCodex = (jsonl: string): string | undefined => {
   try {
     // It's safe to use `as` here, because we are try/catching it.
-    const { item, message, type } = JSON.parse(jsonl) as Record<
-      string,
-      unknown
-    >;
+    const { item, message, type } = JSON.parse(jsonl) as Record<string, unknown>;
 
     switch (type) {
       case 'error':
@@ -85,14 +82,9 @@ export const formatCodex = (jsonl: string): string | undefined => {
             return `\n❌ ${toString(message)}\n`;
 
           case 'file_change': {
-            assert(
-              Array.isArray(item['changes']),
-              'Expected changes to be an array.',
-            );
+            assert(Array.isArray(item['changes']), 'Expected changes to be an array.');
 
-            const formatted: ReadonlyArray<string | undefined> = item['changes']
-              .map(formatFileChange)
-              .filter(Boolean);
+            const formatted: ReadonlyArray<string | undefined> = item['changes'].map(formatFileChange).filter(Boolean);
             if (formatted.length === 0) {
               return;
             }

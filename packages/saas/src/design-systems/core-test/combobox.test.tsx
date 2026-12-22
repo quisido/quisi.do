@@ -3,9 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
-const handleChange = vi.fn();
-
 const { Combobox } = await importTestedDesignSystem();
+const handleChange = vi.fn<VoidFunction>();
 
 const getControlledListBox = (combobox: HTMLElement): HTMLElement => {
   const listBoxId: string | null = combobox.getAttribute('aria-controls');
@@ -14,8 +13,7 @@ const getControlledListBox = (combobox: HTMLElement): HTMLElement => {
     throw new Error('Expected combobox to control a listbox.');
   }
 
-  const listBox: HTMLElement | null =
-    combobox.ownerDocument.getElementById(listBoxId);
+  const listBox: HTMLElement | null = combobox.ownerDocument.getElementById(listBoxId);
 
   if (listBox === null) {
     throw new Error(`Expected combobox to control #${listBoxId}.`);
@@ -25,21 +23,16 @@ const getControlledListBox = (combobox: HTMLElement): HTMLElement => {
 };
 
 const getActiveDescendant = (combobox: HTMLElement): HTMLElement => {
-  const activeDescendantId: string | null = combobox.getAttribute(
-    'aria-activedescendant',
-  );
+  const activeDescendantId: string | null = combobox.getAttribute('aria-activedescendant');
 
   if (activeDescendantId === null) {
     throw new Error('Expected combobox to have an active descendant.');
   }
 
-  const activeDescendant: HTMLElement | null =
-    combobox.ownerDocument.getElementById(activeDescendantId);
+  const activeDescendant: HTMLElement | null = combobox.ownerDocument.getElementById(activeDescendantId);
 
   if (activeDescendant === null) {
-    throw new Error(
-      `Expected combobox active descendant #${activeDescendantId}.`,
-    );
+    throw new Error(`Expected combobox active descendant #${activeDescendantId}.`);
   }
 
   return activeDescendant;
@@ -50,8 +43,7 @@ const getOptions = (listBox: HTMLElement): readonly HTMLElement[] =>
 
 const toTextContent = ({ textContent }: Element): string => textContent;
 
-const getOptionNames = (listBox: HTMLElement): readonly string[] =>
-  getOptions(listBox).map(toTextContent);
+const getOptionNames = (listBox: HTMLElement): readonly string[] => getOptions(listBox).map(toTextContent);
 
 describe('Combobox', (): void => {
   beforeEach((): void => {
@@ -60,19 +52,13 @@ describe('Combobox', (): void => {
 
   it('should expose a named editable value with list autocomplete', (): void => {
     const { getByName, getRoleCount } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value="Alaska"
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="Alaska" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
     const button: HTMLElement = getByName('button', 'Show States options');
     const listBox: HTMLElement = getControlledListBox(combobox);
-    const popupRole: string =
-      combobox.getAttribute('aria-haspopup') ?? 'listbox';
+    const popupRole: string = combobox.getAttribute('aria-haspopup') ?? 'listbox';
 
     expect(combobox.tagName).toBe('INPUT');
     expect(combobox).toHaveAttribute('type', 'text');
@@ -101,12 +87,7 @@ describe('Combobox', (): void => {
 
   it('should support keyboard selection', async (): Promise<void> => {
     const { enter, getByName } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const comboBox: HTMLElement = getByName('combobox', 'States');
@@ -135,12 +116,7 @@ describe('Combobox', (): void => {
 
   it('should support pointer selection', async (): Promise<void> => {
     const { getByName } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const comboBox: HTMLElement = getByName('combobox', 'States');
@@ -158,12 +134,7 @@ describe('Combobox', (): void => {
 
   it('should synchronize expanded state with popup visibility', async (): Promise<void> => {
     const { getByName, getRoleCount } = render(
-      <Combobox
-        label="Expandable"
-        onChange={handleChange}
-        options={['Test option']}
-        value=""
-      />,
+      <Combobox label="Expandable" onChange={handleChange} options={['Test option']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'Expandable');
@@ -182,12 +153,7 @@ describe('Combobox', (): void => {
 
   it('should expose the controlled popup with the combobox label when expanded', async (): Promise<void> => {
     const { getByName, getRoleCount } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -203,12 +169,7 @@ describe('Combobox', (): void => {
 
   it('should expose matching popup options only while expanded', async (): Promise<void> => {
     const { getByName, getRoleCount } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -221,26 +182,15 @@ describe('Combobox', (): void => {
     expect(combobox).toHaveFocus();
     expect(combobox).not.toHaveAttribute('aria-activedescendant');
     expect(getRoleCount('option')).toBe(3);
-    expect(getOptionNames(listBox)).toStrictEqual([
-      'Alabama',
-      'Alaska',
-      'California',
-    ]);
+    expect(getOptionNames(listBox)).toStrictEqual(['Alabama', 'Alaska', 'California']);
     expect(
-      getOptions(listBox).map((option: HTMLElement): string | null =>
-        option.getAttribute('aria-selected'),
-      ),
+      getOptions(listBox).map((option: HTMLElement): string | null => option.getAttribute('aria-selected')),
     ).toStrictEqual(['false', 'false', 'false']);
   });
 
   it('should expose a separate popup control button outside the combobox tab sequence', async (): Promise<void> => {
     const { getByName, tab } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -282,12 +232,7 @@ describe('Combobox', (): void => {
 
   it('should let the popup control button toggle visibility without changing the value', async (): Promise<void> => {
     const { getByName, getRoleCount } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value="Alaska"
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="Alaska" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -320,12 +265,7 @@ describe('Combobox', (): void => {
 
   it('should collapse the popup when pointer interaction leaves the combobox', async (): Promise<void> => {
     const { getByName, getRoleCount } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -350,12 +290,7 @@ describe('Combobox', (): void => {
 
   it('should use Down Arrow to open the popup and activate the first option', async (): Promise<void> => {
     const { getByName, tab } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -381,12 +316,7 @@ describe('Combobox', (): void => {
 
   it('should use aria-activedescendant for popup pointer navigation', async (): Promise<void> => {
     const { getByName } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -403,12 +333,7 @@ describe('Combobox', (): void => {
 
   it('should use Up Arrow to open the popup and activate the last option', async (): Promise<void> => {
     const { getByName, tab } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -431,12 +356,7 @@ describe('Combobox', (): void => {
 
   it('should commit the active popup option on Tab', async (): Promise<void> => {
     const { getByName, tab } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -455,12 +375,7 @@ describe('Combobox', (): void => {
 
   it('should filter popup options to autocomplete matches', async (): Promise<void> => {
     const { getByName } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -476,18 +391,10 @@ describe('Combobox', (): void => {
 
   it('should expose inline completion through the host input value', async (): Promise<void> => {
     const { getByName } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
-    const combobox: HTMLInputElement = getByName(
-      'combobox',
-      'States',
-    ) as HTMLInputElement;
+    const combobox: HTMLInputElement = getByName('combobox', 'States') as HTMLInputElement;
     await userEvent.click(combobox);
     await userEvent.type(combobox, 'A');
 
@@ -500,12 +407,7 @@ describe('Combobox', (): void => {
 
   it('should keep unmatched typed values without exposing an empty popup', async (): Promise<void> => {
     const { getByName, getRoleCount } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value=""
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -524,12 +426,7 @@ describe('Combobox', (): void => {
 
   it('should collapse and restore the committed value on Escape', async (): Promise<void> => {
     const { getByName } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value="Alaska"
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="Alaska" />,
     );
 
     const combobox: HTMLElement = getByName('combobox', 'States');
@@ -550,12 +447,7 @@ describe('Combobox', (): void => {
 
   it('should synchronize controlled value changes with the host input value', (): void => {
     const { getByName, rerender } = render(
-      <Combobox
-        label="States"
-        onChange={handleChange}
-        options={['Alabama', 'Alaska', 'California']}
-        value="Alabama"
-      />,
+      <Combobox label="States" onChange={handleChange} options={['Alabama', 'Alaska', 'California']} value="Alabama" />,
     );
 
     expect(getByName('combobox', 'States')).toHaveValue('Alabama');

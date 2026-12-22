@@ -27,20 +27,12 @@ export default function ProgressBar({
   value,
   valueText,
 }: ProgressBarProps): ReactElement {
-  const { id } = useProgressBar({
-    busy,
-    describes,
-    id: idProp,
-    max,
-    min,
-    value,
-  });
+  const { id } = useProgressBar({ busy, describes, id: idProp, max, min, value });
 
   return (
     <label className={classes['root']}>
       <span className={classes['label']}>{label}</span>
       <progress
-        aria-readonly
         aria-valuemax={max}
         aria-valuemin={min}
         aria-valuenow={value}
@@ -48,7 +40,6 @@ export default function ProgressBar({
         className={classes['progress-bar']}
         id={id}
         max={max}
-        role="progressbar"
         value={value}
       />
     </label>

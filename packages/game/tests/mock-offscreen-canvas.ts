@@ -3,10 +3,7 @@ import { assert } from 'vitest';
 const mockConvertToBlob = (): Promise<Blob> => Promise.resolve(new Blob());
 const mockTransferToImageBitmap = (): ImageBitmap => new ImageBitmap();
 
-export default class MockOffscreenCanvas
-  extends EventTarget
-  implements OffscreenCanvas
-{
+export default class MockOffscreenCanvas extends EventTarget implements OffscreenCanvas {
   #canvas: HTMLCanvasElement;
   public convertToBlob: () => Promise<Blob> = mockConvertToBlob;
   public transferToImageBitmap: () => ImageBitmap = mockTransferToImageBitmap;
@@ -20,18 +17,13 @@ export default class MockOffscreenCanvas
   }
 
   public getContext(contextId: '2d'): OffscreenCanvasRenderingContext2D;
-  public getContext(
-    contextId: Exclude<OffscreenRenderingContextId, '2d'>,
-  ): null;
-  public getContext(
-    contextId: OffscreenRenderingContextId,
-  ): OffscreenCanvasRenderingContext2D | null {
+  public getContext(contextId: Exclude<OffscreenRenderingContextId, '2d'>): null;
+  public getContext(contextId: OffscreenRenderingContextId): OffscreenCanvasRenderingContext2D | null {
     if (contextId !== '2d') {
       return null;
     }
 
-    const context: CanvasRenderingContext2D | null =
-      this.#canvas.getContext('2d');
+    const context: CanvasRenderingContext2D | null = this.#canvas.getContext('2d');
     assert(context !== null);
     return Object.assign(context, { canvas: this });
   }

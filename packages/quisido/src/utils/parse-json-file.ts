@@ -8,9 +8,7 @@ const CACHE = new Map<string, Record<string, unknown>>();
 const isValidJson = (json: unknown): json is Record<string, unknown> =>
   typeof json === 'object' && json !== null && !Array.isArray(json);
 
-export default async function parseJsonFile(
-  path: string,
-): Promise<Record<string, unknown>> {
+export default async function parseJsonFile(path: string): Promise<Record<string, unknown>> {
   const cached: Record<string, unknown> | undefined = CACHE.get(path);
   if (cached !== undefined) {
     return cached;

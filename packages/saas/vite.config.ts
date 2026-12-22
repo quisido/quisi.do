@@ -1,20 +1,15 @@
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import react from '@vitejs/plugin-react';
 import ddPlugin from 'dd-trace/esbuild';
+import type { ConfigEnv, OxcOptions, UserConfig, UserConfigFnObject } from 'vite';
 import { defineConfig } from 'vite';
-import type {
-  ConfigEnv,
-  OxcOptions,
-  UserConfig,
-  UserConfigFnObject,
-} from 'vite';
-import reduceEnvironmentVariableNamesToRecord from './src/utils/reduce-environment-variable-names-to-record.js';
+import reduceEnvironmentVariableNamesToRecord from './config/reduce-environment-variable-names-to-record.js';
 
-// `IsolatedDeclarationsOptions` is typed by `rolldown` but not re-exported by `vite`.
-type IsolatedDeclarationsOptions = Exclude<
-  TypeScriptOptions['declaration'],
-  undefined
->;
+/**
+ * `IsolatedDeclarationsOptions` is typed by `rolldown` but not re-exported by
+ * `vite`.
+ */
+type IsolatedDeclarationsOptions = Exclude<TypeScriptOptions['declaration'], undefined>;
 
 // `JsxOptions` is typed by `rolldown` but not re-exported by `vite`.
 type JsxOptions = Exclude<OxcOptions['jsx'], string | undefined>;
@@ -27,9 +22,7 @@ type TypeScriptOptions = Exclude<OxcOptions['typescript'], undefined>;
  */
 const DEFINE_PLUGIN: Record<string, string> = {};
 
-const ISOLATED_DECLARATIONS_OPTIONS: IsolatedDeclarationsOptions = {
-  sourcemap: true,
-};
+const ISOLATED_DECLARATIONS_OPTIONS: IsolatedDeclarationsOptions = { sourcemap: true };
 
 /** @see {@link https://oxc.rs/docs/guide/usage/transformer/jsx} */
 const JSX_OPTIONS: JsxOptions = { refresh: true, runtime: 'automatic' };
@@ -44,11 +37,7 @@ const TYPESCRIPT_OPTIONS: TypeScriptOptions = {
   rewriteImportExtensions: 'rewrite',
 };
 
-const OXC_OPTIONS: OxcOptions = {
-  define: DEFINE_PLUGIN,
-  jsx: JSX_OPTIONS,
-  typescript: TYPESCRIPT_OPTIONS,
-};
+const OXC_OPTIONS: OxcOptions = { define: DEFINE_PLUGIN, jsx: JSX_OPTIONS, typescript: TYPESCRIPT_OPTIONS };
 
 const USER_CONFIG: UserConfig = {
   base: '/',
@@ -82,31 +71,29 @@ const USER_CONFIG: UserConfig = {
   root: 'src',
 };
 
-const CONFIG: UserConfigFnObject = defineConfig(
-  ({ mode }: ConfigEnv): UserConfig => {
-    if (mode !== 'production') {
-      return {
-        ...USER_CONFIG,
-        css: { preprocessorMaxWorkers: true },
-        oxc: { ...OXC_OPTIONS, jsx: { ...JSX_OPTIONS, development: true } },
-        plugins: [basicSsl(), ddPlugin, react()],
-        server: { headers: { 'document-policy': 'js-profiling' }, port: 3000 },
-        tsconfig: '../tsconfig.json', // relative to `root` ('src/')
-      };
-    }
-
+const CONFIG: UserConfigFnObject = defineConfig(({ mode }: ConfigEnv): UserConfig => {
+  if (mode !== 'production') {
     return {
       ...USER_CONFIG,
-      build: {
-        emptyOutDir: true,
-        outDir: '../_site', // relative to `root` ('src/')
-        sourcemap: true,
-      },
-      html: { cspNonce: 'nonce-quisido' },
-      plugins: [ddPlugin, react()],
-      tsconfig: '../tsconfig.build.json', // relative to `root` ('src/')
+      css: { preprocessorMaxWorkers: true },
+      oxc: { ...OXC_OPTIONS, jsx: { ...JSX_OPTIONS, development: true } },
+      plugins: [basicSsl(), ddPlugin, react()],
+      server: { headers: { 'document-policy': 'js-profiling' }, port: 3000 },
+      tsconfig: '../tsconfig.json', // relative to `root` ('src/')
     };
-  },
-);
+  }
+
+  return {
+    ...USER_CONFIG,
+    build: {
+      emptyOutDir: true,
+      outDir: '../_site', // relative to `root` ('src/')
+      sourcemap: true,
+    },
+    html: { cspNonce: 'nonce-quisido' },
+    plugins: [ddPlugin, react()],
+    tsconfig: '../tsconfig.build.json', // relative to `root` ('src/')
+  };
+});
 
 export default CONFIG;

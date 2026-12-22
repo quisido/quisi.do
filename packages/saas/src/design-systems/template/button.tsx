@@ -17,11 +17,7 @@ import classes from './button.module.scss';
  * list one position higher in the list, pressing Alt + U when the focus is in
  * the list would not move the focus from the list.
  */
-export default function Button({
-  children,
-  disabled,
-  onClick,
-}: ButtonProps): ReactElement {
+export default function Button({ children, disabled, onClick }: ButtonProps): ReactElement {
   const handleClick = (): void => {
     onClick();
   };

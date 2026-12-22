@@ -19,16 +19,10 @@ describe('Note', (): void => {
   it('should supplement primary content in the natural reading order', (): void => {
     const { getByRole } = render(
       <>
-        <Paragraph>
-          The following results outline support for the tested features.
-        </Paragraph>
+        <Paragraph>The following results outline support for the tested features.</Paragraph>
         <Note>
-          <Paragraph>
-            Please keep in mind that all results were accurate at publication.
-          </Paragraph>
-          <Paragraph>
-            If you find variations in results, please let us know.
-          </Paragraph>
+          <Paragraph>Please keep in mind that all results were accurate at publication.</Paragraph>
+          <Paragraph>If you find variations in results, please let us know.</Paragraph>
         </Note>
         <Paragraph>Continue with the rest of the report.</Paragraph>
       </>,
@@ -39,15 +33,9 @@ describe('Note', (): void => {
     expect(note.previousElementSibling).toMatchTextContent(
       'The following results outline support for the tested features.',
     );
-    expect(note).toMatchTextContent(
-      'Please keep in mind that all results were accurate at publication.',
-    );
-    expect(note).toMatchTextContent(
-      'If you find variations in results, please let us know.',
-    );
-    expect(note.nextElementSibling).toMatchTextContent(
-      'Continue with the rest of the report.',
-    );
+    expect(note).toMatchTextContent('Please keep in mind that all results were accurate at publication.');
+    expect(note).toMatchTextContent('If you find variations in results, please let us know.');
+    expect(note.nextElementSibling).toMatchTextContent('Continue with the rest of the report.');
   });
 
   it('should support aria-describedby for brief static supplemental text', (): void => {
@@ -60,10 +48,7 @@ describe('Note', (): void => {
       </>,
     );
 
-    const button: HTMLElement = getByDescription(
-      'button',
-      'Drafts are retained for 30 days.',
-    );
+    const button: HTMLElement = getByDescription('button', 'Drafts are retained for 30 days.');
     const note: HTMLElement = getByRole('note');
 
     expect(button).toHaveAttribute('aria-describedby', 'save-note');
@@ -79,8 +64,7 @@ describe('Note', (): void => {
         <Note id="info-note">
           <Paragraph>Need more information before you get started?</Paragraph>
           <Paragraph>
-            Visit our <Link href="/product">product description page</Link> to
-            get all the information you need.
+            Visit our <Link href="/product">product description page</Link> to get all the information you need.
           </Paragraph>
         </Note>
       </>,

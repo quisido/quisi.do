@@ -1,5 +1,5 @@
-import { createContext } from 'react';
 import type { Context, Provider } from 'react';
+import { createContext } from 'react';
 import mapContextToHook from './utils/map-context-to-hook.js';
 import mapContextToProvider from './utils/map-context-to-provider.js';
 
@@ -11,8 +11,5 @@ interface ContextUtils<T> {
 export default function createContextUtils<T>(): ContextUtils<T> {
   const Context: Context<T | null> = createContext<T | null>(null);
 
-  return {
-    ContextProvider: mapContextToProvider(Context),
-    useContextValue: mapContextToHook(Context),
-  };
+  return { ContextProvider: mapContextToProvider(Context), useContextValue: mapContextToHook(Context) };
 }

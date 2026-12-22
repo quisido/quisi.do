@@ -4,8 +4,7 @@ import render from './render.js';
 
 const { Link, Navigation } = await importTestedDesignSystem();
 
-const toTextContent = ({ textContent }: HTMLAnchorElement): string =>
-  textContent;
+const toTextContent = ({ textContent }: HTMLAnchorElement): string => textContent;
 
 describe('Navigation', (): void => {
   it('should expose a named navigation landmark', (): void => {
@@ -15,10 +14,7 @@ describe('Navigation', (): void => {
       </Navigation>,
     );
 
-    const navigation: HTMLElement = getByName(
-      'navigation',
-      'Primary navigation',
-    );
+    const navigation: HTMLElement = getByName('navigation', 'Primary navigation');
 
     expect(navigation.tagName).toBe('NAV');
     expect(navigation).toHaveAttribute('aria-label', 'Primary navigation');
@@ -51,14 +47,8 @@ describe('Navigation', (): void => {
       </Navigation>,
     );
 
-    const navigation: HTMLElement = getByName(
-      'navigation',
-      'Section navigation',
-    );
-    const links: readonly string[] = Array.from(
-      navigation.querySelectorAll('a'),
-      toTextContent,
-    );
+    const navigation: HTMLElement = getByName('navigation', 'Section navigation');
+    const links: readonly string[] = Array.from(navigation.querySelectorAll('a'), toTextContent);
 
     expect(links).toStrictEqual(['Intro', 'Setup', 'Deploy']);
   });
@@ -91,18 +81,12 @@ describe('Navigation', (): void => {
       </>,
     );
 
-    const navigation: HTMLElement = getByName(
-      'navigation',
-      'Keyboard navigation',
-    );
+    const navigation: HTMLElement = getByName('navigation', 'Keyboard navigation');
     const before: Element | null = navigation.previousElementSibling;
     const first: HTMLElement = getByName('link', 'First link');
     const second: HTMLElement = getByName('link', 'Second link');
 
-    assert(
-      before instanceof HTMLElement,
-      'Expected navigation to follow a focusable element.',
-    );
+    assert(before instanceof HTMLElement, 'Expected navigation to follow a focusable element.');
 
     await click(before);
 

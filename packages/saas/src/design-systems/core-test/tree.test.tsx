@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import type { TreeItemKey } from '../core/index.js';
 import importTestedDesignSystem from './import-tested-design-system.js';
 import render from './render.js';
 
@@ -8,11 +9,7 @@ const { Tree } = await importTestedDesignSystem();
 describe('Tree', (): void => {
   it('should expose a named vertical tree of tree items', (): void => {
     const { getByName, getRoleCount } = render(
-      <Tree
-        label="File browser"
-        required
-        items={[{ content: 'README', key: 'readme' }]}
-      />,
+      <Tree label="File browser" required items={[{ content: 'README', key: 'readme' }]} />,
     );
 
     const tree: HTMLElement = getByName('tree', 'File browser');
@@ -30,32 +27,18 @@ describe('Tree', (): void => {
     const { getByName } = render(
       <>
         <span id="tree-label">Repository outline</span>
-        <Tree
-          labelledBy="tree-label"
-          orientation="horizontal"
-          items={[{ content: 'Packages', key: 'packages' }]}
-        />
+        <Tree labelledBy="tree-label" orientation="horizontal" items={[{ content: 'Packages', key: 'packages' }]} />
       </>,
     );
 
-    expect(getByName('tree', 'Repository outline')).toHaveAttribute(
-      'aria-orientation',
-      'horizontal',
-    );
+    expect(getByName('tree', 'Repository outline')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
   it('should make child groups accessibility children of expandable tree items', (): void => {
     const { getByName, getByRole, getRoleCount } = render(
       <Tree
         label="Project files"
-        items={[
-          {
-            content: 'Source',
-            expanded: true,
-            items: [{ content: 'index.ts', key: 'index' }],
-            key: 'source',
-          },
-        ]}
+        items={[{ content: 'Source', expanded: true, items: [{ content: 'index.ts', key: 'index' }], key: 'source' }]}
       />,
     );
 
@@ -76,21 +59,11 @@ describe('Tree', (): void => {
     const { getByName, getRoleCount } = render(
       <Tree
         label="Collapsed files"
-        items={[
-          {
-            content: 'Source',
-            expanded: false,
-            items: [{ content: 'index.ts', key: 'index' }],
-            key: 'source',
-          },
-        ]}
+        items={[{ content: 'Source', expanded: false, items: [{ content: 'index.ts', key: 'index' }], key: 'source' }]}
       />,
     );
 
-    expect(getByName('treeitem', 'Source')).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
+    expect(getByName('treeitem', 'Source')).toHaveAttribute('aria-expanded', 'false');
     expect(getRoleCount('group')).toBe(0);
     expect(getRoleCount('treeitem')).toBe(1);
   });
@@ -150,19 +123,12 @@ describe('Tree', (): void => {
   });
 
   it('should move focus between parent and child tree items with horizontal arrows', async (): Promise<void> => {
-    const handleToggle = vi.fn();
+    const handleToggle = vi.fn<(key: TreeItemKey) => void>();
     const { getByName } = render(
       <Tree
         label="Expandable tree"
         onToggle={handleToggle}
-        items={[
-          {
-            content: 'Parent',
-            expanded: true,
-            items: [{ content: 'Child', key: 'child' }],
-            key: 'parent',
-          },
-        ]}
+        items={[{ content: 'Parent', expanded: true, items: [{ content: 'Child', key: 'child' }], key: 'parent' }]}
       />,
     );
 
@@ -186,19 +152,12 @@ describe('Tree', (): void => {
   });
 
   it('should request expansion for collapsed expandable tree items', async (): Promise<void> => {
-    const handleToggle = vi.fn();
+    const handleToggle = vi.fn<VoidFunction>();
     const { getByName } = render(
       <Tree
         label="Collapsed tree"
         onToggle={handleToggle}
-        items={[
-          {
-            content: 'Parent',
-            expanded: false,
-            items: [{ content: 'Child', key: 'child' }],
-            key: 'parent',
-          },
-        ]}
+        items={[{ content: 'Parent', expanded: false, items: [{ content: 'Child', key: 'child' }], key: 'parent' }]}
       />,
     );
 
@@ -213,7 +172,7 @@ describe('Tree', (): void => {
   });
 
   it('should invoke selection without adding checked state in a single-select tree', async (): Promise<void> => {
-    const handleSelect = vi.fn();
+    const handleSelect = vi.fn<(key: TreeItemKey) => void>();
     const { getByName } = render(
       <Tree
         label="Single select tree"

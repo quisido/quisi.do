@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent, ReactElement } from 'react';
+import { useRef, useState } from 'react';
 import type { MenuItem, MenuProps } from '../core/menu-props.js';
 import classes from './menu.module.scss';
 
@@ -17,17 +17,9 @@ import classes from './menu.module.scss';
  * sub-menus for items of a menubar or another menu popup.
  * @see {@link https://w3c.github.io/aria/#menu | WAI-ARIA `menu` role}
  */
-export default function Menu({
-  items: menuItems,
-  onDismiss,
-  orientation = 'vertical',
-}: MenuProps): ReactElement {
-  const enabledItems: readonly MenuItem[] = menuItems.filter(
-    ({ disabled }: MenuItem): boolean => disabled !== true,
-  );
-  const [activeKey, setActiveKey] = useState<number | string | undefined>(
-    enabledItems[0]?.key,
-  );
+export default function Menu({ items: menuItems, onDismiss, orientation = 'vertical' }: MenuProps): ReactElement {
+  const enabledItems: readonly MenuItem[] = menuItems.filter(({ disabled }: MenuItem): boolean => disabled !== true);
+  const [activeKey, setActiveKey] = useState<number | string | undefined>(enabledItems[0]?.key);
   const itemRefs = useRef(new Map<MenuItem['key'], HTMLLIElement>());
 
   const activateItem = ({ disabled, onSelect }: MenuItem): void => {
@@ -45,13 +37,8 @@ export default function Menu({
   };
 
   const focusRelativeItem = (key: MenuItem['key'], offset: number): void => {
-    const index: number = enabledItems.findIndex(
-      ({ key: itemKey }: MenuItem): boolean => itemKey === key,
-    );
-    const nextItem: MenuItem | undefined =
-      enabledItems[
-        (index + offset + enabledItems.length) % enabledItems.length
-      ];
+    const index: number = enabledItems.findIndex(({ key: itemKey }: MenuItem): boolean => itemKey === key);
+    const nextItem: MenuItem | undefined = enabledItems[(index + offset + enabledItems.length) % enabledItems.length];
 
     if (nextItem !== undefined) {
       focusItem(nextItem.key);

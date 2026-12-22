@@ -1,12 +1,12 @@
 import { join } from 'node:path';
 
-import { file, resolveSync, spawn, stdout, write } from 'bun';
 import type { Spawn, Subprocess } from 'bun';
+import { file, resolveSync, spawn, stdout, write } from 'bun';
 import cloneTemplate from './clone-template.js';
-import { COMPONENTS } from './components.js';
 import type { Component } from './components.js';
-import { MODEL_OPTIONS } from './models/index.js';
+import { COMPONENTS } from './components.js';
 import type { Model } from './models/index.js';
+import { MODEL_OPTIONS } from './models/index.js';
 
 interface Options {
   readonly description: string;
@@ -16,8 +16,7 @@ interface Options {
   readonly slug: string;
 }
 
-export const isModel = (value: string): value is Model =>
-  Object.hasOwn(MODEL_OPTIONS, value);
+export const isModel = (value: string): value is Model => Object.hasOwn(MODEL_OPTIONS, value);
 
 export default async function createDesignSystem({
   description: designSystemDescription,
@@ -28,14 +27,9 @@ export default async function createDesignSystem({
 }: Options): Promise<void> {
   const { command, format, parallel } = MODEL_OPTIONS[model];
 
-  const designSystemDir: string = await cloneTemplate({
-    dir: designSystemsDir,
-    slug: designSystemSlug,
-  });
+  const designSystemDir: string = await cloneTemplate({ dir: designSystemsDir, slug: designSystemSlug });
 
-  const promptTemplate: string = await file(
-    join(import.meta.dir, 'PROMPT.md'),
-  ).text();
+  const promptTemplate: string = await file(join(import.meta.dir, 'PROMPT.md')).text();
 
   const spawnOptions: Spawn.SpawnOptions<'pipe', 'pipe', 'pipe'> = {
     cwd: designSystemDir,
@@ -80,23 +74,18 @@ export default async function createDesignSystem({
       return;
     }
 
-    const componentDescriptionPath: string = join(
-      designSystemsDir,
-      componentDescriptionFile,
-    );
+    const componentDescriptionPath: string = join(designSystemsDir, componentDescriptionFile);
 
     // Replaces a relative [link](./path/) with an absolute [link](/to/path/).
     const toAbsoluteLink = (_: string, name: string, path: string): string =>
       `[${name}](${resolveSync(path, componentDescriptionPath)})`;
 
-    const componentDescription: string = (
-      await file(componentDescriptionPath).text()
-    ).replaceAll(/\[(?<name>[^\[\]]+)\]\((?<path>[^\[)]+)\)/gu, toAbsoluteLink);
-
-    const componentScreenshotPath: string = join(
-      designSystemDir,
-      `${componentSlug}.png`,
+    const componentDescription: string = (await file(componentDescriptionPath).text()).replaceAll(
+      /\[(?<name>[^\[\]]+)\]\((?<path>[^\[)]+)\)/gu,
+      toAbsoluteLink,
     );
+
+    const componentScreenshotPath: string = join(designSystemDir, `${componentSlug}.png`);
 
     const prompt: string = promptTemplate
       .replaceAll('$_COMPONENT_DESCRIPTION_$', componentDescription)
@@ -123,10 +112,7 @@ Implement the JSX and SCSS to match the image variant.
 
     console.log(`---------- Generating component: ${componentSlug} ----------`);
 
-    const execution: Subprocess<'pipe', 'pipe', 'pipe'> = spawn(
-      [...command],
-      spawnOptions,
-    );
+    const execution: Subprocess<'pipe', 'pipe', 'pipe'> = spawn([...command], spawnOptions);
 
     await execution.stdin.write(prompt);
     await execution.stdin.end();
@@ -158,9 +144,7 @@ Implement the JSX and SCSS to match the image variant.
     }
 
     const stdErr: string = await new Response(execution.stderr).text();
-    throw new Error(
-      `[Code ${exitCode}] Failed to generate component: ${componentSlug}\n${stdErr}`,
-    );
+    throw new Error(`[Code ${exitCode}] Failed to generate component: ${componentSlug}\n${stdErr}`);
   };
 
   if (parallel) {

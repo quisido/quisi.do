@@ -1,12 +1,10 @@
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
-import { defineVitestConfig } from 'quisido';
 import type { VitestConfig } from 'quisido';
+import { defineVitestConfig } from 'quisido';
 
-const CONFIG: VitestConfig = await defineVitestConfig({
-  define: {
-    'import.meta.env.WHOAMI': JSON.stringify('https://authn.test/whoami/'),
-  },
+const CONFIG: VitestConfig = defineVitestConfig({
+  define: { 'import.meta.env.WHOAMI': JSON.stringify('https://authn.test/whoami/') },
   plugins: [react()],
   test: {
     attachmentsDir: '.tests/vitest/attachments',
@@ -19,18 +17,12 @@ const CONFIG: VitestConfig = await defineVitestConfig({
       trace: 'off',
       ui: false,
     },
-    coverage: {
-      thresholds: { branches: 0, functions: 0, lines: 0, statements: 0 },
-    },
+    coverage: { thresholds: { branches: 0, functions: 0, lines: 0, statements: 0 } },
     env: {
       CLARITY_TAG: 'test-clarity-tag',
-      VITE_TESTED_DESIGN_SYSTEM:
-        process.env['VITE_TESTED_DESIGN_SYSTEM'] ?? 'template',
+      VITE_TESTED_DESIGN_SYSTEM: process.env['VITE_TESTED_DESIGN_SYSTEM'] ?? 'template',
     },
-    setupFiles: [
-      './test/cleanup-react-testing-library.ts',
-      './test/expect-to-have-attribute.ts',
-    ],
+    setupFiles: ['./test/cleanup-react-testing-library.ts', './test/expect-to-have-attribute.ts'],
     // Allow more time for slower devices to support browsers.
     testTimeout: 15_000,
   },

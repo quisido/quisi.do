@@ -1,11 +1,6 @@
-import { useRef, useState } from 'react';
 import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
-import type {
-  TreeGroup,
-  TreeItem,
-  TreeItemKey,
-  TreeProps,
-} from '../core/index.js';
+import { useRef, useState } from 'react';
+import type { TreeGroup, TreeItem, TreeItemKey, TreeProps } from '../core/index.js';
 import classes from './tree.module.scss';
 
 interface VisibleTreeItem {
@@ -13,10 +8,7 @@ interface VisibleTreeItem {
   readonly parentKey?: TreeItemKey | undefined;
 }
 
-const getAccessibleName = ({
-  content,
-  label,
-}: TreeGroup | TreeItem): string | undefined => {
+const getAccessibleName = ({ content, label }: TreeGroup | TreeItem): string | undefined => {
   if (label !== undefined) {
     return label;
   }
@@ -28,12 +20,9 @@ const getAccessibleName = ({
   return undefined;
 };
 
-const getFirstItemKey = (
-  items: ReadonlyArray<TreeGroup | TreeItem>,
-): TreeItemKey | undefined => items[0]?.key;
+const getFirstItemKey = (items: ReadonlyArray<TreeGroup | TreeItem>): TreeItemKey | undefined => items[0]?.key;
 
-const hasChildItems = (item: TreeGroup | TreeItem): item is TreeGroup =>
-  'items' in item && item.items.length > 0;
+const hasChildItems = (item: TreeGroup | TreeItem): item is TreeGroup => 'items' in item && item.items.length > 0;
 
 const reduceItemsToVisibleItems = (
   items: ReadonlyArray<TreeGroup | TreeItem>,
@@ -69,29 +58,21 @@ export default function Tree({
   required = false,
 }: TreeProps): ReactElement {
   const itemRefs = useRef(new Map<TreeItemKey, HTMLDivElement>());
-  const [activeKey, setActiveKey] = useState<TreeItemKey | undefined>(
-    getFirstItemKey(items),
-  );
+  const [activeKey, setActiveKey] = useState<TreeItemKey | undefined>(getFirstItemKey(items));
 
   const visibleItems: VisibleTreeItem[] = reduceItemsToVisibleItems(items);
-  const effectiveActiveKey: TreeItemKey | undefined =
-    activeKey ?? getFirstItemKey(items);
+  const effectiveActiveKey: TreeItemKey | undefined = activeKey ?? getFirstItemKey(items);
 
   const focusItem = (key: TreeItemKey): void => {
     setActiveKey(key);
     itemRefs.current.get(key)?.focus();
   };
 
-  const focusItemAtOffset = (
-    item: TreeGroup | TreeItem,
-    offset: number,
-  ): void => {
+  const focusItemAtOffset = (item: TreeGroup | TreeItem, offset: number): void => {
     const itemIndex: number = visibleItems.findIndex(
-      ({ item: visibleItem }: VisibleTreeItem): boolean =>
-        visibleItem.key === item.key,
+      ({ item: visibleItem }: VisibleTreeItem): boolean => visibleItem.key === item.key,
     );
-    const nextItem: VisibleTreeItem | undefined =
-      visibleItems[itemIndex + offset];
+    const nextItem: VisibleTreeItem | undefined = visibleItems[itemIndex + offset];
 
     if (nextItem !== undefined) {
       focusItem(nextItem.item.key);
@@ -156,8 +137,7 @@ export default function Tree({
       }
 
       case 'End': {
-        const lastItem: VisibleTreeItem | undefined =
-          visibleItems[visibleItems.length - 1];
+        const lastItem: VisibleTreeItem | undefined = visibleItems[visibleItems.length - 1];
 
         if (lastItem !== undefined) {
           event.preventDefault();
@@ -178,10 +158,7 @@ export default function Tree({
     }
   };
 
-  const renderTreeItem = (
-    item: TreeGroup | TreeItem,
-    parentKey?: TreeItemKey,
-  ): ReactElement => {
+  const renderTreeItem = (item: TreeGroup | TreeItem, parentKey?: TreeItemKey): ReactElement => {
     const { childItems, isExpanded } = (():
       | Readonly<{ childItems: readonly TreeItem[]; isExpanded: boolean }>
       | Readonly<{ childItems: undefined; isExpanded: true }> => {
@@ -230,18 +207,14 @@ export default function Tree({
         {item.content}
         {childItems !== undefined && isExpanded && (
           <div className={classes['group']} role="group">
-            {childItems.map((childItem: TreeItem): ReactElement =>
-              renderTreeItem(childItem, item.key),
-            )}
+            {childItems.map((childItem: TreeItem): ReactElement => renderTreeItem(childItem, item.key))}
           </div>
         )}
       </div>
     );
   };
 
-  const children: ReactNode = items.map(
-    (item: TreeGroup | TreeItem): ReactElement => renderTreeItem(item),
-  );
+  const children: ReactNode = items.map((item: TreeGroup | TreeItem): ReactElement => renderTreeItem(item));
 
   return (
     <div

@@ -38,8 +38,7 @@ describe('Code', (): void => {
 
   it('should preserve punctuation-heavy code for full punctuation verbosity', (): void => {
     const source =
-      "const slug = input?.trim().replace(/[\\s-]+/g, '-');\n" +
-      "return items.map((item) => item.id - 1).join(', ');";
+      "const slug = input?.trim().replace(/[\\s-]+/g, '-');\n" + "return items.map((item) => item.id - 1).join(', ');";
     const { getByRole } = render(<Code>{source}</Code>);
 
     const code: HTMLElement = getByRole('code');

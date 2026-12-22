@@ -1,8 +1,4 @@
-export default function insertChild<Child>(
-  children: Child[],
-  child: Child,
-  beforeChild?: Child | undefined,
-): void {
+export default function insertChild<Child>(children: Child[], child: Child, beforeChild?: Child | undefined): void {
   if (child === beforeChild) {
     return;
   }

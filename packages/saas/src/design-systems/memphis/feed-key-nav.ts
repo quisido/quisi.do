@@ -28,10 +28,7 @@ const getFeedDirectionOffset = (direction: 'after' | 'before'): number => {
   return 1;
 };
 
-const focusOutsideFeed = (
-  feed: HTMLElement,
-  direction: 'after' | 'before',
-): void => {
+const focusOutsideFeed = (feed: HTMLElement, direction: 'after' | 'before'): void => {
   const focusableElements: readonly HTMLElement[] = Array.from(
     document.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
   );
@@ -44,10 +41,7 @@ const focusOutsideFeed = (
       return [];
     },
   );
-  const boundaryIndex: number | undefined = getFeedBoundaryIndex(
-    feedElementIndexes,
-    direction,
-  );
+  const boundaryIndex: number | undefined = getFeedBoundaryIndex(feedElementIndexes, direction);
 
   if (boundaryIndex === undefined) {
     return;
@@ -57,22 +51,15 @@ const focusOutsideFeed = (
   focusableElements[boundaryIndex + offset]?.focus();
 };
 
-const focusAdjacentArticle = (
-  context: FeedKeyDownContext,
-  offset: number,
-): void => {
-  const targetIndex: number =
-    context.articleElements.indexOf(context.articleElement) + offset;
+const focusAdjacentArticle = (context: FeedKeyDownContext, offset: number): void => {
+  const targetIndex: number = context.articleElements.indexOf(context.articleElement) + offset;
   const targetArticle: HTMLElement | undefined = context.articleElements.find(
     (_candidate: HTMLElement, index: number): boolean => index === targetIndex,
   );
   targetArticle?.focus();
 };
 
-const handleControlKeys = (
-  event: KeyboardEvent<HTMLElement>,
-  feed: HTMLElement,
-): boolean => {
+const handleControlKeys = (event: KeyboardEvent<HTMLElement>, feed: HTMLElement): boolean => {
   if (event.ctrlKey && event.key === 'Home') {
     event.preventDefault();
     focusOutsideFeed(feed, 'before');
@@ -88,10 +75,7 @@ const handleControlKeys = (
   return false;
 };
 
-const handlePageKeys = (
-  event: KeyboardEvent<HTMLElement>,
-  context: FeedKeyDownContext,
-): void => {
+const handlePageKeys = (event: KeyboardEvent<HTMLElement>, context: FeedKeyDownContext): void => {
   if (event.key === 'PageUp') {
     event.preventDefault();
     focusAdjacentArticle(context, -1);
@@ -104,10 +88,7 @@ const handlePageKeys = (
   }
 };
 
-const handleFeedKeyDown = (
-  event: KeyboardEvent<HTMLElement>,
-  context: FeedKeyDownContext,
-): void => {
+const handleFeedKeyDown = (event: KeyboardEvent<HTMLElement>, context: FeedKeyDownContext): void => {
   if (handleControlKeys(event, context.feed)) {
     return;
   }
@@ -115,20 +96,16 @@ const handleFeedKeyDown = (
   handlePageKeys(event, context);
 };
 
-export const handleSectionKeyDown = (
-  event: KeyboardEvent<HTMLElement>,
-): void => {
+export const handleSectionKeyDown = (event: KeyboardEvent<HTMLElement>): void => {
   if (!(event.target instanceof HTMLElement)) {
     return;
   }
 
   const eventTarget: HTMLElement = event.target;
   const feed: HTMLElement = event.currentTarget;
-  const articleElements: readonly HTMLElement[] = Array.from(
-    feed.querySelectorAll<HTMLElement>(':scope > article'),
-  );
-  const articleElement: HTMLElement | undefined = articleElements.find(
-    (candidate: HTMLElement): boolean => candidate.contains(eventTarget),
+  const articleElements: readonly HTMLElement[] = Array.from(feed.querySelectorAll<HTMLElement>(':scope > article'));
+  const articleElement: HTMLElement | undefined = articleElements.find((candidate: HTMLElement): boolean =>
+    candidate.contains(eventTarget),
   );
 
   if (articleElement === undefined) {

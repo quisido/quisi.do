@@ -3,10 +3,7 @@ import Locale from '../constants/locale.js';
 import useNavigation from './use-navigation.js';
 import usePathname from './use-pathname.js';
 
-export default function useLocale(): readonly [
-  Locale,
-  (locale: Locale) => void,
-] {
+export default function useLocale(): readonly [Locale, (locale: Locale) => void] {
   // Contexts
   const navigate = useNavigation();
   const pathname: string = usePathname();

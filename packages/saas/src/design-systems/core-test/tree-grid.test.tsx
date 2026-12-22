@@ -40,31 +40,17 @@ describe('TreeGrid', (): void => {
       <TreeGrid
         caption="Expandable rows"
         rows={[
-          {
-            cells: [{ content: 'Expanded package', key: 'name' }],
-            expanded: true,
-            key: 'expanded',
-          },
-          {
-            cells: [{ content: 'Collapsed package', key: 'name' }],
-            expanded: false,
-            key: 'collapsed',
-          },
+          { cells: [{ content: 'Expanded package', key: 'name' }], expanded: true, key: 'expanded' },
+          { cells: [{ content: 'Collapsed package', key: 'name' }], expanded: false, key: 'collapsed' },
         ]}
       />,
     );
 
     const expandedCell: HTMLElement = getByName('gridcell', 'Expanded package');
-    const collapsedCell: HTMLElement = getByName(
-      'gridcell',
-      'Collapsed package',
-    );
+    const collapsedCell: HTMLElement = getByName('gridcell', 'Collapsed package');
 
     expect(expandedCell.parentElement).toHaveAttribute('aria-expanded', 'true');
-    expect(collapsedCell.parentElement).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
+    expect(collapsedCell.parentElement).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('should support expandable and collapsible grid cells', (): void => {
@@ -83,14 +69,8 @@ describe('TreeGrid', (): void => {
       />,
     );
 
-    expect(getByName('gridcell', 'Expanded cell')).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    );
-    expect(getByName('gridcell', 'Collapsed cell')).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
+    expect(getByName('gridcell', 'Expanded cell')).toHaveAttribute('aria-expanded', 'true');
+    expect(getByName('gridcell', 'Collapsed cell')).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('should default to read only and propagate that state to grid cells', (): void => {
@@ -162,18 +142,9 @@ describe('TreeGrid', (): void => {
       />,
     );
 
-    expect(getByName('treegrid', 'Mixed editability')).toHaveAttribute(
-      'aria-readonly',
-      'true',
-    );
-    expect(getByName('gridcell', 'Read only cell')).toHaveAttribute(
-      'aria-readonly',
-      'true',
-    );
-    expect(getByName('gridcell', 'Editable cell')).toHaveAttribute(
-      'aria-readonly',
-      'false',
-    );
+    expect(getByName('treegrid', 'Mixed editability')).toHaveAttribute('aria-readonly', 'true');
+    expect(getByName('gridcell', 'Read only cell')).toHaveAttribute('aria-readonly', 'true');
+    expect(getByName('gridcell', 'Editable cell')).toHaveAttribute('aria-readonly', 'false');
   });
 
   it('should manage focus among editable grid cells', async (): Promise<void> => {
@@ -216,11 +187,7 @@ describe('TreeGrid', (): void => {
           {
             cells: [
               { content: 'Locked cell', key: 'locked' },
-              {
-                content: 'Editable override',
-                key: 'editable',
-                readOnly: false,
-              },
+              { content: 'Editable override', key: 'editable', readOnly: false },
             ],
             key: 'row',
           },
@@ -368,17 +335,9 @@ describe('TreeGrid', (): void => {
       <TreeGrid
         caption="Hierarchical treegrid"
         rows={[
-          {
-            cells: [{ content: 'Parent package', key: 'name' }],
-            expanded: true,
-            key: 'parent',
-          },
+          { cells: [{ content: 'Parent package', key: 'name' }], expanded: true, key: 'parent' },
           { cells: [{ content: 'Child package', key: 'name' }], key: 'child' },
-          {
-            cells: [{ content: 'Collapsed package', key: 'name' }],
-            expanded: false,
-            key: 'collapsed',
-          },
+          { cells: [{ content: 'Collapsed package', key: 'name' }], expanded: false, key: 'collapsed' },
         ]}
       />,
     );
@@ -405,10 +364,7 @@ describe('TreeGrid', (): void => {
 
   it('should preserve focus when arrow navigation reaches a treegrid edge', async (): Promise<void> => {
     const { getByName } = render(
-      <TreeGrid
-        caption="Bounded treegrid"
-        rows={[{ cells: [{ content: 'Only cell', key: 'only' }], key: 'row' }]}
-      />,
+      <TreeGrid caption="Bounded treegrid" rows={[{ cells: [{ content: 'Only cell', key: 'only' }], key: 'row' }]} />,
     );
 
     const gridCell: HTMLElement = getByName('gridcell', 'Only cell');

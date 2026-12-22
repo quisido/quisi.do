@@ -16,12 +16,7 @@ type HeadingComponent = (typeof HEADING_COMPONENTS)[number];
  * prop to indicate the proper nesting level.
  * @see {@link https://w3c.github.io/aria/#heading | WAI-ARIA `heading` role}
  */
-export default function Heading({
-  children,
-  className,
-  id,
-  level: levelProp,
-}: HeadingProps): ReactElement | null {
+export default function Heading({ children, className, id, level: levelProp }: HeadingProps): ReactElement | null {
   const { level, ref } = useHeading<HTMLHeadingElement>({ level: levelProp });
 
   /**

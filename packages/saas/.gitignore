@@ -2,11 +2,12 @@
 /.tests/
 /.wrangler/
 /_site/
-/graphify-out/
 /node_modules/
 /playwright/storage-state.json
 /.env.*.local
 /.env.local
+/.eslintcache
+/dependency-graph.svg
 /lighthouse.report.*
 /lighthouse-0.devtoolslog.json
 /lighthouse-0.trace.json

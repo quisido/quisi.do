@@ -1,8 +1,8 @@
 import type { KeyboardEvent, ReactElement } from 'react';
 import type { Tab } from '../core/tabs-props.js';
 import classes from './tabs.module.scss';
-import { handleTabKeyDown } from './tabs-key-nav.js';
 import type { TabKey, TabKeyHandlerContext } from './tabs-key-nav.js';
+import { handleTabKeyDown } from './tabs-key-nav.js';
 
 const getTabIndex = (isSelected: boolean): -1 | 0 => {
   if (isSelected) {
@@ -35,14 +35,7 @@ export const TabButton = ({
 }: TabButtonProps): ReactElement => {
   const { key, label: tabLabel } = tab;
 
-  const keyHandlerContext: TabKeyHandlerContext = {
-    index: tabIndex,
-    key,
-    onMove,
-    onSelect,
-    orientation,
-    tabs,
-  };
+  const keyHandlerContext: TabKeyHandlerContext = { index: tabIndex, key, onMove, onSelect, orientation, tabs };
 
   return (
     <button
@@ -73,11 +66,7 @@ interface TabPanelProps {
   readonly tab: Tab;
 }
 
-export const TabPanel = ({
-  idPrefix,
-  isSelected,
-  tab,
-}: TabPanelProps): ReactElement => {
+export const TabPanel = ({ idPrefix, isSelected, tab }: TabPanelProps): ReactElement => {
   const { key, panel } = tab;
 
   return (

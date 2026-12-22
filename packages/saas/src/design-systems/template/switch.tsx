@@ -10,11 +10,7 @@ import classes from './switch.module.scss';
  * the widget in a fashion consistent with its on-screen appearance.
  * @see {@link https://w3c.github.io/aria/#switch | WAI-ARIA `switch` role}
  */
-export default function Switch({
-  label,
-  on,
-  onToggle,
-}: SwitchProps): ReactElement {
+export default function Switch({ label, on, onToggle }: SwitchProps): ReactElement {
   const handleChange = (ev: ChangeEvent<HTMLInputElement>): void => {
     onToggle(ev.currentTarget.checked);
   };

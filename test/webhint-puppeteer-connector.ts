@@ -5,10 +5,7 @@ import { type Page } from 'puppeteer-core';
 // Patch `PuppeteerConnector` to use the `off` method from v13.
 
 // eslint-disable-next-line func-style
-function patchedRemoveListener(
-  this: Page,
-  ...args: Parameters<Page['off']>
-): Page {
+function patchedRemoveListener(this: Page, ...args: Parameters<Page['off']>): Page {
   return this.off(...args);
 }
 
@@ -18,9 +15,7 @@ const unboundOriginalAddListeners: () => void =
   PuppeteerConnector.default.prototype.addListeners;
 
 Object.assign(PuppeteerConnector.default.prototype, {
-  addListeners: function patchedAddListeners(
-    this: PuppeteerConnector.default,
-  ): void {
+  addListeners: function patchedAddListeners(this: PuppeteerConnector.default): void {
     // @ts-expect-error We must set a method that does not exist.
     // eslint-disable-next-line no-underscore-dangle
     (this._page as Page).removeListener = patchedRemoveListener;
@@ -28,7 +23,6 @@ Object.assign(PuppeteerConnector.default.prototype, {
   },
 });
 
-const PatchedPuppeteerConnector: IConnector =
-  PuppeteerConnector.default as unknown as IConnector;
+const PatchedPuppeteerConnector: IConnector = PuppeteerConnector.default as unknown as IConnector;
 
 export default PatchedPuppeteerConnector;

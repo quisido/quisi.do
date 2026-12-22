@@ -12,9 +12,7 @@ export interface TreeItemActions {
   readonly onToggle?: ((key: TreeItemKey) => void) | undefined;
 }
 
-export const getFirstItemKey = (
-  items: ReadonlyArray<TreeGroup | TreeItem>,
-): TreeItemKey | undefined => items[0]?.key;
+export const getFirstItemKey = (items: ReadonlyArray<TreeGroup | TreeItem>): TreeItemKey | undefined => items[0]?.key;
 
 export const hasChildItems = (item: TreeGroup | TreeItem): item is TreeGroup =>
   'items' in item && item.items.length > 0;

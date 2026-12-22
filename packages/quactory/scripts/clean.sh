@@ -2,8 +2,9 @@
 
 set -Eeuo pipefail;
 
+rm -rf coverage;
+
 find . -type d \( \
-  -path "./coverage" -o \
   -path "./node_modules" -o \
   -path "./types" \
 \) -prune -o -type f \( \

@@ -6,6 +6,7 @@ export enum ErrorCode {
   PatreonIdentityDataInvalid = 21,
   PatreonIdentityDataMissing = 20,
   PatreonIdentityForbidden = 18,
+  PatreonIdentityIdEmpty = 25,
   PatreonIdentityIdInvalid = 23,
   PatreonIdentityIdMissing = 22,
   PatreonIdentityInvalid = 17,
@@ -20,6 +21,7 @@ export enum ErrorCode {
   PatreonTokenResponseErrorBodyInvalid = 13,
   PatreonTokenResponseErrorBodyMissing = 12,
   PatreonTokenResponseErrorBodyNonRecord = 14,
+  PatreonTokenResponseEmpty = 24,
   PatreonTokenResponseInvalid = 16,
   PatreonTokenResponseMissing = 15,
 }

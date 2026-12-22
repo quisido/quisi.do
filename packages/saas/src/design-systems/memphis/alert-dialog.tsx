@@ -1,11 +1,8 @@
 import type { ReactElement, ReactNode } from 'react';
 import { FocusScope } from 'react-aria';
-import type {
-  AlertDialogProps,
-  AlertDialogType,
-} from '../core/alert-dialog-props.js';
-import useAlertDialog from '../core/use-alert-dialog.js';
+import type { AlertDialogProps, AlertDialogType } from '../core/alert-dialog-props.js';
 import type { AlertDialogState } from '../core/use-alert-dialog.js';
+import useAlertDialog from '../core/use-alert-dialog.js';
 import classes from './alert-dialog.module.scss';
 import Heading from './heading.js';
 
@@ -40,14 +37,7 @@ const Confetti = (): ReactElement => (
   </div>
 );
 
-const Message = ({
-  children,
-  descriptionId,
-  heading,
-  headingId,
-  icon,
-  type,
-}: MessageProps): ReactElement => (
+const Message = ({ children, descriptionId, heading, headingId, icon, type }: MessageProps): ReactElement => (
   <div className={classes['message']}>
     <span className={classes['icon']} data-type={type}>
       <span className={classes['icon-content']}>{icon ?? toIcon(type)}</span>
@@ -61,9 +51,7 @@ const Message = ({
   </div>
 );
 
-const DismissButton = ({
-  onClick,
-}: Readonly<{ onClick: VoidFunction }>): ReactElement => (
+const DismissButton = ({ onClick }: Readonly<{ onClick: VoidFunction }>): ReactElement => (
   <button
     aria-label="Dismiss"
     className={classes['dismiss-button']}
@@ -83,16 +71,8 @@ export default function AlertDialog({
   onDismiss,
   type = 'info',
 }: AlertDialogProps): ReactElement {
-  const state: AlertDialogState<HTMLDivElement> =
-    useAlertDialog<HTMLDivElement>({ onDismiss });
-  const {
-    descriptionId,
-    headingId,
-    labelledBy,
-    overlayProps,
-    ref,
-    underlayProps,
-  } = state;
+  const state: AlertDialogState<HTMLDivElement> = useAlertDialog<HTMLDivElement>({ onDismiss });
+  const { descriptionId, headingId, labelledBy, overlayProps, ref, underlayProps } = state;
 
   return (
     <>
@@ -108,13 +88,7 @@ export default function AlertDialog({
       >
         <FocusScope autoFocus contain restoreFocus>
           <Confetti />
-          <Message
-            descriptionId={descriptionId}
-            heading={heading}
-            headingId={headingId}
-            icon={icon}
-            type={type}
-          >
+          <Message descriptionId={descriptionId} heading={heading} headingId={headingId} icon={icon} type={type}>
             {children}
           </Message>
           <DismissButton onClick={onDismiss} />

@@ -10,10 +10,7 @@ const WIDTH_DIMENSION_INDEX = 0;
 const X_COORDINATE_INDEX = 0;
 const Y_COORDINATE_INDEX = 1;
 
-const isDiffSource = (
-  first: DrawImageSource | undefined,
-  second: DrawImageSource | undefined,
-): boolean => {
+const isDiffSource = (first: DrawImageSource | undefined, second: DrawImageSource | undefined): boolean => {
   if (first === undefined && second === undefined) {
     return false;
   }
@@ -22,12 +19,7 @@ const isDiffSource = (
     return true;
   }
 
-  return (
-    first.height !== second.height ||
-    first.width !== second.width ||
-    first.x !== second.x ||
-    first.y !== second.y
-  );
+  return first.height !== second.height || first.width !== second.width || first.x !== second.x || first.y !== second.y;
 };
 
 const resizeCanvasImageSource = (
@@ -39,25 +31,14 @@ const resizeCanvasImageSource = (
     width: resizeWidth,
   }: Omit<DrawImageProps, 'src' | 'x' | 'y'>,
 ): Promise<CanvasImageSource> => {
-  const options: ImageBitmapOptions = {
-    resizeHeight,
-    resizeQuality,
-    resizeWidth,
-  };
+  const options: ImageBitmapOptions = { resizeHeight, resizeQuality, resizeWidth };
 
   if (source === undefined) {
     return window.createImageBitmap(canvasImageSource, options);
   }
 
   const { height, width, x, y } = source;
-  return window.createImageBitmap(
-    canvasImageSource,
-    x,
-    y,
-    width,
-    height,
-    options,
-  );
+  return window.createImageBitmap(canvasImageSource, x, y, width, height, options);
 };
 
 const throwChildMethodError = (): never => {
@@ -71,34 +52,18 @@ const mapPropsToCanvasImageSource = ({
   src,
   width,
 }: Omit<DrawImageProps, 'x' | 'y'>): Promise<CanvasImageSource> => {
-  const canvasImageSource: CanvasImageSource | Promise<CanvasImageSource> =
-    getImage(src);
+  const canvasImageSource: CanvasImageSource | Promise<CanvasImageSource> = getImage(src);
 
   if (!(canvasImageSource instanceof Promise)) {
-    return resizeCanvasImageSource(canvasImageSource, {
-      height,
-      quality,
-      source,
-      width,
-    });
+    return resizeCanvasImageSource(canvasImageSource, { height, quality, source, width });
   }
 
-  return canvasImageSource.then(
-    (loadedCanvasImageSource: CanvasImageSource): Promise<CanvasImageSource> =>
-      resizeCanvasImageSource(loadedCanvasImageSource, {
-        height,
-        quality,
-        source,
-        width,
-      }),
+  return canvasImageSource.then((loadedCanvasImageSource: CanvasImageSource): Promise<CanvasImageSource> =>
+    resizeCanvasImageSource(loadedCanvasImageSource, { height, quality, source, width }),
   );
 };
 
-export default class DrawImageInstance implements Instance<
-  DrawImageProps,
-  BrowserTextInstance,
-  BrowserFamily
-> {
+export default class DrawImageInstance implements Instance<DrawImageProps, BrowserTextInstance, BrowserFamily> {
   public readonly appendChild: () => never = throwChildMethodError;
   #canvasImageSource: CanvasImageSource | Promise<CanvasImageSource>;
   #coordinates: readonly [number, number];
@@ -108,22 +73,8 @@ export default class DrawImageInstance implements Instance<
   public readonly removeChild: () => never = throwChildMethodError;
   readonly #renderCallbacks = new Set<VoidFunction>();
 
-  public constructor({
-    height,
-    quality,
-    source,
-    src,
-    width,
-    x,
-    y,
-  }: DrawImageProps) {
-    this.#canvasImageSource = this.#mapPropsToCanvasImageSource({
-      height,
-      quality,
-      source,
-      src,
-      width,
-    });
+  public constructor({ height, quality, source, src, width, x, y }: DrawImageProps) {
+    this.#canvasImageSource = this.#mapPropsToCanvasImageSource({ height, quality, source, src, width });
     this.#coordinates = [x, y];
     this.#dimensions = [width, height];
   }
@@ -157,11 +108,8 @@ export default class DrawImageInstance implements Instance<
     this.#render();
   }
 
-  #mapPropsToCanvasImageSource(
-    props: Omit<DrawImageProps, 'x' | 'y'>,
-  ): Promise<CanvasImageSource> {
-    const canvasImageSource: Promise<CanvasImageSource> =
-      mapPropsToCanvasImageSource(props);
+  #mapPropsToCanvasImageSource(props: Omit<DrawImageProps, 'x' | 'y'>): Promise<CanvasImageSource> {
+    const canvasImageSource: Promise<CanvasImageSource> = mapPropsToCanvasImageSource(props);
     void canvasImageSource
       .then((resolvedCanvasImageSource: CanvasImageSource): void => {
         // If the canvas image changed since this Promise was initialized, bail.
@@ -202,10 +150,7 @@ export default class DrawImageInstance implements Instance<
   }
 
   // Delay the commit via `maySuspendCommit` until the image has loaded.
-  public update(
-    prevProps: DrawImageProps,
-    { height, quality, source, src, width, x, y }: DrawImageProps,
-  ): void {
+  public update(prevProps: DrawImageProps, { height, quality, source, src, width, x, y }: DrawImageProps): void {
     if (
       prevProps.height !== height ||
       prevProps.quality !== quality ||
@@ -214,13 +159,7 @@ export default class DrawImageInstance implements Instance<
       prevProps.width !== width ||
       isDiffSource(prevProps.source, source)
     ) {
-      this.#canvasImageSource = this.#mapPropsToCanvasImageSource({
-        height,
-        quality,
-        source,
-        src,
-        width,
-      });
+      this.#canvasImageSource = this.#mapPropsToCanvasImageSource({ height, quality, source, src, width });
     }
     this.#coordinates = [x, y];
     this.#dimensions = [width, height];

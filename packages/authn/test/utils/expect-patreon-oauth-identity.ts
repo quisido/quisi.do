@@ -1,21 +1,18 @@
-import { assert, expect } from 'vitest';
 import { env } from 'cloudflare:workers';
+import { assert, expect } from 'vitest';
 import { expectToContainExactly } from './expect-to-contain-exactly.js';
 
 export function expectPatreonOAuthIdentity(input: string): void {
   const url: Readonly<URL> = new URL(input);
 
-  expect(
-    url.host,
-    'The Patreon OAUth identity host should be the PATREON_OAUTH_HOST environment variable.',
-  ).toBe(env.PATREON_OAUTH_HOST);
-  expect(
-    url.pathname,
-    'The Patreon OAuth identity path should be `/api/oauth2/v2/identity`.',
-  ).toBe('/api/oauth2/v2/identity');
+  expect(url.host, 'The Patreon OAUth identity host should be the PATREON_OAUTH_HOST environment variable.').toBe(
+    env.PATREON_OAUTH_HOST,
+  );
+  expect(url.pathname, 'The Patreon OAuth identity path should be `/api/oauth2/v2/identity`.').toBe(
+    '/api/oauth2/v2/identity',
+  );
 
-  const campaignFieldsParam: string | null =
-    url.searchParams.get('fields[campaign]');
+  const campaignFieldsParam: string | null = url.searchParams.get('fields[campaign]');
   assert(
     campaignFieldsParam !== null,
     'The Patreon OAuth identity request should contain a `fields[campaign]` parameter.',
@@ -29,10 +26,7 @@ export function expectPatreonOAuthIdentity(input: string): void {
   );
 
   const userFieldsParam: string | null = url.searchParams.get('fields[user]');
-  assert(
-    userFieldsParam !== null,
-    'The Patreon OAuth identity request should contain a `fields[user]` parameter.',
-  );
+  assert(userFieldsParam !== null, 'The Patreon OAuth identity request should contain a `fields[user]` parameter.');
 
   const userFields: readonly string[] = userFieldsParam.split(',');
   expectToContainExactly(

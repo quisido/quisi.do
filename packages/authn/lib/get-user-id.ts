@@ -14,10 +14,7 @@ WHERE \`oAuthProvider\` = ?
 LIMIT 1;
 `;
 
-export async function getUserId(
-  oAuthProvider: OAuthProvider,
-  oAuthId: string,
-): Promise<number | null> {
+export async function getUserId(oAuthProvider: OAuthProvider, oAuthId: string): Promise<number | null> {
   // eslint-disable-next-line functional/prefer-immutable-types -- We don't control the mutability of `D1Result`.
   const { results } = await env.AUTHN_DB.prepare(SELECT_USERID_FROM_OAUTH_QUERY)
     .bind(oAuthProvider, oAuthId)

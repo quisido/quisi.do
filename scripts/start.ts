@@ -1,10 +1,6 @@
 import { type Dirent } from 'node:fs';
 
-import {
-  type CloseEvent,
-  concurrently,
-  type ConcurrentlyCommandInput,
-} from 'concurrently';
+import { type CloseEvent, concurrently, type ConcurrentlyCommandInput } from 'concurrently';
 import createPrefixColors from './utils/create-prefix-colors.js';
 import getWorkspaceDirectories from './utils/get-workspace-directories.js';
 import mapDirentToPackageJson from './utils/map-dirent-to-package-json.js';
@@ -20,36 +16,29 @@ for (const workspaceDirectory of workspaceDirectories) {
   }
 
   if (packageJson.scripts?.['start'] === undefined) {
-    throw new Error(
-      `Expected a start script for workspace: ${workspaceDirectory.name}`,
-    );
+    throw new Error(`Expected a start script for workspace: ${workspaceDirectory.name}`);
   }
 
   workspaces.add(workspaceDirectory.name);
 }
 
-const mapWorkspaceToConcurrentlyCommandInput = (
-  workspace: string,
-): ConcurrentlyCommandInput => ({
+const mapWorkspaceToConcurrentlyCommandInput = (workspace: string): ConcurrentlyCommandInput => ({
   command: `npm --workspace=packages/${workspace} start`,
   name: workspace,
 });
 
-const { result } = concurrently(
-  [...workspaces].map(mapWorkspaceToConcurrentlyCommandInput),
-  {
-    handleInput: false,
-    killOthersOn: ['failure'],
-    maxProcesses: '100%',
-    padPrefix: true,
-    prefix: '{name}',
-    prefixColors: createPrefixColors(workspaces.size),
-    restartDelay: 'exponential',
-    restartTries: 3,
-    successCondition: 'all',
-    timings: false,
-  },
-);
+const { result } = concurrently([...workspaces].map(mapWorkspaceToConcurrentlyCommandInput), {
+  handleInput: false,
+  killOthersOn: ['failure'],
+  maxProcesses: '100%',
+  padPrefix: true,
+  prefix: '{name}',
+  prefixColors: createPrefixColors(workspaces.size),
+  restartDelay: 'exponential',
+  restartTries: 3,
+  successCondition: 'all',
+  timings: false,
+});
 
 const closeEvents: readonly CloseEvent[] = await result;
 

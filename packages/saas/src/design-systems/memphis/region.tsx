@@ -4,18 +4,11 @@ import useRegion from '../core/use-region.js';
 import Heading from './heading.js';
 import classes from './region.module.scss';
 
-export default function Region({
-  children,
-  heading,
-}: RegionProps): ReactElement {
+export default function Region({ children, heading }: RegionProps): ReactElement {
   const { headingId, labelledBy } = useRegion();
 
   return (
-    <section
-      aria-labelledby={labelledBy}
-      className={classes['region']}
-      role="region"
-    >
+    <section aria-labelledby={labelledBy} className={classes['region']} role="region">
       <span aria-hidden="true" className={classes['sun']} />
       <span aria-hidden="true" className={classes['checker']} />
       <span aria-hidden="true" className={classes['triangle']} />

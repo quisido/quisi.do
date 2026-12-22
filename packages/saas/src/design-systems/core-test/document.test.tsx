@@ -13,9 +13,7 @@ describe('Document', (): void => {
   });
 
   it('should render a banner', (): void => {
-    const { getByRole } = render(
-      <Document banner="Test banner">Test content</Document>,
-    );
+    const { getByRole } = render(<Document banner="Test banner">Test content</Document>);
 
     const banner: HTMLElement = getByRole('banner');
 
@@ -23,9 +21,7 @@ describe('Document', (): void => {
   });
 
   it('should render content info', (): void => {
-    const { getByRole } = render(
-      <Document contentInfo="Test content info">Test content</Document>,
-    );
+    const { getByRole } = render(<Document contentInfo="Test content info">Test content</Document>);
 
     const contentInfo: HTMLElement = getByRole('contentinfo');
 

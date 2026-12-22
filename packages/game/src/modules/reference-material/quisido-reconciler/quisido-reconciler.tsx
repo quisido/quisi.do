@@ -13,10 +13,7 @@ import createReactReconciler, {
   type SuspenseHydrationCallbacks,
   type TransitionTracingCallbacks,
 } from 'react-reconciler';
-import {
-  DefaultEventPriority,
-  NoEventPriority,
-} from 'react-reconciler/constants.js';
+import { DefaultEventPriority, NoEventPriority } from 'react-reconciler/constants.js';
 import { VERSION } from './constants.js';
 import type Container from './container.js';
 import type Instance from './instance.js';
@@ -29,13 +26,7 @@ interface HostContext<Root> {
   readonly rootContainer: Root;
 }
 
-type QuisidoHostConfig<
-  Type extends string,
-  Props extends Record<Type, object>,
-  Txt,
-  Family,
-  Root,
-> = HostConfig<
+type QuisidoHostConfig<Type extends string, Props extends Record<Type, object>, Txt, Family, Root> = HostConfig<
   Type,
   Props[Type],
   Root,
@@ -62,13 +53,8 @@ const defaultMaySuspendCommit = (): boolean => false;
 
 // React looks console methods up by name through the `bindToConsole` host
 // config method, so the console is indexed dynamically.
-const pickConsoleMethod = (
-  methodName: string,
-): ((...args: unknown[]) => unknown) => {
-  const consoleMethods = console as unknown as Record<
-    string,
-    undefined | ((...args: unknown[]) => unknown)
-  >;
+const pickConsoleMethod = (methodName: string): ((...args: unknown[]) => unknown) => {
+  const consoleMethods = console as unknown as Record<string, undefined | ((...args: unknown[]) => unknown)>;
   // eslint-disable-next-line no-console
   const logMethod = consoleMethods[methodName] ?? console.error;
 
@@ -77,8 +63,7 @@ const pickConsoleMethod = (
 
 const CONCURRENT_UPDATES_BY_DEFAULT_OVERRIDE: null | boolean = null;
 const DEFAULT_PARENT_COMPONENT: Component<unknown, unknown> | null = null;
-const HYDRATION_CALLBACKS: null | SuspenseHydrationCallbacks<SuspenseInstance> =
-  null;
+const HYDRATION_CALLBACKS: null | SuspenseHydrationCallbacks<SuspenseInstance> = null;
 const IDENTIFIER_PREFIX = 'quisido';
 const RENDERER_PACKAGE_NAME = 'quisi.do';
 const STRICT_MODE = true;
@@ -91,32 +76,16 @@ export default class QuisidoReconciler<
   Txt extends TextInstance,
   Family extends { [T in Type]: Instance<Props[T], Txt, Family> }[Type],
   Root extends Container<Txt, Family>,
-> implements Reconciler<
-  Root,
-  Family,
-  Txt,
-  SuspenseInstance,
-  FormInstance,
-  Family | Txt
-> {
+> implements Reconciler<Root, Family, Txt, SuspenseInstance, FormInstance, Family | Txt> {
   #currentEventPriority: EventPriority = NoEventPriority;
   #initialChildrenFinalized = new WeakMap<Family, number>();
   #instanceCreated = new WeakMap<WeakKey, number>();
   readonly #removedInstances = new WeakSet<Family | Txt>();
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   readonly #opaqueRoots = new WeakMap<Root, OpaqueRoot>();
-  #reconciler: Reconciler<
-    Root,
-    Family,
-    Txt,
-    SuspenseInstance,
-    FormInstance,
-    Family | Txt
-  >;
+  #reconciler: Reconciler<Root, Family, Txt, SuspenseInstance, FormInstance, Family | Txt>;
 
-  public constructor(
-    options: QuisidoReconcilerOptions<Type, Props, Txt, Family, Root>,
-  ) {
+  public constructor(options: QuisidoReconcilerOptions<Type, Props, Txt, Family, Root>) {
     const reconciler = createReactReconciler<
       Type,
       Props[Type],
@@ -156,13 +125,7 @@ export default class QuisidoReconciler<
     scheduleMicrotask,
     scheduleTimeout,
     shouldSetTextContent,
-  }: QuisidoReconcilerOptions<
-    Type,
-    Props,
-    Txt,
-    Family,
-    Root
-  >): QuisidoHostConfig<Type, Props, Txt, Family, Root> {
+  }: QuisidoReconcilerOptions<Type, Props, Txt, Family, Root>): QuisidoHostConfig<Type, Props, Txt, Family, Root> {
     return {
       afterActiveInstanceBlur(): void {
         // Do nothing.
@@ -184,11 +147,7 @@ export default class QuisidoReconciler<
         // Do nothing.
       },
 
-      bindToConsole(
-        methodName: string,
-        args: unknown[],
-        _badgeName: string,
-      ): () => unknown {
+      bindToConsole(methodName: string, args: unknown[], _badgeName: string): () => unknown {
         // React expects the console method named by `methodName` to be bound to
         // the runtime console, falling back to `console.error` when the runtime
         // does not implement that method.
@@ -228,11 +187,7 @@ export default class QuisidoReconciler<
         instance.mount?.(props);
       },
 
-      commitTextUpdate(
-        textInstance: Txt,
-        oldText: string,
-        newText: string,
-      ): void {
+      commitTextUpdate(textInstance: Txt, oldText: string, newText: string): void {
         textInstance.update(oldText, newText);
       },
 
@@ -338,10 +293,7 @@ export default class QuisidoReconciler<
         return typeof instance.mount === 'function';
       },
 
-      getChildHostContext(
-        parentHostContext: HostContext<Root>,
-        _type: string,
-      ): HostContext<Root> {
+      getChildHostContext(parentHostContext: HostContext<Root>, _type: string): HostContext<Root> {
         return parentHostContext;
       },
 
@@ -381,10 +333,7 @@ export default class QuisidoReconciler<
         return { rootContainer };
       },
 
-      getSuspendedCommitReason(
-        _state: null,
-        _rootContainer: Root,
-      ): null | string {
+      getSuspendedCommitReason(_state: null, _rootContainer: Root): null | string {
         return null;
       },
 
@@ -396,10 +345,7 @@ export default class QuisidoReconciler<
         textInstance.hide();
       },
 
-      HostTransitionContext: new QuisidoReactContext({
-        threadCount: 1,
-        value: TransitionStatus.NotPendingTransition,
-      }),
+      HostTransitionContext: new QuisidoReactContext({ threadCount: 1, value: TransitionStatus.NotPendingTransition }),
 
       /*
       hydrateInstance(
@@ -446,25 +392,16 @@ export default class QuisidoReconciler<
       isSuspenseInstancePending(instance: SuspenseInstance): boolean {},
       */
 
-      maySuspendCommit: (type: Type, props: Props[Type]): boolean =>
-        maySuspendCommit(type, props),
-      maySuspendCommitInSyncRender: (type: Type, props: Props[Type]): boolean =>
-        maySuspendCommit(type, props),
-      maySuspendCommitOnUpdate: (
-        type: Type,
-        _oldProps: Props[Type],
-        newProps: Props[Type],
-      ): boolean => maySuspendCommit(type, newProps),
+      maySuspendCommit: (type: Type, props: Props[Type]): boolean => maySuspendCommit(type, props),
+      maySuspendCommitInSyncRender: (type: Type, props: Props[Type]): boolean => maySuspendCommit(type, props),
+      maySuspendCommitOnUpdate: (type: Type, _oldProps: Props[Type], newProps: Props[Type]): boolean =>
+        maySuspendCommit(type, newProps),
       noTimeout: -1,
       NotPendingTransition: TransitionStatus.NotPendingTransition,
 
       // eslint-disable-next-line no-warning-comments
       // TODO: Use this to preload external resources before rendering?
-      preloadInstance(
-        _instance: Family,
-        _type: Type,
-        _props: Props[Type],
-      ): boolean {
+      preloadInstance(_instance: Family, _type: Type, _props: Props[Type]): boolean {
         return true;
       },
 
@@ -565,12 +502,7 @@ export default class QuisidoReconciler<
       supportsPersistence: false,
 
       // eslint-disable-next-line max-params
-      suspendInstance(
-        _state: null,
-        _instance: Family,
-        _type: Type,
-        _props: Props[Type],
-      ): void {
+      suspendInstance(_state: null, _instance: Family, _type: Type, _props: Props[Type]): void {
         // Do nothing.
       },
 
@@ -601,11 +533,7 @@ export default class QuisidoReconciler<
       waitForCommitToBeReady(
         _state: null,
         _timeoutOffset: number,
-      ):
-        | ((
-            initiateCommit: (...args: unknown[]) => unknown,
-          ) => (...args: unknown[]) => unknown)
-        | null {
+      ): ((initiateCommit: (...args: unknown[]) => unknown) => (...args: unknown[]) => unknown) | null {
         return null;
       },
 
@@ -672,38 +600,15 @@ export default class QuisidoReconciler<
     onError: (error: Error) => void,
     callback?: (() => void) | undefined,
   ): void {
-    this.updateContainerSync(
-      element,
-      this.#getOpaqueRoot(container, onError),
-      DEFAULT_PARENT_COMPONENT,
-      callback,
-    );
+    this.updateContainerSync(element, this.#getOpaqueRoot(container, onError), DEFAULT_PARENT_COMPONENT, callback);
     // Since react-reconciler 0.34, the synchronous work scheduled by
     // `updateContainerSync` must be flushed explicitly.
     this.flushSyncWork();
   }
 
-  #method<
-    K extends MethodKeys<
-      Reconciler<
-        Root,
-        Family,
-        Txt,
-        SuspenseInstance,
-        FormInstance,
-        Family | Txt
-      >
-    >,
-  >(
+  #method<K extends MethodKeys<Reconciler<Root, Family, Txt, SuspenseInstance, FormInstance, Family | Txt>>>(
     method: K,
-  ): Reconciler<
-    Root,
-    Family,
-    Txt,
-    SuspenseInstance,
-    FormInstance,
-    Family | Txt
-  >[K] {
+  ): Reconciler<Root, Family, Txt, SuspenseInstance, FormInstance, Family | Txt>[K] {
     // @ts-expect-error This works.
     return (...args: readonly unknown[]): unknown => {
       // @ts-expect-error This works.
@@ -711,17 +616,15 @@ export default class QuisidoReconciler<
     };
   }
 
-  public readonly attemptContinuousHydration: (fiber: Fiber) => void =
-    this.#method('attemptContinuousHydration');
+  public readonly attemptContinuousHydration: (fiber: Fiber) => void = this.#method('attemptContinuousHydration');
 
-  public readonly attemptHydrationAtCurrentPriority: (fiber: Fiber) => void =
-    this.#method('attemptHydrationAtCurrentPriority');
+  public readonly attemptHydrationAtCurrentPriority: (fiber: Fiber) => void = this.#method(
+    'attemptHydrationAtCurrentPriority',
+  );
 
-  public readonly attemptSynchronousHydration: (fiber: Fiber) => void =
-    this.#method('attemptSynchronousHydration');
+  public readonly attemptSynchronousHydration: (fiber: Fiber) => void = this.#method('attemptSynchronousHydration');
 
-  public readonly batchedUpdates: <A, R>(fn: (a: A) => R, a: A) => R =
-    this.#method('batchedUpdates');
+  public readonly batchedUpdates: <A, R>(fn: (a: A) => R, a: A) => R = this.#method('batchedUpdates');
 
   public readonly createComponentSelector: Reconciler<
     Root,
@@ -748,9 +651,7 @@ export default class QuisidoReconciler<
     SuspenseInstance,
     FormInstance,
     Family | Txt
-  >['createHasPseudoClassSelector'] = this.#method(
-    'createHasPseudoClassSelector',
-  );
+  >['createHasPseudoClassSelector'] = this.#method('createHasPseudoClassSelector');
 
   public readonly createHydrationContainer: Reconciler<
     Root,
@@ -876,9 +777,7 @@ export default class QuisidoReconciler<
     SuspenseInstance,
     FormInstance,
     Family | Txt
-  >['findHostInstanceWithNoPortals'] = this.#method(
-    'findHostInstanceWithNoPortals',
-  );
+  >['findHostInstanceWithNoPortals'] = this.#method('findHostInstanceWithNoPortals');
 
   public readonly findHostInstanceWithWarning: Reconciler<
     Root,
@@ -887,9 +786,7 @@ export default class QuisidoReconciler<
     SuspenseInstance,
     FormInstance,
     Family | Txt
-  >['findHostInstanceWithWarning'] = this.#method(
-    'findHostInstanceWithWarning',
-  );
+  >['findHostInstanceWithWarning'] = this.#method('findHostInstanceWithWarning');
 
   public readonly flushPassiveEffects: Reconciler<
     Root,
@@ -934,9 +831,7 @@ export default class QuisidoReconciler<
     SuspenseInstance,
     FormInstance,
     Family | Txt
-  >['getFindAllNodesFailureDescription'] = this.#method(
-    'getFindAllNodesFailureDescription',
-  );
+  >['getFindAllNodesFailureDescription'] = this.#method('getFindAllNodesFailureDescription');
 
   public readonly getPublicRootInstance: Reconciler<
     Root,
@@ -956,8 +851,7 @@ export default class QuisidoReconciler<
     Family | Txt
   >['injectIntoDevTools'] = this.#method('injectIntoDevTools');
 
-  public readonly isAlreadyRendering: () => boolean =
-    this.#method('isAlreadyRendering');
+  public readonly isAlreadyRendering: () => boolean = this.#method('isAlreadyRendering');
 
   public readonly observeVisibleRects: Reconciler<
     Root,
@@ -1025,21 +919,10 @@ export interface QuisidoReconcilerOptions<
   Root extends Container<Txt, Family>,
 > {
   readonly cancelTimeout: (id: number) => void;
-  readonly createInstance: <T extends Type>(
-    type: T,
-    props: Props[T],
-    rootContainer: Root,
-  ) => Family;
+  readonly createInstance: <T extends Type>(type: T, props: Props[T], rootContainer: Root) => Family;
   readonly createTextInstance: (text: string, rootContainer: Root) => Txt;
-  readonly maySuspendCommit?:
-    (<T extends Type>(type: T, props: Props[T]) => boolean) | undefined;
+  readonly maySuspendCommit?: (<T extends Type>(type: T, props: Props[T]) => boolean) | undefined;
   readonly scheduleMicrotask: (fn: () => void) => void;
-  readonly scheduleTimeout: (
-    fn: (...args: readonly unknown[]) => unknown,
-    delay?: number | undefined,
-  ) => number;
-  readonly shouldSetTextContent: <T extends Type>(
-    type: T,
-    props: Props[T],
-  ) => boolean;
+  readonly scheduleTimeout: (fn: (...args: readonly unknown[]) => unknown, delay?: number | undefined) => number;
+  readonly shouldSetTextContent: <T extends Type>(type: T, props: Props[T]) => boolean;
 }

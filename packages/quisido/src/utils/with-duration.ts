@@ -12,9 +12,7 @@ interface SuccessResult<T> {
 
 const MILLISECONDS_PER_SECOND = 1000;
 
-export default async function withDuration<T>(
-  callback: () => Promise<T>,
-): Promise<ErrorResult | SuccessResult<T>> {
+export default async function withDuration<T>(callback: () => Promise<T>): Promise<ErrorResult | SuccessResult<T>> {
   const startTime: number = Date.now();
 
   const getDuration = (): number => {

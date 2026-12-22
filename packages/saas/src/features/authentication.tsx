@@ -1,7 +1,7 @@
 import { WhoAmIResponseCode } from '@quisido/authn-shared';
 import { isObject } from 'fmrs';
-import { useEffect } from 'react';
 import type { PropsWithChildren, ReactElement } from 'react';
+import { useEffect } from 'react';
 import { WHOAMI } from '../constants/whoami.js';
 import { AuthenticationProvider } from '../contexts/authentication.js';
 import useEffectEvent from '../hooks/use-effect-event.js';
@@ -13,19 +13,14 @@ const isUnauthenticatedResponseCode = (code: unknown): boolean =>
   code === WhoAmIResponseCode.MissingAuthnId ||
   code === WhoAmIResponseCode.Throttled;
 
-export default function AuthenticationFeature({
-  children,
-}: Readonly<PropsWithChildren>): ReactElement {
+export default function AuthenticationFeature({ children }: Readonly<PropsWithChildren>): ReactElement {
   // States
   const state = useAsyncState<AuthenticationType>();
 
   const requestEvent = useEffectEvent(state.request);
   useEffect((): void => {
     void requestEvent(async (): Promise<AuthenticationType> => {
-      const response: Response = await fetch(WHOAMI, {
-        credentials: 'include',
-        redirect: 'error',
-      });
+      const response: Response = await fetch(WHOAMI, { credentials: 'include', redirect: 'error' });
 
       /**
        * Technical debt: We want to emit the following errors, but our
@@ -53,7 +48,5 @@ export default function AuthenticationFeature({
     });
   }, []);
 
-  return (
-    <AuthenticationProvider value={state}>{children}</AuthenticationProvider>
-  );
+  return <AuthenticationProvider value={state}>{children}</AuthenticationProvider>;
 }

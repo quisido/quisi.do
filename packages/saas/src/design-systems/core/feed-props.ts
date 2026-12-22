@@ -8,11 +8,7 @@ interface OneOfFeedArticleProps {
 }
 
 export type FeedArticle = OneOf<OneOfFeedArticleProps> &
-  Readonly<{
-    children: ReactNode;
-    describedBy?: string | undefined;
-    key: number | string;
-  }>;
+  Readonly<{ children: ReactNode; describedBy?: string | undefined; key: number | string }>;
 
 export interface FeedProps {
   readonly articles: readonly FeedArticle[];

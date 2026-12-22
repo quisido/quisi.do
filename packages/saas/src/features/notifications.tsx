@@ -10,9 +10,5 @@ export default function Notifications(): ReactElement {
   // Context
   const [notifications] = useNotifications();
 
-  return (
-    <div className={CLASS_NAME}>
-      {notifications.map(mapNotificationToElement)}
-    </div>
-  );
+  return <div className={CLASS_NAME}>{notifications.map(mapNotificationToElement)}</div>;
 }

@@ -1,10 +1,7 @@
 import type { LighthouseRunResult } from './lighthouse-run-result.js';
 
 type DashboardResultKey = keyof Omit<LighthouseRunResult, 'audits'>;
-type DashboardResultValue = Omit<
-  LighthouseRunResult,
-  'audits'
->[DashboardResultKey];
+type DashboardResultValue = Omit<LighthouseRunResult, 'audits'>[DashboardResultKey];
 
 const IGNORED_REPORT_KEYS = new Set([
   'configSettings',

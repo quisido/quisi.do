@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { useNavigate } from 'react-router';
-import { Link as DesignSystemLink } from '../design-systems/memphis/index.js';
 import type { LinkProps } from '../design-systems/memphis/index.js';
+import { Link as DesignSystemLink } from '../design-systems/memphis/index.js';
 
 export {
   Alert,

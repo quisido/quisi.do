@@ -10,7 +10,7 @@ interface BaseNotification {
 
 type Notification = ActionNotification | NoActionNotification;
 
-export interface ActionNotification extends BaseNotification {
+interface ActionNotification extends BaseNotification {
   readonly CallToAction: ComponentType;
   readonly onAction: VoidFunction;
 }

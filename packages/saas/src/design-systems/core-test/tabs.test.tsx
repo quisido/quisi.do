@@ -27,12 +27,7 @@ describe('Tabs', (): void => {
       <Tabs
         label="Project sections"
         tabs={[
-          {
-            active: true,
-            key: 'overview',
-            label: 'Overview',
-            panel: 'Summary',
-          },
+          { active: true, key: 'overview', label: 'Overview', panel: 'Summary' },
           { active: false, key: 'settings', label: 'Settings', panel: 'Prefs' },
         ]}
       />,
@@ -53,24 +48,11 @@ describe('Tabs', (): void => {
     const { getByName } = render(
       <>
         <span id="tabs-label">Account panels</span>
-        <Tabs
-          labelledBy="tabs-label"
-          tabs={[
-            {
-              active: true,
-              key: 'profile',
-              label: 'Profile',
-              panel: 'Details',
-            },
-          ]}
-        />
+        <Tabs labelledBy="tabs-label" tabs={[{ active: true, key: 'profile', label: 'Profile', panel: 'Details' }]} />
       </>,
     );
 
-    expect(getByName('tablist', 'Account panels')).toHaveAttribute(
-      'aria-labelledby',
-      'tabs-label',
-    );
+    expect(getByName('tablist', 'Account panels')).toHaveAttribute('aria-labelledby', 'tabs-label');
   });
 
   it('should associate each tab with its tabpanel', (): void => {
@@ -78,12 +60,7 @@ describe('Tabs', (): void => {
       <Tabs
         label="Documentation"
         tabs={[
-          {
-            active: true,
-            key: 'install',
-            label: 'Install',
-            panel: 'Install commands',
-          },
+          { active: true, key: 'install', label: 'Install', panel: 'Install commands' },
           { active: false, key: 'usage', label: 'Usage', panel: 'Usage notes' },
         ]}
       />,
@@ -111,12 +88,7 @@ describe('Tabs', (): void => {
       <Tabs
         label="Reports"
         tabs={[
-          {
-            active: false,
-            key: 'drafts',
-            label: 'Drafts',
-            panel: 'Draft list',
-          },
+          { active: false, key: 'drafts', label: 'Drafts', panel: 'Draft list' },
           { active: true, key: 'sent', label: 'Sent', panel: 'Sent list' },
           { active: false, key: 'archived', label: 'Archived', panel: 'Files' },
         ]}
@@ -141,12 +113,7 @@ describe('Tabs', (): void => {
         label="Settings"
         tabs={[
           { active: true, key: 'profile', label: 'Profile', panel: 'Identity' },
-          {
-            active: false,
-            key: 'billing',
-            label: 'Billing',
-            panel: 'Invoices',
-          },
+          { active: false, key: 'billing', label: 'Billing', panel: 'Invoices' },
         ]}
       />,
     );
@@ -170,12 +137,7 @@ describe('Tabs', (): void => {
         <Tabs
           label="Focusable panels"
           tabs={[
-            {
-              active: false,
-              key: 'alpha',
-              label: 'Alpha',
-              panel: 'First panel',
-            },
+            { active: false, key: 'alpha', label: 'Alpha', panel: 'First panel' },
             { active: true, key: 'beta', label: 'Beta', panel: 'Second panel' },
           ]}
         />
@@ -206,12 +168,7 @@ describe('Tabs', (): void => {
         label="Horizontal tabs"
         tabs={[
           { active: true, key: 'first', label: 'First', panel: 'First panel' },
-          {
-            active: false,
-            key: 'second',
-            label: 'Second',
-            panel: 'Second panel',
-          },
+          { active: false, key: 'second', label: 'Second', panel: 'Second panel' },
           { active: false, key: 'third', label: 'Third', panel: 'Third panel' },
         ]}
       />,

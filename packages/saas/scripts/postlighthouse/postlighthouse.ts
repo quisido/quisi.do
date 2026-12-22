@@ -11,12 +11,7 @@ const EMPTY = 0;
 const PERFECT = 1;
 const REPORT_PATH = `${CWD}/lighthouse.report.json`;
 
-const IGNORED_AUDITS = new Set([
-  'color-contrast',
-  'crawlable-anchors',
-  'image-size-responsive',
-  'service-worker',
-]);
+const IGNORED_AUDITS = new Set(['color-contrast', 'crawlable-anchors', 'image-size-responsive', 'service-worker']);
 
 if (!existsSync(REPORT_PATH)) {
   throw new Error(`Expected Lighthouse report to exist at path: ${REPORT_PATH}

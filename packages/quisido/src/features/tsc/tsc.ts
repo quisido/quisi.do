@@ -1,9 +1,7 @@
 import { join } from 'node:path';
 import process from 'node:process';
 
-import ReportingTool, {
-  type ReportingToolResult,
-} from '../../utils/reporting-tool.js';
+import ReportingTool, { type ReportingToolResult } from '../../utils/reporting-tool.js';
 import npx from '../npx/npx.js';
 
 interface Options {
@@ -15,12 +13,7 @@ interface Options {
 
 export const tsc: ReportingTool<[Options]> = new ReportingTool<[Options]>(
   'tsc',
-  async ({
-    build = false,
-    onStdErr,
-    onStdOut,
-    watch = false,
-  }: Options): Promise<ReportingToolResult> => {
+  async ({ build = false, onStdErr, onStdOut, watch = false }: Options): Promise<ReportingToolResult> => {
     const cwd: string = process.cwd();
 
     // const args: string[] = [build ? '--build' : '--project', tsconfigFile];
@@ -46,11 +39,7 @@ export const tsc: ReportingTool<[Options]> = new ReportingTool<[Options]>(
       args.push('--watch');
     }
 
-    const { exitCode, stderr, stdout } = await npx(
-      { onStdErr, onStdOut },
-      'tsc',
-      ...args,
-    );
+    const { exitCode, stderr, stdout } = await npx({ onStdErr, onStdOut }, 'tsc', ...args);
 
     if (exitCode === 0) {
       return { status: 'success' };

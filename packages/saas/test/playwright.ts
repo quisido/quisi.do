@@ -10,8 +10,6 @@ interface QuisidoTestArgs {
   readonly quisido: QuisidoPageObject;
 }
 
-export type TestArgs = PlaywrightTestArgs &
-  PlaywrightTestOptions &
-  QuisidoTestArgs;
+export type TestArgs = PlaywrightTestArgs & PlaywrightTestOptions & QuisidoTestArgs;
 
 export type WorkerArgs = PlaywrightWorkerArgs & PlaywrightWorkerOptions;

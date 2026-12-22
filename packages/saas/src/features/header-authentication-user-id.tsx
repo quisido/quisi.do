@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import type { ReactElement } from 'react';
+import { useState } from 'react';
 import { Button } from '../components/design-system.js';
 import { WHOAMI } from '../constants/whoami.js';
 import { useAuthentication } from '../contexts/authentication.js';
@@ -11,10 +11,7 @@ interface Props {
 
 const NO_CONTENT = 204;
 
-export default function HeaderAuthenticationUserId({
-  children,
-  fetch = globalThis.fetch,
-}: Props): ReactElement {
+export default function HeaderAuthenticationUserId({ children, fetch = globalThis.fetch }: Props): ReactElement {
   const { set } = useAuthentication();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();
@@ -23,11 +20,7 @@ export default function HeaderAuthenticationUserId({
     setPending(true);
     setError(undefined);
     try {
-      const response: Response = await fetch(WHOAMI, {
-        credentials: 'include',
-        method: 'DELETE',
-        redirect: 'error',
-      });
+      const response: Response = await fetch(WHOAMI, { credentials: 'include', method: 'DELETE', redirect: 'error' });
       if (response.status !== NO_CONTENT) {
         throw new Error('Logout request failed');
       }

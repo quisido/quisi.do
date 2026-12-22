@@ -1,7 +1,7 @@
 import type { KeyboardEvent, ReactElement } from 'react';
 import type { TreeGridCell, TreeGridRow } from '../core/tree-grid-props.js';
-import { getGridCellTabIndex } from './grid-cell-state.js';
 import type { CellCoordinate, CellState } from './grid-cell-state.js';
+import { getGridCellTabIndex } from './grid-cell-state.js';
 import classes from './tree-grid.module.scss';
 
 type ArrowOffset = readonly number[];
@@ -23,23 +23,15 @@ interface TreeGridTarget {
   readonly rowIndex: number;
 }
 
-const getTreeGridLastColumn = (
-  bounds: TreeGridBounds,
-  rowIndex: number,
-): number | undefined => bounds.lastColumns.at(rowIndex);
+const getTreeGridLastColumn = (bounds: TreeGridBounds, rowIndex: number): number | undefined =>
+  bounds.lastColumns.at(rowIndex);
 
-const isInsideBounds = (
-  bounds: TreeGridBounds,
-  target: TreeGridTarget,
-): boolean => {
+const isInsideBounds = (bounds: TreeGridBounds, target: TreeGridTarget): boolean => {
   if (target.rowIndex < 0 || target.rowIndex >= bounds.rowCount) {
     return false;
   }
 
-  const lastColumn: number | undefined = getTreeGridLastColumn(
-    bounds,
-    target.rowIndex,
-  );
+  const lastColumn: number | undefined = getTreeGridLastColumn(bounds, target.rowIndex);
 
   return target.cellIndex >= 0 && target.cellIndex <= (lastColumn ?? -1);
 };
@@ -66,13 +58,8 @@ interface TreeGridEdgeContext extends TreeGridBounds, CellCoordinate {
   readonly end: boolean;
 }
 
-const getRowEdgeTarget = (
-  context: TreeGridEdgeContext,
-): TreeGridTarget | undefined => {
-  const lastColumn: number | undefined = getTreeGridLastColumn(
-    context,
-    context.rowIndex,
-  );
+const getRowEdgeTarget = (context: TreeGridEdgeContext): TreeGridTarget | undefined => {
+  const lastColumn: number | undefined = getTreeGridLastColumn(context, context.rowIndex);
   if (lastColumn === undefined) {
     return undefined;
   }
@@ -84,9 +71,7 @@ const getRowEdgeTarget = (
   return { cellIndex: lastColumn, rowIndex: context.rowIndex };
 };
 
-const getEdgeTarget = (
-  context: TreeGridEdgeContext,
-): TreeGridTarget | undefined => {
+const getEdgeTarget = (context: TreeGridEdgeContext): TreeGridTarget | undefined => {
   if (!context.ctrlKey) {
     return getRowEdgeTarget(context);
   }
@@ -96,30 +81,20 @@ const getEdgeTarget = (
   }
 
   const lastRow: number = context.rowCount - 1;
-  return {
-    cellIndex: getTreeGridLastColumn(context, lastRow) ?? 0,
-    rowIndex: lastRow,
-  };
+  return { cellIndex: getTreeGridLastColumn(context, lastRow) ?? 0, rowIndex: lastRow };
 };
 
 interface TreeGridKeyHandlerContext extends TreeGridBounds, CellCoordinate {
   readonly onMove: (rowIndex: number, cellIndex: number) => void;
 }
 
-const handleArrowKey = (
-  event: KeyboardEvent<HTMLTableCellElement>,
-  context: TreeGridKeyHandlerContext,
-): void => {
+const handleArrowKey = (event: KeyboardEvent<HTMLTableCellElement>, context: TreeGridKeyHandlerContext): void => {
   const arrow: ArrowOffset | undefined = ARROW_OFFSETS.get(event.key);
   if (arrow === undefined) {
     return;
   }
 
-  const target: TreeGridTarget | undefined = getMoveTarget(
-    context,
-    context,
-    arrow,
-  );
+  const target: TreeGridTarget | undefined = getMoveTarget(context, context, arrow);
   if (target === undefined) {
     return;
   }
@@ -128,10 +103,7 @@ const handleArrowKey = (
   context.onMove(target.rowIndex, target.cellIndex);
 };
 
-const handleEdgeKey = (
-  event: KeyboardEvent<HTMLTableCellElement>,
-  context: TreeGridKeyHandlerContext,
-): void => {
+const handleEdgeKey = (event: KeyboardEvent<HTMLTableCellElement>, context: TreeGridKeyHandlerContext): void => {
   if (event.key !== 'End' && event.key !== 'Home') {
     return;
   }
@@ -187,23 +159,12 @@ const TreeGridCellComponent = ({
       data-row-index={rowIndex}
       key={cell.key}
       onKeyDown={(event: KeyboardEvent<HTMLTableCellElement>): void => {
-        handleTreeGridCellKeyDown(event, {
-          ...bounds,
-          cellIndex,
-          onMove,
-          rowIndex,
-        });
+        handleTreeGridCellKeyDown(event, { ...bounds, cellIndex, onMove, rowIndex });
       }}
       role="gridcell"
       tabIndex={getGridCellTabIndex({ activeCell, cellIndex, rowIndex })}
     >
-      {cellIndex === 0 && (
-        <span
-          aria-hidden="true"
-          className={classes['branch-node']}
-          data-expanded={rowExpanded}
-        />
-      )}
+      {cellIndex === 0 && <span aria-hidden="true" className={classes['branch-node']} data-expanded={rowExpanded} />}
       <span className={classes['cell-content']}>{cell.content}</span>
       <span aria-hidden="true" className={classes['confetti']} />
     </td>
@@ -227,12 +188,7 @@ export const TreeGridRowComponent = ({
   rowCount,
   rowIndex,
 }: TreeGridRowComponentProps): ReactElement => (
-  <tr
-    aria-expanded={row.expanded}
-    className={classes['row']}
-    key={row.key}
-    role="row"
-  >
+  <tr aria-expanded={row.expanded} className={classes['row']} key={row.key} role="row">
     {row.cells.map((cell: TreeGridCell, cellIndex): ReactElement => (
       <TreeGridCellComponent
         activeCell={activeCell}

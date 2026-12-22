@@ -26,8 +26,11 @@ export default function Dialog({
   modal = false,
   onDismiss,
 }: DialogProps): ReactElement {
-  const { descriptionId, handleDismiss, headingId, labelledBy, ref } =
-    useDialog({ labelledBy: labelledByProp, modal, onDismiss });
+  const { descriptionId, handleDismiss, headingId, labelledBy, ref } = useDialog({
+    labelledBy: labelledByProp,
+    modal,
+    onDismiss,
+  });
 
   const open = ((): true | undefined => {
     if (modal) {
@@ -52,11 +55,7 @@ export default function Dialog({
           {children}
           <Paragraph id={descriptionId}>{description}</Paragraph>
         </div>
-        <button
-          className={classes['close-button']}
-          onClick={handleDismiss}
-          type="button"
-        >
+        <button className={classes['close-button']} onClick={handleDismiss} type="button">
           Close
         </button>
       </FocusScope>

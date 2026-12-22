@@ -12,10 +12,7 @@ import classes from './log.module.scss';
  * not at arbitrary points.
  * @see {@link https://w3c.github.io/aria/#log | WAI-ARIA `log` role}
  */
-export default function Log({
-  children,
-  live = 'polite',
-}: LogProps): ReactElement {
+export default function Log({ children, live = 'polite' }: LogProps): ReactElement {
   return (
     <div aria-live={live} className={classes['log']} role="log">
       {children}

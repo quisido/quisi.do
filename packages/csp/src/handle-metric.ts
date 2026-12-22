@@ -1,8 +1,4 @@
-import {
-  type Handler,
-  type MetricDimensions,
-  MetricName as WorkerMetricName,
-} from '@quisido/worker';
+import { type Handler, type MetricDimensions, MetricName as WorkerMetricName } from '@quisido/worker';
 import { PUBLIC } from './constants/metric-dimensions.js';
 import { MetricName } from './constants/metric-name.js';
 import WORKER_METRIC_DIMENSION_SPECS from './constants/worker-metric-dimension-specs.js';
@@ -11,11 +7,7 @@ import isWorkerMetricName from './utils/is-worker-metric-name.js';
 import mapDimensionsToString from './utils/map-dimensions-to-string.js';
 import pickDimensions from './utils/pick-dimensions.js';
 
-export default function handleMetric(
-  this: Handler,
-  name: string,
-  dimensions: MetricDimensions,
-): void {
+export default function handleMetric(this: Handler, name: string, dimensions: MetricDimensions): void {
   const emitPublicly = (subdimensions: MetricDimensions): void => {
     const subdimensionsStr: string = mapDimensionsToString(subdimensions);
     this.log('-'.repeat(`Public metric: ${name}`.length));
@@ -34,10 +26,7 @@ export default function handleMetric(
 
   if (isWorkerMetricName(name)) {
     const emitInvalidWorkerMetric = (): void => {
-      handleMetric.call(this, MetricName.InvalidWorkerMetric, {
-        dimensions: JSON.stringify(dimensions),
-        name,
-      });
+      handleMetric.call(this, MetricName.InvalidWorkerMetric, { dimensions: JSON.stringify(dimensions), name });
     };
 
     const spec = WORKER_METRIC_DIMENSION_SPECS[name];
@@ -47,18 +36,11 @@ export default function handleMetric(
         return;
       }
 
-      const capturedRequired = pickDimensions(
-        dimensions,
-        Object.keys(spec.required),
-      );
+      const capturedRequired = pickDimensions(dimensions, Object.keys(spec.required));
 
       if (name === WorkerMetricName.Fetch) {
         const { endTime, startTime, url } = capturedRequired;
-        if (
-          typeof endTime !== 'number' ||
-          typeof startTime !== 'number' ||
-          typeof url !== 'string'
-        ) {
+        if (typeof endTime !== 'number' || typeof startTime !== 'number' || typeof url !== 'string') {
           emitInvalidWorkerMetric();
           return;
         }
@@ -86,20 +68,14 @@ export default function handleMetric(
   // Custom metrics
   if (!Object.hasOwn(dimensions, PUBLIC)) {
     this.logError(
-      new Error('Attempted to emit a metric without explicit accessibility.', {
-        cause: { dimensions, name },
-      }),
+      new Error('Attempted to emit a metric without explicit accessibility.', { cause: { dimensions, name } }),
     );
     return;
   }
 
   const { [PUBLIC]: isPublic, ...newDimensions } = dimensions;
   if (typeof isPublic !== 'boolean') {
-    this.logError(
-      new Error('Attempted to emit a metric with invalid accessibility.', {
-        cause: { dimensions, name },
-      }),
-    );
+    this.logError(new Error('Attempted to emit a metric with invalid accessibility.', { cause: { dimensions, name } }));
     return;
   }
 

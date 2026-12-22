@@ -11,7 +11,7 @@ interface JsonBodyAbsent {
 
 type JsonBody = JsonBodyValue | JsonBodyAbsent;
 
-function parseJsonBody(body: string): ReadonlyDeep<JsonBody> {
+const parseJsonBody = (body: string): ReadonlyDeep<JsonBody> => {
   try {
     const value: unknown = JSON.parse(body);
 
@@ -19,7 +19,7 @@ function parseJsonBody(body: string): ReadonlyDeep<JsonBody> {
   } catch {
     return { isJson: false };
   }
-}
+};
 
 export type { JsonBody };
 export { parseJsonBody };

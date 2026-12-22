@@ -1,13 +1,9 @@
 {
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "customizations": {
     "vscode": {
-      "extensions": [
-        "dbaeumer.vscode-eslint",
-        "github.vscode-github-actions",
-        "ms-vscode.vscode-chat-customizations-evaluations",
-        "redhat.vscode-yaml",
-        "vitest.explorer",
-      ],
     },
   },
   "features": {
@@ -22,14 +18,14 @@
     "memory": "16gb",
     "storage": "32gb",
   },
-  "image": "mcr.microsoft.com/devcontainers/base:noble",
-  "name": "quisi.do",
+  "name": "Agent Sandbox",
   "portsAttributes": {
     "3000": {
       "label": "localhost",
       "onAutoForward": "notify",
     },
   },
+  "remoteUser": "node",
   "secrets": {},
-  "updateContentCommand": "bash .devcontainer/post-create.sh",
+  "updateContentCommand": "bash .devcontainer/update-content.sh",
 }
