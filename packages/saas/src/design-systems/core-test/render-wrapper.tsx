@@ -5,9 +5,7 @@ import ErrorBoundary from './error-boundary.js';
 export default function RenderWrapper({ children }: Readonly<PropsWithChildren>): ReactElement {
   return (
     <ErrorBoundary>
-      <FocusScope autoFocus contain>
-        {children}
-      </FocusScope>
+      <FocusScope contain>{children}</FocusScope>
     </ErrorBoundary>
   );
 }
