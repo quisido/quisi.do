@@ -72,8 +72,8 @@ const STYLISTIC_MAX_LEN_OPTIONS = {
 
 const UNUSED_MODULES = {
   ignoreUnusedTypeExports: false,
-  missingExports: true,
-  suppressMissingFileEnumeratorAPIWarning: true,
+  // Tests, scripts and side-effect imports need no exports.
+  missingExports: false,
   unusedExports: true,
 } as const;
 

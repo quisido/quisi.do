@@ -24,7 +24,6 @@ const CONSOLE: Required<Compulsory<LogRocketOptions['console']>> = {
 };
 
 const DOM: Omit<Compulsory<LogRocketOptions['dom']>, 'baseHref'> = {
-  disableHistoryPatching: false,
   disablePageTitles: false,
   disableVisibleElement: false,
   disableWebAnimations: false,

@@ -94,15 +94,8 @@ export const JS_CONFIG: Config = defineConfig({
       'error',
       { amd: false, commonjs: false, ignore: [`\\.(?:${IGNORED_EXTENSIONS.join('|')})$`] },
     ],
-    'import-x/no-unused-modules': [
-      'error',
-      {
-        ignoreUnusedTypeExports: false,
-        missingExports: true,
-        suppressMissingFileEnumeratorAPIWarning: true,
-        unusedExports: true,
-      },
-    ],
+    // Tests and scripts need no exports. Public entry points can have consumers outside the workspace.
+    'import-x/no-unused-modules': ['warn', { unusedExports: true }],
     'import-x/no-useless-path-segments': 'error',
     'import-x/no-webpack-loader-syntax': 'error',
     // Disabled in favor of `simple-import-sort/imports`.
