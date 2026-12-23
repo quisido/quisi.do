@@ -13,6 +13,7 @@
     "src/",
     "test/",
     "*.json",
+    ".*.ts",
     "*.ts"
   ],
   "references": [

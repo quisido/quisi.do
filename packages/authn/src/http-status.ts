@@ -1,5 +1,0 @@
-const HTTP_FORBIDDEN: number = 403;
-
-const HTTP_REDIRECTION: number = 300;
-
-export { HTTP_FORBIDDEN, HTTP_REDIRECTION };

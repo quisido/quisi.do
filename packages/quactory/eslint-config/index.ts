@@ -7,6 +7,7 @@ import { PLUGINS } from './plugins.js';
 import { AGENT_TYPESCRIPT_RULES } from './rules/agent-typescript-rules.js';
 import { JSON_RULES } from './rules/json-rules.js';
 import { JSONC_RULES } from './rules/jsonc-rules.js';
+import { PACKAGE_JSON_RULES } from './rules/package-json-rules.js';
 import { RULES } from './rules/rules.js';
 import { TEST_RULES } from './rules/test-rules.js';
 import { TYPESCRIPT_RULES } from './rules/typescript-rules.js';
@@ -51,17 +52,25 @@ const AGENT_LINTER_OPTIONS: ReadonlyDeep<LinterOptionsConfig> = { ...LINTER_OPTI
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   { ignores: [...IGNORES] },
-
-  { linterOptions: LINTER_OPTIONS, name: 'quisido', plugins: PLUGINS, rules: RULES, settings: SETTINGS },
+  { linterOptions: LINTER_OPTIONS, name: 'quactory', plugins: PLUGINS, rules: RULES, settings: SETTINGS },
 
   // JSON
   {
     files: ['**/*.json'],
-    ignores: [...JSONC_JSON_FILES],
+    ignores: ['**/package.json', ...JSONC_JSON_FILES],
     language: 'json/json',
     languageOptions: { parserOptions: { ecmaVersion: 'latest' } },
-    name: 'quisido/json',
+    name: 'quactory/json',
     rules: JSON_RULES,
+  },
+
+  // JSON - package.json
+  {
+    files: ['**/package.json'],
+    language: 'json/json',
+    languageOptions: { parserOptions: { ecmaVersion: 'latest' } },
+    name: 'quactory/package-json',
+    rules: PACKAGE_JSON_RULES,
   },
 
   // JSONC
@@ -69,26 +78,31 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
     files: ['**/.hintrc', '**/*.jsonc', ...JSONC_JSON_FILES],
     language: 'json/jsonc',
     languageOptions: JSONC_LANGUAGE_OPTIONS,
-    name: 'quisido/jsonc',
+    name: 'quactory/jsonc',
     rules: JSONC_RULES,
   },
 
-  // TS
+  // TypeScript
   {
     files: ['**/*.cts', '**/*.mts', '**/*.ts', '**/*.tsx'],
     languageOptions: TYPESCRIPT_LANGUAGE_OPTIONS,
-    name: 'quisido/ts',
+    name: 'quactory/ts',
     rules: TYPESCRIPT_RULES,
     settings: TYPESCRIPT_SETTINGS,
   },
 
-  // D.TS
-  { files: ['**/*.d.ts', '*.d.ts'], name: 'quisido/d-ts', rules: D_TS_RULES },
+  // TypeScript - declaration files
+  { files: ['**/*.d.ts', '*.d.ts'], name: 'quactory/d-ts', rules: D_TS_RULES },
 
-  // TEST.TS
-  { files: ['**/*.{spec,test}.{ts,tsx}'], name: 'quisido/test-ts', rules: TEST_RULES },
+  // TypeScript - test files
+  { files: ['**/*.{spec,test}.{ts,tsx}'], name: 'quactory/test-ts', rules: TEST_RULES },
 
-  { files: ['*.config.{cjs,js,ms,ts}'], name: 'quisido/x-config', rules: { 'import-x/no-default-export': 'off' } },
+  // Configuration files
+  {
+    files: ['.dependency-cruiser.{cjs,js,mjs,ts}', '*.config.{cjs,js,mjs,ts}'],
+    name: 'quactory/x-config',
+    rules: { 'import-x/no-default-export': 'off' },
+  },
 ];
 
 export { RESTRICTED_PROPERTIES } from './rules/restricted-properties.js';

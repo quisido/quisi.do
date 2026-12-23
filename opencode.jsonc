@@ -258,6 +258,7 @@
     { "action": "shell", "resource": "npx --workspace=* tsc *", "effect": "allow" },
     { "action": "shell", "resource": "npx --workspace=* vitest *", "effect": "allow" },
     { "action": "shell", "effect": "allow", "resource": "npx eslint *" },
+    { "action": "shell", "resource": "npx markdownlint *", "effect": "allow" },
     { "action": "shell", "resource": "npx playwright *", "effect": "allow" },
     { "action": "shell", "effect": "allow", "resource": "npx tsc *" },
     { "action": "shell", "effect": "allow", "resource": "npx vitest *" },

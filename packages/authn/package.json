@@ -1,5 +1,37 @@
 {
+  "name": "@quisido/authn",
+  "version": "2.0.0",
   "author": "quisi.do <authn@quisi.do>",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "wrangler types",
+    "start": "wrangler dev --env development",
+    "test": "bash ./scripts/test.sh",
+    "dependency-graph": "dependency-cruiser --cache --cache-strategy content --output-type dot . | dot -T svg > dependency-graph.svg",
+    "eslint": "eslint --cache --cache-strategy content --quiet .",
+    "fix": "quactory fix",
+    "test:shell": "bash ./scripts/test-shell.sh"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/quisido"
+  },
+  "imports": {
+    "#lib/*": "./lib/*"
+  },
+  "keywords": [
+    "authentication",
+    "cloudflare-workers",
+    "oauth",
+    "patreon"
+  ],
+  "repository": {
+    "directory": "packages/authn",
+    "type": "git",
+    "url": "git+https://github.com/quisido/quisi.do.git"
+  },
   "dependencies": {
     "@sentry/cloudflare": "^11.17.0",
     "form-urlencoded": "^6.1.8",
@@ -19,46 +51,15 @@
     "eslint-plugin-import-x": "^4.18.1",
     "jiti": "^2.7.0",
     "knip": "^6.57.0",
+    "markdownlint": "^0.42.2",
     "oxlint": "^1.95.0",
     "prettier": "^3.10.2",
-    "quactory": "^0.0.1",
+    "quactory": "*",
     "tslib": "^2.9.1",
     "tsrs": "^7.1.0-beta.tsrs5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.0.1",
     "wrangler": "^4.168.0"
-  },
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/quisido"
-  },
-  "imports": {
-    "#lib/*": "./lib/*"
-  },
-  "keywords": [
-    "authentication",
-    "cloudflare-workers",
-    "oauth",
-    "patreon"
-  ],
-  "license": "UNLICENSED",
-  "name": "@quisido/authn",
-  "private": true,
-  "repository": {
-    "directory": "packages/authn",
-    "type": "git",
-    "url": "git+https://github.com/quisido/quisi.do.git"
-  },
-  "scripts": {
-    "build": "wrangler types",
-    "dependency-graph": "dependency-cruiser --cache --cache-strategy content --output-type dot . | dot -T svg > dependency-graph.svg",
-    "eslint": "eslint --cache --cache-strategy content --quiet .",
-    "fix": "bash ./scripts/fix.sh",
-    "start": "wrangler dev --env development",
-    "test": "bash ./scripts/test.sh",
-    "test:shell": "bash ./scripts/test-shell.sh"
-  },
-  "type": "module",
-  "version": "2.0.0"
+  }
 }

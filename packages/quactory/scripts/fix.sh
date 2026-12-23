@@ -2,7 +2,8 @@
 
 set -Eeuo pipefail;
 
-eslint . --fix --quiet;
+eslint --cache --cache-strategy content --fix --quiet .;
+npx markdownlint --dot --fix --ignore-path ".gitignore" --quiet "**/*.md";
 
 # Semgrep
 if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then

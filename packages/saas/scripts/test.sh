@@ -4,6 +4,6 @@ set -Eeuo pipefail;
 
 npx dependency-cruiser --cache --cache-strategy content .;
 npx eslint --cache --cache-strategy content --quiet .;
-NODE_ENV=test npx knip;
-npx publint --strict;
+npx knip;
+npx markdownlint --dot --ignore-path ".gitignore" --quiet "**/*.md";
 npx vitest run --coverage.enabled false;

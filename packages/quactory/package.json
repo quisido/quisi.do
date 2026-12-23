@@ -1,18 +1,81 @@
 {
+  "name": "quactory",
+  "version": "0.0.1",
   "author": "quisi.do <quactory@quisi.do>",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --build tsconfig.build.json",
+    "start": "tsc --build tsconfig.build.json --watch",
+    "test": "bash ./scripts/test.sh",
+    "clean": "bash ./scripts/clean.sh",
+    "dependency-graph": "dependency-cruiser --cache --cache-strategy content --output-type dot | dot -T svg > dependency-graph.svg .",
+    "fix": "bash ./scripts/fix.sh"
+  },
+  "bin": {
+    "quactory": "./scripts/bin.sh"
+  },
+  "exports": {
+    "./assert": {
+      "types": "./assert.d.ts",
+      "default": "./assert.js"
+    },
+    "./dependency-cruiser": {
+      "types": "./dependency-cruiser/index.d.ts",
+      "default": "./dependency-cruiser/index.js"
+    },
+    "./eslint-config": {
+      "types": "./eslint-config/index.d.ts",
+      "default": "./eslint-config/index.js"
+    },
+    "./markdownlint": {
+      "default": "./markdownlint/index.jsonc"
+    },
+    "./package.json": {
+      "default": "./package.json"
+    },
+    "./prettier-config": {
+      "types": "./prettier.config.d.ts",
+      "default": "./prettier.config.js"
+    },
+    "./readonly-deep": {
+      "types": "./readonly-deep.d.ts",
+      "default": "./readonly-deep.js"
+    },
+    "./tsconfig.json": {
+      "default": "./tsconfig.json"
+    },
+    "./vitest-config": {
+      "types": "./vitest-config/index.d.ts",
+      "default": "./vitest-config/index.js"
+    }
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/quisido"
+  },
+  "keywords": [
+    "software-factory"
+  ],
+  "repository": {
+    "directory": "packages/quactory",
+    "type": "git",
+    "url": "git+https://github.com/quisido/quisi.do.git"
+  },
   "dependencies": {
-    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/core": "^1.2.1",
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.1.1",
     "@eslint/markdown": "^9.0.0",
     "@eslint/shell": "^0.2.0",
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@stylistic/eslint-plugin": "^6.0.0",
     "@types/eslint-plugin-promise": "^7.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.72.2",
-    "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-v8": "^5.1.0",
     "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^10.15.0",
@@ -31,6 +94,7 @@
     "eslint-plugin-sonarjs": "^4.2.2",
     "jiti": "^2.7.0",
     "jsonc-eslint-parser": "^3.3.0",
+    "markdownlint": "^0.42.2",
     "oxlint": "^1.95.0",
     "prettier": "^3.10.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
@@ -40,52 +104,5 @@
     "dependency-cruiser": "^18.9.1",
     "knip": "^6.57.0",
     "typescript-eslint-language-service": "^5.0.5"
-  },
-  "exports": {
-    "./assert": {
-      "default": "./assert.js",
-      "types": "./assert.d.ts"
-    },
-    "./eslint-config": {
-      "default": "./eslint-config/index.js",
-      "types": "./eslint-config/index.d.ts"
-    },
-    "./prettier-config": {
-      "default": "./prettier.config.js",
-      "types": "./prettier.config.d.ts"
-    },
-    "./readonly-deep": {
-      "default": "./readonly-deep.js",
-      "types": "./readonly-deep.d.ts"
-    },
-    "./vitest-config": {
-      "default": "./vitest-config/index.js",
-      "types": "./vitest-config/index.d.ts"
-    }
-  },
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/quisido"
-  },
-  "keywords": [
-    "software-factory"
-  ],
-  "license": "UNLICENSED",
-  "name": "quactory",
-  "private": false,
-  "repository": {
-    "directory": "packages/quactory",
-    "type": "git",
-    "url": "git+https://github.com/quisido/quisi.do.git"
-  },
-  "scripts": {
-    "build": "tsc --build tsconfig.build.json",
-    "clean": "bash ./scripts/clean.sh",
-    "dependency-graph": "dependency-cruiser --cache --cache-strategy content --output-type dot | dot -T svg > dependency-graph.svg .",
-    "fix": "eslint . --fix --quiet",
-    "start": "tsc --build tsconfig.build.json --watch",
-    "test": "bash ./scripts/test.sh"
-  },
-  "type": "module",
-  "version": "0.0.1"
+  }
 }

@@ -11,9 +11,10 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   ...DEFAULT_CONFIG.map((config: Readonly<ConfigObject>): Readonly<ConfigObject> => {
     switch (config.language) {
       case 'json/json': {
-        assert(Array.isArray(config.ignores), 'Expected JSON config to ignore an array.');
-
-        return { ...config, ignores: [...config.ignores, 'tsconfig.build.json'] };
+        return {
+          ...config,
+          ignores: [...(Array.isArray(config.ignores) ? config.ignores : []), 'tsconfig.build.json'],
+        };
       }
 
       case 'json/jsonc': {
@@ -27,6 +28,12 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
         return config;
     }
   }),
+
+  // Dependency Cruiser
+  {
+    files: ['dependency-cruiser/index.ts'],
+    rules: { 'import-x/avoid-barrel-files': 'off', 'import-x/no-default-export': 'off' },
+  },
 
   // ESLint config
   { files: ['eslint-config/index.ts'], rules: { 'import-x/avoid-barrel-files': 'off' } },

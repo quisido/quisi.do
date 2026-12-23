@@ -17,7 +17,7 @@ export const JSONC_RULES: Readonly<RulesConfig> = {
   'jsonc/sort-array-values': [
     'error',
     { order: [], pathPattern: 'command' },
-    { order: { type: 'asc' }, pathPattern: '.*' },
+    { order: { natural: true, type: 'asc' }, pathPattern: '.*' },
   ],
   'no-unused-expressions': 'off',
   'no-unused-vars': 'off',

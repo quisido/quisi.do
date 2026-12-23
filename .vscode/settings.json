@@ -14,6 +14,9 @@
   "[jsonc]": {
     "editor.defaultFormatter": "dbaeumer.vscode-eslint",
   },
+  "[markdown]": {
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+  },
   "[scss]": {
     "editor.defaultFormatter": "dbaeumer.vscode-eslint",
   },

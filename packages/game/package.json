@@ -12,7 +12,7 @@
     "test": "exit 0",
     "clean": "rimraf _site .cache .tests node_modules",
     "eslint": "eslint --cache --cache-location ./.cache/ --cache-strategy content .",
-    "fix": "eslint --cache --cache-location ./.cache/ --cache-strategy content --fix --quiet .",
+    "fix": "quactory fix",
     "serve": "serve dist",
     "tsc": "tsc --skipLibCheck",
     "vite:build": "vite build",
@@ -40,7 +40,7 @@
     "url": "git+https://github.com/quisido/quisi.do.git"
   },
   "dependencies": {
-    "fmrs": "^3.0.0",
+    "fmrs": "*",
     "react": "^19.3.1",
     "react-reconciler": "^0.34.0"
   },
@@ -66,11 +66,14 @@
     "canvas": "^4.0.0-rc3",
     "concurrently": "^10.0.7",
     "dd-trace": "^6.27.0",
+    "dependency-cruiser": "^18.9.1",
     "dompurify": "^3.5.0",
     "hint": "^7.1.13",
     "jsdom": "^31.0.1",
+    "knip": "^6.57.0",
     "lighthouse": "^13.6.0",
-    "quisido": "^0.0.5",
+    "quactory": "*",
+    "quisido": "*",
     "rimraf": "^6.1.4",
     "serve": "^14.2.8",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

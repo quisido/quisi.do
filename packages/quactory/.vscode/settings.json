@@ -4,6 +4,7 @@
     "**/*.js": true,
     "**/*.js.map": true,
     "*.d.ts": true,
+    "dependency-cruiser/**/*.d.ts": true,
     "eslint-config/**/*.d.ts": true,
     "test/**/*.d.ts": true,
     "vitest-config/**/*.d.ts": true,
@@ -19,7 +20,6 @@
     "**/*.d.ts.map": true,
     "**/*.js": true,
     "**/*.js.map": true,
-    "eslint-config/eslint-plugin-no-comments.d.ts": false,
     "node_modules/": true,
   },
 }

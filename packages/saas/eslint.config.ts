@@ -3,7 +3,6 @@ import jsxA11yPlugin from 'eslint-plugin-jsx-a11y';
 import reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
-import { assert } from 'quactory/assert';
 import { AGENT_LINTER_OPTIONS, AGENT_TYPESCRIPT_RULES, CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 
 const CONFIG: readonly ConfigObject[] = [
@@ -21,12 +20,10 @@ const CONFIG: readonly ConfigObject[] = [
   ...DEFAULT_CONFIG.map((config) => {
     switch (config.language) {
       case 'json/json': {
-        assert(config.ignores !== undefined, 'Expected JSON config to ignore files.');
-        return { ignores: [...config.ignores, '**/hintrc.*.json'], ...config };
+        return { ignores: [...(config.ignores ?? []), '**/hintrc.*.json'], ...config };
       }
       case 'json/jsonc': {
-        assert(config.files !== undefined, 'Expected JSONC config to include files.');
-        return { files: [...config.files, '**/hintrc.*.json'], ...config };
+        return { files: [...(config.files ?? []), '**/hintrc.*.json'], ...config };
       }
       case undefined:
       default:

@@ -1,6 +1,7 @@
 /**/*.d.ts.map
 /**/*.js
 /**/*.js.map
+/dependency-cruiser/**/*.d.ts
 /eslint-config/**/*.d.ts
 /node_modules/
 /test/**/*.d.ts
