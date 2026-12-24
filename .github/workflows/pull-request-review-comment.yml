@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=../../schemas/github-workflow.jsonc
 name: Pull request review comment
 
 # When a comment is edited or deleted, cancel any in-progress runs.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import parseJsonc from './parse-jsonc.js';
+import { parseJsonc } from './parse-jsonc.js';
 
-describe('parseJsonc', (): void => {
+describe(parseJsonc, (): void => {
   it('should handle errors', (): void => {
     expect((): void => {
       parseJsonc('{"}');

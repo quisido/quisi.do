@@ -1,4 +1,5 @@
 /// <reference types="@types/trusted-types" />
+// eslint-disable-next-line import-x/no-unused-modules
 import DOMPurify from 'dompurify';
 import { identity } from 'fmrs';
 

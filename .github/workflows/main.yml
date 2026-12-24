@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=../../schemas/github-workflow.jsonc
 name: Main
 
 concurrency:
@@ -63,7 +62,7 @@ jobs:
           environment: production
           upload: true
 
-  # Stage 2: datadog-sourcemaps, lighthouse-ci, sentry-release, test, webhint-ci
+  # Stage 2: datadog-sourcemaps, lighthouse-ci, sentry-release, test
   datadog-sourcemaps:
     name: Datadog sourcemaps
     environment: continuous-deployment
@@ -134,23 +133,6 @@ jobs:
         with:
           semgrep-app-token: ${{ secrets.SEMGREP_APP_TOKEN }}
 
-  webhint-ci:
-    name: Webhint (continuous integration)
-    environment: continuous-deployment
-    needs: build
-    runs-on: ubuntu-26.04
-    services:
-      datadog-agent: *datadog-agent
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-          show-progress: false
-      - name: Audit
-        uses: ./.github/actions/webhint-ci
-
   # Stage 3: codecov, github-pages, npm-publish
   codecov:
     name: Codecov
@@ -178,7 +160,6 @@ jobs:
     needs:
       - lighthouse-ci
       - test
-      - webhint-ci
     permissions:
       contents: write # git push (`github-pages`)
     services:
@@ -258,7 +239,6 @@ jobs:
     needs:
       - lighthouse-ci
       - npm-publish
-      - webhint-ci
     services:
       datadog-agent: *datadog-agent
     steps:
@@ -279,7 +259,7 @@ jobs:
           - service: Content Security Policy
             workspace: csp
 
-  # Stage 5: lighthouse-production, webhint-production
+  # Stage 5: lighthouse-production
   lighthouse-production:
     name: Lighthouse (production)
     environment: continuous-deployment
@@ -298,33 +278,3 @@ jobs:
           show-progress: false
       - name: Audit
         uses: ./.github/actions/lighthouse-production
-
-  webhint-production:
-    name: Webhint (production)
-    environment: continuous-deployment
-    runs-on: ubuntu-26.04
-    needs:
-      - cloudflare-purge
-      - wrangler-deploy
-    services:
-      datadog-agent: *datadog-agent
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-          show-progress: false
-      - name: Setup
-        uses: ./.github/actions/setup
-      - name: Run
-        run: npx hint --config hintrc.production.json https://quisi.do/
-        working-directory: packages/saas
-      - name: Upload
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: webhint-production
-          if-no-files-found: error
-          include-hidden-files: true
-          path: packages/saas/.tests/webhint

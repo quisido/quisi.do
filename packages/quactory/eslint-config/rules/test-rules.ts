@@ -8,6 +8,7 @@ export const TEST_RULES: Readonly<RulesConfig> = {
   ...toFixable(vitestPlugin.rules, 'vitest'),
   'functional/immutable-data': 'off',
   'functional/prefer-immutable-types': 'off',
+  'import-x/no-unused-modules': 'off',
   // Consider enabling this rule.
   'max-lines': 'off',
   'no-magic-numbers': 'off',

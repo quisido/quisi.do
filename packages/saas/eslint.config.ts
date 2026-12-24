@@ -93,6 +93,7 @@ const CONFIG: readonly ConfigObject[] = [
   {
     files: ['**/*.e2e.ts', 'test/e2e.ts'],
     rules: {
+      'import-x/no-unused-modules': 'off',
       'react-compiler/react-compiler': 'off',
       'react-hooks/exhaustive-deps': 'off',
       'react-hooks/rules-of-hooks': 'off',
@@ -102,6 +103,7 @@ const CONFIG: readonly ConfigObject[] = [
 
   // Scripts
   { files: ['scripts/**'], rules: { 'import-x/no-nodejs-modules': 'off' } },
+  { files: ['scripts/*.ts', 'scripts/*/index.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
 
   // Design Systems
   {

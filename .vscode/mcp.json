@@ -3,8 +3,8 @@
   "servers": {
     "eslint": {
       "args": [
-        "--no-install",
         "@eslint/mcp",
+        "--no-install",
       ],
       "command": "npx",
       "sandbox": {
@@ -16,17 +16,17 @@
         "network": {
           "allowedDomains": [],
           "deniedDomains": [],
-        }
+        },
       },
       "sandboxEnabled": true,
       "type": "stdio",
     },
     "playwright": {
       "args": [
-        "--no-install",
         "@playwright/mcp",
         "--headless",
         "--isolated",
+        "--no-install",
       ],
       "command": "npx",
       "sandbox": {

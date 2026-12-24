@@ -1,3 +1,3 @@
-export default interface VSCodeExtensionsJson {
+export interface VSCodeExtensionsJson {
   readonly recommendations: readonly string[];
 }

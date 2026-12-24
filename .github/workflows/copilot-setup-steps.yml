@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=../../schemas/github-workflow.jsonc
 name: Copilot setup steps
 
 on:

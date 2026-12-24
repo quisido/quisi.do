@@ -1,3 +1,4 @@
+// eslint-disable-next-line import-x/no-unused-modules
 import { toString } from 'fmrs';
 import type { MatcherResult } from 'vitest';
 import { expect } from 'vitest';

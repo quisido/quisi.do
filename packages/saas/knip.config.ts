@@ -12,7 +12,7 @@ const config: Readonly<KnipConfiguration> = {
     'lighthouse.config.js',
   ],
   ignoreBinaries: ['dot'],
-  ignoreDependencies: ['@hint/*', 'bun-types', 'concurrently', 'hint', 'markdownlint', 'wait-on'],
+  ignoreDependencies: ['bun-types', 'concurrently', 'markdownlint', 'wait-on'],
   ignoreIssues: {
     'scripts/create-design-system/models/index.ts': ['exports'],
     'src/components/design-system.tsx': ['exports'],

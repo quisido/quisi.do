@@ -1,5 +1,4 @@
 import type { RulesConfig } from '@eslint/core';
-import { JSON_RULES } from './json-rules.js';
 
 const TRAILING_ROOT_KEYS: readonly string[] = [
   'scripts',
@@ -23,8 +22,8 @@ const TRAILING_ROOT_KEYS: readonly string[] = [
   'resolutions',
 ];
 
+// In addition to `json-rules.ts`:
 export const PACKAGE_JSON_RULES: Readonly<RulesConfig> = {
-  ...JSON_RULES,
   'jsonc/sort-keys': [
     'error',
 
@@ -47,6 +46,9 @@ export const PACKAGE_JSON_RULES: Readonly<RulesConfig> = {
 
     // scripts: NPM built-ins first
     { order: ['build', 'start', 'stop', 'test', { order: { natural: true, type: 'asc' } }], pathPattern: 'scripts' },
+
+    // dependencies, devDependencies: `natural: false` to match `npm install`.
+    { order: { natural: false, type: 'asc' }, pathPattern: '^d(?:evD)?ependencies$' },
 
     // Everything else
     { order: { natural: true, type: 'asc' }, pathPattern: '.*' },

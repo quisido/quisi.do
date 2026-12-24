@@ -15,7 +15,7 @@
     "editor.defaultFormatter": "dbaeumer.vscode-eslint",
   },
   "[markdown]": {
-    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
   },
   "[scss]": {
     "editor.defaultFormatter": "dbaeumer.vscode-eslint",
@@ -79,21 +79,21 @@
     { "pattern": "packages/*" },
   ],
   "files.associations": {
+    "**/*.code-workspace": "jsonc",
+    "**/.aiexclude": "ignore",
     "**/.devcontainer/*.json": "jsonc",
+    "**/.hintrc": "jsonc",
     "**/.vscode/*.json": "jsonc",
     "**/config/api-extractor.json": "jsonc",
-    "**/.aiexclude": "ignore",
-    "**/.hintrc": "jsonc",
-    "**/*.code-workspace": "jsonc",
     "**/hintrc.*.json": "jsonc",
   },
   "files.eol": "\n",
   "files.watcherExclude": {
-    "**/_site/": true,
     "**/.cache/": true,
     "**/.git/": true,
     "**/.tests/": true,
     "**/.wrangler/": true,
+    "**/_site/": true,
     "**/dist/": true,
     "**/node_modules/": true,
     "packages/": true,
@@ -118,11 +118,11 @@
   "json.schemas": [
     {
       "fileMatch": [
+        "**/*.code-workspace",
         "**/.devcontainer/*.json",
+        "**/.hintrc",
         "**/.vscode/*.json",
         "**/config/api-extractor.json",
-        "**/.hintrc",
-        "**/*.code-workspace",
         "**/hintrc.*.json",
       ],
       "schema": {
@@ -151,7 +151,6 @@
   "scss.format.newlineBetweenRules": true,
   "scss.format.spaceAroundSelectorSeparator": true,
   "search.exclude": {
-    "**/_site/": true,
     "**/.attach_pid*": true,
     "**/.cache/": true,
     "**/.git/": true,
@@ -159,6 +158,7 @@
     "**/.nyc_output/": true,
     "**/.tests/": true,
     "**/.wrangler/": true,
+    "**/_site/": true,
     "**/dist/": true,
     "**/lighthouse.report.*": true,
     "**/node_modules/": true,
@@ -167,5 +167,6 @@
   "stylelint.configFile": "./packages/saas/.stylelintrc.ts",
   "terminal.integrated.shellIntegration.enabled": true,
   "vitest.shellType": "terminal",
+  "yaml.disableSchemaDetection": ["**/.github/workflows/*.yml"],
   "yaml.keyOrdering": false,
 }

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../schemas/github-action.jsonc
+# yaml-language-server: $schema=../../../schemas/github-action.json
 name: Datadog Sourcemaps
 description: Uploads sourcemaps to Datadog for better error tracking
 

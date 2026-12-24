@@ -11,11 +11,13 @@ import { PACKAGE_JSON_RULES } from './rules/package-json-rules.js';
 import { RULES } from './rules/rules.js';
 import { TEST_RULES } from './rules/test-rules.js';
 import { TYPESCRIPT_RULES } from './rules/typescript-rules.js';
+import { VSCODE_MCP_RULES } from './rules/vscode-mcp.js';
 import { SETTINGS } from './settings.js';
 import { TYPESCRIPT_IMPORT_X_RESOLVER_NEXT } from './typescript-import-x-resolver-next.js';
 
 const D_TS_RULES: Readonly<RulesConfig> = {
   'import-x/no-default-export': 'off',
+  'import-x/no-unused-modules': 'off',
   'import-x/unambiguous': 'off',
   'init-declarations': 'off',
 };
@@ -26,11 +28,12 @@ const IGNORES: readonly string[] = [
   '**/.wrangler/',
   '**/coverage/',
   '**/node_modules/',
+  '**/package-lock.json',
   '**/*.tsbuildinfo',
 ];
 
 const JSONC_JSON_FILES: readonly string[] = ['.devcontainer/*.json', '.vscode/*.json', 'tsconfig.json'];
-
+const JSON_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = { parserOptions: { ecmaFeatures: {} }, sourceType: 'module' };
 const JSONC_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = { allowTrailingCommas: true, parser: jsoncParser };
 
 const LINTER_OPTIONS: ReadonlyDeep<LinterOptionsConfig> = {
@@ -46,9 +49,8 @@ const TYPESCRIPT_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = {
   sourceType: 'module',
 };
 
-const TYPESCRIPT_SETTINGS: Readonly<SettingsConfig> = { 'import-x/resolver-next': [TYPESCRIPT_IMPORT_X_RESOLVER_NEXT] };
-
 const AGENT_LINTER_OPTIONS: ReadonlyDeep<LinterOptionsConfig> = { ...LINTER_OPTIONS, noInlineConfig: true };
+const TYPESCRIPT_SETTINGS: Readonly<SettingsConfig> = { 'import-x/resolver-next': [TYPESCRIPT_IMPORT_X_RESOLVER_NEXT] };
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   { ignores: [...IGNORES] },
@@ -57,21 +59,15 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   // JSON
   {
     files: ['**/*.json'],
-    ignores: ['**/package.json', ...JSONC_JSON_FILES],
+    ignores: [...JSONC_JSON_FILES],
     language: 'json/json',
-    languageOptions: { parserOptions: { ecmaVersion: 'latest' } },
+    languageOptions: JSON_LANGUAGE_OPTIONS,
     name: 'quactory/json',
     rules: JSON_RULES,
   },
 
   // JSON - package.json
-  {
-    files: ['**/package.json'],
-    language: 'json/json',
-    languageOptions: { parserOptions: { ecmaVersion: 'latest' } },
-    name: 'quactory/package-json',
-    rules: PACKAGE_JSON_RULES,
-  },
+  { files: ['**/package.json'], name: 'quactory/package-json', rules: PACKAGE_JSON_RULES },
 
   // JSONC
   {
@@ -81,6 +77,9 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
     name: 'quactory/jsonc',
     rules: JSONC_RULES,
   },
+
+  // JSONC - .vscode/mcp.json
+  { files: ['**/.vscode/mcp.json'], name: 'quactory/vscode-mcp', rules: VSCODE_MCP_RULES },
 
   // TypeScript
   {

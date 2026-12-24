@@ -1,30 +1,9 @@
-/**
- * This entire file exists just to change
- * `/definitions/runs-composite/properties/steps/items/properties/with` to
- * support `additionalProperties: true`.
- * @see https://raw.githubusercontent.com/SchemaStore/schemastore/refs/heads/master/src/schemas/json/github-action.json
- */
 {
-  "$comment": "https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions",
+  "$comment": "https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions. This copy exists only to pin additionalProperties: true on /definitions/runs-composite/properties/steps/items/properties/with; everything else is offloaded to https://www.schemastore.org/github-action.json.",
   "$id": "@quisido/quisi.do/github-action.json",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": false,
   "definitions": {
-    "expressionSyntax": {
-      "$ref": "https://www.schemastore.org/github-action.json#/definitions/expressionSyntax"
-    },
-    "outputs": {
-      "$ref": "https://www.schemastore.org/github-action.json#/definitions/outputs"
-    },
-    "outputs-composite": {
-      "$ref": "https://www.schemastore.org/github-action.json#/definitions/outputs-composite"
-    },
-    "post-if": {
-      "$ref": "https://www.schemastore.org/github-action.json#/definitions/post-if"
-    },
-    "pre-if": {
-      "$ref": "https://www.schemastore.org/github-action.json#/definitions/pre-if"
-    },
     "runs-composite": {
       "$comment": "https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions#runs-for-composite-actions",
       "additionalProperties": false,
@@ -36,8 +15,29 @@
           "items": {
             "additionalProperties": false,
             "oneOf": [
-              { "required": ["run", "shell"] },
-              { "required": ["uses"] }
+              {
+                "properties": {
+                  "run": true,
+                  "shell": true,
+                  "uses": false,
+                  "with": false
+                },
+                "required": [
+                  "run",
+                  "shell"
+                ]
+              },
+              {
+                "properties": {
+                  "run": false,
+                  "shell": false,
+                  "uses": true,
+                  "working-directory": false
+                },
+                "required": [
+                  "uses"
+                ]
+              }
             ],
             "properties": {
               "continue-on-error": {
@@ -66,8 +66,6 @@
               },
               "with": {
                 "$comment": "https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions#runsstepswith",
-
-                // This entire file exists just to change this one property.
                 "additionalProperties": true,
                 "description": "A map of the input parameters defined by the action. Each input parameter is a key/value pair. Input parameters are set as environment variables. The variable is prefixed with INPUT_ and converted to upper case.",
                 "type": "object"
@@ -84,23 +82,17 @@
           "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-composite/properties/using"
         }
       },
-      "required": ["using", "steps"],
+      "required": [
+        "using",
+        "steps"
+      ],
       "type": "object"
-    },
-    "runs-docker": {
-      "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-docker"
-    },
-    "runs-javascript": {
-      "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-javascript"
-    },
-    "stringContainingExpressionSyntax": {
-      "$ref": "https://www.schemastore.org/github-action.json#/definitions/stringContainingExpressionSyntax"
     }
   },
   "else": {
     "properties": {
       "outputs": {
-        "$ref": "#/definitions/outputs"
+        "$ref": "https://www.schemastore.org/github-action.json#/definitions/outputs"
       }
     }
   },
@@ -111,7 +103,8 @@
           "using": {
             "const": "composite"
           }
-        }
+        },
+        "type": "object"
       }
     }
   },
@@ -137,22 +130,26 @@
     "runs": {
       "oneOf": [
         {
-          "$ref": "#/definitions/runs-javascript"
+          "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-javascript"
         },
         {
           "$ref": "#/definitions/runs-composite"
         },
         {
-          "$ref": "#/definitions/runs-docker"
+          "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-docker"
         }
       ]
     }
   },
-  "required": ["name", "description", "runs"],
+  "required": [
+    "name",
+    "description",
+    "runs"
+  ],
   "then": {
     "properties": {
       "outputs": {
-        "$ref": "#/definitions/outputs-composite"
+        "$ref": "https://www.schemastore.org/github-action.json#/definitions/outputs-composite"
       }
     }
   },

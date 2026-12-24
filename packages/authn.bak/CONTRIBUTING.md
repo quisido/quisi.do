@@ -1,8 +1,5 @@
 # Contributing
 
-Run `npm --workspace=packages/authn run local:init` to install a local instance
-of the D1 database.
-
 Local authentication also requires `JWT_ENCRYPTION_SECRET` in the uncommitted
 `.dev.vars` file, containing a base64url-encoded random 32-byte key. Generate it
 with a cryptographic random-number generator; do not use the public test key.

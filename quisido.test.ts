@@ -1,24 +1,26 @@
 import { readFile } from 'node:fs/promises';
 
 import { assert, describe, expect, it } from 'vitest';
-import parseJsonc from './utils/parse-jsonc.js';
+import { parseJsonc } from './src/parse-jsonc.js';
+
+const shouldMatchVSCodeSettings = ([key]: readonly [string, unknown]): boolean => key !== 'files.exclude';
 
 const codeWorkspaceBuffer: Buffer = await readFile('quisido.code-workspace');
 const codeWorkspace: unknown = parseJsonc(codeWorkspaceBuffer.toString());
 const vsCodeSettingsBuffer: Buffer = await readFile('.vscode/settings.json');
 const vsCodeSettings: unknown = parseJsonc(vsCodeSettingsBuffer.toString());
 
-const isNotFilesExclude = ([key]: readonly [string, unknown]): boolean => key !== 'files.exclude';
+assert(typeof codeWorkspace === 'object' && codeWorkspace !== null, 'Expected Code Workspace to be an object.');
 
-describe('VS Code workspace', (): void => {
+describe('Code Workspace', (): void => {
   describe('settings', (): void => {
-    assert(typeof codeWorkspace === 'object' && codeWorkspace !== null);
-    assert('settings' in codeWorkspace);
-    const { settings } = codeWorkspace;
-    assert(typeof settings === 'object' && settings !== null);
+    assert('settings' in codeWorkspace, 'Expected Code Workspace to have a "settings" property.');
 
-    it.each(Object.entries(settings).filter(isNotFilesExclude))(
-      'should match the VS Code root directory "%s" setting',
+    const { settings } = codeWorkspace;
+    assert(typeof settings === 'object' && settings !== null, 'Expected Code Workspace "settings" to be an object.');
+
+    it.each(Object.entries(settings).filter(shouldMatchVSCodeSettings))(
+      'matches VS Code\'s "%s" setting',
       (key: string, value: unknown): void => {
         expect(vsCodeSettings).toHaveProperty([key], value);
       },

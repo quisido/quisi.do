@@ -51,7 +51,7 @@
     "url": "git+https://github.com/quisido/quisi.do.git"
   },
   "dependencies": {
-    "fmrs": "*"
+    "fmrs": "^3.0.0"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
