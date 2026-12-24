@@ -2,7 +2,7 @@ import type { LanguageOptions, LinterOptionsConfig, RulesConfig, SettingsConfig 
 import * as typescriptEslintParser from '@typescript-eslint/parser';
 import type { ConfigObject } from 'eslint/config';
 import * as jsoncParser from 'jsonc-eslint-parser';
-import type { ReadonlyDeep } from '../readonly-deep.js';
+import type { ReadonlyDeep } from '../types/readonly-deep.js';
 import { PLUGINS } from './plugins.js';
 import { AGENT_TYPESCRIPT_RULES } from './rules/agent-typescript-rules.js';
 import { JSON_RULES } from './rules/json-rules.js';

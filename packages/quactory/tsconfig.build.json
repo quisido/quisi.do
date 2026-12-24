@@ -1,21 +1,21 @@
 {
   "compilerOptions": {
     "declaration": true,
+    "declarationDir": "out",
     "declarationMap": true,
     "noEmit": false,
+    "outDir": "out",
+    "rootDir": "src",
     "skipLibCheck": true,
     "sourceMap": true,
     "sourceRoot": "https://github.com/quisido/quisi.do/raw/main/packages/quactory/",
   },
   "exclude": [
-    "**/*.test.ts",
-    "eslint.config.ts",
-    "node_modules/",
-    "prettier.config.ts",
-    "test/",
+    "src/**/*.test.ts",
   ],
   "extends": "./tsconfig.json",
   "include": [
-    "**/*.ts",
+    "src/**/*.ts",
+    "types/**/*.ts",
   ],
 }

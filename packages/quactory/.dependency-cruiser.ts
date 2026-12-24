@@ -1,1 +1,1 @@
-export { default } from './dependency-cruiser/index.js';
+export { default } from './src/dependency-cruiser/index.js';

@@ -1,6 +1,6 @@
 import type { Plugin, RuleDefinition } from '@eslint/core';
 import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin';
-import type { ReadonlyDeep } from '../readonly-deep.js';
+import type { ReadonlyDeep } from '../types/readonly-deep.js';
 
 type PluginRules = Readonly<Record<string, Readonly<RuleDefinition>>>;
 type TypeScriptPluginRule = ReadonlyDeep<(typeof typescriptEslintPlugin)['rules'][string]>;

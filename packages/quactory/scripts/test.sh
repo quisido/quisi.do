@@ -3,13 +3,15 @@
 set -Eeuo pipefail;
 
 npx eslint --cache --cache-strategy content --quiet .;
-# Since build files are sibling to source files, Knip resolves TypeScript's `.js` imports literally.
-npm run clean && npx knip && npm run build;
+npx knip;
 npx markdownlint --dot --ignore-path ".gitignore" --quiet "**/*.md";
 npx vitest run;
 
+# If a Semgrep token exists, scan with `--pro`.
 if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
   semgrep scan --matching-explanations --pro --quiet --strict .;
+
+# If a Semgrep token does not exist, run a CI check from the repository root.
 else
   (
     cd "$(git rev-parse --show-toplevel)";

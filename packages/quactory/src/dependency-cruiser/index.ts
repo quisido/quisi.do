@@ -42,10 +42,10 @@ const OPTIONS: Readonly<ICruiseOptions> = {
 
 const CONFIG: Readonly<IConfiguration> = { forbidden: [...FORBIDDEN], options: OPTIONS };
 
-export default CONFIG;
 export {
   CIRCULAR,
   COULD_NOT_RESOLVE,
+  CONFIG as default,
   DEPRECATED,
   DO_NOT_FOLLOW_PATHS,
   FORBIDDEN,

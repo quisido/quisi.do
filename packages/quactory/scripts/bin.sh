@@ -7,7 +7,8 @@ usage() {
 Usage: quactory <command>
 
 Commands:
-  fix  Automatically fix linting issues
+  fix   Automatically fix linting issues
+  test  Run linting, type checking, and unit tests
 
 Options:
   -h, --help     Show this help message
@@ -20,6 +21,16 @@ case "${1:-}" in
   # quactory fix
   fix)
     bash "${QUACTORY_SCRIPTS}/fix.sh";
+    ;;
+
+  # quactory test
+  test)
+    npx dependency-cruiser --cache --cache-strategy content .;
+    npx eslint --cache --cache-strategy content --quiet .;
+    npx knip;
+    npx markdownlint --dot --ignore-path ".gitignore" --quiet "**/*.md";
+    npx tsc;
+    npx vitest run;
     ;;
 
   # quactory --help

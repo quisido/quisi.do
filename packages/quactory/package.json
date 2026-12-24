@@ -18,37 +18,37 @@
   },
   "exports": {
     "./assert": {
-      "types": "./assert.d.ts",
-      "default": "./assert.js"
+      "types": "./out/assert.d.ts",
+      "default": "./out/assert.js"
     },
     "./dependency-cruiser": {
-      "types": "./dependency-cruiser/index.d.ts",
-      "default": "./dependency-cruiser/index.js"
+      "types": "./out/dependency-cruiser/index.d.ts",
+      "default": "./out/dependency-cruiser/index.js"
     },
     "./eslint-config": {
-      "types": "./eslint-config/index.d.ts",
-      "default": "./eslint-config/index.js"
+      "types": "./out/eslint-config/index.d.ts",
+      "default": "./out/eslint-config/index.js"
     },
     "./markdownlint": {
-      "default": "./markdownlint/index.jsonc"
+      "default": "./src/markdownlint/index.jsonc"
     },
     "./package.json": {
       "default": "./package.json"
     },
     "./prettier-config": {
-      "types": "./prettier.config.d.ts",
-      "default": "./prettier.config.js"
+      "types": "./out/prettier.config.d.ts",
+      "default": "./out/prettier.config.js"
     },
     "./readonly-deep": {
-      "types": "./readonly-deep.d.ts",
-      "default": "./readonly-deep.js"
+      "types": "./out/readonly-deep.d.ts",
+      "default": "./out/readonly-deep.js"
     },
     "./tsconfig.json": {
-      "default": "./tsconfig.json"
+      "default": "./src/tsconfig.json"
     },
     "./vitest-config": {
-      "types": "./vitest-config/index.d.ts",
-      "default": "./vitest-config/index.js"
+      "types": "./out/vitest-config/index.d.ts",
+      "default": "./out/vitest-config/index.js"
     }
   },
   "funding": {

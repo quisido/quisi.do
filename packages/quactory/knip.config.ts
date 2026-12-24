@@ -1,9 +1,16 @@
 import type { KnipConfiguration } from 'knip';
 
 const CONFIG: Readonly<KnipConfiguration> = {
-  entry: ['assert.ts', '.dependency-cruiser.ts'],
+  entry: [
+    'src/dependency-cruiser/index.ts',
+    'src/eslint-config/index.ts',
+    'src/vitest-config/index.ts',
+    'src/assert.ts',
+    '.dependency-cruiser.ts',
+  ],
   ignoreBinaries: ['dot'],
-  ignoreDependencies: ['tslib'],
+  ignoreDependencies: ['markdownlint', 'tslib'],
+  includeEntryExports: false,
   project: ['**/*.ts'],
   treatConfigHintsAsErrors: true,
   treatTagHintsAsErrors: true,
