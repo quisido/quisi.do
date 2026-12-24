@@ -5,7 +5,10 @@ import { defineESLintConfig, type ESLintConfig } from 'quisido';
 
 const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
   // Configuration files
-  { files: ['eslint.config.ts', 'prettier.config.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
+  {
+    files: ['eslint.config.ts', 'prettier.config.ts', 'vitest.config.ts'],
+    rules: { 'import-x/no-unused-modules': 'off' },
+  },
 
   // Plugins: react-compiler, react-hooks, react-refresh
   {
@@ -22,6 +25,9 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
       'react-refresh/only-export-components': 'error',
     },
   },
+
+  // Test files
+  { files: ['**/*.test.ts', '**/*.test.tsx'], rules: { 'import-x/no-unused-modules': 'off' } },
 );
 
 export default CONFIG;

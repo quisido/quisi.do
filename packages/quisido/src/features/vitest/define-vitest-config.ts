@@ -4,9 +4,7 @@ import type QuisidoUserConfig from './quisido-user-config.js';
 
 const getDisableReports = (): boolean => process.env['VITEST_VSCODE'] === 'true';
 
-export { type default as QuisidoUserConfig } from './quisido-user-config.js';
-
-export interface Options extends QuisidoUserConfig {
+interface Options extends QuisidoUserConfig {
   /**
    * Optimize test run speed by disabling reports when they are not needed, e.g.
    * when the test suite is being ran by a VS Code extension.

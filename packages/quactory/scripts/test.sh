@@ -15,6 +15,7 @@ if semgrep show identity >/dev/null 2>&1; then
     --config p/secrets \
     --config p/typescript \
     --pro \
+    --quiet \
     --strict \
     .;
 else
@@ -23,6 +24,7 @@ else
     --config p/nodejs \
     --config p/secrets \
     --config p/typescript \
+    --quiet \
     --strict \
     .;
 fi;

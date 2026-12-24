@@ -2,7 +2,10 @@ import { defineESLintConfig, type ESLintConfig } from 'quisido';
 
 const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
   // Configuration files
-  { files: ['eslint.config.ts', 'prettier.config.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
+  {
+    files: ['eslint.config.ts', 'lighthouse.config.ts', 'prettier.config.ts', 'vite.config.ts', 'vitest.config.ts'],
+    rules: { 'import-x/no-unused-modules': 'off' },
+  },
 
   // TypeScript
   {
@@ -13,6 +16,12 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
       'no-warning-comments': 'warn',
     },
   },
+
+  // TypeScript declaration files
+  { files: ['**/*.d.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
+
+  // Test files
+  { files: ['**/*.test.ts', 'tests/**'], rules: { 'import-x/no-unused-modules': 'off' } },
 
   // Game Engine
   {

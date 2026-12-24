@@ -8,6 +8,7 @@ export type BrowserGameAction =
   | GameAction<'keyup', KeyboardEvent>
   | GameAction<'tap', TapPayload>;
 
+// eslint-disable-next-line import-x/no-unused-modules
 export interface ButtonPayload {
   readonly button: 'A' | 'B' | 'X' | 'Y' | 'L' | 'R' | 'Start' | 'Select';
   readonly pressed: boolean;
@@ -15,6 +16,7 @@ export interface ButtonPayload {
   readonly value: number;
 }
 
+// eslint-disable-next-line import-x/no-unused-modules
 export interface TapPayload {
   readonly x: number;
   readonly y: number;

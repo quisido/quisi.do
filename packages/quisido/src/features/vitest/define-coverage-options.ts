@@ -4,9 +4,7 @@ import { type CoverageOptions } from 'vitest/node';
 import defineThresholds from './define-thresholds.js';
 import { EXCLUDE } from './exclude.js';
 
-export { type CoverageOptions } from 'vitest/node';
-
-export interface IstanbulCoverageOptions extends CoverageOptions {
+interface IstanbulCoverageOptions extends CoverageOptions {
   readonly provider: 'istanbul';
 }
 
