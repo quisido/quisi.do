@@ -1,0 +1,8 @@
+/.git/
+/.tests/
+/.wrangler/
+/dist/
+/node_modules/
+/packages/
+/.eslintcache
+/tsconfig.build.tsbuildinfo

@@ -6,8 +6,23 @@ eslint --cache --cache-strategy content --fix --quiet .;
 npx markdownlint --dot --fix --ignore-path ".gitignore" --quiet "**/*.md";
 
 # Semgrep
-if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
-  semgrep scan --autofix --matching-explanations --pro --quiet --strict .;
+if semgrep show identity >/dev/null 2>&1; then
+  semgrep scan \
+    --autofix \
+    --config p/javascript \
+    --config p/nodejs \
+    --config p/secrets \
+    --config p/typescript \
+    --pro \
+    --strict \
+    .;
 else
-  semgrep scan --autofix --matching-explanations --quiet --strict .;
+  semgrep scan \
+    --autofix \
+    --config p/javascript \
+    --config p/nodejs \
+    --config p/secrets \
+    --config p/typescript \
+    --strict \
+    .;
 fi;

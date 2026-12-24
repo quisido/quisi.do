@@ -12,7 +12,15 @@ npx vitest run;
 
 # Semgrep
 if [[ -n "${SEMGREP_APP_TOKEN:-}" ]]; then
-  semgrep scan --matching-explanations --pro --quiet --strict .;
+  semgrep scan \
+    --config p/javascript \
+    --config p/nodejs \
+    --config p/secrets \
+    --config p/typescript \
+    --pro \
+    --quiet \
+    --strict \
+    .;
 else
   (
     cd "$(git rev-parse --show-toplevel)";
