@@ -86,7 +86,6 @@
     "jiti": "^2.7.0",
     "jsonc-eslint-parser": "^3.3.2",
     "jsonc-parser": "^3.3.1",
-    "prettier": "^3.10.3",
     "publint": "^0.3.25",
     "typescript-eslint": "^8.77.0",
     "vite": "^8.4.5",
@@ -101,6 +100,7 @@
     "eslint": "^10.15.0",
     "knip": "^6.57.0",
     "markdownlint": "^0.42.2",
+    "prettier": "^3.10.3",
     "quactory": "*",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.0.1"

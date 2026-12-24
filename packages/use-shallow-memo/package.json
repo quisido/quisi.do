@@ -68,6 +68,7 @@
     "eslint-plugin-react-refresh": "^0.5.7",
     "knip": "^6.57.0",
     "markdownlint": "^0.42.2",
+    "prettier": "^3.10.3",
     "quactory": "*",
     "quisido": "*",
     "react": "^19.3.1",

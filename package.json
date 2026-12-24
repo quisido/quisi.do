@@ -15,6 +15,7 @@
     "browserslist:update-db": "browserslist --update-db",
     "clean": "rimraf .cache .tests dist node_modules",
     "csp": "npm --workspace csp start",
+    "fix": "bash ./scripts/fix.sh",
     "fmrs": "npm --workspace fmrs start",
     "game": "npm --workspace game start",
     "knip": "knip",

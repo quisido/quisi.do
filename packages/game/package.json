@@ -58,6 +58,7 @@
     "jsdom": "^31.0.1",
     "knip": "^6.57.0",
     "lighthouse": "^13.6.0",
+    "prettier": "^3.10.3",
     "quactory": "*",
     "quisido": "*",
     "rimraf": "^6.1.4",
