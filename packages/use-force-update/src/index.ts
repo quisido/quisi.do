@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 
 // referential inequality triggers re-render
-const createNewObject = (): Record<string, never> => ({});
+const createNewObject = (): Readonly<Record<string, never>> => ({});
 
 export default function useForceUpdate(): () => void {
   const [, setValue] = useState<Record<string, never>>(createNewObject);

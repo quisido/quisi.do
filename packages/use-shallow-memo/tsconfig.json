@@ -4,25 +4,25 @@
     "jsx": "react-jsxdev",
     "lib": [
       "DOM",
-      "ESNext"
+      "ESNext",
     ],
     "outDir": "dist",
     "rootDir": ".",
-    "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo"
+    "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo",
   },
   "extends": "quisido/tsconfig.json",
   "include": [
-    "src/",
     "*.json",
+    "*.ts",
     ".*.ts",
-    "*.ts"
+    "src/",
   ],
   "references": [
     {
-      "path": "../fmrs/tsconfig.build.json"
+      "path": "../fmrs/tsconfig.build.json",
     },
     {
-      "path": "../quisido/tsconfig.build.json"
-    }
-  ]
+      "path": "../quisido/tsconfig.build.json",
+    },
+  ],
 }

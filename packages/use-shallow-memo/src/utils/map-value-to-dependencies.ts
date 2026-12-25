@@ -13,5 +13,5 @@ export default function mapValueToDependencies(
 
   return Object.entries(value)
     .sort(sortEntriesByKey)
-    .flatMap(([key, value]: readonly [string, unknown]): readonly unknown[] => [key, value]);
+    .flatMap(([key, entryValue]: readonly [string, unknown]): readonly unknown[] => [key, entryValue]);
 }

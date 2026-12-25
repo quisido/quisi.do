@@ -26,7 +26,6 @@ export default class TextInstance implements Instance<TextProps, BrowserTextInst
     // this.#props = props;
   }
 
-  // eslint-disable-next-line class-methods-use-this
   public update(_prevProps: TextProps, _nextProps: TextProps): void {
     // this.#props = nextProps;
   }

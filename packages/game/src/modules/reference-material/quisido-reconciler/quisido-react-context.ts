@@ -20,7 +20,6 @@ const QuisidoReactContext: QuisidoReactContextConstructor = function createQuisi
   return context;
 } as unknown as QuisidoReactContextConstructor;
 
-// eslint-disable-next-line import-x/no-unused-modules
 export type { QuisidoReactContextConstructor, QuisidoReactContextInstance, QuisidoReactContextOptions };
 
 export default QuisidoReactContext;

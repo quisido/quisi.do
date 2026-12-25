@@ -95,7 +95,7 @@ export default class DrawImageInstance implements Instance<DrawImageProps, Brows
     return this.#dimensions;
   }
 
-  #handleCanvasImageSourceError = (): void => {
+  readonly #handleCanvasImageSourceError = (): void => {
     this.#canvasImageSource = EMPTY_OFFSCREEN_CANVAS;
   };
 
@@ -138,7 +138,7 @@ export default class DrawImageInstance implements Instance<DrawImageProps, Brows
     };
   }
 
-  #render = (): void => {
+  readonly #render = (): void => {
     for (const callback of this.#renderCallbacks) {
       callback();
     }

@@ -30,6 +30,10 @@
     "types": "./dist/index.d.ts",
     "default": "./dist/index.js"
   },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/quisido"
+  },
   "keywords": [
     "formatting",
     "internationalization",
@@ -38,10 +42,6 @@
     "number-format",
     "react"
   ],
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/quisido"
-  },
   "repository": {
     "directory": "packages/number-format-react",
     "type": "git",
@@ -55,6 +55,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/ui": "^5.1.1",
     "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
     "eslint-plugin-react-compiler": "^19.1.0-rc.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",

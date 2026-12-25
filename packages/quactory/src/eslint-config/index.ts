@@ -24,9 +24,12 @@ const D_TS_RULES: Readonly<RulesConfig> = {
 
 const IGNORES: readonly string[] = [
   '**/_site/',
+  '**/.cache/',
   '**/.ruff_cache/',
+  '**/.tests/',
   '**/.wrangler/',
   '**/coverage/',
+  '**/dist/',
   '**/node_modules/',
   '**/.eslintcache',
   '**/package-lock.json',

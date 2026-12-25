@@ -7,6 +7,9 @@ import { CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 const CONFIG: readonly ConfigObject[] = [
   ...DEFAULT_CONFIG,
 
+  // The public API is the default-exported hook.
+  { files: ['src/**/*.ts', 'src/**/*.tsx'], rules: { 'import-x/no-default-export': 'off' } },
+
   // Plugins: react-compiler, react-hooks, react-refresh
   {
     files: ['**/*.ts', '**/*.tsx'],

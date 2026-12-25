@@ -6,6 +6,6 @@ type ObjectKeys<T> = Extract<keyof T, string> | `${Extract<keyof T, number>}`;
  * @example
  * mapObjectToKeys({ a: 1, b: 2 });
  */
-export default function mapObjectToKeys<T extends object>(obj: T): readonly ObjectKeys<T>[] {
-  return Object.keys(obj) as readonly ObjectKeys<T>[];
+export default function mapObjectToKeys<T extends object>(obj: T): ReadonlyArray<ObjectKeys<T>> {
+  return Object.keys(obj).filter((key): key is ObjectKeys<T> => key in obj);
 }

@@ -1,4 +1,3 @@
-/* eslint-disable import-x/no-unused-modules */
 export { default as Game, type GameOptions } from './game.js';
 export { type default as GameAction } from './types/game-action.js';
 export { type GameComponent, type GameComponentProps } from './types/game-component.js';

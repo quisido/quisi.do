@@ -5,10 +5,9 @@ interface Options<T> {
   readonly typeOf?: symbol | undefined;
 }
 
-// eslint-disable-next-line import-x/no-unused-modules
 export default class QuisidoReactConsumerType<T> implements ReactConsumerType<T> {
-  #context: ReactContext<T>;
-  #typeof: symbol;
+  readonly #context: ReactContext<T>;
+  readonly #typeof: symbol;
 
   public constructor({ context, typeOf = Symbol.for('react.consumer') }: Options<T>) {
     this.#context = context;

@@ -9,7 +9,7 @@ const SECOND = 1;
 const THRICE = 3;
 const TWICE = 2;
 
-const forceUpdates: (() => void)[] = [];
+const forceUpdates: Array<() => void> = [];
 const TestComponent = (): null => {
   forceUpdates.push(useForceUpdate());
   return null;
@@ -22,39 +22,39 @@ describe('forceUpdate', () => {
   });
 
   it('should accept no parameters', (): void => {
-    const forceUpdate: (() => void) | undefined = forceUpdates[FIRST];
+    const forceUpdate: (() => void) | undefined = forceUpdates.at(FIRST);
     assert(forceUpdate !== undefined);
-    expect(forceUpdate.length).toBe(NONE);
+    expect(forceUpdate).toHaveLength(NONE);
   });
 
   it('should maintain the same reference', (): void => {
-    const forceUpdate: (() => void) | undefined = forceUpdates[FIRST];
+    const forceUpdate: (() => void) | undefined = forceUpdates.at(FIRST);
     assert(forceUpdate !== undefined);
 
     act((): void => {
       forceUpdate();
     });
 
-    expect(forceUpdates[FIRST]).toBe(forceUpdates[SECOND]);
+    expect(forceUpdates.at(FIRST)).toBe(forceUpdates.at(SECOND));
   });
 
   it('should update the component', (): void => {
-    const forceUpdate: (() => void) | undefined = forceUpdates[FIRST];
+    const forceUpdate: (() => void) | undefined = forceUpdates.at(FIRST);
     assert(forceUpdate !== undefined);
-    expect(forceUpdates.length).toBe(ONCE);
+    expect(forceUpdates).toHaveLength(ONCE);
 
     act((): void => {
       forceUpdate();
     });
 
-    expect(forceUpdates.length).toBe(TWICE);
-    const forceUpdate2: (() => void) | undefined = forceUpdates[FIRST];
+    expect(forceUpdates).toHaveLength(TWICE);
+    const forceUpdate2: (() => void) | undefined = forceUpdates.at(FIRST);
     assert(forceUpdate2 !== undefined);
 
     act((): void => {
       forceUpdate2();
     });
 
-    expect(forceUpdates.length).toBe(THRICE);
+    expect(forceUpdates).toHaveLength(THRICE);
   });
 });

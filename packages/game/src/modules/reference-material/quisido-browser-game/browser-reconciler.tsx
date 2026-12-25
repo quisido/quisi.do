@@ -57,7 +57,7 @@ export default class BrowserReconciler extends QuisidoReconciler<
   BrowserFamily,
   BrowserContainer
 > {
-  #containers = new WeakMap<HTMLCanvasElement, BrowserContainer>();
+  readonly #containers = new WeakMap<HTMLCanvasElement, BrowserContainer>();
 
   public constructor() {
     super({

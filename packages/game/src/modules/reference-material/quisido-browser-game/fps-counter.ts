@@ -1,4 +1,3 @@
-// eslint-disable-next-line import-x/no-unused-modules
 export default class FpsCounter {
   readonly #duration: number;
   readonly #frames: number[] = [];

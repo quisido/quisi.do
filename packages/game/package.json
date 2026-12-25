@@ -23,6 +23,10 @@
     "email": "game@quisi.do",
     "url": "https://github.com/quisido/quisi.do/issues"
   },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/quisido"
+  },
   "keywords": [
     "browser-game",
     "game-engine",
@@ -30,10 +34,6 @@
     "typescript",
     "vite"
   ],
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/quisido"
-  },
   "repository": {
     "directory": "packages/game",
     "type": "git",

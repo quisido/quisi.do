@@ -1,4 +1,4 @@
-/* eslint-disable max-lines, max-lines-per-function */
+/* eslint-disable max-lines */
 import { type Component, type ReactNode } from 'react';
 import createReactReconciler, {
   type BaseErrorInfo,
@@ -55,7 +55,7 @@ const defaultMaySuspendCommit = (): boolean => false;
 // config method, so the console is indexed dynamically.
 const pickConsoleMethod = (methodName: string): ((...args: unknown[]) => unknown) => {
   const consoleMethods = console as unknown as Record<string, undefined | ((...args: unknown[]) => unknown)>;
-  // eslint-disable-next-line no-console
+
   const logMethod = consoleMethods[methodName] ?? console.error;
 
   return logMethod.bind(console);
@@ -78,12 +78,12 @@ export default class QuisidoReconciler<
   Root extends Container<Txt, Family>,
 > implements Reconciler<Root, Family, Txt, SuspenseInstance, FormInstance, Family | Txt> {
   #currentEventPriority: EventPriority = NoEventPriority;
-  #initialChildrenFinalized = new WeakMap<Family, number>();
-  #instanceCreated = new WeakMap<WeakKey, number>();
+  readonly #initialChildrenFinalized = new WeakMap<Family, number>();
+  readonly #instanceCreated = new WeakMap<WeakKey, number>();
   readonly #removedInstances = new WeakSet<Family | Txt>();
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-arguments
   readonly #opaqueRoots = new WeakMap<Root, OpaqueRoot>();
-  #reconciler: Reconciler<Root, Family, Txt, SuspenseInstance, FormInstance, Family | Txt>;
+  readonly #reconciler: Reconciler<Root, Family, Txt, SuspenseInstance, FormInstance, Family | Txt>;
 
   public constructor(options: QuisidoReconcilerOptions<Type, Props, Txt, Family, Root>) {
     const reconciler = createReactReconciler<
@@ -191,7 +191,6 @@ export default class QuisidoReconciler<
         textInstance.update(oldText, newText);
       },
 
-      // eslint-disable-next-line max-params
       commitUpdate: (
         instance: Family,
         _type: Type,
@@ -204,7 +203,6 @@ export default class QuisidoReconciler<
         instance.update(prevProps, nextProps);
       },
 
-      // eslint-disable-next-line max-params
       createInstance: (
         type: Type,
         props: Props[Type],
@@ -501,7 +499,6 @@ export default class QuisidoReconciler<
       supportsMutation: true,
       supportsPersistence: false,
 
-      // eslint-disable-next-line max-params
       suspendInstance(_state: null, _instance: Family, _type: Type, _props: Props[Type]): void {
         // Do nothing.
       },
@@ -593,7 +590,6 @@ export default class QuisidoReconciler<
     instance.remove?.();
   }
 
-  // eslint-disable-next-line max-params
   public update(
     element: ReactNode,
     container: Root,
@@ -911,7 +907,6 @@ export default class QuisidoReconciler<
 export type FormInstance = never;
 export type SuspenseInstance = unknown;
 
-// eslint-disable-next-line import-x/no-unused-modules
 export interface QuisidoReconcilerOptions<
   Type extends string,
   Props extends Record<Type, object>,

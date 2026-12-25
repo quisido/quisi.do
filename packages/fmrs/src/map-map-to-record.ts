@@ -7,7 +7,9 @@ import mapMapToEntries from './map-map-to-entries.js';
  * @example
  * mapMapToRecord(new Map([['a', 1]]));
  */
-export default function mapMapToRecord<K extends number | string | symbol, V>(map: Map<K, V>): Record<K, V> {
-  const entries: readonly (readonly [K, V])[] = mapMapToEntries(map);
+export default function mapMapToRecord<K extends number | string | symbol, V>(
+  map: ReadonlyMap<K, V>,
+): Readonly<Record<K, V>> {
+  const entries: ReadonlyArray<readonly [K, V]> = mapMapToEntries(map);
   return mapEntriesToRecord(entries);
 }

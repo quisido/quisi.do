@@ -6,10 +6,10 @@
       "name": "Build",
       "outFiles": ["${workspaceFolder}/dist/**/*"],
       "request": "launch",
-      "runtimeArgs": ["run", "build"],
+      "runtimeArgs": [ "build","run"],
       "runtimeExecutable": "npm",
-      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
-      "type": "node"
+      "skipFiles": [ "**/node_modules/**","<node_internals>/**"],
+      "type": "node",
     },
     {
       "console": "integratedTerminal",
@@ -19,9 +19,9 @@
       "request": "launch",
       "runtimeArgs": ["run", "vitest"],
       "runtimeExecutable": "npm",
-      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
-      "type": "node"
-    }
+      "skipFiles": [ "**/node_modules/**","<node_internals>/**"],
+      "type": "node",
+    },
   ],
-  "version": "0.2.0"
+  "version": "0.2.0",
 }

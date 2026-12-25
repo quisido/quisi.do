@@ -35,7 +35,7 @@ export default class BrowserGame<State extends StringifiableRecord, Action> {
     this.#store.dispatch(action);
   }
 
-  #render = (state: State): void => {
+  readonly #render = (state: State): void => {
     const Game: FunctionComponent<State> = this.#Game;
 
     this.#reconciler.render(<Game {...state} />, this.#canvas, (error: Error): void => {

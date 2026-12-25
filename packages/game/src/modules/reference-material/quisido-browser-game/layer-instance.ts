@@ -17,7 +17,7 @@ const Y_COORDINATE_INDEX = 1;
 
 export default class LayerInstance implements Instance<LayerProps, BrowserTextInstance, BrowserFamily> {
   // Non-rendering siblings can still be insertion anchors.
-  readonly #children: (BrowserFamily | BrowserTextInstance)[] = [];
+  readonly #children: Array<BrowserFamily | BrowserTextInstance> = [];
   readonly #coordinates: Tuple<number>;
   readonly #dimensions: Tuple<number>;
   readonly #handleError: (error: Error) => void;
@@ -110,7 +110,7 @@ export default class LayerInstance implements Instance<LayerProps, BrowserTextIn
     this.#renderOffscreen();
   }
 
-  #renderOffscreen = (): void => {
+  readonly #renderOffscreen = (): void => {
     this.clear();
 
     const [width, height] = this.#dimensions;

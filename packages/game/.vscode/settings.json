@@ -4,15 +4,15 @@
     "cacheLocation": "./.cache/",
   },
   "files.watcherExclude": {
-    "_site/": true,
     ".cache/": true,
     ".tests/": true,
+    "_site/": true,
     "node_modules/": true,
   },
   "search.exclude": {
-    "_site/": true,
     ".cache/": true,
     ".tests/": true,
+    "_site/": true,
     "node_modules/": true,
     "vitest.config.ts.timestamp-*-*.mjs": true,
   },

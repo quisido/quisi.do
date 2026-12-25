@@ -9,6 +9,7 @@ const DEFAULT = '[object Object]';
  * values.map(toString);
  * const message = toString(value);
  */
+// eslint-disable-next-line sonarjs/no-built-in-override -- `toString` is `fmrs`'s public API name, mirroring `Object.prototype.toString`.
 export default function toString(value: unknown): string {
   if (typeof value === 'undefined') {
     return 'undefined';
@@ -28,7 +29,7 @@ export default function toString(value: unknown): string {
 
   if (isStringifiable(value)) {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-base-to-string
+      // eslint-disable-next-line @typescript-eslint/no-base-to-string -- The result is only used when it is a string.
       const str: unknown = value.toString();
       if (typeof str === 'string' && str !== DEFAULT) {
         return str;

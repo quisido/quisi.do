@@ -10,7 +10,7 @@ import noop from './noop.js';
 
 export default class BrowserContainer implements Container<BrowserTextInstance, BrowserFamily> {
   // Non-rendering siblings can still be insertion anchors.
-  readonly #children: (BrowserFamily | BrowserTextInstance)[] = [];
+  readonly #children: Array<BrowserFamily | BrowserTextInstance> = [];
   readonly #handleError: (error: Error) => void;
   readonly #renderingContext: CanvasRenderingContext2D;
   readonly #renderUnsubscriptions = new WeakMap<DrawImageInstance | LayerInstance, VoidFunction>();
@@ -68,7 +68,7 @@ export default class BrowserContainer implements Container<BrowserTextInstance, 
     this.#render();
   }
 
-  #render = (): void => {
+  readonly #render = (): void => {
     this.clear();
 
     for (const child of this.#children) {

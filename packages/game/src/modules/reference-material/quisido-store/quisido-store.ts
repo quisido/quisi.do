@@ -6,7 +6,6 @@ export interface Export<State> {
   readonly timestamp: number;
 }
 
-// eslint-disable-next-line import-x/no-unused-modules
 export interface Options<State, Action> {
   readonly initialState: State;
   readonly reducer: Reducer<State, Action>;

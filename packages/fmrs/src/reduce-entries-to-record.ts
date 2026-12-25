@@ -10,6 +10,6 @@ export default function reduceEntriesToRecord<K extends number | string | symbol
   [key, value]: readonly [K, V],
   // _currentIndex: number,
   // _arr: readonly (readonly [K, V])[],
-): Record<K, V> {
+): Readonly<Record<K, V>> {
   return { ...record, [key]: value };
 }

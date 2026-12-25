@@ -4,7 +4,7 @@ const mockConvertToBlob = (): Promise<Blob> => Promise.resolve(new Blob());
 const mockTransferToImageBitmap = (): ImageBitmap => new ImageBitmap();
 
 export default class MockOffscreenCanvas extends EventTarget implements OffscreenCanvas {
-  #canvas: HTMLCanvasElement;
+  readonly #canvas: HTMLCanvasElement;
   public convertToBlob: () => Promise<Blob> = mockConvertToBlob;
   public transferToImageBitmap: () => ImageBitmap = mockTransferToImageBitmap;
 

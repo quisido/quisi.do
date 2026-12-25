@@ -6,7 +6,7 @@ export interface BrowserGameOptions<State> extends GameOptions<State, BrowserGam
 }
 
 export default class BrowserGame<State> extends Game<State, BrowserGameAction> {
-  #canvasRenderingContext2D: CanvasRenderingContext2D;
+  readonly #canvasRenderingContext2D: CanvasRenderingContext2D;
 
   public constructor({ canvas, ...options }: BrowserGameOptions<State>) {
     const context: CanvasRenderingContext2D | null = canvas.getContext('2d');

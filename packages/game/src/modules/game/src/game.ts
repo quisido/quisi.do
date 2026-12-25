@@ -23,9 +23,9 @@ export interface GameOptions<GameState, Action extends GameAction> {
 }
 
 export default class Game<GameState, Action extends GameAction> {
-  readonly #entities: GameEntity<unknown, Action>[] = [];
+  readonly #entities: Array<GameEntity<unknown, Action>> = [];
   #lastTick: number;
-  #listeners = new ActionListeners<Action>();
+  readonly #listeners = new ActionListeners<Action>();
   readonly #maxLag: number;
   #nextEntityId: number = 1;
   readonly #now: () => number;

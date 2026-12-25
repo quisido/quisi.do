@@ -1,5 +1,5 @@
 import { defineVitestConfig, type VitestConfig } from 'quisido';
 
-const CONFIG: VitestConfig = defineVitestConfig({});
+const CONFIG: Readonly<VitestConfig> = defineVitestConfig({});
 
 export default CONFIG;

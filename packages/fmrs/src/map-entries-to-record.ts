@@ -17,7 +17,8 @@ const reduceEntriesToRecord = <K extends number | string | symbol, V>(
  * mapEntriesToRecord([['a', 1], ['b', 2]]);
  */
 export default function mapEntriesToRecord<K extends number | string | symbol, V>(
-  entries: readonly (readonly [K, V])[],
+  entries: ReadonlyArray<readonly [K, V]>,
 ): Record<K, V> {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions, @typescript-eslint/no-unsafe-type-assertion -- `{}` cannot be assigned to the generic `Record<K, V>` without a cast; the reducer's types carry the key and value types.
   return entries.reduce(reduceEntriesToRecord<K, V>, {} as Record<K, V>);
 }
