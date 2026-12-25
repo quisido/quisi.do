@@ -1,5 +1,5 @@
 import type { PropsWithChildren, ReactElement } from 'react';
-import { Document, Link } from '../components/design-system.js';
+import { Document, Link, Main } from '../components/design-system.js';
 import Authentication from './header-authentication.js';
 import classes from './page.module.scss';
 
@@ -18,7 +18,7 @@ export default function Page({ children }: Readonly<PropsWithChildren>): ReactEl
       }
       contentInfo={<span>&copy; {YEAR} quisi.do</span>}
     >
-      {children}
+      <Main>{children}</Main>
     </Document>
   );
 }

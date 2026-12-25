@@ -9,7 +9,7 @@ import PrivacyPolicy from '../features/privacy-policy.js';
 import Support from '../features/support.js';
 import TermsOfService from '../features/terms-of-service.js';
 
-export default function RoutesFeature(): ReactElement {
+export default function App(): ReactElement {
   return (
     <Routes>
       <Route path="/data/" element={<DataRetentionPolicy />} />

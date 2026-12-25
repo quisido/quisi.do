@@ -1,8 +1,5 @@
-export default function useSearch(): string {
-  const { search } = window.location;
-  if (search === '') {
-    return '';
-  }
+import { useLocation } from 'react-router';
 
-  return `?${search}`;
+export default function useSearch(): string {
+  return useLocation().search;
 }
