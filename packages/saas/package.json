@@ -78,7 +78,7 @@
     "dd-trace": "^6.27.0",
     "dependency-cruiser": "^18.9.1",
     "dotenv": "^18.0.10",
-    "eslint": "^10.15.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-compiler": "^19.1.0-rc.2",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -97,7 +97,7 @@
     "stylelint-config-standard-scss": "^18.0.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.8",
-    "vitest": "^5.0.1",
+    "vitest": "^5.1.2",
     "wait-on": "^9.5.1"
   },
   "overrides": {
