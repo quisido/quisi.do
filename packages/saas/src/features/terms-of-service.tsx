@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
+import Page from '../app/page.js';
 import { Main, Paragraph, Region } from '../components/design-system.js';
 import I18n from '../components/i18n.js';
 import useLocale from '../hooks/use-locale.js';
-import Page from './page.js';
 
 const LAST_UPDATED: Date = new Date('2024-03-21');
 

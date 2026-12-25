@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
+import Page from '../app/page.js';
 import { Main, Marquee, Region } from '../components/design-system.js';
-import Page from './page.js';
 
 const QUOTES = [
   'quisi.do will not be televised.',

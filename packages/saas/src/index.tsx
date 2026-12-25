@@ -1,10 +1,10 @@
 // eslint-disable-next-line import-x/no-unused-modules
 import { StrictMode } from 'react';
+import { ContextProviders } from './app/context-providers.js';
+import Effects from './app/effects.js';
+import Notifications from './app/notifications.js';
+import Routes from './app/routes.js';
 import { ROOT } from './constants/root.js';
-import { ContextProviders } from './features/context-providers.js';
-import Effects from './features/effects.js';
-import Notifications from './features/notifications.js';
-import Routes from './features/routes.js';
 
 ROOT.render(
   <StrictMode>

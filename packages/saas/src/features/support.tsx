@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
+import Page from '../app/page.js';
 import { Link, Main, Region } from '../components/design-system.js';
 import I18n from '../components/i18n.js';
-import Page from './page.js';
 
 /**
  * A "customer support" page is a feature of Stripe.

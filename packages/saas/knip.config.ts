@@ -5,7 +5,7 @@ const config: Readonly<KnipConfiguration> = {
     'scripts/*/index.ts',
     'scripts/*.ts',
     'src/**/*.e2e.ts',
-    'src/features/head.ts',
+    'src/app/head.ts',
     'src/index.scss',
     'src/index.tsx',
     '.dependency-cruiser.ts',

@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { useState } from 'react';
+import Page from '../app/page.js';
 import {
   AlertDialog,
   Article,
@@ -11,7 +12,6 @@ import {
   Paragraph,
   Region,
 } from '../components/design-system.js';
-import Page from './page.js';
 
 export default function DesignSystemDemo(): ReactElement {
   const [checked, setChecked] = useState(false);

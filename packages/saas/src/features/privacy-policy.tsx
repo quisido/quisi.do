@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
+import Page from '../app/page.js';
 import { Link, Main, Paragraph, Region } from '../components/design-system.js';
 import I18n from '../components/i18n.js';
-import Page from './page.js';
 
 /**
  * Developing a comprehensive privacy policy for an application is essential.
