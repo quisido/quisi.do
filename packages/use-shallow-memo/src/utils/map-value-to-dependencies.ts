@@ -1,6 +1,6 @@
 import { sortEntriesByKey } from 'fmrs';
 
-export default function mapValueToDependencies(
+export function mapValueToDependencies(
   value: boolean | null | number | object | string | undefined,
 ): readonly unknown[] {
   if (typeof value !== 'object') {

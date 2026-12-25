@@ -14,7 +14,7 @@ const mapChildrenToNumber = (children: number | string): number => {
   return children;
 };
 
-export default function NumberFormat({ children, locale, ...options }: Readonly<Props>): Readonly<ReactElement> {
+export function NumberFormat({ children, locale, ...options }: Readonly<Props>): Readonly<ReactElement> {
   const numberFormat: Intl.NumberFormat = new Intl.NumberFormat(locale, options);
 
   return <>{numberFormat.format(mapChildrenToNumber(children))}</>;

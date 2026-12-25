@@ -1,1 +1,1 @@
-export { default } from './hooks/use-shallow-memo.js';
+export { useShallowMemo as default } from './hooks/use-shallow-memo.js';

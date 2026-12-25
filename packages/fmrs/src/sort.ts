@@ -1,6 +1,6 @@
-import sortNumbers from './sort-numbers.js';
+import { sortNumbers } from './sort-numbers.js';
 // eslint-disable-next-line sonarjs/no-built-in-override -- Imports `fmrs`'s public `toString` helper; it does not override a built-in.
-import toString from './to-string.js';
+import { toString } from './to-string.js';
 
 /**
  * Sorts values by number when both are numeric, otherwise by their string form.
@@ -8,7 +8,7 @@ import toString from './to-string.js';
  * @example
  * values.sort(sort);
  */
-export default function sort(first: unknown, second: unknown): number {
+export function sort(first: unknown, second: unknown): number {
   if (typeof first === 'number' && typeof second === 'number') {
     return sortNumbers(first, second);
   }

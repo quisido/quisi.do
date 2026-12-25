@@ -4,6 +4,6 @@
  * @example
  * entries.map(mapEntryToValue);
  */
-export default function mapEntryToValue<T>([, value]: readonly [unknown, T]): T {
+export function mapEntryToValue<T>([, value]: readonly [unknown, T]): T {
   return value;
 }

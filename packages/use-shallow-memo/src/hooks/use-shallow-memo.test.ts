@@ -4,7 +4,7 @@ import useShallowMemo from '../index.js';
 
 const INITIAL_OBJECT = { boolean: true, number: 1234, string: 'string' };
 
-describe('useShallowMemo', (): void => {
+describe(useShallowMemo, (): void => {
   it('should memoize shallow objects', (): void => {
     const { rerender, result } = renderHook(useShallowMemo, { initialProps: INITIAL_OBJECT });
 

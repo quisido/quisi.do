@@ -1,5 +1,5 @@
-import mapEntriesToRecord from './map-entries-to-record.js';
-import mapMapToEntries from './map-map-to-entries.js';
+import { mapEntriesToRecord } from './map-entries-to-record.js';
+import { mapMapToEntries } from './map-map-to-entries.js';
 
 /**
  * Converts a `Map` into a record.
@@ -7,9 +7,7 @@ import mapMapToEntries from './map-map-to-entries.js';
  * @example
  * mapMapToRecord(new Map([['a', 1]]));
  */
-export default function mapMapToRecord<K extends number | string | symbol, V>(
-  map: ReadonlyMap<K, V>,
-): Readonly<Record<K, V>> {
+export function mapMapToRecord<K extends number | string | symbol, V>(map: ReadonlyMap<K, V>): Readonly<Record<K, V>> {
   const entries: ReadonlyArray<readonly [K, V]> = mapMapToEntries(map);
   return mapEntriesToRecord(entries);
 }

@@ -7,6 +7,6 @@
  * values.find(findString);
  * isString('hello');
  */
-export default function isString(value: unknown): value is string {
+export function isString(value: unknown): value is string {
   return typeof value === 'string';
 }

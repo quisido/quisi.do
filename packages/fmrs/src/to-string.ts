@@ -1,4 +1,4 @@
-import isStringifiable from './is-stringifiable.js';
+import { isStringifiable } from './is-stringifiable.js';
 
 const DEFAULT = '[object Object]';
 
@@ -10,7 +10,7 @@ const DEFAULT = '[object Object]';
  * const message = toString(value);
  */
 // eslint-disable-next-line sonarjs/no-built-in-override -- `toString` is `fmrs`'s public API name, mirroring `Object.prototype.toString`.
-export default function toString(value: unknown): string {
+export function toString(value: unknown): string {
   if (typeof value === 'undefined') {
     return 'undefined';
   }

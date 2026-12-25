@@ -4,6 +4,6 @@
  * @example
  * values.map(toIndex);
  */
-export default function toIndex(_value: unknown, index: number): number {
+export function toIndex(_value: unknown, index: number): number {
   return index;
 }

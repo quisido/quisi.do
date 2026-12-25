@@ -7,6 +7,6 @@
  * values.find(findPromise);
  * isPromise(Promise.resolve());
  */
-export default function isPromise(value: unknown): value is Promise<unknown> {
+export function isPromise(value: unknown): value is Promise<unknown> {
   return value instanceof Promise;
 }
