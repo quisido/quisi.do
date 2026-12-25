@@ -1,7 +1,7 @@
 import { StaticPathname } from '../constants/static-pathname.js';
 
-const PATHNAMES: Set<unknown> = new Set<unknown>(Object.values(StaticPathname));
+const PATHNAMES: ReadonlySet<unknown> = new Set<unknown>(Object.values(StaticPathname));
 
-export default function isStaticPathname(value: unknown): value is StaticPathname {
+export function isStaticPathname(value: unknown): value is StaticPathname {
   return PATHNAMES.has(value);
 }

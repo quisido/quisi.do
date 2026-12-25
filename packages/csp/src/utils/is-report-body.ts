@@ -1,8 +1,8 @@
 import { isNumber, isString } from 'fmrs';
-import type ReportBody from '../types/report-body.js';
-import optional from './optional.js';
+import { type ReportBody } from '../types/report-body.js';
+import { optional } from './optional.js';
 
-export default function isReportBody(value: unknown): value is ReportBody {
+export function isReportBody(value: unknown): value is ReportBody {
   return (
     typeof value === 'object' &&
     value !== null &&

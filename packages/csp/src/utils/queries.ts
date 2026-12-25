@@ -1,17 +1,19 @@
 import { type Tuple } from '../types/type.js';
 
-const mapResultToResults = ({ results }: D1Result<Record<string, unknown>>): Array<Record<string, unknown>> => results;
+const mapResultToResults = ({
+  results,
+}: Readonly<D1Result<Readonly<Record<string, unknown>>>>): ReadonlyArray<Readonly<Record<string, unknown>>> => results;
 
-export default async function queries<N extends number>(
+export async function queries<N extends number>(
   db: D1Database,
-  queries: Tuple<readonly [string, ...(readonly unknown[])], N>,
-): Promise<Tuple<Array<Record<string, unknown>>, N>> {
+  queryStatements: Tuple<readonly [string, ...(readonly unknown[])], N>,
+): Promise<ReadonlyArray<ReadonlyArray<Readonly<Record<string, unknown>>>>> {
   const mapQueryToPreparedStatement = ([queryStr, ...values]: readonly [
     string,
     ...(readonly unknown[]),
   ]): D1PreparedStatement => db.prepare(queryStr).bind(...values);
 
-  const preparedStatements: D1PreparedStatement[] = queries.map(mapQueryToPreparedStatement);
-  const results = await db.batch<Record<string, unknown>>(preparedStatements);
-  return results.map(mapResultToResults) as Tuple<Array<Record<string, unknown>>, N>;
+  const preparedStatements: readonly D1PreparedStatement[] = queryStatements.map(mapQueryToPreparedStatement);
+  const results: ReadonlyArray<D1Result<Readonly<Record<string, unknown>>>> = await db.batch([...preparedStatements]);
+  return results.map(mapResultToResults);
 }

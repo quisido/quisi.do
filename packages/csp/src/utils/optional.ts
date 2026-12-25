@@ -1,13 +1,14 @@
-const isKeyOf = <T extends object>(key: number | string | symbol, obj: T): key is keyof T => key in obj;
+const hasKey = <K extends number | string | symbol>(obj: object, key: K): obj is Record<K, unknown> => key in obj;
 
-export default function optional<K extends number | string | symbol, V>(
+export function optional<K extends number | string | symbol, V>(
   obj: object,
   key: K,
   validator: (value: unknown) => value is V,
 ): obj is Record<K, V | undefined> {
-  if (!isKeyOf(key, obj)) {
+  if (!hasKey(obj, key)) {
     return true;
   }
 
-  return validator(obj[key]);
+  const { [key]: value } = obj;
+  return validator(value);
 }

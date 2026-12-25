@@ -1,14 +1,14 @@
 import { StatusCode } from 'cloudflare-utils';
-import { toError, toString } from 'fmrs';
+import { toError } from 'fmrs';
 import { MetricName } from '../constants/metric-name.js';
 import { Permission } from '../constants/permission.js';
 import { SELECT_PERMISSION_FROM_KEYS, SELECT_USER_ID_FROM_PROJECTS } from '../constants/queries.js';
-import type CspFetchHandler from '../csp-fetch-handler.js';
-import type ReportBody from '../types/report-body.js';
+import type { CspFetchHandler } from '../csp-fetch-handler.js';
+import type { ReportBody } from '../types/report-body.js';
 import { type ReportBodyArray } from '../types/report-body-array.js';
-import CspResponse from '../utils/csp-response.js';
-import mapReportBodyToArray from '../utils/map-report-body-to-array.js';
-import parseReport from '../utils/parse-report.js';
+import { CspResponse } from '../utils/csp-response.js';
+import { mapReportBodyToArray } from '../utils/map-report-body-to-array.js';
+import { parseReport } from '../utils/parse-report.js';
 
 const EMPTY = 0;
 
@@ -33,7 +33,7 @@ INSERT INTO \`reports\` (
 const createSelects = (count: number): string =>
   new Array(count).fill('SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?').join(' UNION ALL ');
 
-export default async function handlePost(this: CspFetchHandler, projectId: number): Promise<Response> {
+export async function handlePost(this: CspFetchHandler, projectId: number): Promise<Response> {
   // Key
   const key: string | null = this.getRequestSearchParam('key');
   if (key === null) {
@@ -42,11 +42,14 @@ export default async function handlePost(this: CspFetchHandler, projectId: numbe
   }
 
   // Queries
-  // eslint-disable-next-line no-magic-numbers
-  const [[keyRow], [projectRow]] = await this.queries<2>('CSP_DB', [
+  // eslint-disable-next-line no-magic-numbers -- The query count is a literal type argument.
+  const [keyRows, projectRows] = await this.queries<2>('CSP_DB', [
     [SELECT_PERMISSION_FROM_KEYS, key, projectId],
     [SELECT_USER_ID_FROM_PROJECTS, projectId],
   ]);
+
+  const keyRow = keyRows?.[0];
+  const projectRow = projectRows?.[0];
 
   // Project not found
   if (typeof projectRow === 'undefined') {
@@ -102,7 +105,7 @@ export default async function handlePost(this: CspFetchHandler, projectId: numbe
     }
 
     const selects: string = createSelects(reports.length);
-    const values = reports.flatMap(mapReportBodyToInsertValues);
+    const values: ReadonlyArray<null | number | string> = reports.flatMap(mapReportBodyToInsertValues);
     this.affect(this.getD1Response('CSP_DB', `${INSERT_INTO} ${selects}`, values));
 
     return new CspResponse(StatusCode.OK);
@@ -111,10 +114,10 @@ export default async function handlePost(this: CspFetchHandler, projectId: numbe
      * This will catch when `getRequestText()` fails and when the submitted
      * text is not a ReportBody.
      */
-    const error: Error = toError(err);
+    const error: Readonly<Error> = toError(err);
     this.emitPublicMetric(MetricName.UnknownError);
     this.logError(error);
-    this.emitPrivateMetric(MetricName.UnknownError, { message: toString(err) });
+    this.emitPrivateMetric(MetricName.UnknownError, { message: error.message });
 
     return new CspResponse(StatusCode.BadRequest);
   }

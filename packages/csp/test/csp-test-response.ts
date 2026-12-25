@@ -1,6 +1,6 @@
 import { type TestResponse } from '@quisido/worker-test';
 
-export default class CspTestResponse implements TestResponse {
+export class CspTestResponse implements TestResponse {
   public readonly expectBodyToBe: TestResponse['expectBodyToBe'];
   public readonly expectHeaderToBe: TestResponse['expectHeaderToBe'];
   public readonly expectHeadersToBe: TestResponse['expectHeadersToBe'];
