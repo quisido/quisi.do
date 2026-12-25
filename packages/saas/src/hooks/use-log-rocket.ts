@@ -22,6 +22,7 @@ const DEFAULT_LOG_ROCKET: Readonly<ILogRocket> = {
   info: noop,
   init: noop,
   log: noop,
+  navigationComplete: noop,
   reduxMiddleware: noop,
   sessionURL: null,
   startNewSession: noop,

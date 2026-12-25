@@ -25,6 +25,7 @@
     "types/",
     ".*.json",
     "*.json",
+    ".*.ts",
     "*.jsonc",
     "*.ts"
   ],

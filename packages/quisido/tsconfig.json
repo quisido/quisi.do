@@ -16,6 +16,7 @@
   "extends": "./src/tsconfig.json",
   "include": [
     "src/",
+    ".*.ts",
     "*.json",
     "*.ts"
   ]

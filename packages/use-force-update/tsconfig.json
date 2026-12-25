@@ -14,6 +14,7 @@
   "include": [
     "src/",
     "*.json",
+    ".*.ts",
     "*.ts"
   ],
   "references": [

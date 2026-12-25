@@ -95,6 +95,7 @@
     },
     "scss.format.enable": true,
     "terminal.integrated.shellIntegration.enabled": true,
+    "yaml.disableSchemaDetection": ["**/.github/workflows/*.yml"],
     "yaml.keyOrdering": false,
   },
 }

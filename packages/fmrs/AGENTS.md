@@ -15,7 +15,7 @@
 - `npm run clean` removes generated caches, reports, `dist/`, and `node_modules/`.
 
 From the monorepo root, prefer workspace-scoped commands such as
-`npm --workspace=packages/fmrs test`.
+`npm --workspace fmrs test`.
 
 ## Coding Style & Naming Conventions
 

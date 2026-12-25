@@ -1,9 +1,8 @@
 import { type MetricDimensions } from '@quisido/worker';
-import { type DimensionType } from '../constants/worker-metric-dimension-specs.js';
 
 export default function hasValidDimensionTypes(
   dimensions: MetricDimensions,
-  required: Readonly<Record<string, DimensionType>>,
+  required: Readonly<Record<string, 'boolean' | 'number' | 'string'>>,
 ): boolean {
   for (const [key, expectedType] of Object.entries(required)) {
     if (typeof dimensions[key] !== expectedType) {

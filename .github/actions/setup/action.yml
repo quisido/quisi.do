@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../schemas/github-action.jsonc
+# yaml-language-server: $schema=../../../schemas/github-action.json
 name: Setup
 description: Sets up Node and installs dependencies
 
@@ -99,7 +99,7 @@ runs:
 
     - name: Link NPM dependencies
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
-      run: npm --workspace=packages/quisido link
+      run: npm --workspace quactory link && npm --workspace quisido link
       shell: bash
 
     - name: Get Playwright version

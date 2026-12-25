@@ -12,18 +12,18 @@ configuration is in `wrangler.jsonc`.
 
 ## Build, Test, and Development Commands
 
-- `npm --workspace=packages/csp run dev`: start `wrangler dev` with persisted
+- `npm --workspace csp run dev`: start `wrangler dev` with persisted
   local state under `../../.wrangler/state`.
-- `npm --workspace=packages/csp run eslint`: run the shared `quisido` ESLint
+- `npm --workspace csp run eslint`: run the shared `quisido` ESLint
   configuration.
-- `npm --workspace=packages/csp run local:init`: create local D1 tables from
+- `npm --workspace csp run local:init`: create local D1 tables from
   `sql/` scripts.
-- `npm --workspace=packages/csp run local:reinit`: drop and recreate local D1
+- `npm --workspace csp run local:reinit`: drop and recreate local D1
   tables.
-- `npm --workspace=packages/csp run staging:deploy:dry-run`: validate Worker
+- `npm --workspace csp run staging:deploy:dry-run`: validate Worker
   deployment output before remote deployment.
-- `npm --workspace=packages/csp run vitest:run`: run Vitest once.
-- `npm --workspace=packages/csp test`: run the package test command.
+- `npm --workspace csp run vitest:run`: run Vitest once.
+- `npm --workspace csp test`: run the package test command.
 
 ## Coding Style & Naming Conventions
 

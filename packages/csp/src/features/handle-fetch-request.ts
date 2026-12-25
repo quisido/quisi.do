@@ -1,4 +1,3 @@
-/// <reference types="@cloudflare/workers-types" />
 import { MetricName } from '../constants/metric-name.js';
 import type CspFetchHandler from '../csp-fetch-handler.js';
 import isStaticPathname from '../utils/is-static-pathname.js';

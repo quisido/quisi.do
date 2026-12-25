@@ -1,3 +1,4 @@
+// eslint-disable-next-line import-x/no-unused-modules
 import { StrictMode } from 'react';
 import { ROOT } from './constants/root.js';
 import { ContextProviders } from './features/context-providers.js';

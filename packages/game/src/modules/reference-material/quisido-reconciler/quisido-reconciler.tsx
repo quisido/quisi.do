@@ -911,6 +911,7 @@ export default class QuisidoReconciler<
 export type FormInstance = never;
 export type SuspenseInstance = unknown;
 
+// eslint-disable-next-line import-x/no-unused-modules
 export interface QuisidoReconcilerOptions<
   Type extends string,
   Props extends Record<Type, object>,

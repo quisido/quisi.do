@@ -5,8 +5,8 @@
   "mcpServers": {
     "eslint": {
       "args": [
-        "--no-install",
-        "@eslint/mcp"
+        "@eslint/mcp",
+        "--no-install"
       ],
       "command": "npx",
       "sandbox": {
@@ -25,10 +25,10 @@
     },
     "playwright": {
       "args": [
-        "--no-install",
         "@playwright/mcp",
         "--headless",
-        "--isolated"
+        "--isolated",
+        "--no-install"
       ],
       "command": "npx",
       "sandbox": {

@@ -5,6 +5,7 @@
     "moduleResolution": "bundler",
     "outDir": "dist",
     "rootDir": ".",
+    "skipLibCheck": true,
     "sourceRoot": "src",
     "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo"
   },
@@ -12,7 +13,9 @@
   "include": [
     "src/",
     "test/",
+    ".*.json",
     "*.json",
+    ".*.ts",
     "*.ts"
   ],
   "references": [

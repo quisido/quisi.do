@@ -1,4 +1,3 @@
-import { HTTP_FORBIDDEN, HTTP_REDIRECTION } from './http-status.js';
 import { isObjectRecord } from './is-object-record.js';
 import type { JsonBody } from './parse-json-body.js';
 import { parseJsonBody } from './parse-json-body.js';
@@ -8,6 +7,7 @@ import { ErrorCode } from '#lib/error-code.js';
 import { fetch } from '#lib/fetch.js';
 import { logError } from '#lib/log.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
+import { StatusCode } from '#lib/status-code.js';
 
 interface PatreonIdentityError {
   readonly errorCode: ErrorCode;
@@ -113,8 +113,8 @@ const getPatreonIdentityFromResponse = async (
 ): Promise<ReadonlyDeep<PatreonIdentity>> => {
   const body: string = await response.text();
 
-  if (response.status >= HTTP_REDIRECTION) {
-    return response.status === HTTP_FORBIDDEN
+  if (response.status >= StatusCode.MultipleChoices) {
+    return response.status === StatusCode.Forbidden
       ? logPatreonIdentityError(ErrorCode.PatreonIdentityForbidden, body, null)
       : logPatreonIdentityError(ErrorCode.PatreonIdentityResponseError, body, response.status);
   }

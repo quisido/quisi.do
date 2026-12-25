@@ -1,0 +1,4 @@
+{
+  "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint/refs/heads/main/schema/markdownlint-config-schema-strict.json",
+  "extends": "./src/markdownlint/index.jsonc",
+}

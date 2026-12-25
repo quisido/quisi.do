@@ -1,4 +1,3 @@
-import { HTTP_REDIRECTION } from './http-status.js';
 import { isObjectRecord } from './is-object-record.js';
 import type { JsonBody } from './parse-json-body.js';
 import { parseJsonBody } from './parse-json-body.js';
@@ -9,6 +8,7 @@ import { fetch } from '#lib/fetch.js';
 import { formUrlEncoded } from '#lib/form-urlencoded.js';
 import { logError } from '#lib/log.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
+import { StatusCode } from '#lib/status-code.js';
 
 interface PatreonAccessTokenError {
   readonly errorCode: ErrorCode;
@@ -70,7 +70,7 @@ const getPatreonAccessTokenFromResponse = async (
   const body: string = await response.text();
   const parse: ReadonlyDeep<JsonBody> = parseJsonBody(body);
 
-  if (response.status >= HTTP_REDIRECTION || !parse.isJson || !isObjectRecord(parse.value)) {
+  if (response.status >= StatusCode.MultipleChoices || !parse.isJson || !isObjectRecord(parse.value)) {
     return logPatreonTokenError(getPatreonTokenBodyErrorCode(body, parse), body, response.status);
   }
 

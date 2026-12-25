@@ -11,8 +11,6 @@ import { JS_CONFIG } from './js.js';
 import mapConfigsToRules from './map-configs-to-rules.js';
 import { TYPESCRIPT_LANGUAGE_OPTIONS } from './typescript-language-options.js';
 
-export { TYPESCRIPT_LANGUAGE_OPTIONS } from './typescript-language-options.js';
-
 export const TS_CONFIG: Config = defineConfig({
   ...JS_CONFIG,
   files: fileGlobsByExtension('ts', 'tsx'),

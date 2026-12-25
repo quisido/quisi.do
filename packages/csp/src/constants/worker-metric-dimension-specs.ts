@@ -125,15 +125,13 @@ const WORKER_METRIC_DIMENSION_SPECS: Readonly<Partial<Record<WorkerMetricName, W
   },
 };
 
-export type DimensionType = 'boolean' | 'number' | 'string';
-
-export interface WorkerMetricDimensionSpec {
+interface WorkerMetricDimensionSpec {
   /** Dimension keys to emit to the private dataset, or undefined to skip the private emit. */
   readonly privateKeys?: readonly string[] | undefined;
   /** Dimension keys to emit to the public dataset, or undefined to skip the public emit. */
   readonly publicKeys?: readonly string[] | undefined;
   /** Dimension keys and their required types for the metric to be valid. */
-  readonly required: Readonly<Record<string, DimensionType>>;
+  readonly required: Readonly<Record<string, 'boolean' | 'number' | 'string'>>;
 }
 
 export default WORKER_METRIC_DIMENSION_SPECS;

@@ -1,31 +1,30 @@
 {
   "compilerOptions": {
-    // Necessary for importing `.code-workspace` files.
-    "allowArbitraryExtensions": true,
-    "declarationDir": "dist",
-    "module": "NodeNext",
-    "moduleResolution": "nodenext",
-    "outDir": "dist",
     "rootDir": ".",
-    "skipLibCheck": true
   },
-  "extends": "quisido/tsconfig.json",
+  "extends": "quactory/tsconfig.json",
   "include": [
+    "*.code-workspace",
+    "*.json",
+    "*.jsonc",
+    "*.ts",
+    ".*.jsonc",
+    ".*.ts",
     ".gemini/*.json",
     ".gemini/*.ts",
     ".vscode/*.json",
     ".vscode/*.ts",
+    "config/",
     "scripts/",
-    "test/",
+    "src/",
     "types/",
-    "utils/",
-    "*.code-workspace",
-    "*.json",
-    "*.ts"
   ],
   "references": [
     {
-      "path": "./packages/quisido/tsconfig.build.json"
-    }
-  ]
+      "path": "./packages/quactory/tsconfig.build.json",
+    },
+    {
+      "path": "./packages/quisido/tsconfig.build.json",
+    },
+  ],
 }

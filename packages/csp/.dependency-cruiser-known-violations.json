@@ -1,0 +1,185 @@
+[
+  {
+    "cycle": [
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-fetch-request.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "type-only",
+          "import"
+        ],
+        "name": "src/csp-fetch-handler.ts"
+      }
+    ],
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "from": "src/csp-fetch-handler.ts",
+    "rule": {
+      "name": "no-circular",
+      "severity": "error"
+    },
+    "to": "src/features/handle-fetch-request.ts",
+    "type": "cycle",
+    "unresolvedTo": "./features/handle-fetch-request.js"
+  },
+  {
+    "cycle": [
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-get.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "type-only",
+          "import"
+        ],
+        "name": "src/csp-fetch-handler.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-fetch-request.ts"
+      }
+    ],
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "from": "src/features/handle-fetch-request.ts",
+    "rule": {
+      "name": "no-circular",
+      "severity": "error"
+    },
+    "to": "src/features/handle-get.ts",
+    "type": "cycle",
+    "unresolvedTo": "./handle-get.js"
+  },
+  {
+    "cycle": [
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-options.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "type-only",
+          "import"
+        ],
+        "name": "src/csp-fetch-handler.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-fetch-request.ts"
+      }
+    ],
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "from": "src/features/handle-fetch-request.ts",
+    "rule": {
+      "name": "no-circular",
+      "severity": "error"
+    },
+    "to": "src/features/handle-options.ts",
+    "type": "cycle",
+    "unresolvedTo": "./handle-options.js"
+  },
+  {
+    "cycle": [
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-post.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "type-only",
+          "import"
+        ],
+        "name": "src/csp-fetch-handler.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-fetch-request.ts"
+      }
+    ],
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "from": "src/features/handle-fetch-request.ts",
+    "rule": {
+      "name": "no-circular",
+      "severity": "error"
+    },
+    "to": "src/features/handle-post.ts",
+    "type": "cycle",
+    "unresolvedTo": "./handle-post.js"
+  },
+  {
+    "cycle": [
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-static-pathname.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "type-only",
+          "import"
+        ],
+        "name": "src/csp-fetch-handler.ts"
+      },
+      {
+        "dependencyTypes": [
+          "local",
+          "import"
+        ],
+        "name": "src/features/handle-fetch-request.ts"
+      }
+    ],
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "from": "src/features/handle-fetch-request.ts",
+    "rule": {
+      "name": "no-circular",
+      "severity": "error"
+    },
+    "to": "src/features/handle-static-pathname.ts",
+    "type": "cycle",
+    "unresolvedTo": "./handle-static-pathname.js"
+  }
+]

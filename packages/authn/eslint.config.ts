@@ -110,6 +110,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   { files: ['lib/sentry.ts', 'src/instrument.server.ts'], rules: { 'import-x/no-default-export': 'off' } },
 
   // Configuration and test files
+  { files: ['config/vitest-config/workerd-setup-file.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
   {
     files: ['test/**/*.ts', 'oxlint.config.ts', 'prettier.config.ts', 'vite.config.ts', 'vitest.config.ts'],
     rules: { 'functional/immutable-data': 'off', 'functional/prefer-immutable-types': 'off' },

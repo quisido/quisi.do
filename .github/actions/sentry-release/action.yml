@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../schemas/github-action.jsonc
+# yaml-language-server: $schema=../../../schemas/github-action.json
 name: Sentry release
 description: Uploads a Sentry release with sourcemaps
 

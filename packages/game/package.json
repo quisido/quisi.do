@@ -12,7 +12,7 @@
     "test": "exit 0",
     "clean": "rimraf _site .cache .tests node_modules",
     "eslint": "eslint --cache --cache-location ./.cache/ --cache-strategy content .",
-    "fix": "eslint --cache --cache-location ./.cache/ --cache-strategy content --fix --quiet .",
+    "fix": "quactory fix",
     "serve": "serve dist",
     "tsc": "tsc --skipLibCheck",
     "vite:build": "vite build",
@@ -40,24 +40,11 @@
     "url": "git+https://github.com/quisido/quisi.do.git"
   },
   "dependencies": {
-    "fmrs": "^3.0.0",
+    "fmrs": "*",
     "react": "^19.3.1",
     "react-reconciler": "^0.34.0"
   },
   "devDependencies": {
-    "@hint/connector-puppeteer": "^2.5.25",
-    "@hint/formatter-codeframe": "^3.1.36",
-    "@hint/formatter-html": "^4.3.17",
-    "@hint/formatter-json": "^3.1.36",
-    "@hint/formatter-stylish": "^3.1.36",
-    "@hint/formatter-summary": "^3.0.39",
-    "@hint/hint-doctype": "^3.3.27",
-    "@hint/hint-https-only": "^2.4.27",
-    "@hint/hint-meta-theme-color": "^4.0.23",
-    "@hint/hint-minified-js": "^2.4.27",
-    "@hint/hint-no-broken-links": "^4.2.27",
-    "@hint/hint-no-p3p": "^3.3.27",
-    "@hint/hint-performance-budget": "^2.4.27",
     "@types/react-reconciler": "^0.34.1",
     "@types/trusted-types": "^2.0.7",
     "@typescript/native": "npm:typescript@^7.0.2",
@@ -66,11 +53,14 @@
     "canvas": "^4.0.0-rc3",
     "concurrently": "^10.0.7",
     "dd-trace": "^6.27.0",
+    "dependency-cruiser": "^18.9.1",
     "dompurify": "^3.5.0",
-    "hint": "^7.1.13",
     "jsdom": "^31.0.1",
+    "knip": "^6.57.0",
     "lighthouse": "^13.6.0",
-    "quisido": "^0.0.5",
+    "prettier": "^3.10.3",
+    "quactory": "*",
+    "quisido": "*",
     "rimraf": "^6.1.4",
     "serve": "^14.2.8",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
@@ -79,9 +69,6 @@
     "wait-on": "^9.5.1"
   },
   "overrides": {
-    "@hint/connector-puppeteer": {
-      "puppeteer-core": ">=22.11.1"
-    },
     "canvas": "$canvas"
   }
 }

@@ -23,7 +23,7 @@ and tool artifacts may appear in `.tests/` and `.cache/`.
 - `npm run clean`: remove `.cache`, `.tests`, `dist`, and `node_modules`.
 
 From the monorepo root, prefer workspace commands such as
-`npm --workspace=packages/quisido test`.
+`npm --workspace quisido test`.
 
 ## Coding Style & Naming Conventions
 

@@ -21,7 +21,11 @@ node_modules/
 .eslintcache
 .idea/
 *.iml
+tsconfig.tsbuildinfo
 vitest.config.ts.timestamp-*-*.mjs
 
 # Created by .github/workflows/workflow-completed.yml
 /failed-steps.txt
+
+# Created by tsconfig.build.json
+/tsconfig.build.tsbuildinfo
