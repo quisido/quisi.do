@@ -3,7 +3,7 @@
     "node_modules/",
     "out/",
   ],
-  "extends": "./src/tsconfig.json",
+  "extends": "./src/typescript/config.json",
   "include": [
     "**/*.ts",
     "**/.*.ts",

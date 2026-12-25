@@ -44,7 +44,7 @@
       "default": "./out/readonly-deep.js"
     },
     "./tsconfig.json": {
-      "default": "./src/tsconfig.json"
+      "default": "./src/typescript/config.json"
     },
     "./vitest-config": {
       "types": "./out/vitest-config/index.d.ts",

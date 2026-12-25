@@ -12,7 +12,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
           ...config,
           ignores: [
             ...(Array.isArray(config.ignores) ? config.ignores : []),
-            'src/tsconfig.json',
+            'src/typescript/config.json',
             'tsconfig.build.json',
           ],
         };
@@ -21,7 +21,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
       case 'json/jsonc': {
         assert(Array.isArray(config.files), 'Expected JSONC config to include a file array.');
 
-        return { ...config, files: [...config.files, 'src/tsconfig.json', 'tsconfig.build.json'] };
+        return { ...config, files: [...config.files, 'src/typescript/config.json', 'tsconfig.build.json'] };
       }
 
       case undefined:
