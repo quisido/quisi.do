@@ -60,7 +60,7 @@
     "@cloudflare/workers-types": "^5.20261122.2",
     "@quisido/worker-test": "^1.0.1",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitest/ui": "^5.1.1",
+    "@vitest/ui": "^5.1.2",
     "cloudflare-test-utils": "^1.0.2",
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
@@ -69,9 +69,9 @@
     "prettier": "^3.10.3",
     "quactory": "*",
     "quisido": "*",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.6",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.0.1",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.177.0"
   }
 }

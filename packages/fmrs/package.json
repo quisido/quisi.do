@@ -54,14 +54,14 @@
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitest/ui": "^5.1.1",
+    "@vitest/ui": "^5.1.2",
     "dependency-cruiser": "^18.9.1",
     "knip": "^6.57.0",
     "markdownlint": "^0.42.2",
     "prettier": "^3.10.3",
     "quactory": "*",
     "quisido": "*",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.6",
     "tslib": "^2.9.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.0.1"
