@@ -21,7 +21,7 @@ export default class CspFetchHandler extends FetchHandler {
   public async queries<N extends number>(
     name: string,
     queries: Tuple<readonly [string, ...(readonly unknown[])], N>,
-  ): Promise<Tuple<Record<string, unknown>[], N>> {
+  ): Promise<Tuple<Array<Record<string, unknown>>, N>> {
     const db: D1Database = this.getD1Database(name);
     return await queriesFn<N>(db, queries);
   }

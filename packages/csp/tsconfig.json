@@ -7,23 +7,23 @@
     "rootDir": ".",
     "skipLibCheck": true,
     "sourceRoot": "src",
-    "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo"
+    "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo",
   },
   "extends": "quisido/tsconfig.json",
   "include": [
+    "*.json",
+    "*.ts",
+    ".*.json",
+    ".*.ts",
     "src/",
     "test/",
-    ".*.json",
-    "*.json",
-    ".*.ts",
-    "*.ts"
   ],
   "references": [
     {
-      "path": "../fmrs/tsconfig.build.json"
+      "path": "../fmrs/tsconfig.build.json",
     },
     {
-      "path": "../quisido/tsconfig.build.json"
-    }
-  ]
+      "path": "../quisido/tsconfig.build.json",
+    },
+  ],
 }

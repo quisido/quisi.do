@@ -1,17 +1,11 @@
-import { defineESLintConfig, type ESLintConfig } from 'quisido';
+import type { ConfigObject } from 'eslint/config';
+import { CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 
-const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
+const CONFIG: readonly ConfigObject[] = [
+  ...DEFAULT_CONFIG,
+
   // Entry files
   { files: ['src/index.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
-
-  // Configuration files
-  {
-    files: ['eslint.config.ts', 'knip.config.ts', 'prettier.config.ts', 'vitest.config.ts'],
-    rules: { 'import-x/no-unused-modules': 'off' },
-  },
-
-  // Test files
-  { files: ['**/*.test.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
-);
+];
 
 export default CONFIG;

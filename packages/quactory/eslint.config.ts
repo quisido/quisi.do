@@ -1,5 +1,4 @@
 import type { ConfigObject } from 'eslint/config';
-import { assert } from './src/assert.js';
 import { CONFIG as DEFAULT_CONFIG } from './src/eslint-config/index.js';
 
 const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
@@ -8,20 +7,11 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   ...DEFAULT_CONFIG.map((config: Readonly<ConfigObject>): Readonly<ConfigObject> => {
     switch (config.language) {
       case 'json/json': {
-        return {
-          ...config,
-          ignores: [
-            ...(Array.isArray(config.ignores) ? config.ignores : []),
-            'src/typescript/config.json',
-            'tsconfig.build.json',
-          ],
-        };
+        return { ...config, ignores: [...(config.ignores ?? []), 'src/typescript/config.json', 'tsconfig.build.json'] };
       }
 
       case 'json/jsonc': {
-        assert(Array.isArray(config.files), 'Expected JSONC config to include a file array.');
-
-        return { ...config, files: [...config.files, 'src/typescript/config.json', 'tsconfig.build.json'] };
+        return { ...config, files: [...(config.files ?? []), 'src/typescript/config.json', 'tsconfig.build.json'] };
       }
 
       case undefined:

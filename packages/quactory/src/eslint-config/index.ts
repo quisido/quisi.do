@@ -28,6 +28,7 @@ const IGNORES: readonly string[] = [
   '**/.wrangler/',
   '**/coverage/',
   '**/node_modules/',
+  '**/.eslintcache',
   '**/package-lock.json',
   '**/*.tsbuildinfo',
 ];

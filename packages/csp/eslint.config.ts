@@ -1,14 +1,24 @@
-import { defineESLintConfig, type ESLintConfig } from 'quisido';
+import type { ConfigObject } from 'eslint/config';
+import { CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 
-const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
-  // Configuration files
-  {
-    files: ['eslint.config.ts', 'knip.config.ts', 'prettier.config.ts', 'vitest.config.ts'],
-    rules: { 'import-x/no-unused-modules': 'off' },
-  },
+const CONFIG: readonly ConfigObject[] = [
+  { ignores: ['.cache/', '.tests/'] },
 
-  // Test files
-  { files: ['src/**/*.test.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
-);
+  ...DEFAULT_CONFIG.map((config: Readonly<ConfigObject>): Readonly<ConfigObject> => {
+    switch (config.language) {
+      case 'json/json': {
+        return { ...config, ignores: [...(config.ignores ?? []), 'tsconfig.build.json'] };
+      }
+
+      case 'json/jsonc': {
+        return { ...config, files: [...(config.files ?? []), 'tsconfig.build.json'] };
+      }
+
+      case undefined:
+      default:
+        return config;
+    }
+  }),
+];
 
 export default CONFIG;

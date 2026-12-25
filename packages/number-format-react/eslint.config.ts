@@ -1,14 +1,11 @@
+import type { ConfigObject } from 'eslint/config';
 import * as reactCompilerPlugin from 'eslint-plugin-react-compiler';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
-import { defineESLintConfig, type ESLintConfig } from 'quisido';
+import { CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 
-const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
-  // Configuration files
-  {
-    files: ['eslint.config.ts', 'knip.config.ts', 'prettier.config.ts', 'vitest.config.ts'],
-    rules: { 'import-x/no-unused-modules': 'off' },
-  },
+const CONFIG: readonly ConfigObject[] = [
+  ...DEFAULT_CONFIG,
 
   // Plugins: react-compiler, react-hooks, react-refresh
   {
@@ -25,9 +22,6 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
       'react-refresh/only-export-components': 'error',
     },
   },
-
-  // Test files
-  { files: ['**/*.test.ts', '**/*.test.tsx'], rules: { 'import-x/no-unused-modules': 'off' } },
-);
+];
 
 export default CONFIG;

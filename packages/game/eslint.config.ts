@@ -1,11 +1,8 @@
-import { defineESLintConfig, type ESLintConfig } from 'quisido';
+import type { ConfigObject } from 'eslint/config';
+import { CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 
-const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
-  // Configuration files
-  {
-    files: ['eslint.config.ts', 'lighthouse.config.ts', 'prettier.config.ts', 'vite.config.ts', 'vitest.config.ts'],
-    rules: { 'import-x/no-unused-modules': 'off' },
-  },
+const CONFIG: readonly ConfigObject[] = [
+  ...DEFAULT_CONFIG,
 
   // TypeScript
   {
@@ -16,12 +13,6 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
       'no-warning-comments': 'warn',
     },
   },
-
-  // TypeScript declaration files
-  { files: ['**/*.d.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
-
-  // Test files
-  { files: ['**/*.test.ts', 'tests/**'], rules: { 'import-x/no-unused-modules': 'off' } },
 
   // Game Engine
   {
@@ -39,6 +30,6 @@ const CONFIG: readonly ESLintConfig[] = defineESLintConfig(
       ],
     },
   },
-);
+];
 
 export default CONFIG;
