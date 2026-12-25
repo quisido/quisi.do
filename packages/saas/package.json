@@ -10,7 +10,7 @@
   "scripts": {
     "build": "tsc --build tsconfig.build.json --generateCpuProfile \"$PWD/.cache/tsc-output.build.cpuprofile\" && vite build",
     "start": "vite",
-    "test": "bash scripts/test.sh",
+    "test": "quactory test",
     "attw": "quisido attw",
     "clean": "rimraf _site .cache .tests .wrangler node_modules .eslintcache dependency-graph.svg",
     "dependency-graph": "dependency-cruiser --cache --cache-strategy content --output-type dot | dot -T svg > dependency-graph.svg .",

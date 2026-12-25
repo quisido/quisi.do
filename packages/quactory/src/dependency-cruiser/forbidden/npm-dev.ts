@@ -13,5 +13,9 @@ export const NPM_DEV: Readonly<IForbiddenRuleType> = {
     path: '^src',
     pathNot: ['^src/vite-env\\.d\\.ts$', '\\.(?:e2e|spec|test)\\.(?:cjs|cts|js|jsx|mjs|mts|ts|tsx)$'],
   },
-  to: { dependencyTypes: ['npm-dev'], dependencyTypesNot: ['type-only'], pathNot: ['node_modules/@types/'] },
+  to: {
+    dependencyTypes: ['npm-dev'],
+    dependencyTypesNot: ['type-only'],
+    pathNot: ['node_modules/@cloudflare/workers-types/', 'node_modules/@types/'],
+  },
 };

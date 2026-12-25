@@ -12,7 +12,7 @@
   "scripts": {
     "build": "quisido build",
     "start": "quisido start",
-    "test": "quisido test",
+    "test": "quactory test",
     "attw": "quisido attw",
     "clean": "rimraf .cache .tests dist node_modules",
     "eslint": "eslint --cache --cache-location ./.cache/ --cache-strategy content --quiet .",
