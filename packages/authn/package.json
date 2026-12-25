@@ -38,11 +38,11 @@
     "jose": "^6.3.1"
   },
   "devDependencies": {
-    "@cloudflare/oxlint-config": "^0.2.0",
-    "@cloudflare/vite-plugin": "^1.70.1",
-    "@cloudflare/vitest-plugin": "^1.9.2",
+    "@cloudflare/oxlint-config": "^0.3.0",
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/vitest-plugin": "^1.13.2",
     "@eslint/core": "^1.2.1",
-    "@sentry/wizard": "^9.1.0",
+    "@sentry/wizard": "^10.0.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-v8": "^5.1.0",
     "dependency-cruiser": "^18.9.1",
@@ -56,10 +56,10 @@
     "prettier": "^3.10.2",
     "quactory": "*",
     "tslib": "^2.9.1",
-    "tsrs": "^7.1.0-beta.tsrs5",
+    "tsrs": "^7.1.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.0.1",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.177.0"
   }
 }
