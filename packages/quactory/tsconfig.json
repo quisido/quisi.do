@@ -1,6 +1,7 @@
 {
   "exclude": [
     "node_modules/",
+    "out/",
   ],
   "extends": "./src/tsconfig.json",
   "include": [
