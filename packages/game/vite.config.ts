@@ -1,6 +1,7 @@
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import ddPlugin from 'dd-trace/esbuild';
-import { type ConfigEnv, defineConfig, type OxcOptions, type UserConfig, type UserConfigFnObject } from 'vite';
+import type { ConfigEnv, OxcOptions, UserConfig, UserConfigFnObject } from 'vite';
+import { defineConfig } from 'vite';
 
 // `IsolatedDeclarationsOptions` is typed by `rolldown` but not re-exported by `vite`.
 type IsolatedDeclarationsOptions = Exclude<TypeScriptOptions['declaration'], undefined>;

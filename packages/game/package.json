@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "build": "exit 0",
-    "start": "vite",
+    "start": "vite --host",
     "test": "exit 0",
     "clean": "rimraf _site .cache .tests node_modules",
     "eslint": "eslint --cache --cache-location ./.cache/ --cache-strategy content .",
