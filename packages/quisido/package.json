@@ -91,7 +91,7 @@
     "yaml-eslint-parser": "^2.1.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.7",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-istanbul": "^5.0.1",
     "dependency-cruiser": "^18.9.1",
