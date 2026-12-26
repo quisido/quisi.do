@@ -5,6 +5,7 @@ import { defineVitestConfig } from 'quisido';
 
 const CONFIG: VitestConfig = defineVitestConfig({
   define: {
+    'import.meta.env.DD_APPLICATION_ID': JSON.stringify('test-datadog-application-id'),
     'import.meta.env.DD_CLIENT_TOKEN': JSON.stringify('test-datadog-client-token'),
     'import.meta.env.DD_ENV': JSON.stringify('test'),
     'import.meta.env.DD_SERVICE': JSON.stringify('test'),

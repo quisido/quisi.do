@@ -1,9 +1,10 @@
 import type { ComponentType, PropsWithChildren, ReactElement } from 'react';
 import { Fragment, StrictMode } from 'react';
-import { BrowserRouter } from 'react-router';
 import withWrappers from '../hocs/with-wrappers/index.js';
 import Authentication from './authentication.js';
+import DatadogRouter from './datadog-router.js';
 import Effects from './effects.js';
+import ErrorBoundary from './error-boundary.js';
 import I18nProvider from './i18n-provider.js';
 import Notifications from './notifications.js';
 import NotificationsProvider from './notifications-provider.js';
@@ -12,8 +13,9 @@ import SessionIdProvider from './session-id-provider.js';
 import WindowProvider from './window-provider.js';
 
 const Providers: ComponentType<PropsWithChildren> = withWrappers(
+  ErrorBoundary,
   Authentication,
-  BrowserRouter,
+  DatadogRouter,
   I18nProvider,
   NotificationsProvider,
   SessionIdProvider,
