@@ -38,7 +38,7 @@
     "jose": "^6.3.1"
   },
   "devDependencies": {
-    "@cloudflare/oxlint-config": "^0.3.0",
+    "@cloudflare/oxlint-config": "^0.4.0",
     "@cloudflare/vite-plugin": "^2.2.3",
     "@cloudflare/vitest-plugin": "^1.13.2",
     "@eslint/core": "^1.2.1",
@@ -50,7 +50,7 @@
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import-x": "^4.18.1",
     "jiti": "^2.7.0",
-    "knip": "^6.57.0",
+    "knip": "^6.58.0",
     "markdownlint": "^0.42.2",
     "oxlint": "^1.95.0",
     "prettier": "^3.10.2",
