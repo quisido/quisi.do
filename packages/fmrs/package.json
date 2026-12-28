@@ -56,7 +56,7 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/ui": "^5.1.2",
     "dependency-cruiser": "^18.9.1",
-    "knip": "^6.57.0",
+    "knip": "^6.58.0",
     "markdownlint": "^0.42.2",
     "prettier": "^3.10.3",
     "quactory": "*",
