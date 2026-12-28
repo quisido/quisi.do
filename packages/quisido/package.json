@@ -87,7 +87,7 @@
     "jsonc-eslint-parser": "^3.3.2",
     "publint": "^0.3.25",
     "typescript-eslint": "^8.77.0",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "yaml-eslint-parser": "^2.1.0"
   },
   "devDependencies": {
