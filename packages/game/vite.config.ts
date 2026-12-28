@@ -15,15 +15,15 @@ type TypeScriptOptions = Exclude<OxcOptions['typescript'], undefined>;
 /**
  * @see {@link https://oxc.rs/docs/guide/usage/transformer/global-variable-replacement#define}
  */
-const DEFINE_PLUGIN: Record<string, string> = {};
+const DEFINE_PLUGIN: Readonly<Record<string, string>> = {};
 
-const ISOLATED_DECLARATIONS_OPTIONS: IsolatedDeclarationsOptions = { sourcemap: true };
+const ISOLATED_DECLARATIONS_OPTIONS: Readonly<IsolatedDeclarationsOptions> = { sourcemap: true };
 
 /** @see {@link https://oxc.rs/docs/guide/usage/transformer/jsx} */
-const JSX_OPTIONS: JsxOptions = { refresh: true, runtime: 'automatic' };
+const JSX_OPTIONS: Readonly<JsxOptions> = { refresh: true, runtime: 'automatic' };
 
 /** @see {@link https://oxc.rs/docs/guide/usage/transformer/typescript} */
-const TYPESCRIPT_OPTIONS: TypeScriptOptions = {
+const TYPESCRIPT_OPTIONS: Readonly<TypeScriptOptions> = {
   allowNamespaces: false,
   declaration: ISOLATED_DECLARATIONS_OPTIONS,
   onlyRemoveTypeImports: true,
@@ -32,11 +32,17 @@ const TYPESCRIPT_OPTIONS: TypeScriptOptions = {
   rewriteImportExtensions: 'rewrite',
 };
 
-const OXC_OPTIONS: OxcOptions = { define: DEFINE_PLUGIN, jsx: JSX_OPTIONS, typescript: TYPESCRIPT_OPTIONS };
+const OXC_OPTIONS: Readonly<OxcOptions> = { define: DEFINE_PLUGIN, jsx: JSX_OPTIONS, typescript: TYPESCRIPT_OPTIONS };
 
-const USER_CONFIG: UserConfig = { base: '/', envDir: '..', oxc: OXC_OPTIONS, publicDir: '../public', root: 'src' };
+const USER_CONFIG: Readonly<UserConfig> = {
+  base: '/',
+  envDir: '..',
+  oxc: OXC_OPTIONS,
+  publicDir: '../public',
+  root: 'src',
+};
 
-const CONFIG: UserConfigFnObject = defineConfig((env: ConfigEnv): UserConfig => {
+const CONFIG: UserConfigFnObject = defineConfig((env: Readonly<ConfigEnv>): Readonly<UserConfig> => {
   if (env.mode !== 'production') {
     return {
       ...USER_CONFIG,

@@ -14,11 +14,8 @@ export const JSONC_RULES: Readonly<RulesConfig> = {
   'jsonc/comma-dangle': ['error', 'always-multiline'],
   'jsonc/indent': ['error', INDENT_SIZE],
   'jsonc/object-curly-newline': ['error', { consistent: true, multiline: true }],
-  'jsonc/sort-array-values': [
-    'error',
-    { order: [], pathPattern: 'command' },
-    { order: { natural: true, type: 'asc' }, pathPattern: '.*' },
-  ],
+  // Order often matters for array values, e.g. CLI flags.
+  'jsonc/sort-array-values': 'off',
   'no-unused-expressions': 'off',
   'no-unused-vars': 'off',
   strict: 'off',

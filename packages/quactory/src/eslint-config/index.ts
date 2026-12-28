@@ -11,7 +11,6 @@ import { PACKAGE_JSON_RULES } from './rules/package-json-rules.js';
 import { RULES } from './rules/rules.js';
 import { TEST_RULES } from './rules/test-rules.js';
 import { TYPESCRIPT_RULES } from './rules/typescript-rules.js';
-import { VSCODE_MCP_RULES } from './rules/vscode-mcp.js';
 import { SETTINGS } from './settings.js';
 import { TYPESCRIPT_IMPORT_X_RESOLVER_NEXT } from './typescript-import-x-resolver-next.js';
 
@@ -81,9 +80,6 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
     name: 'quactory/jsonc',
     rules: JSONC_RULES,
   },
-
-  // JSONC - .vscode/mcp.json
-  { files: ['**/.vscode/mcp.json'], name: 'quactory/vscode-mcp', rules: VSCODE_MCP_RULES },
 
   // TypeScript
   {

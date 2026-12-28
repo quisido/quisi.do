@@ -25,6 +25,9 @@ body {
 canvas {
   background-color: rgba(255, 255, 255, 0.5);
   height: 56.25vw;
+  image-rendering: pixelated;
+  touch-action: none;
+  user-select: none;
   width: 62.5vw;
 }
 

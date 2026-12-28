@@ -42,6 +42,7 @@
   "dependencies": {
     "fmrs": "*",
     "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-reconciler": "^0.34.0"
   },
   "devDependencies": {

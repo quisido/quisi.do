@@ -4,6 +4,9 @@ import { CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 const CONFIG: readonly ConfigObject[] = [
   ...DEFAULT_CONFIG,
 
+  // Entry files
+  { files: ['tests/setup-file.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
+
   // TypeScript
   {
     files: ['**/*.ts', '**/*.tsx'],
@@ -13,6 +16,9 @@ const CONFIG: readonly ConfigObject[] = [
       'no-warning-comments': 'warn',
     },
   },
+
+  // Test files
+  { files: ['tests/**/*.ts'], rules: { 'functional/immutable-data': 'off' } },
 
   // Game Engine
   {
