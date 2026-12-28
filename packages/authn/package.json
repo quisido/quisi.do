@@ -58,7 +58,7 @@
     "tslib": "^2.9.1",
     "tsrs": "^7.1.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
   }
