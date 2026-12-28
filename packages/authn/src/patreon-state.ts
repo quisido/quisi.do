@@ -37,6 +37,10 @@ const DEFAULT_RETURN_PATH: string = '/';
 
 const MAX_PATREON_STATE_FIELD_LENGTH: number = 2_048;
 
+const PERCENT_ENCODED_CONTROL_CHARACTER_PATTERN: RegExp = /%(?:0[0-9a-f]|1[0-9a-f]|7f)/iu;
+
+const RETURN_PATH_PATTERN: RegExp = /^\/(?!\/)[\x21\x22\x24-\x5b\x5d-\x7e]*$/u;
+
 const SESSION_ID_COOKIE_NAME: string = '__Secure-Session-ID';
 
 const PATREON_STATE_FIELD_ERROR_CODES: ReadonlyDeep<
@@ -51,10 +55,13 @@ const PATREON_CSRF_ERROR_CODES: ReadonlyDeep<Record<string, ErrorCode | null>> =
   true: null,
 };
 
+const isPatreonReturnPath = (value: string): boolean =>
+  RETURN_PATH_PATTERN.test(value) && !PERCENT_ENCODED_CONTROL_CHARACTER_PATTERN.test(value);
+
 const isPatreonStateFieldValue = (field: PatreonStateField, value: string): boolean =>
   value.length > 0 &&
   value.length <= MAX_PATREON_STATE_FIELD_LENGTH &&
-  (field !== 'returnPath' || /^\/(?!\/)[\x21\x22\x24-\x5b\x5d-\x7e]*$/u.test(value));
+  (field !== 'returnPath' || isPatreonReturnPath(value));
 
 const isPatreonStateFieldString = (field: PatreonStateField, value: unknown): value is string =>
   typeof value === 'string' && isPatreonStateFieldValue(field, value);
@@ -65,6 +72,10 @@ const getPatreonStateFieldErrorCode = (field: PatreonStateField, value: unknown)
 
   if (value === undefined) {
     return errorCodes.missing;
+  }
+
+  if (field === 'sessionId' && value === '') {
+    return ErrorCode.PatreonStateSessionIdEmpty;
   }
 
   return isPatreonStateFieldString(field, value) ? null : errorCodes.invalid;

@@ -18,6 +18,7 @@ export const ErrorCode = {
   PatreonStateNonRecord: 4,
   PatreonStateReturnPathInvalid: 6,
   PatreonStateReturnPathMissing: 5,
+  PatreonStateSessionIdEmpty: 26,
   PatreonStateSessionIdInvalid: 8,
   PatreonStateSessionIdMissing: 7,
   PatreonTokenResponseErrorBodyInvalid: 13,
