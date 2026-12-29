@@ -15,7 +15,7 @@
   box-sizing: border-box;
   color: var(--ink);
   display: block;
-  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
   font-size: clamp(1.05rem, 2.3vw, 1.35rem);
   font-weight: 650;
   isolation: isolate;
@@ -23,7 +23,7 @@
   line-height: 1.65;
   margin: clamp(2.8rem, 7vw, 5rem) clamp(1.5rem, 6vw, 4rem);
   max-width: 48rem;
-  padding: clamp(2.4rem, 7vw, 4.5rem) clamp(1.35rem, 6vw, 4rem);
+  padding: clamp(1.2rem, 3.5vw, 2.25rem) clamp(1rem, 3vw, 2rem);
   position: relative;
   transform: rotate(-0.65deg);
 }
@@ -96,7 +96,7 @@
   border: inherit;
   border-right-color: transparent;
   border-radius: inherit;
-  content: "";
+  content: '';
   height: 100%;
   position: absolute;
   right: 82%;
@@ -105,25 +105,38 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sun { animation: slow-spin 22s linear infinite; }
-  .squiggle { animation: wiggle 5s ease-in-out infinite alternate; }
+  .sun {
+    animation: slow-spin 22s linear infinite;
+  }
+  .squiggle {
+    animation: wiggle 5s ease-in-out infinite alternate;
+  }
 }
 
 @keyframes slow-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes wiggle {
-  to { transform: rotate(1deg) skewX(-16deg) scaleX(1.06); }
+  to {
+    transform: rotate(1deg) skewX(-16deg) scaleX(1.06);
+  }
 }
 
 @media (max-width: 30rem) {
   .paragraph {
-    box-shadow: 0.35rem 0.35rem 0 #ff3e92, 0.62rem 0.62rem 0 var(--ink), 0.88rem 0.88rem 0 #18d8c2;
+    box-shadow:
+      0.35rem 0.35rem 0 #ff3e92,
+      0.62rem 0.62rem 0 var(--ink),
+      0.88rem 0.88rem 0 #18d8c2;
     margin-inline: 1.15rem;
   }
 
-  .triangle { transform: rotate(-18deg) scale(0.78); }
+  .triangle {
+    transform: rotate(-18deg) scale(0.78);
+  }
 }
 
 @media (forced-colors: active) {

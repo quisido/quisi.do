@@ -8,6 +8,7 @@ import NotFound from '../features/not-found.js';
 import PrivacyPolicy from '../features/privacy-policy.js';
 import Support from '../features/support.js';
 import TermsOfService from '../features/terms-of-service.js';
+import Values from '../features/values.js';
 
 export default function App(): ReactElement {
   return (
@@ -18,6 +19,7 @@ export default function App(): ReactElement {
       <Route path="/privacy/" element={<PrivacyPolicy />} />
       <Route path="/support/" element={<Support />} />
       <Route path="/tos/" element={<TermsOfService />} />
+      <Route path="/values/" element={<Values />} />
       <Route path="/*" element={<NotFound />} />
       <Route index element={<Home />} />
     </Routes>

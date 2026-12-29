@@ -6,23 +6,54 @@
   --mint: #61e8a5;
   --aqua: #00c6cc;
 
+  // Sizing knob for the per-level rules below. Deliberately indirected so it
+  // cannot override component-scoped `.heading` font sizes (alert, dialog,
+  // form, alert-dialog), which style their headings intentionally.
+  --heading-font-size: clamp(1.5rem, 4.5vw, 2.6rem);
+
   box-sizing: border-box;
   color: var(--ink);
   display: block;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: clamp(2.1rem, 8vw, 6.75rem);
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: var(--heading-font-size);
   font-stretch: condensed;
   font-weight: 900;
   isolation: isolate;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.015em;
   line-height: 0.82;
   margin-block: 0.55em;
-  max-width: 15ch;
   padding: 0.32em 0.44em 0.38em;
   position: relative;
   text-transform: none;
   transform: rotate(-1.2deg);
   width: fit-content;
+}
+
+// Per-level sizing: headings scale with their role in the table of contents.
+// These set only the custom property, never `font-size`, so component-scoped
+// heading overrides keep precedence.
+.heading[aria-level='1'] {
+  --heading-font-size: clamp(1.75rem, 5.5vw, 3.25rem);
+}
+
+.heading[aria-level='2'] {
+  --heading-font-size: clamp(1.6rem, 5vw, 2.9rem);
+}
+
+.heading[aria-level='3'] {
+  --heading-font-size: clamp(1.5rem, 4.5vw, 2.6rem);
+}
+
+.heading[aria-level='4'] {
+  --heading-font-size: clamp(1.35rem, 4vw, 2.25rem);
+}
+
+.heading[aria-level='5'] {
+  --heading-font-size: clamp(1.25rem, 3.4vw, 1.95rem);
+}
+
+.heading[aria-level='6'] {
+  --heading-font-size: clamp(1.15rem, 3vw, 1.7rem);
 }
 
 .label {
@@ -35,7 +66,7 @@
 
 .label::before,
 .label::after {
-  content: "";
+  content: '';
   inset: -0.19em -0.3em -0.23em;
   position: absolute;
   z-index: -1;
@@ -121,7 +152,7 @@
   border: inherit;
   border-right-color: transparent;
   border-radius: inherit;
-  content: "";
+  content: '';
   height: 100%;
   position: absolute;
   right: 78%;
@@ -152,11 +183,15 @@
 }
 
 @keyframes orbit-drift {
-  to { transform: translate(0.08em, -0.05em) rotate(8deg); }
+  to {
+    transform: translate(0.08em, -0.05em) rotate(8deg);
+  }
 }
 
 @keyframes squiggle-breathe {
-  to { transform: rotate(-4deg) skewX(-18deg) scaleX(1.04); }
+  to {
+    transform: rotate(-4deg) skewX(-18deg) scaleX(1.04);
+  }
 }
 
 @media (forced-colors: active) {

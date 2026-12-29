@@ -11,7 +11,9 @@
     linear-gradient(rgb(23 19 31 / 10%) 1px, transparent 1px) 0 0 / 1.35rem 1.35rem,
     var(--aqua);
   border: 0.3rem solid var(--ink);
-  box-shadow: 0.85rem 0.85rem 0 var(--coral), 1.15rem 1.15rem 0 var(--ink);
+  box-shadow:
+    0.85rem 0.85rem 0 var(--coral),
+    1.15rem 1.15rem 0 var(--ink);
   box-sizing: border-box;
   color: var(--ink);
   display: block;
@@ -25,7 +27,13 @@
 }
 
 .region::before {
-  background: repeating-linear-gradient(135deg, var(--acid) 0 0.8rem, var(--ink) 0.8rem 1.05rem, var(--cream) 1.05rem 1.85rem, var(--ink) 1.85rem 2.1rem);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--acid) 0 0.8rem,
+    var(--ink) 0.8rem 1.05rem,
+    var(--cream) 1.05rem 1.85rem,
+    var(--ink) 1.85rem 2.1rem
+  );
   block-size: 1.15rem;
   content: '';
   inset: 0 0 auto;
@@ -52,8 +60,14 @@
   z-index: 4;
 }
 
-.header > :last-child {
+.header > .heading {
   margin-block: 0.35em 0.55em;
+}
+
+// Headings followed by inline Links (or other inline boxes) should reserve
+// room for their borders and shadow below instead of overlapping the next line.
+.heading {
+  padding-block-end: 0.5em;
 }
 
 .eyebrow {
@@ -79,8 +93,12 @@
   padding: clamp(0.5rem, 1.5vw, 1rem);
 }
 
-.content > :first-child { margin-block-start: 0; }
-.content > :last-child { margin-block-end: 0; }
+.content > :first-child {
+  margin-block-start: 0;
+}
+.content > :last-child {
+  margin-block-end: 0;
+}
 
 .sun,
 .checker,
@@ -143,25 +161,57 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sun { animation: orbit 35s linear infinite; }
-  .triangle { animation: bob 5s ease-in-out infinite alternate; }
-  .squiggle { animation: shimmy 6s ease-in-out infinite alternate; }
+  .sun {
+    animation: orbit 35s linear infinite;
+  }
+  .triangle {
+    animation: bob 5s ease-in-out infinite alternate;
+  }
+  .squiggle {
+    animation: shimmy 6s ease-in-out infinite alternate;
+  }
 }
 
-@keyframes orbit { to { transform: rotate(1turn); } }
-@keyframes bob { to { transform: translateY(-0.8rem) rotate(-10deg); } }
-@keyframes shimmy { to { transform: translate(0.8rem, -0.25rem) rotate(-8deg); } }
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-0.8rem) rotate(-10deg);
+  }
+}
+@keyframes shimmy {
+  to {
+    transform: translate(0.8rem, -0.25rem) rotate(-8deg);
+  }
+}
 
 @media (max-width: 36rem) {
   .region {
-    box-shadow: 0.55rem 0.55rem 0 var(--coral), 0.8rem 0.8rem 0 var(--ink);
+    box-shadow:
+      0.55rem 0.55rem 0 var(--coral),
+      0.8rem 0.8rem 0 var(--ink);
   }
 
-  .triangle { opacity: 0.65; }
+  .triangle {
+    opacity: 0.65;
+  }
 }
 
 @media (forced-colors: active) {
-  .region { background: Canvas; box-shadow: none; }
-  .region::after { background: Canvas; }
-  .sun, .checker, .triangle, .squiggle { display: none; }
+  .region {
+    background: Canvas;
+    box-shadow: none;
+  }
+  .region::after {
+    background: Canvas;
+  }
+  .sun,
+  .checker,
+  .triangle,
+  .squiggle {
+    display: none;
+  }
 }
