@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail;
 
-eslint --cache --cache-strategy content --fix --quiet .;
+npx eslint --cache --fix --quiet .;
 npx markdownlint --dot --fix --ignore-path ".gitignore" --quiet "**/*.md";
 
 # Semgrep

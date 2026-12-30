@@ -33,16 +33,16 @@ export interface StoredPasskeyCredential {
 
 Create an endpoint that generates WebAuthn creation parameters. Rely on a vetted library per category standards instead of hand-rolling cryptography.
 
-1.  **Use the predefined RP ID**: Use the predefined proper RP ID as a constant string in `rp.id` so the client can pass `publicKey.rp.id` directly to Signal API calls.
-2.  **Create a secure Challenge**: Generate a high-entropy, cryptographically secure random buffer on the server, store it securely in the user's session, and encode it as Base64URL for options delivery.
-3.  **Avoid Duplicate Passkeys**: Map the user's existing pre-registered credential IDs to the `excludeCredentials` options array. This prevents the authenticator from registering duplicate credentials on the same passkey provider account.
-4.  **Enforce Discoverable Credentials**: Set `requireResidentKey: true` and `residentKey: "required"` in the `authenticatorSelection` options to request a discoverable credential, which is necessary for discoverable sign-ins.
-5.  **Configure User Verification**: Specify `userVerification: "preferred"` or `userVerification: "required"`. Many compliance use cases (e.g., finance, healthcare) require `'required'` to enforce user verification on creation.
-6.  **Determine Attachment Scope**:
+1. **Use the predefined RP ID**: Use the predefined proper RP ID as a constant string in `rp.id` so the client can pass `publicKey.rp.id` directly to Signal API calls.
+2. **Create a secure Challenge**: Generate a high-entropy, cryptographically secure random buffer on the server, store it securely in the user's session, and encode it as Base64URL for options delivery.
+3. **Avoid Duplicate Passkeys**: Map the user's existing pre-registered credential IDs to the `excludeCredentials` options array. This prevents the authenticator from registering duplicate credentials on the same passkey provider account.
+4. **Enforce Discoverable Credentials**: Set `requireResidentKey: true` and `residentKey: "required"` in the `authenticatorSelection` options to request a discoverable credential, which is necessary for discoverable sign-ins.
+5. **Configure User Verification**: Specify `userVerification: "preferred"` or `userVerification: "required"`. Many compliance use cases (e.g., finance, healthcare) require `'required'` to enforce user verification on creation.
+6. **Determine Attachment Scope**:
     - **Promotion Flow**: When proposing passkey creation right after standard password sign-ins or post-signup promotions, set `authenticatorAttachment: "platform"` to enforce platform authenticator and bypass external security key prompts.
     - **Management Flow**: When called from a dedicated settings or security panel where external security keys are supported in addition to platform authenticator, omit the `authenticatorAttachment` property entirely.
     - _Tip_: Accept a `promotion: boolean` request flag to conditionally handle both flows with a single endpoint.
-7.  **Configure Public-Key Algorithms (`pubKeyCredParams`)**:
+7. **Configure Public-Key Algorithms (`pubKeyCredParams`)**:
     - Prefer your server WebAuthn library's PQC-aware defaults rather than hardcoding a legacy `[-7, -257]` list. Authenticators pick the **first** algorithm in `pubKeyCredParams` they support and skip unrecognized entries.
     - When your server verification library and runtime support post-quantum **ML-DSA**, place the ML-DSA COSE algorithm IDs your backend verifies ahead of classical fallbacks (`-8` `EdDSA`, `-7` `ES256`, `-257` `RS256`): order `-49` (`ML-DSA-65`, NIST Category 3) first as the recommended general default, `-48` (`ML-DSA-44`, NIST Category 2) for smaller keys and signatures, and `-50` (`ML-DSA-87`, NIST Category 5) where CNSA 2.0 compliance is required.
     - **Only advertise algorithms your verification endpoint supports**, and keep classical fallbacks (`-7` `ES256`, `-257` `RS256`) in the list for authenticators that do not yet support ML-DSA or `EdDSA`. Keep the legacy WebAuthn COSE IDs (`-8`, `-7`, `-257`) rather than RFC 9864 classical IDs (`-19`, `-9`) for authenticator compatibility.
@@ -87,27 +87,27 @@ const options = {
 
 ### Verification
 
-1.  **Challenge Verification**: Securely verify the challenge against the expected session bound challenge.
-2.  **Verify User Presence**:
+1. **Challenge Verification**: Securely verify the challenge against the expected session bound challenge.
+2. **Verify User Presence**:
     - Ensure that the User Present (UP) flag returned in the parsed authenticator data is `true` to confirm physical user presence at the time of creation.
-3.  **Relaxing Verification for 'preferred'**:
+3. **Relaxing Verification for 'preferred'**:
     - When the creation options specified `userVerification: "preferred"`, the server-side verification call MUST be configured with `requireUserVerification: false`. Otherwise, authenticators that register without user verification (e.g., screen locks disabled) will trigger spurious server verification failures.
-4.  **Match Allowed Algorithms and Parse COSE Public Keys**:
+4. **Match Allowed Algorithms and Parse COSE Public Keys**:
     - Pass the same allowed algorithm list to registration verification that you advertised in `pubKeyCredParams` so ML-DSA credentials are accepted when negotiated and unexpected algorithms are rejected.
     - Let your server library extract the COSE public key from `attestationObject` / `authenticatorData` rather than relying on `AuthenticatorAttestationResponse.getPublicKey()`, which returns `null` when the browser cannot translate a negotiated algorithm (such as ML-DSA) into SubjectPublicKeyInfo (SPKI) format (and the corresponding `AuthenticatorAttestationResponseJSON.publicKey` field returned by `credential.toJSON()` is omitted/`undefined`, so backend code must not rely on `response.publicKey` either).
 
 ## Client-Side Logic
 
-1.  **Gate the UI on page load**:
+1. **Gate the UI on page load**:
     - On page load, call `PublicKeyCredential.getClientCapabilities()` and **disable the "Create passkey" button** if `conditionalGet` or `passkeyPlatformAuthenticator` is not available.
-2.  **Invoke creation & Serialize**: Decode server options with `PublicKeyCredential.parseCreationOptionsFromJSON()` and pass the resulting configuration to `navigator.credentials.create()`.
+2. **Invoke creation & Serialize**: Decode server options with `PublicKeyCredential.parseCreationOptionsFromJSON()` and pass the resulting configuration to `navigator.credentials.create()`.
     - Call `credential.toJSON()` to encode the `AuthenticatorAttestationResponse` into a valid, JSON-serializable object before fetching the verification endpoint.
-3.  **Handle WebAuthn Exceptions**:
+3. **Handle WebAuthn Exceptions**:
     - `InvalidStateError`: A matching passkey already exists (matched by `excludeCredentials`).
     - `NotAllowedError`: The user cancelled or timed out the authentication passkey dialog.
     - `AbortError`: The operation has been aborted.
     - `SecurityError`: Secure origins (HTTPS) or RP ID mismatch errors (configuration issues).
-4.  **Try/Catch Segregation for Signal API**:
+4. **Try/Catch Segregation for Signal API**:
     - Wrap server verification `fetch()` call in a try/catch block. Call `PublicKeyCredential.signalUnknownCredential({ rpId: publicKey.rp.id, credentialId: encodedResponse.id })` (gated on `if (PublicKeyCredential.signalUnknownCredential)`) when the server verification fetch fails (any status `response.ok === false` or network throws).
     - Always read `rpId` from `publicKey.rp.id` in the server's creation options. **DO NOT** derive `rpId` from `window.location.hostname` on the client, as the server's configured RP ID may be a registrable parent domain (such as `example.com` on `accounts.example.com`) or use Related Origin Requests.
 

@@ -1,11 +1,13 @@
 # Scroll Snap Real-Time Feedback
 
 ## Overview
+
 Users expect immediate visual feedback when interacting with UI elements like carousels or galleries. Traditional scroll snap only provides feedback *after* the scroll gesture completes and the element settles. By using Scroll Snap Events, specifically `scrollsnapchanging`, you can provide real-time feedback during the scroll gesture, highlighting the pending snap target before the user releases their touch or mouse.
 
 ## Implementation
 
 ### 1. Listen for `scrollsnapchanging`
+
 Attach an event listener for `scrollsnapchanging` to the scroll container. This event fires when the browser determines a new snap target is likely to be selected.
 
 ```javascript
@@ -31,6 +33,7 @@ container.addEventListener('scrollsnapchanging', (event) => {
 This example uses `snapTargetInline` because the gallery scrolls horizontally. If your scroll container scrolls vertically, use `snapTargetBlock` instead.
 
 ### 2. Listen for `scrollsnapchange`
+
 To finalize the state when the scroll gesture completes and the element actually snaps, listen for the `scrollsnapchange` event. This is required to establish the final active state.
 
 ```javascript
@@ -52,6 +55,7 @@ container.addEventListener('scrollsnapchange', (event) => {
 ```
 
 ### 3. Sync initial state
+
 When the page loads, the scroll position might be restored by the browser (e.g., via history traversal or an anchor link). Neither `scrollsnapchange` nor `scroll` events will fire automatically. Run a one-off geometric check to sync the UI with the initial scroll position.
 
 ```javascript
@@ -108,6 +112,7 @@ If creating a carousel or gallery pattern, which has associated controls for nav
 To ensure consistent operability across different browsers and assistive technology combinations, ensure that the scrollable container can receive focus (by applying `tabindex="0"`), and has an accessible name that describes the content, along with an appropriate role (such as `role="region"`).
 
 ## Fallback strategies
+
 Browser support for Scroll snap events: Limited availability.
 Supported by: Chrome 129 (Sep 2024) and Edge 129 (Sep 2024).
 Unsupported in: Firefox and Safari.

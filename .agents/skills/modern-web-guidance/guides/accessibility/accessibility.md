@@ -500,8 +500,8 @@ Live regions let assistive tech announce content updates that aren't tied to nav
 | Urgency | Visual Analogue | `aria-live` Value | Behavioral Impact | Example |
 | :--- | :--- | :--- | :--- | :--- |
 | **Critical** | Modal / Alert | `assertive` (or `role="alert"`) | Interrupts immediately, clears speech queue | Session timeout, API failure |
-| **Standard**| Toast / Banner | `polite` | Announces at next graceful break | Search results, "Saved" status |
-| **Passive**  | Silent text | `off` | Only if user navigates to it | Live character count |
+| **Standard** | Toast / Banner | `polite` | Announces at next graceful break | Search results, "Saved" status |
+| **Passive** | Silent text | `off` | Only if user navigates to it | Live character count |
 
 **Heuristic Rule:** Use `assertive` only for critical, time-sensitive updates that require immediate attention or prevent safe continuation (e.g., data loss, session timeouts, or network drops).
 

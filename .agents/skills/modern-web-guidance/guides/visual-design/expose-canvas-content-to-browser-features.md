@@ -14,8 +14,8 @@ if ('content' in HTMLCanvasElement.prototype) {
 }
 ```
 
-2. Add the `content="drawable"` attribute to the `<canvas>` HTML element.
-3. Place your HTML content inside the `<canvas>` element, and add the `drawable` attribute to every element that you draw. An element with `drawable` captures its subtree, except nested descendants that are also `drawable`.
+1. Add the `content="drawable"` attribute to the `<canvas>` HTML element.
+2. Place your HTML content inside the `<canvas>` element, and add the `drawable` attribute to every element that you draw. An element with `drawable` captures its subtree, except nested descendants that are also `drawable`.
 
 ```html
 <canvas id="canvas" content="drawable">
@@ -23,7 +23,7 @@ if ('content' in HTMLCanvasElement.prototype) {
 </canvas>
 ```
 
-4. Scale your canvas grid to match the device scale factor to prevent blurriness:
+1. Scale your canvas grid to match the device scale factor to prevent blurriness:
 
 ```js
 const observer = new ResizeObserver(([entry]) => {
@@ -45,7 +45,7 @@ const options = supportsDevicePixelContentBox
 observer.observe(canvas, options);
 ```
 
-5. Render the HTML content to the canvas inside a `canvas.onpaint` event handler. An element can only be drawn after the canvas has painted it: call `canvas.requestPaint()` to request a `paint` event.
+1. Render the HTML content to the canvas inside a `canvas.onpaint` event handler. An element can only be drawn after the canvas has painted it: call `canvas.requestPaint()` to request a `paint` event.
 
 - In 2D context, use the `drawElementImage` method. It draws the last snapshot of a `drawable` element, and its drawable subtree, starting at the element's border box, before CSS transforms:
 
@@ -195,7 +195,7 @@ canvas.onpaint = (event) => {
 };
 ```
 
-6. Sync the element geometry.
+1. Sync the element geometry.
 
 The browser needs to know where the HTML element is drawn, so that its DOM position matches its drawn pixels. Hit testing, for example, for clicks and text selection, and accessibility use this geometry: a `drawable` element whose geometry isn't updated is still exposed to the accessibility tree, but without geometry information. A canvas only hit tests the elements that are drawn with the 2D `drawElementImage()` method, or registered with `updateElementGeometry()`.
 
@@ -205,7 +205,7 @@ The browser needs to know where the HTML element is drawn, so that its DOM posit
   - Normalize the HTML element. HTML elements are sized in pixels (for example, 200px wide). WebGL, however, usually treats objects as "unit squares", for example, ranging from -0.5 to 0.5. If you don't normalize, your 200px button will look 200 times larger. This step also flips the Y-axis, because in CSS, down is positive, but in WebGL, up is positive.
   - Convert the WebGL MVP Matrix to a DOM Matrix.
   - Map to the canvas viewport. This step is the "re-scaling" phase: it stretches that unit-space math back out to match the CSS pixel dimensions of your `<canvas>` element on the screen, and flips the Y-axis back.
-  - Calculate the final transform. Multiply the matrices in order: Viewport * MVP * Normalization. Combining them into one final transform produces a "map" that tells the browser exactly where that HTML element should sit to align with the 3D drawing. The browser performs the perspective divide.
+  - Calculate the final transform. Multiply the matrices in order: Viewport *MVP* Normalization. Combining them into one final transform produces a "map" that tells the browser exactly where that HTML element should sit to align with the 3D drawing. The browser performs the perspective divide.
 
   ```js
   // Maps the element's border box (CSS pixels) to the canvas (CSS pixels), for a
@@ -245,8 +245,9 @@ Then pass the transform to `canvas.updateElementGeometry()` as `canvasTransform`
   ```
 
 Use these options to control hit testing:
-  - Each `updateElementGeometry()` call moves the element to the top of the hit-testing order. Pass `{ preserveHitTestOrder: true }` to keep its position.
-  - Call `canvas.clearElementGeometry(element)` to remove an element from hit testing, for example, when you hide it.
+
+- Each `updateElementGeometry()` call moves the element to the top of the hit-testing order. Pass `{ preserveHitTestOrder: true }` to keep its position.
+- Call `canvas.clearElementGeometry(element)` to remove an element from hit testing, for example, when you hide it.
 
 ## Example code
 
@@ -429,4 +430,4 @@ npm install three-html-render
 <script src="https://cdn.jsdelivr.net/npm/three-html-render/dist/polyfill.js"></script>
 ```
 
-2. Run the `installHtmlInCanvasPolyfill()` method to translate HTML-in-Canvas.
+1. Run the `installHtmlInCanvasPolyfill()` method to translate HTML-in-Canvas.

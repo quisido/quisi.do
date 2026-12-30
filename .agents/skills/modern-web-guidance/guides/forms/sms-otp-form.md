@@ -80,9 +80,9 @@ The WebOTP API (`OTPCredential`) requires a Secure Context (`https://` in produc
 
 - **Tie the request lifecycle to the active OTP step**: Start listening for the OTP when the verification input is rendered and active (for example, when the OTP step mounts after the user requests an SMS code, and again whenever the user clicks a "Resend code" button).
 - **Manage an `AbortController` across all exit paths**: Pass an `AbortSignal` (`signal: ac.signal`) to `navigator.credentials.get()`. Call `ac.abort()` whenever:
-    - The user manually submits the form (or submits a code filled via `autocomplete="one-time-code"`).
-    - A new SMS code is requested ("Resend code"), aborting the previous controller before creating a new one.
-    - The verification component, dialog, or route unmounts.
+  - The user manually submits the form (or submits a code filled via `autocomplete="one-time-code"`).
+  - A new SMS code is requested ("Resend code"), aborting the previous controller before creating a new one.
+  - The verification component, dialog, or route unmounts.
 - **Trigger the application's submission handler (`form.requestSubmit()`)**: When `navigator.credentials.get()` resolves with `otp`, set `otpInput.value = otp.code` and call `form.requestSubmit()` (or invoke your verification function directly). Do **NOT** call `form.submit()`, because `form.submit()` bypasses `submit` event listeners (`event.preventDefault()` / `fetch()` handlers) and skips native constraint validation.
 
 ```javascript
@@ -157,13 +157,13 @@ Your verification code is 123456.
 @shop.example #123456 @bank.example
 ```
 
-2. **Send the `Permissions-Policy` HTTP response header**: Delegate `otp-credentials` to the cross-origin iframe origin in the parent document's HTTP headers:
+1. **Send the `Permissions-Policy` HTTP response header**: Delegate `otp-credentials` to the cross-origin iframe origin in the parent document's HTTP headers:
 
 ```http
 Permissions-Policy: otp-credentials=(self "https://bank.example")
 ```
 
-3. **Add `allow="otp-credentials"` to the `<iframe>` element**: Explicitly grant the permission policy on the `<iframe>` tag in the embedding page and include a descriptive `title` attribute for screen readers:
+1. **Add `allow="otp-credentials"` to the `<iframe>` element**: Explicitly grant the permission policy on the `<iframe>` tag in the embedding page and include a descriptive `title` attribute for screen readers:
 
 ```html
 <iframe

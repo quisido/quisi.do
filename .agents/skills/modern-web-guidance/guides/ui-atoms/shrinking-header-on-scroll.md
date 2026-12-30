@@ -6,7 +6,7 @@ A shrinking header on scroll is a common UI pattern where a fixed header element
 
 Here’s how to create a shrinking header on scroll:
 
-1.  **Create a fixed header:** Start with a header element that is fixed to the top of the page and has a predefined height.
+1. **Create a fixed header:** Start with a header element that is fixed to the top of the page and has a predefined height.
 
     ```html
     <header>HEADER</header>
@@ -22,7 +22,7 @@ Here’s how to create a shrinking header on scroll:
     }
     ```
 
-2.  **Define the shrink animation:** Create a CSS animation that changes the height of the header.
+2. **Define the shrink animation:** Create a CSS animation that changes the height of the header.
 
     ```css
     @keyframes shrink {
@@ -32,7 +32,7 @@ Here’s how to create a shrinking header on scroll:
     }
     ```
 
-3.  **Apply the animation and scroll timeline:** Attach the animation to the header and use the `scroll()` function to link it to the document’s scroll position.
+3. **Apply the animation and scroll timeline:** Attach the animation to the header and use the `scroll()` function to link it to the document’s scroll position.
 
     ```css
     header {
@@ -41,7 +41,7 @@ Here’s how to create a shrinking header on scroll:
     }
     ```
 
-4.  **Set the `animation-range`:** Use the `animation-range` property to specify the scroll distance over which the animation should occur. For example, to shrink the header over the first 150 pixels of scrolling, you would use `animation-range: 0px 150px;`.
+4. **Set the `animation-range`:** Use the `animation-range` property to specify the scroll distance over which the animation should occur. For example, to shrink the header over the first 150 pixels of scrolling, you would use `animation-range: 0px 150px;`.
 
     ```css
     header {

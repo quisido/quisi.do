@@ -20,18 +20,19 @@ When implementing custom arrow-key spatial focus, adhere to these foundational r
 ### Accessible Focus Management
 
 The spatial container must expose a single tab stop to sequential Page Tab navigation. Inside the widget, manage keyboard focus using the **Roving Tabindex Pattern**:
+
 * The active item has `tabindex="0"`.
 * All inactive items have `tabindex="-1"`.
 * When navigating, programmatically move focus by shifting the `tabindex="0"` attribute and calling `focus()`.
 
 Roving tabindex only works with screen readers when the container and items have appropriate composite-widget roles and states (e.g. grid/gridcell, listbox/option); tabindex alone isn't enough.
 
-- If the spatial navigation is used to navigate through rows of interactive elements, then use `grid` semantics
-- If the spatial navigation is used to navigate through multiple interactive elements, which when selected, update the content related to the selected control, then use `tablist` semantics
-- If the spatial navigation is a list of suggested items, which upon selected, populate a related input field, then use `combobox` semantics
-- If the spatial navigation is used to navigate a list, for which one or more option is selectable, then use `listbox` semantics
-- If the spatial navigation is used to navigate a collection of interactive items with a clear hierarchy, then use `tree` semantics
-- If the spatial navigation is used to navigate a grid-like pattern, with expandable items, and a clear hierarchy, then use `treegrid` semantics
+* If the spatial navigation is used to navigate through rows of interactive elements, then use `grid` semantics
+* If the spatial navigation is used to navigate through multiple interactive elements, which when selected, update the content related to the selected control, then use `tablist` semantics
+* If the spatial navigation is a list of suggested items, which upon selected, populate a related input field, then use `combobox` semantics
+* If the spatial navigation is used to navigate a list, for which one or more option is selectable, then use `listbox` semantics
+* If the spatial navigation is used to navigate a collection of interactive items with a clear hierarchy, then use `tree` semantics
+* If the spatial navigation is used to navigate a grid-like pattern, with expandable items, and a clear hierarchy, then use `treegrid` semantics
 
 ---
 

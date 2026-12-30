@@ -33,7 +33,7 @@
 - **DON'T** use generic `<div>` or `<span>` when semantic elements exist, for instance for interactive elements, headings, or independently reusable self-contained content.
 - **DON'T** use boolean attributes with redundant values (e.g., use `disabled`, not `disabled="disabled"`).
 - **DON'T** use generic elements with added ARIA roles or states when native elements with built-in semantics and behavior exist.
-- **DON'T** change the native semantics of elements with ARIA unless it is a critical requirement. 
+- **DON'T** change the native semantics of elements with ARIA unless it is a critical requirement.
 - **DON'T** use `role="presentation"` or `aria-hidden="true"` on focusable elements or their parents and ancestors.
 - **DON'T** disable page zooming capabilities.
 - **DON'T** use more than one `banner`, `main`, or `contentinfo` landmark per page
@@ -144,7 +144,7 @@
 - **DO** apply `loading="lazy"` to off-screen images and iframes to defer bandwidth.
 - **DO** specify `width` and `height` on all `<img>` tags to preserve aspect ratio and prevent Layout Shifts (CLS).
 - **DO** use the `srcset` attribute on `<img>`s for adding multiple versions of the same image at different sizes.
-- **DO** use the `<picture>` element with a fallback `<img>` for more fine-grained image control like switching between image formats, image sizes, and cropping images at different device sizes. 
+- **DO** use the `<picture>` element with a fallback `<img>` for more fine-grained image control like switching between image formats, image sizes, and cropping images at different device sizes.
 
 - **DON'T** apply `loading="lazy"` to above-the-fold or hero images. This delays LCP.
 - **DON'T** overuse `fetchpriority="high"`; prioritization is a zero-sum mechanism. Use `fetchpriority="low"` to demote non-critical trackers or later carousel items.
@@ -208,6 +208,7 @@
 ### Guidelines
 
 See `declarative-dialog-popover-control` (via `npx -y modern-web-guidance@latest retrieve "declarative-dialog-popover-control"`) for more info on fallback strategies for using the Popover API in a cross-browser way.
+
 - **DO** use `<dialog>` for modal overlays (requires JS `.showModal()`) to automatically trap focus, dim backgrounds, and support dismissing via `Esc`. Use the `closedby="any"` attribute to enable native "light-dismiss" (closing on backdrop click) without custom JavaScript.
 - **DO** provide a visible control for closing modal overlays, so that people using voice control software can easily determine how to dismiss the modal dialog.
 - **DO** utilize the Popover API (`popover` attribute) for non-modal UI (menus, tooltips) that do not require focus traps.
@@ -420,6 +421,7 @@ See `forms` (via `npx -y modern-web-guidance@latest retrieve "forms"`) for more 
   </script>
 </body>
 ```
+
 ```css
 .loading-bar {
   accent-color: hsl(var(--brand-hue, 200) 80% 50%);

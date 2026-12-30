@@ -10,7 +10,6 @@ This guide implements a spinner by:
 
 See `progress-ring` (via `npx -y modern-web-guidance@latest retrieve "progress-ring"`) for handling determinate tasks with a known duration.
 
-
 ## Implementation
 
 ### 1. Markup
@@ -24,6 +23,7 @@ Use the native `<progress>` element as both the semantic source of truth and the
 ### 2. Styles
 
 #### Hiding Native UI
+
 To style the `<progress>` element as a spinner, first hide the default browser styling for indeterminate progress bars.
 
 ```css
@@ -47,6 +47,7 @@ progress.loading-spinner:indeterminate::slider-fill {
 ```
 
 #### Spinner Ring and Trail
+
 The spinner uses a `conic-gradient` to create a visual trail. Forced colors mode removes background gradients, so in `@media (forced-colors: active)`, opt the spinner out with `forced-color-adjust: none` and draw it with system colors, or the spinner disappears.
 
 ```css

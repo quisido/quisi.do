@@ -14,7 +14,7 @@ if ('content' in HTMLCanvasElement.prototype) {
 }
 ```
 
-2. Initialize the canvas to support rendering of descendant HTML elements by adding the `content="drawable"` attribute to the `<canvas>` HTML element. Place your HTML content inside the `<canvas>` element, and add the `drawable` attribute to every element that you draw. An element with `drawable` captures its subtree, except nested descendants that are also `drawable`:
+1. Initialize the canvas to support rendering of descendant HTML elements by adding the `content="drawable"` attribute to the `<canvas>` HTML element. Place your HTML content inside the `<canvas>` element, and add the `drawable` attribute to every element that you draw. An element with `drawable` captures its subtree, except nested descendants that are also `drawable`:
 
 ```html
 <canvas id="canvas" content="drawable">
@@ -22,7 +22,7 @@ if ('content' in HTMLCanvasElement.prototype) {
 </canvas>
 ```
 
-3. Scale your canvas grid to match the device scale factor to prevent blurriness:
+1. Scale your canvas grid to match the device scale factor to prevent blurriness:
 
 ```js
 const observer = new ResizeObserver(([entry]) => {
@@ -44,7 +44,8 @@ const options = supportsDevicePixelContentBox
 observer.observe(canvas, options);
 ```
 
-4. Render the HTML content to the canvas inside a `canvas.onpaint` event handler. 
+1. Render the HTML content to the canvas inside a `canvas.onpaint` event handler.
+
 - In 2D context, use the `drawElementImage` method. It draws the last snapshot of a `drawable` element, and its drawable subtree (excluding other drawable children), starting at the element's border box, before CSS transforms:
 
 ```js
@@ -193,7 +194,7 @@ When using a `requestAnimationFrame` loop to render the scene, call `canvas.requ
   };
   ```
 
-5. Sync the element geometry.
+1. Sync the element geometry.
 
 The browser needs to know where the HTML element is drawn, so that its DOM position matches its drawn pixels, for example, so that users can click and type into it. A canvas only hit tests the elements that are drawn with the 2D `drawElementImage()` method, or registered with `updateElementGeometry()`.
 
@@ -203,7 +204,7 @@ The browser needs to know where the HTML element is drawn, so that its DOM posit
   - Normalize the HTML element. HTML elements are sized in pixels (for example, 200px wide). WebGL, however, usually treats objects as "unit squares", for example, ranging from -0.5 to 0.5. If you don't normalize, your 200px button will look 200 times larger. This step also flips the Y-axis, because in CSS, down is positive, but in WebGL, up is positive.
   - Convert the WebGL MVP Matrix to a DOM Matrix.
   - Map to the canvas viewport. This step is the "re-scaling" phase: it stretches that unit-space math back out to match the CSS pixel dimensions of your `<canvas>` element on the screen, and flips the Y-axis back.
-  - Calculate the final transform. Multiply the matrices in order: Viewport * MVP * Normalization. Combining them into one final transform produces a "map" that tells the browser exactly where that HTML element should sit to align with the 3D drawing. The browser performs the perspective divide.
+  - Calculate the final transform. Multiply the matrices in order: Viewport *MVP* Normalization. Combining them into one final transform produces a "map" that tells the browser exactly where that HTML element should sit to align with the 3D drawing. The browser performs the perspective divide.
 
   ```js
   // Maps the element's border box (CSS pixels) to the canvas (CSS pixels), for a
@@ -243,10 +244,11 @@ Then pass the transform to `canvas.updateElementGeometry()` as `canvasTransform`
   ```
 
 Use these options to control hit testing:
-  - Each `updateElementGeometry()` call moves the element to the top of the hit-testing order. Pass `{ preserveHitTestOrder: true }` to keep its position.
-  - Call `canvas.clearElementGeometry(element)` to remove an element from hit testing, for example, when you hide it.
 
-6. Use regular canvas export methods like `toDataURL()`, `toBlob()`, or `captureStream()`. The exported data will include the rendered HTML content.
+- Each `updateElementGeometry()` call moves the element to the top of the hit-testing order. Pass `{ preserveHitTestOrder: true }` to keep its position.
+- Call `canvas.clearElementGeometry(element)` to remove an element from hit testing, for example, when you hide it.
+
+1. Use regular canvas export methods like `toDataURL()`, `toBlob()`, or `captureStream()`. The exported data will include the rendered HTML content.
 
 ## Example code
 
@@ -319,8 +321,8 @@ Unsupported in: Firefox and Safari.
 
 The HTML-in-Canvas API is not currently supported in all modern browsers, thus a fallback strategy is typically required. However, given the improved performance benefits of this API, HTML-in-Canvas should be used if the browser supports it.
 
-For the use case where HTML content needs to be exported from a canvas, use libraries like `html2canvas`, `dom-to-image`, or `snapdom`. 
+For the use case where HTML content needs to be exported from a canvas, use libraries like `html2canvas`, `dom-to-image`, or `snapdom`.
 
-To capture HTML interactions frame by frame, for example, for streaming, capture DOM mutations using libraries like `rrweb`. 
+To capture HTML interactions frame by frame, for example, for streaming, capture DOM mutations using libraries like `rrweb`.
 
 Alternatively, implement a warning that HTML media export is not supported in the browser because it doesn't support HTML-in-Canvas.

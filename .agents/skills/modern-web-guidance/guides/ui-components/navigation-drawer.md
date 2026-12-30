@@ -362,7 +362,7 @@ Supported by: Chrome 58 (Apr 2017), Edge 16 (Oct 2017), Firefox 55 (Aug 2017), S
 
 The scroll-driven animation that fades the backdrop and `scroll-initial-target` are progressive enhancements with simple fallbacks that can be easily implemented if wide browser support is required.
 
-### Backdrop fade fallback (no `animation-timeline` support):
+### Backdrop fade fallback (no `animation-timeline` support)
 
 Baseline status for Scroll-driven animations: Newly available. It's been Baseline since 2026-10-27.
 Supported by: Chrome 115 (Jul 2023), Edge 115 (Jul 2023), Firefox 159 (Oct 2026), and Safari 26 (Sep 2025).
@@ -380,7 +380,7 @@ if (!CSS.supports('animation-timeline: scroll()')) {
 }
 ```
 
-### Initial scroll position fallback (no `scroll-initial-target` support):
+### Initial scroll position fallback (no `scroll-initial-target` support)
 
 Browser support for scroll-initial-target: Limited availability.
 Supported by: Chrome 133 (Feb 2025) and Edge 133 (Feb 2025).
@@ -408,15 +408,14 @@ async function openDrawer() {
 }
 ```
 
-### `@property` fallback (no registered custom properties):
+### `@property` fallback (no registered custom properties)
 
 Baseline status for Registered custom properties: Newly available. It's been Baseline since 2024-07-09.
 Supported by: Chrome 85 (Aug 2020), Edge 85 (Aug 2020), Firefox 128 (Jul 2024), and Safari 16.4 (Mar 2023).
 
 `@property` is only needed because the scroll-driven animation interpolates `--drawer-backdrop` between keyframes — without registration, the property would be treated as a string and would jump between 0 and 1 with no fade. If the scroll-driven animation fallback above is in place, that JavaScript writes a fresh numeric string to `--drawer-backdrop` on every scroll frame and never interpolates, so no separate `@property` fallback is needed since all browsers that support scroll-driven animations also support `@property`.
 
-
-### Popover API fallback (sidebar variant only):
+### Popover API fallback (sidebar variant only)
 
 Baseline status for the api.HTMLElement.showPopover capability: Widely available. It's been Baseline since 2024-04-16.
 Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 125 (Apr 2024), and Safari 17 (Sep 2023).

@@ -76,4 +76,3 @@ class MyCard extends HTMLElement {
   }
 }
 ```
-

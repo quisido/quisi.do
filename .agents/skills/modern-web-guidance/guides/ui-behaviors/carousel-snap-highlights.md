@@ -7,6 +7,7 @@ Scroll-state container queries allow you to style elements based on their curren
 To highlight snapped items, you must establish a scroll-snap container, define the snap targets as scroll-state containers, and then query that state to style descendants.
 
 #### 1. Establish the scroll snap container
+
 The parent container must have `scroll-snap-type` enabled.
 
 ```html
@@ -30,6 +31,7 @@ The parent container must have `scroll-snap-type` enabled.
 ```
 
 #### 2. Define snap targets as scroll-state containers
+
 Each item in the carousel that should be tracked for snapping must be declared as a `scroll-state` container.
 
 ```css
@@ -46,7 +48,7 @@ Each item in the carousel that should be tracked for snapping must be declared a
 
 Because container queries style **descendants**, you must apply the highlight styles to an element *inside* the snap target.  Because the scroll container is set to overflow on the x axis, use the `scroll-state(snapped: x)` query.
 
-**MANDATORY**: Wrap the styles in ` @media (prefers-reduced-motion: no-preference)` to only show the effect to users who have not requested reduced motion. Depending on your use case, you may retain portions of the effect, but in this case, the cards flash from white to blue in a way that may cause problems for some users, so we disable it completely.
+**MANDATORY**: Wrap the styles in `@media (prefers-reduced-motion: no-preference)` to only show the effect to users who have not requested reduced motion. Depending on your use case, you may retain portions of the effect, but in this case, the cards flash from white to blue in a way that may cause problems for some users, so we disable it completely.
 
 ```css
 /* Specify transition outside of queries so that it is applied regardless of state.  */
@@ -114,6 +116,7 @@ Unsupported in: Firefox and Safari.
 For browsers that do not support scroll-state queries, you should provide a functional base experience where all items are legible, even without the "active" highlight.
 
 #### Feature detection
+
 You can use `@supports` to provide enhancements only to supported browsers:
 
 ```css

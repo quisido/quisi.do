@@ -2,6 +2,7 @@ import type { LanguageOptions, LinterOptionsConfig, RulesConfig, SettingsConfig 
 import * as typescriptEslintParser from '@typescript-eslint/parser';
 import type { ConfigObject } from 'eslint/config';
 import * as jsoncParser from 'jsonc-eslint-parser';
+import { JSONC_PATHS } from '../shared/jsonc-paths.js';
 import type { ReadonlyDeep } from '../types/readonly-deep.js';
 import { PLUGINS } from './plugins.js';
 import { AGENT_TYPESCRIPT_RULES } from './rules/agent-typescript-rules.js';
@@ -36,13 +37,6 @@ const IGNORES: readonly string[] = [
   '**/*.tsbuildinfo',
 ];
 
-const JSONC_JSON_FILES: readonly string[] = [
-  '.devcontainer/*.json',
-  '.vscode/*.json',
-  'opencode.json',
-  'tsconfig.json',
-];
-
 const JSON_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = { parserOptions: { ecmaFeatures: {} }, sourceType: 'module' };
 const JSONC_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = { allowTrailingCommas: true, parser: jsoncParser };
 
@@ -69,19 +63,19 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   // JSON
   {
     files: ['**/*.json'],
-    ignores: [...JSONC_JSON_FILES],
+    ignores: [...JSONC_PATHS],
     language: 'json/json',
     languageOptions: JSON_LANGUAGE_OPTIONS,
     name: 'quactory/json',
     rules: JSON_RULES,
   },
 
-  // JSON - package.json
+  // JSON: package.json
   { files: ['**/package.json'], name: 'quactory/package-json', rules: PACKAGE_JSON_RULES },
 
   // JSONC
   {
-    files: ['**/.hintrc', '**/*.jsonc', ...JSONC_JSON_FILES],
+    files: ['**/*.jsonc', ...JSONC_PATHS],
     language: 'json/jsonc',
     languageOptions: JSONC_LANGUAGE_OPTIONS,
     name: 'quactory/jsonc',
@@ -97,14 +91,14 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
     settings: TYPESCRIPT_SETTINGS,
   },
 
-  // TypeScript - declaration files
+  // TypeScript: declaration files
   { files: ['**/*.d.ts', '*.d.ts'], name: 'quactory/d-ts', rules: D_TS_RULES },
 
-  // TypeScript - test files
-  { files: ['**/*.{spec,test}.{ts,tsx}'], name: 'quactory/test-ts', rules: TEST_RULES },
-
-  // React
+  // TypeScript: React
   { files: ['**/*.tsx'], name: 'quactory/react', rules: REACT_RULES },
+
+  // TypeScript: test files
+  { files: ['**/*.{spec,test}.{ts,tsx}'], name: 'quactory/test-ts', rules: TEST_RULES },
 
   // Configuration files
   {

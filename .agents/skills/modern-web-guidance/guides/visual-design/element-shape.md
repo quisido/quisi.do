@@ -42,9 +42,9 @@ Important: To ensure we get a different random value for each side, and that opp
 ```css
 /* Same for --blob-right, --blob-bottom, --blob-left */
 @property --blob-top {
-	syntax: "<percentage>";
-	inherits: false;
-	initial-value: 30%; /* Use different initial values for each property, e.g. 35%, 40%, 45% */
+ syntax: "<percentage>";
+ inherits: false;
+ initial-value: 30%; /* Use different initial values for each property, e.g. 35%, 40%, 45% */
 }
 ```
 
@@ -53,15 +53,15 @@ Instead, use it directly on the element:
 
 ```css
 .blob {
-	--blob-top: random(25%, 75%);
-	--blob-right: random(25%, 75%);
-	--blob-bottom: random(25%, 75%);
-	--blob-left: random(25%, 75%);
+ --blob-top: random(25%, 75%);
+ --blob-right: random(25%, 75%);
+ --blob-bottom: random(25%, 75%);
+ --blob-left: random(25%, 75%);
 
-	border-top-left-radius: var(--blob-top) var(--blob-left);
-	border-top-right-radius: calc(100% - var(--blob-top)) var(--blob-right);
-	border-bottom-right-radius: calc(100% - var(--blob-bottom)) calc(100% - var(--blob-right));
-	border-bottom-left-radius: var(--blob-bottom) calc(100% - var(--blob-left));
+ border-top-left-radius: var(--blob-top) var(--blob-left);
+ border-top-right-radius: calc(100% - var(--blob-top)) var(--blob-right);
+ border-bottom-right-radius: calc(100% - var(--blob-bottom)) calc(100% - var(--blob-right));
+ border-bottom-left-radius: var(--blob-bottom) calc(100% - var(--blob-left));
 }
 ```
 
@@ -73,7 +73,6 @@ Only use this when registration is not an option (e.g. styles inside shadow DOM,
 - There are no initial values to double as a fallback, so one has to be added explicitly (see Fallbacks).
 - Changing the range means repeating the name and `element-scoped` every time, instead of just `random(10%, 90%)`.
 - Omitting `element-scoped` fails silently: a name on its own is shared by the whole page, so every blob gets the same shape.
-
 
 ## Polygons, including triangles, diamonds, slanted rectangles
 
@@ -165,13 +164,13 @@ If rounding is desired, and/or a notch at the back, use `border-shape` instead:
 --slant-offset-x: 1em;
 --radius: 0.2em;
 border-shape: polygon(
-	round var(--radius),
-	0 0,
-	calc(100% - var(--slant-offset-x)) 0,
-	100% 50%,
-	calc(100% - var(--slant-offset-x)) 100%,
-	0 100%,
-	var(--slant-offset-x) 50% /* notch at the back; omit this vertex for a flat back */
+ round var(--radius),
+ 0 0,
+ calc(100% - var(--slant-offset-x)) 0,
+ 100% 50%,
+ calc(100% - var(--slant-offset-x)) 100%,
+ 0 100%,
+ var(--slant-offset-x) 50% /* notch at the back; omit this vertex for a flat back */
 );
 ```
 
@@ -190,16 +189,16 @@ A rounded rectangle adds an `arc` at each corner:
 ```css
 --radius: 1em;
 border-shape: shape(
-	from var(--radius) 0,
-	hline to calc(100% - var(--radius)), /* top edge */
-	arc to 100% var(--radius) of var(--radius) cw,
-	vline to calc(100% - var(--radius)), /* right edge */
-	arc to calc(100% - var(--radius)) 100% of var(--radius) cw,
-	hline to var(--radius), /* bottom edge */
-	arc to 0 calc(100% - var(--radius)) of var(--radius) cw,
-	vline to var(--radius), /* left edge */
-	arc to var(--radius) 0 of var(--radius) cw,
-	close
+ from var(--radius) 0,
+ hline to calc(100% - var(--radius)), /* top edge */
+ arc to 100% var(--radius) of var(--radius) cw,
+ vline to calc(100% - var(--radius)), /* right edge */
+ arc to calc(100% - var(--radius)) 100% of var(--radius) cw,
+ hline to var(--radius), /* bottom edge */
+ arc to 0 calc(100% - var(--radius)) of var(--radius) cw,
+ vline to var(--radius), /* left edge */
+ arc to var(--radius) 0 of var(--radius) cw,
+ close
 );
 ```
 
@@ -220,18 +219,18 @@ For scoop cutouts in the middle of the left and right side:
 --ticket-scoop-radius: 1em;
 padding-inline: calc(1em + var(--ticket-scoop-radius)); /* regular padding + room for the scoops */
 border-shape: shape(
-	from 0 0,
-	hline to 100%,
-	/* start scoop */
-	vline to calc(50% - var(--ticket-scoop-radius)),
-	arc to 100% calc(50% + var(--ticket-scoop-radius)) of 1px ccw,
-	/* end scoop */
-	vline to 100%, hline to 0,
-	/* start scoop */
-	vline to calc(50% + var(--ticket-scoop-radius)),
-	arc to 0 calc(50% - var(--ticket-scoop-radius)) of 1px ccw,
-	/* end scoop */
-	close
+ from 0 0,
+ hline to 100%,
+ /* start scoop */
+ vline to calc(50% - var(--ticket-scoop-radius)),
+ arc to 100% calc(50% + var(--ticket-scoop-radius)) of 1px ccw,
+ /* end scoop */
+ vline to 100%, hline to 0,
+ /* start scoop */
+ vline to calc(50% + var(--ticket-scoop-radius)),
+ arc to 0 calc(50% - var(--ticket-scoop-radius)) of 1px ccw,
+ /* end scoop */
+ close
 );
 ```
 
@@ -265,21 +264,21 @@ The tail is three points in the bottom edge:
 
 padding-block-end: calc(1em + var(--tail-height)); /* regular padding + room for the tail */
 border-shape: shape(
-	from var(--radius) 0,
-	hline to calc(100% - var(--radius)),
-	arc to 100% var(--radius) of var(--radius) cw,
-	vline to calc(var(--body-bottom) - var(--radius)),
-	arc to calc(100% - var(--radius)) var(--body-bottom) of var(--radius) cw,
-	/* Tail */
-	hline to calc(var(--tail-x) + var(--tail-width) / 2),
-	line to calc(var(--tail-x) + var(--tail-skew)) 100%,
-	line to calc(var(--tail-x) - var(--tail-width) / 2) var(--body-bottom),
-	/* End tail */
-	hline to var(--radius),
-	arc to 0 calc(var(--body-bottom) - var(--radius)) of var(--radius) cw,
-	vline to var(--radius),
-	arc to var(--radius) 0 of var(--radius) cw,
-	close
+ from var(--radius) 0,
+ hline to calc(100% - var(--radius)),
+ arc to 100% var(--radius) of var(--radius) cw,
+ vline to calc(var(--body-bottom) - var(--radius)),
+ arc to calc(100% - var(--radius)) var(--body-bottom) of var(--radius) cw,
+ /* Tail */
+ hline to calc(var(--tail-x) + var(--tail-width) / 2),
+ line to calc(var(--tail-x) + var(--tail-skew)) 100%,
+ line to calc(var(--tail-x) - var(--tail-width) / 2) var(--body-bottom),
+ /* End tail */
+ hline to var(--radius),
+ arc to 0 calc(var(--body-bottom) - var(--radius)) of var(--radius) cw,
+ vline to var(--radius),
+ arc to var(--radius) 0 of var(--radius) cw,
+ close
 );
 ```
 
@@ -302,20 +301,19 @@ Store the shape in a custom property that both the shape and its fallback use, s
 
 ```css
 .tag {
-	--shape: polygon(0 0, calc(100% - 1em) 0, 100% 50%, calc(100% - 1em) 100%, 0 100%);
+ --shape: polygon(0 0, calc(100% - 1em) 0, 100% 50%, calc(100% - 1em) 100%, 0 100%);
 
-	@supports (border-shape: circle(50%)) {
-		border: 2px solid;
-		box-shadow: 0 0.5em 1em rgb(0 0 0 / 0.2);
-		border-shape: var(--shape);
-	}
+ @supports (border-shape: circle(50%)) {
+  border: 2px solid;
+  box-shadow: 0 0.5em 1em rgb(0 0 0 / 0.2);
+  border-shape: var(--shape);
+ }
 
-	@supports not (border-shape: circle(50%)) {
-		clip-path: var(--shape);
-	}
+ @supports not (border-shape: circle(50%)) {
+  clip-path: var(--shape);
+ }
 }
 ```
-
 
 ### `border-shape`
 
@@ -346,7 +344,6 @@ Use the same custom properties for the corner sizes in both `border-radius` and 
 `border-radius` scales radii down when they would overlap, but coordinates in a shape are used as-is, so clamp each one (e.g. `min(var(--corner-size), 50%)`).
 If the `border-radius` uses logical properties, the fallback shape also needs to be mirrored under `:dir(rtl)`, since shape coordinates are always physical.
 
-
 ### `shape()`
 
 Baseline status for shape(): Newly available. It's been Baseline since 2026-02-24.
@@ -368,7 +365,7 @@ If your Baseline target does not support `polygon(round <length>, ...)` and shar
 --shape: polygon(var(--polygon-rounding) 0 0, 100% 0, 50% 100%);
 
 @supports (clip-path: polygon(round 5px, 0 0, 100% 0, 50% 100%)) {
-	--polygon-rounding: round .3em, ; /* include the trailing comma! */
+ --polygon-rounding: round .3em, ; /* include the trailing comma! */
 }
 ```
 
@@ -387,17 +384,17 @@ Declare static values first, and only use `random()` where it is supported:
 
 ```css
 .blob {
-	--blob-top: 30%;
-	--blob-right: 35%;
-	--blob-bottom: 40%;
-	--blob-left: 45%;
+ --blob-top: 30%;
+ --blob-right: 35%;
+ --blob-bottom: 40%;
+ --blob-left: 45%;
 
-	@supports (width: random(1px, 2px)) {
-		--blob-top: random(--blob-top element-scoped, 25%, 75%);
-		--blob-right: random(--blob-right element-scoped, 25%, 75%);
-		--blob-bottom: random(--blob-bottom element-scoped, 25%, 75%);
-		--blob-left: random(--blob-left element-scoped, 25%, 75%);
-	}
+ @supports (width: random(1px, 2px)) {
+  --blob-top: random(--blob-top element-scoped, 25%, 75%);
+  --blob-right: random(--blob-right element-scoped, 25%, 75%);
+  --blob-bottom: random(--blob-bottom element-scoped, 25%, 75%);
+  --blob-left: random(--blob-left element-scoped, 25%, 75%);
+ }
 }
 ```
 

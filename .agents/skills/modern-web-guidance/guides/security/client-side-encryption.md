@@ -14,7 +14,7 @@ Unlike Diffie-Hellman key agreement (`deriveKey()`), where both parties combine 
 Use **`'MLKEM768-X25519'`** by default: it combines post-quantum ML-KEM (standardized in NIST FIPS 203) with classical `'X25519'` so the shared secret remains secure as long as either algorithm holds. Choose standalone `'ML-KEM-768'` when a policy requires pure FIPS 203 output without a hybrid component, or `'ML-KEM-1024'` paired with 256-bit `'AES-GCM'` and `'SHA-384'`/`'SHA-512'` when a policy mandates CNSA 2.0. (CNSA 2.0 requires those larger symmetric and hash parameters as a uniform compliance profile—128-bit symmetric keys and `'SHA-256'` remain quantum-resistant.)
 
 | Algorithm name | Security level & use case | Public key (`'raw-public'`) | Private seed (`'raw-seed'`) | Ciphertext size |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **`'MLKEM768-X25519'`** | **Hybrid post-quantum (`'ML-KEM-768'`) + classical (`'X25519'`); recommended default** | 1216 bytes | 32 bytes | 1120 bytes |
 | `'ML-KEM-768'` | NIST Category 3 (~192-bit security); standalone post-quantum KEM | 1184 bytes | 64 bytes | 1088 bytes |
 | `'ML-KEM-1024'` | NIST Category 5 (~256-bit security); highest security margin | 1568 bytes | 64 bytes | 1568 bytes |

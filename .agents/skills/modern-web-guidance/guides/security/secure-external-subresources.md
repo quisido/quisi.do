@@ -78,7 +78,7 @@ const response = await fetch('https://cdn.example.com/ui@2.4.0/manifest.json', {
 CSS `url()` request modifiers (`cross-origin()`, `referrer-policy()`, and `integrity()`) control the fetch mode, referrer header, and Subresource Integrity verification of CSS-loaded resources—including `background-image`, `content`, `mask-image`, `border-image-source`, `filter`, `@font-face` `src`, and `@import` rules—directly from CSS:
 
 | Modifier function | Argument syntax & allowed values | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `cross-origin(<ident>)` | **Unquoted keyword**: `anonymous` (recommended default) or `use-credentials` | Fetches the CSS resource using CORS and controls whether credentials are sent. Always include alongside `integrity()` on cross-origin CSS resources. |
 | `referrer-policy(<ident>)` | **Unquoted keyword**: `no-referrer` (recommended default for third-party assets), `strict-origin-when-cross-origin`, `origin`, `same-origin`, `strict-origin`, `origin-when-cross-origin`, `no-referrer-when-downgrade`, or `unsafe-url` | Overrides the document referrer policy for this specific CSS request. |
 | `integrity("<string>")` | **Quoted string**: `"sha384-<base64>"` (or space-separated digests `"sha384-... sha384-..."`) | Verifies the fetched CSS resource against the expected cryptographic digest before rendering or applying it. |
@@ -177,7 +177,7 @@ If your Baseline target does not yet support CSS `url()` request modifiers (`cro
 }
 ```
 
-4. **Feature-detect CSS `url()` modifier support in JavaScript with `CSS.supports()`**:
+1. **Feature-detect CSS `url()` modifier support in JavaScript with `CSS.supports()`**:
 
 ```javascript
 export function getCssUrlModifierSupport() {

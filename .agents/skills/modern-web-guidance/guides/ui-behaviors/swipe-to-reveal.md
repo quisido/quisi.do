@@ -204,7 +204,6 @@ When a `.SwipeReveal` container places a `.SwipeReveal-panel` on the left (`inli
 
 If your Baseline target does not support `scroll-initial-target`, detect support with `CSS.supports('scroll-initial-target', 'nearest')` and call `scrollTo()` with `behavior: 'instant'` on `load` so containers with a leading panel jump straight to `.SwipeReveal-content` without scrolling the page:
 
-
 ## Progressive enhancement
 
 Browser support for overscroll-behavior: Limited availability.

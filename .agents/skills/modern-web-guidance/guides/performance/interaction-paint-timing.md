@@ -15,6 +15,7 @@ The `InteractionContentfulPaint` (`interaction-contentful-paint`) and `Performan
 Use a `PerformanceObserver` with `type: 'interaction-contentful-paint'` and `buffered: true` to observe progressively larger contentful paints attributable to any user interaction.
 
 Each `InteractionContentfulPaint` entry provides:
+
 - `interactionId`: The unique identifier of the initiating user interaction (matching `PerformanceEventTiming.interactionId` and `PerformanceSoftNavigation.interactionId`).
 - `startTime`: The timestamp when the initiating user interaction started, relative to the initial hard navigation time origin.
 - `paintTime` and `presentationTime`: When the rendering phase ended and when the painted pixels were drawn on screen.

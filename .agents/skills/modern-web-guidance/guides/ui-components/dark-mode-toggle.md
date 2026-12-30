@@ -21,6 +21,7 @@ First, follow all steps in `dark-mode` (via `npx -y modern-web-guidance@latest r
 ### Data model
 
 The data model for the dark mode toggle typically includes three states:
+
 1. System (no stored value): The UI follows the system color scheme. Ideally this should be the default.
 2. Light (stored as `"light"`): The UI uses the light theme regardless of the system color scheme.
 3. Dark (stored as `"dark"`): The UI uses the dark theme regardless of the system color scheme.
@@ -134,5 +135,6 @@ When there is more space and users are already in the mindset of setting long-te
 In this case, the data model cleanly maps to the three UI options: system, light, and dark.
 
 To reduce cognitive load, the "system" option should also display what the current system setting is, for example via:
+
 - Icon, e.g. a sun icon at the bottom right of the system icon
 - Text, e.g. "System (Currently light)"

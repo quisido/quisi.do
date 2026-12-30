@@ -16,27 +16,12 @@
             "additionalProperties": false,
             "oneOf": [
               {
-                "properties": {
-                  "run": true,
-                  "shell": true,
-                  "uses": false,
-                  "with": false
-                },
-                "required": [
-                  "run",
-                  "shell"
-                ]
+                "properties": { "run": true, "shell": true, "uses": false, "with": false },
+                "required": ["run", "shell"]
               },
               {
-                "properties": {
-                  "run": false,
-                  "shell": false,
-                  "uses": true,
-                  "working-directory": false
-                },
-                "required": [
-                  "uses"
-                ]
+                "properties": { "run": false, "shell": false, "uses": true, "working-directory": false },
+                "required": ["uses"]
               }
             ],
             "properties": {
@@ -82,75 +67,33 @@
           "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-composite/properties/using"
         }
       },
-      "required": [
-        "using",
-        "steps"
-      ],
+      "required": ["using", "steps"],
       "type": "object"
     }
   },
   "else": {
-    "properties": {
-      "outputs": {
-        "$ref": "https://www.schemastore.org/github-action.json#/definitions/outputs"
-      }
-    }
+    "properties": { "outputs": { "$ref": "https://www.schemastore.org/github-action.json#/definitions/outputs" } }
   },
-  "if": {
-    "properties": {
-      "runs": {
-        "properties": {
-          "using": {
-            "const": "composite"
-          }
-        },
-        "type": "object"
-      }
-    }
-  },
+  "if": { "properties": { "runs": { "properties": { "using": { "const": "composite" } }, "type": "object" } } },
   "properties": {
-    "author": {
-      "$ref": "https://www.schemastore.org/github-action.json#/properties/author"
-    },
-    "branding": {
-      "$ref": "https://www.schemastore.org/github-action.json#/properties/branding"
-    },
-    "description": {
-      "$ref": "https://www.schemastore.org/github-action.json#/properties/description"
-    },
-    "inputs": {
-      "$ref": "https://www.schemastore.org/github-action.json#/properties/inputs"
-    },
-    "name": {
-      "$ref": "https://www.schemastore.org/github-action.json#/properties/name"
-    },
-    "outputs": {
-      "$ref": "https://www.schemastore.org/github-action.json#/properties/outputs"
-    },
+    "author": { "$ref": "https://www.schemastore.org/github-action.json#/properties/author" },
+    "branding": { "$ref": "https://www.schemastore.org/github-action.json#/properties/branding" },
+    "description": { "$ref": "https://www.schemastore.org/github-action.json#/properties/description" },
+    "inputs": { "$ref": "https://www.schemastore.org/github-action.json#/properties/inputs" },
+    "name": { "$ref": "https://www.schemastore.org/github-action.json#/properties/name" },
+    "outputs": { "$ref": "https://www.schemastore.org/github-action.json#/properties/outputs" },
     "runs": {
       "oneOf": [
-        {
-          "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-javascript"
-        },
-        {
-          "$ref": "#/definitions/runs-composite"
-        },
-        {
-          "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-docker"
-        }
+        { "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-javascript" },
+        { "$ref": "#/definitions/runs-composite" },
+        { "$ref": "https://www.schemastore.org/github-action.json#/definitions/runs-docker" }
       ]
     }
   },
-  "required": [
-    "name",
-    "description",
-    "runs"
-  ],
+  "required": ["name", "description", "runs"],
   "then": {
     "properties": {
-      "outputs": {
-        "$ref": "https://www.schemastore.org/github-action.json#/definitions/outputs-composite"
-      }
+      "outputs": { "$ref": "https://www.schemastore.org/github-action.json#/definitions/outputs-composite" }
     }
   },
   "type": "object"

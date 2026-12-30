@@ -109,7 +109,7 @@ The browser provides a suite of 24 methods (6 actions, each with 4 variations) t
 
 #### Key Concepts
 
-* **Safe vs. Unsafe**: 
+* **Safe vs. Unsafe**:
   * **Safe** methods (e.g., `setHTML()`) use a built-in sanitizer by default to strip potentially dangerous content like `<script>` tags. You can pass a custom `Sanitizer` object in the options to apply in addition to the default sanitizer.
   * **Unsafe** methods (e.g., `setHTMLUnsafe()`) do not sanitize by default, but you can still pass a custom `Sanitizer`. To allow scripts to execute in the new content, you must explicitly pass `{ runScripts: true }` in the options. **IMPORTANT**: Only use unsafe methods with trusted content where safe methods would not work.
 * **Static vs. Streaming**:
@@ -167,7 +167,7 @@ You can use polyfills like `template-for-polyfill` and `html-setters-polyfill` t
 
 Browsers without `html-processing-instructions` support parse `<?marker>`, `<?start>`, and `<?end>` as comments. `template-for-polyfill` still recognizes these comments as markers, so keep the same processing instruction syntax for all browsers. Do not rewrite the markers as HTML comments or elements for non-supporting browsers.
 
-The `html-setters-polyfill` does not sanitize in browsers that don't support the Sanitizer API. 
+The `html-setters-polyfill` does not sanitize in browsers that don't support the Sanitizer API.
 
 ### Fallbacks & browser support for Sanitizer API
 

@@ -1,74 +1,35 @@
 {
   "folders": [
-    {
-      "name": "~",
-      "path": ".",
-    },
-    {
-      "name": "📱 quisi.do (SaaS)",
-      "path": "packages/saas",
-    },
-    {
-      "name": "📱 Untitled Game",
-      "path": "packages/game",
-    },
-    {
-      "name": "⚙️ Authentication",
-      "path": "packages/authn",
-    },
-    {
-      "name": "⚙️ Authentication (legacy)",
-      "path": "packages/authn.bak",
-    },
-    {
-      "name": "⚙️ Content Security Policy reporting endpoint",
-      "path": "packages/csp",
-    },
-    {
-      "name": "📦 fmrs",
-      "path": "packages/fmrs",
-    },
-    {
-      "name": "📦 number-format-react",
-      "path": "packages/number-format-react",
-    },
-    {
-      "name": "📦 quactory",
-      "path": "packages/quactory",
-    },
-    {
-      "name": "📦 quisido (CLI)",
-      "path": "packages/quisido",
-    },
-    {
-      "name": "📦 use-force-update",
-      "path": "packages/use-force-update",
-    },
-    {
-      "name": "📦 use-shallow-memo",
-      "path": "packages/use-shallow-memo",
-    },
+    { "name": "~", "path": "." },
+    { "name": "📱 quisi.do (SaaS)", "path": "packages/saas" },
+    { "name": "📱 Untitled Game", "path": "packages/game" },
+    { "name": "⚙️ Authentication", "path": "packages/authn" },
+    { "name": "⚙️ Authentication (legacy)", "path": "packages/authn.bak" },
+    { "name": "⚙️ Content Security Policy reporting endpoint", "path": "packages/csp" },
+    { "name": "📦 fmrs", "path": "packages/fmrs" },
+    { "name": "📦 number-format-react", "path": "packages/number-format-react" },
+    { "name": "📦 quactory", "path": "packages/quactory" },
+    { "name": "📦 quisido (CLI)", "path": "packages/quisido" },
+    { "name": "📦 use-force-update", "path": "packages/use-force-update" },
+    { "name": "📦 use-shallow-memo", "path": "packages/use-shallow-memo" },
   ],
   "settings": {
     "files.associations": {
+      "**/*.code-workspace": "jsonc",
+      "**/.aiexclude": "ignore",
       "**/.devcontainer/*.json": "jsonc",
+      "**/.hintrc": "jsonc",
       "**/.vscode/*.json": "jsonc",
       "**/config/api-extractor.json": "jsonc",
-      "**/.aiexclude": "ignore",
-      "**/.hintrc": "jsonc",
-      "**/*.code-workspace": "jsonc",
       "**/hintrc.*.json": "jsonc",
     },
-    "files.exclude": {
-      "packages/": true,
-    },
+    "files.exclude": { "packages/": true },
     "github.copilot.chat.codeGeneration.useInstructionFiles": true,
     /**
-    * This value is normally `./node_modules/typescript/lib`, but the TypeScript
-    * library is located at `@typescript/old` as long as `typescript` is
-    * installed as a shim (`npm:@typescript/typescript6@^6`). It is currently a
-    * shim until TypeScript 7.1 adds support for ESLint.
-    */
+     * This value is normally `./node_modules/typescript/lib`, but the TypeScript library is located at
+     * `@typescript/old` as long as `typescript` is installed as a shim (`npm:@typescript/typescript6@^6`). It is
+     * currently a shim until ESLint supports TypeScript 7.
+     */
     "js/ts.tsdk.path": "./node_modules/@typescript/old/lib",
     "js/ts.tsdk.promptToUseWorkspaceVersion": true,
     "json.schemaDownload.trustedDomains": {
@@ -80,18 +41,9 @@
       "https://www.schemastore.org/": true,
     },
     "remote.portsAttributes": {
-      "3000": {
-        "label": "Application",
-        "protocol": "https",
-      },
-      "5882": {
-        "label": "Authentication",
-        "protocol": "https",
-      },
-      "6586": {
-        "label": "Content Security Policy",
-        "protocol": "https",
-      },
+      "3000": { "label": "Application", "protocol": "https" },
+      "5882": { "label": "Authentication", "protocol": "https" },
+      "6586": { "label": "Content Security Policy", "protocol": "https" },
     },
     "scss.format.enable": true,
     "terminal.integrated.shellIntegration.enabled": true,

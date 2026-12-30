@@ -20,11 +20,13 @@ Instead of manually implementing a roving tabindex or ARIA activedescendant patt
 DO NOT use this or the WAI-ARIA tabs pattern for page navigation, even if it is intended to be presented as a tabbed interface.
 
 Tablist:
+
 - Prefer `<button>` for the tabs to avoid needing to reimplement button-like behavior. Add `type=button` to avoid unexpected submitter behavior if nested within a form.
 - Use `aria-labelledby` or `aria-label` to give the tablist an accessible name.
 - Use `aria-selected` to indicate which tab is currently selected.
 
 Tab panels:
+
 - Set `role=tabpanel` on the tab panels and use `aria-labelledby` or `aria-label` to give the panel an accessible name (e.g. `aria-labelledby` can reference the associated tab).
 - Do not add `aria-controls` to the tabs: no screen reader uses it.
 - Use `hidden="until-found"` to hide tab panels whose tab is not actively selected while still keeping them searchable by the browser’s find-in-page feature. Use `hidden` with no value to remove the content from the browser's search in-page feature as well.
@@ -40,6 +42,7 @@ When it comes to how tabs become selected, one can either make _selection follow
 Default to _selection follows focus_.
 It saves a keypress per tab, is more discoverable, and matches native radio groups.
 Use selection by activation instead when showing a panel has a cost the user should opt into, since arrowing from the first tab to the fifth would pay it for every tab along the way:
+
 - Showing the panel is not instant: content is fetched on demand, or rendering it is noticeably slow.
 - Selecting a tab has side effects: it changes the URL or history, sends analytics, starts media, or saves state.
 - The panel shifts the layout significantly (e.g. panels of very different heights push the rest of the page around).
@@ -87,7 +90,6 @@ Do not apply any styling that changes the dimensions of the tab (e.g., `padding`
 ```
 
 To animate the underline between tabs, move the pseudo-element to the tablist and tether it to the selected tab with anchor positioning. See `anchor-positioning-tab-underline` (via `npx -y modern-web-guidance@latest retrieve "anchor-positioning-tab-underline"`) for details.
-
 
 - DO NOT put padding, borders, margins, or backgrounds on the panel element itself. `hidden=until-found` does not use `display: none`: it only hides the panel's contents, so a hidden panel still renders its padding, border, margin, and background as an empty strip. Put these styles on a child wrapper inside the panel instead.
 - `hidden=until-found` panels still participate in grid and flex layout, so `gap` adds space for every hidden panel. Place all panels in the same grid cell, or avoid `gap` between panels.
@@ -243,8 +245,6 @@ It is more well suited to user-driven tablists (e.g. a document editor) rather t
 - Keep the full label in the DOM, so the accessible name and find-in-page are unaffected. Reveal it by scrolling the label inside the tab on hover, and on focus when activation is manual (with automatic activation the focused tab is selected, so it is already full width). See `single-line-overflow` (via `npx -y modern-web-guidance@latest retrieve "single-line-overflow"`) for more details.
 - If tabs have icons, keep the icon visible and truncate only the label, so a minimum-width tab is still recognizable.
 - Transition `min-inline-size` so tabs resize smoothly when the selection changes, instead of jumping. Set `interpolate-size: allow-keywords` on the tablist so it interpolates to and from `max-content`; no view transition is needed. Only transition it when `prefers-reduced-motion` is `no-preference`. Transitioning `flex-shrink` does not work: any value above 0 shrinks a tab all the way to its minimum when the tabs overflow.
-
-
 
 ## Fallback strategies
 

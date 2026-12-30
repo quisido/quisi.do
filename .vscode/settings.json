@@ -86,6 +86,8 @@
     "**/.vscode/*.json": "jsonc",
     "**/config/api-extractor.json": "jsonc",
     "**/hintrc.*.json": "jsonc",
+    "**/tsconfig.*.json": "jsonc",
+    "**/tsconfig.json": "jsonc",
   },
   "files.eol": "\n",
   "files.watcherExclude": {
@@ -124,6 +126,7 @@
         "**/.vscode/*.json",
         "**/config/api-extractor.json",
         "**/hintrc.*.json",
+        "**/tsconfig.*.json",
       ],
       "schema": {
         "allowTrailingCommas": true,

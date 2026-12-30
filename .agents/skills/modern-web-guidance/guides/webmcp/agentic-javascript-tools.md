@@ -3,6 +3,7 @@
 The Imperative API uses `document.modelContext.registerTool()` to programmatically define JavaScript tools. This is ideal for Single Page Applications (SPAs) where tools need to be added or removed based on the current route or user state.
 
 WebMCP operates on a producer/consumer architecture:
+
 * **Web pages are tool producers:** You define and register tools using `document.modelContext.registerTool()`. That is all a web page needs to implement. **You do not need to call `getTools()` or `executeTool()` on the page to expose tools to agents.**
 * **Browser and extension agents are the primary consumers:** Agents provided by or through the browser — including the browser's built-in agent, browser extensions, DevTools, and system-level assistants — discover and invoke registered tools out-of-band through internal platform mechanisms.
 * **In-page agents and test harnesses:** `getTools()` and `executeTool()` exist specifically for in-page JavaScript assistants (e.g. an embedded chat widget or `<iframe>`) and automated test suites that need to discover and invoke tools directly within the page context.
@@ -10,6 +11,7 @@ WebMCP operates on a producer/consumer architecture:
 ## Registration and Lifecycle
 
 Tools are registered by passing a tool definition object and an optional options object (`ModelContextRegisterToolOptions`), which supports two optional members:
+
 * `signal`: An `AbortSignal` used to unregister the tool when it is no longer needed.
 * `exposedTo`: An array of origin strings controlling which documents in the document tree are allowed to discover and execute the tool across frame boundaries.
 
@@ -225,10 +227,12 @@ await document.modelContext.registerTool({
 The `execute` callback always receives two arguments: the input object, and an options object carrying an `AbortSignal` — `execute(inputObject, { signal })`.
 
 ### When to use `async execute`
+
 Use `async` when the tool involves operations that return a Promise or take time to complete:
-- **Network calls**: Fetching data from an API.
-- **Asynchronous Storage**: Accessing IndexedDB.
-- **External Events**: Waiting for a specific state change or animation to finish.
+
+* **Network calls**: Fetching data from an API.
+* **Asynchronous Storage**: Accessing IndexedDB.
+* **External Events**: Waiting for a specific state change or animation to finish.
 
 ```javascript
 async execute(input, { signal }) {
@@ -238,9 +242,11 @@ async execute(input, { signal }) {
 ```
 
 ### When to use `execute` (Synchronous)
+
 Use a standard synchronous function for immediate operations. A synchronous tool runs to completion before cancellation can be observed, so it can ignore the signal:
-- **Pure logic**: Math, filtering, or sorting data already in memory.
-- **Synchronous state**: Reading from `localStorage` or a synchronous state manager.
+
+* **Pure logic**: Math, filtering, or sorting data already in memory.
+* **Synchronous state**: Reading from `localStorage` or a synchronous state manager.
 
 ```javascript
 execute(input) {
@@ -372,6 +378,7 @@ await document.modelContext.registerTool({
 **Web pages do not need `getTools()` or `executeTool()` to expose tools to AI agents.** Simply calling `document.modelContext.registerTool()` is all that is required for browser agents, browser extensions, DevTools, and system-level assistants to discover and execute your tools out-of-band.
 
 The `getTools()` and `executeTool()` methods exist specifically for consumers running inside the JavaScript environment:
+
 1. **In-page JavaScript agents:** An AI assistant, copilot widget, or chat interface embedded directly in the page (or running inside an `<iframe>`) that needs to discover what tools the surrounding page or accessible frames in the document tree offer, and invoke them on behalf of the user.
 2. **Automated testing and debugging:** Test suites (such as Playwright, Vitest, or in-browser unit tests) that inspect registered tool metadata and simulate agent tool invocations without requiring a live external LLM harness.
 
@@ -440,6 +447,7 @@ if (areaTool) {
 ```
 
 The returned promise rejects if:
+
 * `inputObject` is not an object or cannot be serialized to a JSON string (e.g. circular references or `BigInt` values). Note that values omitted by JSON serialization (such as functions and `undefined`) will be omitted from the object received by the tool rather than causing a rejection.
 * The execution is aborted via `options.signal`.
 * The tool was unregistered prior to execution or encounters an unhandled runtime error.
@@ -483,12 +491,13 @@ In TypeScript projects, **DO NOT** hand-write declarations for `document.modelCo
 **MANDATORY:** If the app uses React, Angular, or Vue, register tools through that framework's official WebMCP integration, listed below. **DO NOT** call `document.modelContext.registerTool()` from components or write your own lifecycle wrapper. Each integration already handles feature detection, `AbortSignal` cleanup, and scoping tools to the component or injector lifecycle. These APIs are experimental, so before writing code, look up the current signature in the package's types or docs.
 
 | Framework | Package | API | Docs |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | React 18+ | `use-webmcp-tool` | `useWebMCP(options)`: one call per tool | npmjs.com/package/use-webmcp-tool |
 | Angular | `@angular/core`, `@angular/forms/signals` | `provideExperimentalWebMcpTools([...])` (app or route providers), `declareExperimentalWebMcpTool(...)` (inside services), `provideExperimentalWebMcpForms()` + the `experimentalWebMcpTool` option on Signal Forms | angular.dev/ai/webmcp |
 | Vue | `@vueuse/core` | `useWebMCP(options)` composable | vueuse.org/core/usewebmcp |
 
 All the rules in this guide still apply when you use these integrations:
+
 * Keep the tool definition shape the same: `name`, `description`, `inputSchema`, `execute(input, { signal })`, and `annotations`.
 * Follow the rules for descriptions and annotations.
 * Validate input and apply defaults inside `execute`.
@@ -498,21 +507,21 @@ All the rules in this guide still apply when you use these integrations:
 
 ## API Notes
 
-*   **annotations**: (Optional) A dictionary for tool metadata.
-    *   **readOnlyHint**: (Optional) Set to `true` if the tool does not modify any state and only reads data. This helps agents decide when it is safe to call the tool.
-    *   **consequentialHint**: (Optional, Chrome 154+) Set to `true` for high-stakes, irreversible, or real-world actions so agents request user confirmation first.
-    *   **untrustedContentHint**: (Optional) Set to `true` when the tool returns content your site does not control, such as user-generated text or third-party API responses.
-    *   **debugging**: (Optional, Chrome 156+) Set to `true` when the tool is meant for debugging and developer tooling, not end-user tasks. Defaults to `false`.
-*   **Registration Options**:
-    *   **signal**: (Optional) An `AbortSignal` used to unregister the tool when it is no longer needed.
-    *   **exposedTo**: (Optional) An array of secure origin strings controlling which documents in the document tree are allowed to discover and execute the tool across frame boundaries.
-*   **waitForToolsUntil(promise)**: (Optional, Chrome 160+) Tells browser agents to wait until `promise` settles before reading the page's tools.
-*   **Tool Discovery Options (`ModelContextGetToolOptions`)**:
-    *   **fromOrigins**: (Optional) An array of secure origin strings to query in accessible frames. Calling `getTools()` without `fromOrigins` queries only same-origin documents.
-*   **outputSchema**: (Optional, Chrome 159+) A JSON Schema object describing the value `execute` returns. Add it selectively to multi-field read/search tools, mutating actions that return updated state, and tools returning IDs for chaining.
-*   **Return Format**: The `execute` function can return any JSON-serializable value (object, array, string, number, boolean). The message of an exception thrown from `execute` is not forwarded to the agent, so return actionable errors as structured error payloads (e.g. `{ error: "..." }`) via the tool's return value so the agent can read and act on them.
-*   **Secure Context**: WebMCP requires HTTPS. All origins in `exposedTo` and `fromOrigins` must also be potentially trustworthy.
-*   **Deprecated/Removed**: `navigator.modelContext` (deprecated in Chromium 150), `unregisterTool()`, `provideContext()`, and `clearContext()` are no longer supported.
+* **annotations**: (Optional) A dictionary for tool metadata.
+  * **readOnlyHint**: (Optional) Set to `true` if the tool does not modify any state and only reads data. This helps agents decide when it is safe to call the tool.
+  * **consequentialHint**: (Optional, Chrome 154+) Set to `true` for high-stakes, irreversible, or real-world actions so agents request user confirmation first.
+  * **untrustedContentHint**: (Optional) Set to `true` when the tool returns content your site does not control, such as user-generated text or third-party API responses.
+  * **debugging**: (Optional, Chrome 156+) Set to `true` when the tool is meant for debugging and developer tooling, not end-user tasks. Defaults to `false`.
+* **Registration Options**:
+  * **signal**: (Optional) An `AbortSignal` used to unregister the tool when it is no longer needed.
+  * **exposedTo**: (Optional) An array of secure origin strings controlling which documents in the document tree are allowed to discover and execute the tool across frame boundaries.
+* **waitForToolsUntil(promise)**: (Optional, Chrome 160+) Tells browser agents to wait until `promise` settles before reading the page's tools.
+* **Tool Discovery Options (`ModelContextGetToolOptions`)**:
+  * **fromOrigins**: (Optional) An array of secure origin strings to query in accessible frames. Calling `getTools()` without `fromOrigins` queries only same-origin documents.
+* **outputSchema**: (Optional, Chrome 159+) A JSON Schema object describing the value `execute` returns. Add it selectively to multi-field read/search tools, mutating actions that return updated state, and tools returning IDs for chaining.
+* **Return Format**: The `execute` function can return any JSON-serializable value (object, array, string, number, boolean). The message of an exception thrown from `execute` is not forwarded to the agent, so return actionable errors as structured error payloads (e.g. `{ error: "..." }`) via the tool's return value so the agent can read and act on them.
+* **Secure Context**: WebMCP requires HTTPS. All origins in `exposedTo` and `fromOrigins` must also be potentially trustworthy.
+* **Deprecated/Removed**: `navigator.modelContext` (deprecated in Chromium 150), `unregisterTool()`, `provideContext()`, and `clearContext()` are no longer supported.
 
 ## Fallback strategies
 

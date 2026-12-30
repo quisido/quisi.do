@@ -7,6 +7,7 @@ Keep the full text in the DOM and only adapt how it renders: the full text is th
 This guide does not cover use cases where wrapping is an acceptable option.
 
 There are two components to handling single-line text overflow:
+
 1. How to display the truncated text
 2. How can users find out what the full text is
 

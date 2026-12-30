@@ -12,11 +12,13 @@ Both need no scroll listeners and no extra elements in the markup.
 ## Choosing between a shadow and a fade
 
 Use a **fade** when:
+
 - The scroller scrolls horizontally through a row of items (tabs, chips, carousels). Items cut off by a fade read as "more of the same".
 - The background is not a solid color (gradients, images, translucent surfaces). A mask makes content transparent instead of painting over it, so it works on any background.
 - The scroller has no visible boundary. A fade needs no edge to tuck content under.
 
 Use a **shadow** when:
+
 - The content must stay legible right up to the edge (long text, tables, forms). A fade makes content near the edge hard to read.
 - The scroller is bounded by fixed chrome, such as a dialog's header and footer or a table's sticky header. The shadow makes the chrome look raised above the content.
 

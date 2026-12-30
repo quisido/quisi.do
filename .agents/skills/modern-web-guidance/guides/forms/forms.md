@@ -321,7 +321,6 @@ form.addEventListener('submit', (e) => {
 </form>
 ```
 
-
 ## 9. Address Collection
 
 ### Guidelines
@@ -353,7 +352,6 @@ form.addEventListener('submit', (e) => {
   <button type="submit">Save Address</button>
 </form>
 ```
-
 
 ## 10. Usability Testing and Analytics
 

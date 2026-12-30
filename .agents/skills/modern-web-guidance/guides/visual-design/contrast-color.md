@@ -52,7 +52,7 @@ Supported by: Chrome 147 (Apr 2026), Edge 147 (Apr 2026), Firefox 146 (Dec 2025)
 
 To support browsers without `contrast-color()`, you must provide a fallback. If the background color is known and fixed, use a hard-coded contrasting color. For variable background colors (such as theme custom properties where the runtime color is unknown), choose one of the five fallback strategies from the table below based on your UI requirements and browser support targets.
 
-Always declare a static fallback `color` property outside any `@supports` block, and wrap **both** Relative Color Syntax (`color(from ...)`) and `contrast-color()` rules in `@supports` blocks, unless no arbitrary substitution function (`var()`, `if()`, etc.) is used in the declaration value. 
+Always declare a static fallback `color` property outside any `@supports` block, and wrap **both** Relative Color Syntax (`color(from ...)`) and `contrast-color()` rules in `@supports` blocks, unless no arbitrary substitution function (`var()`, `if()`, etc.) is used in the declaration value.
 
 | Strategy | Best For... | Considerations |
 | :--- | :--- | :--- |
@@ -173,7 +173,7 @@ Supported by: Chrome 5 (May 2010), Edge 12 (Jul 2015), Firefox 3 (Jun 2008), and
 </svg>
 ```
 
-2. Wrap the text in a `<span>`.
+1. Wrap the text in a `<span>`.
 
 ```html
 <div class="badge--svg">
@@ -181,7 +181,7 @@ Supported by: Chrome 5 (May 2010), Edge 12 (Jul 2015), Firefox 3 (Jun 2008), and
 </div>
 ```
 
-3. Apply the filter to the `<span>` when `contrast-color()` is unsupported.
+1. Apply the filter to the `<span>` when `contrast-color()` is unsupported.
 
 ```css
 @supports not (color: contrast-color(red)) {

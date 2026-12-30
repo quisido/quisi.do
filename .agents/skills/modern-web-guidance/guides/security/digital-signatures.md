@@ -9,7 +9,7 @@ ML-DSA (Module-Lattice-Based Digital Signature Algorithm, standardized in NIST F
 Use **`'ML-DSA-65'`** by default for general-purpose signing. Choose `'ML-DSA-44'` when you need smaller public keys and signatures over bandwidth-constrained channels and 128-bit security is sufficient, or `'ML-DSA-87'` when a security policy requires NIST Category 5 (CNSA 2.0) compliance.
 
 | Algorithm name | Security level & use case | Public key (`'raw-public'`) | Signature size |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `'ML-DSA-44'` | NIST Category 2 (~128-bit security); smallest keys and signatures | 1312 bytes | 2420 bytes |
 | **`'ML-DSA-65'`** | **NIST Category 3 (~192-bit security); recommended default** | 1952 bytes | 3309 bytes |
 | `'ML-DSA-87'` | NIST Category 5 (~256-bit security); highest security margin | 2592 bytes | 4627 bytes |
