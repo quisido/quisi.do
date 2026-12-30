@@ -7,11 +7,11 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   ...DEFAULT_CONFIG.map((config: Readonly<ConfigObject>): Readonly<ConfigObject> => {
     switch (config.language) {
       case 'json/json': {
-        return { ...config, ignores: [...(config.ignores ?? []), 'src/typescript/config.json', 'tsconfig.build.json'] };
+        return { ...config, ignores: [...(config.ignores ?? []), 'tsconfig.build.json'] };
       }
 
       case 'json/jsonc': {
-        return { ...config, files: [...(config.files ?? []), 'src/typescript/config.json', 'tsconfig.build.json'] };
+        return { ...config, files: [...(config.files ?? []), 'tsconfig.build.json'] };
       }
 
       case undefined:
@@ -27,7 +27,10 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   },
 
   // ESLint config
-  { files: ['src/eslint-config/index.ts'], rules: { 'import-x/avoid-barrel-files': 'off' } },
+  {
+    files: ['src/eslint-config/index.ts'],
+    rules: { 'import-x/avoid-barrel-files': 'off', 'import-x/no-default-export': 'off' },
+  },
 ];
 
 export default CONFIG;

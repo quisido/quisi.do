@@ -8,6 +8,7 @@ import { AGENT_TYPESCRIPT_RULES } from './rules/agent-typescript-rules.js';
 import { JSON_RULES } from './rules/json-rules.js';
 import { JSONC_RULES } from './rules/jsonc-rules.js';
 import { PACKAGE_JSON_RULES } from './rules/package-json-rules.js';
+import { REACT_RULES } from './rules/react-rules.js';
 import { RULES } from './rules/rules.js';
 import { TEST_RULES } from './rules/test-rules.js';
 import { TYPESCRIPT_RULES } from './rules/typescript-rules.js';
@@ -35,7 +36,13 @@ const IGNORES: readonly string[] = [
   '**/*.tsbuildinfo',
 ];
 
-const JSONC_JSON_FILES: readonly string[] = ['.devcontainer/*.json', '.vscode/*.json', 'tsconfig.json'];
+const JSONC_JSON_FILES: readonly string[] = [
+  '.devcontainer/*.json',
+  '.vscode/*.json',
+  'opencode.json',
+  'tsconfig.json',
+];
+
 const JSON_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = { parserOptions: { ecmaFeatures: {} }, sourceType: 'module' };
 const JSONC_LANGUAGE_OPTIONS: Readonly<LanguageOptions> = { allowTrailingCommas: true, parser: jsoncParser };
 
@@ -96,6 +103,9 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
   // TypeScript - test files
   { files: ['**/*.{spec,test}.{ts,tsx}'], name: 'quactory/test-ts', rules: TEST_RULES },
 
+  // React
+  { files: ['**/*.tsx'], name: 'quactory/react', rules: REACT_RULES },
+
   // Configuration files
   {
     files: ['.dependency-cruiser.{cjs,js,mjs,ts}', '*.config.{cjs,js,mjs,ts}'],
@@ -107,6 +117,7 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
 export { RESTRICTED_PROPERTIES } from './rules/restricted-properties.js';
 export { RESTRICTED_SYNTAX } from './rules/restricted-syntax.js';
 
+export default CONFIG;
 export {
   AGENT_LINTER_OPTIONS,
   AGENT_TYPESCRIPT_RULES,

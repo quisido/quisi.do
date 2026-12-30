@@ -1,3 +1,4 @@
+import { logger } from '@sentry/cloudflare';
 import { env } from 'cloudflare:workers';
 import { assert } from './assert.js';
 
@@ -14,10 +15,12 @@ const sanitize = (message: string): string =>
 
 const logInfo = (message: string): void => {
   console.log(sanitize(message));
+  logger.info(sanitize(message));
 };
 
 const logError = (err: Readonly<Error>): void => {
   console.error(sanitize(err.message));
+  logger.error(sanitize(err.message));
 };
 
 export { logError, logInfo };

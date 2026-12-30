@@ -1,0 +1,16 @@
+{
+  "configurations": [
+    {
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "name": "Build",
+      "outFiles": ["${workspaceFolder}/out/**/*"],
+      "request": "launch",
+      "runtimeArgs": ["run", "build"],
+      "runtimeExecutable": "npm",
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "type": "node",
+    },
+  ],
+  "version": "0.2.0",
+}

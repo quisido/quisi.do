@@ -5,251 +5,67 @@
   "lsp": true,
   "mcp": {
     "servers": {
-      "cloudflare": {
+      "cloudflare": { "disabled": false, "type": "remote", "url": "https://mcp.cloudflare.com/mcp" },
+      "mdn": { "disabled": false, "type": "remote", "url": "https://mcp.mdn.mozilla.net/" },
+      "playwright": {
+        "command": [
+          "npx",
+          "@playwright/mcp",
+          "--caps",
+          "devtools,vision",
+          "--console-level",
+          "warning",
+          "--headless",
+          "--isolated",
+          "--sandbox",
+        ],
         "disabled": false,
-        "type": "remote",
-        "url": "https://mcp.cloudflare.com/mcp",
+        "type": "local",
       },
     },
   },
   "permissions": [
-    { "action": "*", "effect": "ask", "resource": "*" },
-    {
-      "action": "question",
-      "effect": "allow",
-      "resource": "*",
-    },
-    // Edit
-    {
-      "action": "edit",
-      "effect": "ask",
-      "resource": "*",
-    },
-    {
-      "action": "edit",
-      "effect": "allow",
-      "resource": "~/.local/share/opencode/log/*",
-    },
-    {
-      "action": "edit",
-      "effect": "allow",
-      "resource": "/tmp/*",
-    },
-    // Execute
-    {
-      "action": "execute",
-      "effect": "allow",
-      "resource": "*",
-    },
-    // External Directory
-    {
-      "action": "external_directory",
-      "effect": "deny",
-      "resource": "*",
-    },
-    {
-      "action": "external_directory",
-      "effect": "allow",
-      "resource": "~/.config/opencode/*",
-    },
-    {
-      "action": "external_directory",
-      "effect": "allow",
-      "resource": "~/.local/share/opencode/log/*",
-    },
-    {
-      "action": "external_directory",
-      "effect": "allow",
-      "resource": "/tmp/*",
-    },
-    // Glob/Grep
-    {
-      "action": "glob",
-      "effect": "allow",
-      "resource": "*",
-    },
-    {
-      "action": "grep",
-      "effect": "allow",
-      "resource": "*",
-    },
-    // Read
-    {
-      "action": "read",
-      "effect": "ask",
-      "resource": "*",
-    },
-    {
-      "action": "read",
-      "effect": "allow",
-      "resource": "./*",
-    },
-    // Shell
-    {
-      "action": "shell",
-      "effect": "ask",
-      "resource": "*",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "awk *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "cat *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "deny",
-      "resource": "cd *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "cp *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "cut *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "du *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "echo *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "fdfind *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "find *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "deny",
-      "resource": "git *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git branch --show-current",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git config --get *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git diff *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git fetch *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git grep *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git log *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git ls-tree *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git pull *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git rm *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git show *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git stash *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "git status *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "grep *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "head *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "ls *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "mkdir *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "mv *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "nl *", // Technical debt: Restrict config/ and test/.
-    },
+    { "action": "question", "effect": "allow", "resource": "*" },
+    { "action": "edit", "effect": "allow", "resource": "*" },
+    { "action": "execute", "effect": "allow", "resource": "*" },
+    { "action": "glob", "effect": "allow", "resource": "*" },
+    { "action": "grep", "effect": "allow", "resource": "*" },
+    { "action": "read", "effect": "allow", "resource": "*" },
+    { "action": "shell", "effect": "allow", "resource": "awk *" },
+    { "action": "shell", "effect": "allow", "resource": "cat *" },
+    { "action": "shell", "effect": "allow", "resource": "cp *" },
+    { "action": "shell", "effect": "allow", "resource": "cut *" },
+    { "action": "shell", "effect": "allow", "resource": "du *" },
+    { "action": "shell", "effect": "allow", "resource": "echo *" },
+    { "action": "shell", "effect": "allow", "resource": "fdfind *" },
+    { "action": "shell", "effect": "allow", "resource": "find *" },
+    { "action": "shell", "effect": "deny", "resource": "git *" },
+    { "action": "shell", "effect": "allow", "resource": "git branch --show-current" },
+    { "action": "shell", "effect": "allow", "resource": "git config --get *" },
+    { "action": "shell", "effect": "allow", "resource": "git diff *" },
+    { "action": "shell", "effect": "allow", "resource": "git fetch *" },
+    { "action": "shell", "effect": "allow", "resource": "git grep *" },
+    { "action": "shell", "effect": "allow", "resource": "git log *" },
+    { "action": "shell", "effect": "allow", "resource": "git ls-tree *" },
+    { "action": "shell", "effect": "allow", "resource": "git pull *" },
+    { "action": "shell", "effect": "allow", "resource": "git rm *" },
+    { "action": "shell", "effect": "allow", "resource": "git show *" },
+    { "action": "shell", "effect": "allow", "resource": "git stash *" },
+    { "action": "shell", "effect": "allow", "resource": "git status *" },
+    { "action": "shell", "effect": "allow", "resource": "grep *" },
+    { "action": "shell", "effect": "allow", "resource": "head *" },
+    { "action": "shell", "effect": "allow", "resource": "ls *" },
+    { "action": "shell", "effect": "allow", "resource": "mkdir *" },
+    { "action": "shell", "effect": "allow", "resource": "mv *" },
+    { "action": "shell", "effect": "allow", "resource": "nl *" },
     { "action": "shell", "effect": "allow", "resource": "npm --workspace=* pack" },
     { "action": "shell", "effect": "allow", "resource": "npm --workspace=* run build" },
     { "action": "shell", "effect": "allow", "resource": "npm --workspace=* start" },
     { "action": "shell", "effect": "allow", "resource": "npm --workspace=* test" },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "npm install",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "npm ls *",
-    },
+    { "action": "shell", "effect": "allow", "resource": "npm install" },
+    { "action": "shell", "effect": "allow", "resource": "npm ls *" },
     { "action": "shell", "effect": "allow", "resource": "npm pack" },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "npm rebuild *",
-    },
+    { "action": "shell", "effect": "allow", "resource": "npm rebuild *" },
     { "action": "shell", "effect": "allow", "resource": "npm run build" },
     { "action": "shell", "effect": "allow", "resource": "npm start" },
     { "action": "shell", "effect": "allow", "resource": "npm test" },
@@ -259,143 +75,34 @@
     { "action": "shell", "effect": "allow", "resource": "npx --workspace=* vitest *" },
     { "action": "shell", "effect": "allow", "resource": "npx eslint *" },
     { "action": "shell", "effect": "allow", "resource": "npx markdownlint *" },
+    { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance legacy-scan *" },
+    { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance retrieve *" },
+    { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance search *" },
     { "action": "shell", "effect": "allow", "resource": "npx playwright *" },
     { "action": "shell", "effect": "allow", "resource": "npx tsc *" },
     { "action": "shell", "effect": "allow", "resource": "npx vitest *" },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "printf *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "pwd",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "rg *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "rm *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "rmdir *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "sed *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "shellcheck *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "sort *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "stat *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "deny",
-      "resource": "sudo *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "tail *", // Technical debt: Restrict config/ and test/.
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "true",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "uniq *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "wc *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "which *",
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "xxd *",
-    },
+    { "action": "shell", "effect": "allow", "resource": "printf *" },
+    { "action": "shell", "effect": "allow", "resource": "pwd" },
+    { "action": "shell", "effect": "allow", "resource": "rg *" },
+    { "action": "shell", "effect": "allow", "resource": "rm *" },
+    { "action": "shell", "effect": "allow", "resource": "rmdir *" },
+    { "action": "shell", "effect": "allow", "resource": "sed *" },
+    { "action": "shell", "effect": "allow", "resource": "shellcheck *" },
+    { "action": "shell", "effect": "allow", "resource": "sort *" },
+    { "action": "shell", "effect": "allow", "resource": "stat *" },
+    { "action": "shell", "effect": "deny", "resource": "sudo *" },
+    { "action": "shell", "effect": "allow", "resource": "tail *" },
+    { "action": "shell", "effect": "allow", "resource": "true" },
+    { "action": "shell", "effect": "allow", "resource": "uniq *" },
+    { "action": "shell", "effect": "allow", "resource": "wc *" },
+    { "action": "shell", "effect": "allow", "resource": "which *" },
+    { "action": "shell", "effect": "allow", "resource": "xxd *" },
     { "action": "skill", "effect": "allow", "resource": "*" },
     { "action": "subagent", "effect": "allow", "resource": "*" },
-    // Skill/Subagent
-    {
-      "action": "skill",
-      "effect": "allow",
-      "resource": "*",
-    },
-    {
-      "action": "subagent",
-      "effect": "allow",
-      "resource": "*",
-    },
-    // Web Fetch
-    {
-      "action": "webfetch",
-      "effect": "ask",
-      "resource": "*",
-    },
-    {
-      "action": "webfetch",
-      "effect": "allow",
-      "resource": "opencode.ai",
-    },
-    // Web Search
-    {
-      "action": "websearch",
-      "effect": "allow",
-      "resource": "*",
-    },
-    // Write
-    {
-      "action": "write",
-      "effect": "deny",
-      "resource": "*",
-    },
-    {
-      "action": "write",
-      "effect": "allow",
-      "resource": "/tmp/*",
-    },
-    {
-      "action": "write",
-      "effect": "allow",
-      "resource": "./*",
-    },
+    { "action": "webfetch", "effect": "ask", "resource": "*" },
+    { "action": "websearch", "effect": "allow", "resource": "*" },
   ],
-  "policies": [
-    {
-      "action": "tool.use",
-      "effect": "deny",
-      "resource": "shell:sudo *",
-    },
-  ],
+  "policies": [{ "action": "tool.use", "effect": "deny", "resource": "shell:sudo *" }],
   "watcher": {
     "ignore": [
       "**/.cache/**",

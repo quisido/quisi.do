@@ -82,10 +82,6 @@
     "dependency-cruiser": "^18.9.1",
     "dotenv": "^18.0.10",
     "eslint": "^10.15.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react-compiler": "^19.1.0-rc.2",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.7",
     "knip": "^6.57.0",
     "lighthouse": "^13.6.0",
     "markdownlint": "^0.42.2",
@@ -106,9 +102,6 @@
   "overrides": {
     "eslint-plugin-jsx-a11y": {
       "eslint": ">=3"
-    },
-    "eslint-plugin-react-hooks": {
-      "zod-validation-error": "^4.0.2"
     }
   }
 }

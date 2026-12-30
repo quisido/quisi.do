@@ -50,9 +50,7 @@ export function createPatreonRequest({
 
   const tokenRequestInit = (init: Readonly<RequestInit>): void => {
     expect(init).toMatchObject({ headers: PATREON_OAUTH_TOKEN_HEADERS, method: 'POST' });
-
     assert(typeof init.body === 'string', 'Expected request body to be a string.');
-
     expect([...new URLSearchParams(init.body).entries()].toSorted(sortByKey)).toStrictEqual(
       Object.entries({ ...PATREON_TOKEN_BODY, code }).toSorted(sortByKey),
     );

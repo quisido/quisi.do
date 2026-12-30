@@ -101,6 +101,7 @@ export async function fetch(url: string, { headers = {}, method = 'GET' }: Fetch
   const expectRedirect = async (to: string): Promise<void> => {
     expectStatus(StatusCode.SeeOther);
     expectHeaders({ 'content-location': to, location: to });
+    expect(responseHeaders).not.toHaveProperty('set-cookie');
     await expectNoBody();
   };
 

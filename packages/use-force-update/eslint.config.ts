@@ -1,7 +1,4 @@
 import type { ConfigObject } from 'eslint/config';
-import * as reactCompilerPlugin from 'eslint-plugin-react-compiler';
-import reactHooksPlugin from 'eslint-plugin-react-hooks';
-import reactRefreshPlugin from 'eslint-plugin-react-refresh';
 import { CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 
 const CONFIG: readonly ConfigObject[] = [
@@ -13,11 +10,6 @@ const CONFIG: readonly ConfigObject[] = [
   // Plugins: react-compiler, react-hooks, react-refresh
   {
     files: ['**/*.ts', '**/*.tsx'],
-    plugins: {
-      'react-compiler': reactCompilerPlugin,
-      'react-hooks': { ...reactHooksPlugin, configs: {} },
-      'react-refresh': reactRefreshPlugin,
-    },
     rules: {
       'react-compiler/react-compiler': 'error',
       'react-hooks/exhaustive-deps': 'error',

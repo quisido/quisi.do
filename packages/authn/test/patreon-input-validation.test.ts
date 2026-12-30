@@ -1,5 +1,6 @@
 import { describe, it } from 'vitest';
 import { expectNoQueries } from './utils/env-spy.js';
+import { expectErrorLog } from './utils/expect-log.js';
 import { fetch } from './utils/fetch.js';
 
 import { ErrorCode } from '#lib/error-code.js';
@@ -118,5 +119,12 @@ describe('Patreon OAuth input validation', (): void => {
     });
     expectNoQueries();
     await expectErrorRedirect(ErrorCode.PatreonCodeMissing, returnPath);
+  });
+
+  it('handles error responses', async (): Promise<void> => {
+    const { expectErrorRedirect } = await fetch(`/patreon/?error=${encodeURIComponent("I'm an error")}`);
+    expectNoQueries();
+    expectErrorLog({ code: ErrorCode.PatreonOAuthError, error: "I'm an error" });
+    await expectErrorRedirect(ErrorCode.PatreonOAuthError);
   });
 });

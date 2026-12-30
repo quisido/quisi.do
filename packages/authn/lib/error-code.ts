@@ -13,6 +13,7 @@ export const ErrorCode = {
   PatreonIdentityIdMissing: 22,
   PatreonIdentityInvalid: 17,
   PatreonIdentityResponseError: 19,
+  PatreonOAuthError: 27,
   PatreonStateMissing: 2,
   PatreonStateNonJson: 3,
   PatreonStateNonRecord: 4,

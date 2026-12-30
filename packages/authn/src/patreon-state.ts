@@ -151,4 +151,4 @@ const getCsrfErrorCode = (sessionId: string, cookieHeader: null | string): Error
   return csrfErrorCode;
 };
 
-export { getCsrfErrorCode, getPatreonStateValidation };
+export { getCsrfErrorCode, getPatreonStateValidation, MAX_PATREON_STATE_FIELD_LENGTH };
