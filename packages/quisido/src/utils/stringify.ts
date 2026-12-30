@@ -1,4 +1,4 @@
-export default function toString(value: unknown): string {
+export function stringify(value: unknown): string {
   if (typeof value === 'string') {
     return value;
   }

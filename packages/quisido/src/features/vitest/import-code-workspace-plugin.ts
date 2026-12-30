@@ -1,6 +1,6 @@
-import { type Plugin } from 'vitest/config';
+import type { Plugin } from 'vitest/config';
 
-export const IMPORT_CODE_WORKSPACE_PLUGIN: Plugin = {
+export const IMPORT_CODE_WORKSPACE_PLUGIN: Readonly<Plugin> = {
   enforce: 'pre',
   name: '@quisido/import-code-workspace',
   transform(code: string, id: string): string | undefined {

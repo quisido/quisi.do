@@ -1,4 +1,5 @@
 import type { FunctionComponent } from 'react';
+import { createElement } from 'react';
 import type { Export, Reducer, Stringifiable, StringifiableRecord } from '../quisido-store/index.js';
 import { QuisidoStore } from '../quisido-store/index.js';
 import { BrowserReconciler } from './browser-reconciler.js';
@@ -15,7 +16,7 @@ interface Options<State extends Stringifiable, Actions> {
  * starts and stops, so it lives in one session record.
  */
 interface Session {
-  readonly unsubscribe: VoidFunction | null;
+  readonly unsubscribe: null | VoidFunction;
 }
 
 /**
@@ -53,16 +54,6 @@ class BrowserGame<State extends StringifiableRecord, Action> {
     this.#store.dispatch(action);
   }
 
-  readonly #render = (state: State): void => {
-    // eslint-disable-next-line functional/prefer-immutable-types -- Inferred from the `FunctionComponent` field, whose call signature cannot survive a `Readonly` wrapper.
-    const Game = this.#Game;
-    const onError = (error: Readonly<Error>): void => {
-      window.console.error(error);
-    };
-
-    this.#reconciler.render(<Game {...state} />, this.#canvas, onError);
-  };
-
   public start(): void {
     if (this.#session.unsubscribe !== null) {
       return;
@@ -80,6 +71,16 @@ class BrowserGame<State extends StringifiableRecord, Action> {
   public toJSON(): Export<State> {
     return this.#store.toJSON();
   }
+
+  readonly #render = (state: State): void => {
+    // eslint-disable-next-line functional/prefer-immutable-types -- Inferred from the `FunctionComponent` field, whose call signature cannot survive a `Readonly` wrapper.
+    const Game = this.#Game;
+    const onError = (error: Readonly<Error>): void => {
+      window.console.error(error);
+    };
+
+    this.#reconciler.render(createElement(Game, state), this.#canvas, onError);
+  };
 }
 
 export { BrowserGame, type Options };

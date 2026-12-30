@@ -1,6 +1,6 @@
-import { type ViteUserConfig } from 'vitest/config';
-import type QuisidoVitestInlineConfig from './quisido-vitest-inline-config.js';
+import type { ViteUserConfig } from 'vitest/config';
+import type { QuisidoVitestInlineConfig } from './quisido-vitest-inline-config.js';
 
-export default interface QuisidoUserConfig extends Omit<ViteUserConfig, 'test'> {
+export interface QuisidoUserConfig extends Omit<Readonly<ViteUserConfig>, 'test'> {
   readonly test?: QuisidoVitestInlineConfig | undefined;
 }

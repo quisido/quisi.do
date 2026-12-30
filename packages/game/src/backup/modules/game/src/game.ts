@@ -57,9 +57,9 @@ class Game<GameState, Action extends GameAction> {
     initialState,
     lastTick,
     maxLag = DEFAULT_MAX_LAG,
-    // eslint-disable-next-line no-restricted-properties -- The injectable clock defaults to the wall clock.
+
     now = Date.now.bind(Date),
-    // eslint-disable-next-line no-restricted-properties -- The injectable RNG defaults to the platform RNG.
+
     random = Math.random.bind(Math),
     world,
   }: GameOptions<GameState, Action>) {

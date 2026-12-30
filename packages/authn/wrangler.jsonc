@@ -2,51 +2,19 @@
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "compatibility_date": "2026-11-24",
   "compatibility_flags": ["nodejs_compat"],
-  "d1_databases": [
-    {
-      "binding": "AUTHN_DB",
-      "database_id": "AUTHN",
-      "database_name": "authn-unknown",
-    },
-  ],
+  "d1_databases": [{ "binding": "AUTHN_DB", "database_id": "AUTHN", "database_name": "authn-unknown" }],
   "dev": {
     "local_protocol": "https",
     "port": 5882, // parseInt('authn', 36) % 9999
   },
   "env": {
     "development": {
-      "analytics_engine_datasets": [
-        {
-          "binding": "PRIVATE_DATASET",
-          "dataset": "AUTHN_PRIVATE_DEV",
-        },
-      ],
-      "d1_databases": [
-        {
-          "binding": "AUTHN_DB",
-          "database_id": "AUTHN",
-          "database_name": "authn-dev",
-        },
-      ],
-      "kv_namespaces": [
-        {
-          "binding": "BUDGET",
-          "id": "BUDGET",
-        },
-      ],
+      "analytics_engine_datasets": [{ "binding": "PRIVATE_DATASET", "dataset": "AUTHN_PRIVATE_DEV" }],
+      "d1_databases": [{ "binding": "AUTHN_DB", "database_id": "AUTHN", "database_name": "authn-dev" }],
+      "kv_namespaces": [{ "binding": "BUDGET", "id": "BUDGET" }],
       "name": "quisido-authn-dev",
-      "r2_buckets": [
-        {
-          "binding": "AUTHN_DATA",
-          "bucket_name": "authn-dev",
-        },
-      ],
-      "secrets": {
-        "required": [
-          "JWT_ENCRYPTION_SECRET",
-          "PATREON_OAUTH_CLIENT_SECRET",
-        ],
-      },
+      "r2_buckets": [{ "binding": "AUTHN_DATA", "bucket_name": "authn-dev" }],
+      "secrets": { "required": ["JWT_ENCRYPTION_SECRET", "PATREON_OAUTH_CLIENT_SECRET"] },
       "vars": {
         "COOKIE_DOMAIN": "localhost",
         "ENVIRONMENT_NAME": "development",
@@ -60,12 +28,7 @@
       },
     },
     "production": {
-      "analytics_engine_datasets": [
-        {
-          "binding": "PRIVATE_DATASET",
-          "dataset": "AUTHN_PRIVATE",
-        },
-      ],
+      "analytics_engine_datasets": [{ "binding": "PRIVATE_DATASET", "dataset": "AUTHN_PRIVATE" }],
       "d1_databases": [
         {
           "binding": "AUTHN_DB",
@@ -82,24 +45,9 @@
         },
       ],
       "name": "quisido-authn",
-      "r2_buckets": [
-        {
-          "binding": "AUTHN_DATA",
-          "bucket_name": "authn",
-        },
-      ],
-      "routes": [
-        {
-          "custom_domain": true,
-          "pattern": "a.quisi.do",
-        },
-      ],
-      "secrets": {
-        "required": [
-          "JWT_ENCRYPTION_SECRET",
-          "PATREON_OAUTH_CLIENT_SECRET",
-        ],
-      },
+      "r2_buckets": [{ "binding": "AUTHN_DATA", "bucket_name": "authn" }],
+      "routes": [{ "custom_domain": true, "pattern": "a.quisi.do" }],
+      "secrets": { "required": ["JWT_ENCRYPTION_SECRET", "PATREON_OAUTH_CLIENT_SECRET"] },
       "vars": {
         "COOKIE_DOMAIN": "quisi.do",
         "ENVIRONMENT_NAME": "production",
@@ -114,14 +62,8 @@
     },
     "staging": {
       "analytics_engine_datasets": [
-        {
-          "binding": "PRIVATE_DATASET",
-          "dataset": "AUTHN_PRIVATE_STAGING",
-        },
-        {
-          "binding": "PUBLIC_DATASET",
-          "dataset": "AUTHN_PUBLIC_STAGING",
-        },
+        { "binding": "PRIVATE_DATASET", "dataset": "AUTHN_PRIVATE_STAGING" },
+        { "binding": "PUBLIC_DATASET", "dataset": "AUTHN_PUBLIC_STAGING" },
       ],
       "d1_databases": [
         {
@@ -130,31 +72,11 @@
           "database_name": "authn-staging",
         },
       ],
-      "kv_namespaces": [
-        {
-          "binding": "BUDGET",
-          "id": "d5a8101e8daf49629fc1e0b64e6e0712",
-        },
-      ],
+      "kv_namespaces": [{ "binding": "BUDGET", "id": "d5a8101e8daf49629fc1e0b64e6e0712" }],
       "name": "quisido-authn-staging",
-      "r2_buckets": [
-        {
-          "binding": "AUTHN_DATA",
-          "bucket_name": "authn-staging",
-        },
-      ],
-      "routes": [
-        {
-          "custom_domain": true,
-          "pattern": "a.staging.quisi.do",
-        },
-      ],
-      "secrets": {
-        "required": [
-          "JWT_ENCRYPTION_SECRET",
-          "PATREON_OAUTH_CLIENT_SECRET",
-        ],
-      },
+      "r2_buckets": [{ "binding": "AUTHN_DATA", "bucket_name": "authn-staging" }],
+      "routes": [{ "custom_domain": true, "pattern": "a.staging.quisi.do" }],
+      "secrets": { "required": ["JWT_ENCRYPTION_SECRET", "PATREON_OAUTH_CLIENT_SECRET"] },
       "vars": {
         "COOKIE_DOMAIN": "staging.quisi.do",
         "ENVIRONMENT_NAME": "staging",
@@ -170,16 +92,8 @@
     },
     "test": {
       "compatibility_flags": ["nodejs_compat"],
-      "d1_databases": [
-        {
-          "binding": "AUTHN_DB",
-          "database_id": "AUTHN",
-          "database_name": "authn-test",
-        },
-      ],
-      "secrets": {
-        "required": [],
-      },
+      "d1_databases": [{ "binding": "AUTHN_DB", "database_id": "AUTHN", "database_name": "authn-test" }],
+      "secrets": { "required": [] },
       "vars": {
         "COOKIE_DOMAIN": "cookie.domain",
         "ENVIRONMENT_NAME": "test",
@@ -199,21 +113,11 @@
   "name": "quisido-authn",
   "observability": {
     "enabled": true,
-    "issues": {
-      "enabled": true,
-    },
-    "logs": {
-      "enabled": true,
-      "persist": true,
-    },
-    "traces": {
-      "enabled": true,
-      "persist": true,
-    },
+    "issues": { "enabled": true },
+    "logs": { "enabled": true, "persist": true },
+    "traces": { "enabled": true, "persist": true },
   },
-  "placement": {
-    "mode": "smart",
-  },
+  "placement": { "mode": "smart" },
   "send_metrics": true,
   "tsconfig": "./tsconfig.json",
   "upload_source_maps": true,

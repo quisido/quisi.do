@@ -1,3 +1,3 @@
-export default function debug(message: string): void {
+export function debug(message: string): void {
   globalThis.console.debug(message);
 }

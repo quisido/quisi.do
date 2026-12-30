@@ -233,8 +233,8 @@ const PikachusBeach = (): Readonly<ReactElement> => {
     <canvas
       aria-label="Pikachu's Beach"
       height={SCREEN_HEIGHT}
-      role="application"
       ref={canvasRef}
+      role="application"
       width={SCREEN_WIDTH}
     />
   );

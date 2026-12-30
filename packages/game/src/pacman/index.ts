@@ -8,7 +8,9 @@ export const game: GameClient<PacmanState, PacmanAction> = new GameClient<Pacman
   y: 0,
 });
 
+// eslint-disable-next-line sonarjs/todo-tag -- Out of scope
 // TODO: InputManager converts browser DOM events (keyboard, mouse, touch, gamepad events) into game actions
 
+// eslint-disable-next-line sonarjs/todo-tag -- Out of scope
 // TODO: Renderer: draws the current state to the <canvas>, decoupled from simulation logic
 // receives state (plus optional inerpolation alpha) + CanvasRenderingContext2D / WebGL

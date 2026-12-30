@@ -1,8 +1,9 @@
-import getPackageJson from '../../utils/get-package-json.js';
-import ReportingTool, { type ReportingToolResult } from '../../utils/reporting-tool.js';
-import requireResolve from '../../utils/require-resolve.js';
-import writeTestsFile from '../../utils/write-tests-file.js';
-import npx from '../npx/npx.js';
+import { getPackageJson } from '../../utils/get-package-json.js';
+import type { ReportingToolResult } from '../../utils/reporting-tool.js';
+import { ReportingTool } from '../../utils/reporting-tool.js';
+import { requireResolve } from '../../utils/require-resolve.js';
+import { writeTestsFile } from '../../utils/write-tests-file.js';
+import { npx } from '../npx/npx.js';
 
 const CONFIG_PATH: string = requireResolve('quisido/.attw.json');
 

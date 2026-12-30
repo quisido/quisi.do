@@ -14,16 +14,12 @@
         },
         "resourceCounts": {
           "description": "This is an array of `resourceCountBudget` objects.",
-          "items": {
-            "$ref": "#/definitions/resourceCountBudget",
-          },
+          "items": { "$ref": "#/definitions/resourceCountBudget" },
           "type": "array",
         },
         "resourceSizes": {
           "description": "This is an array of `resourceSizeBudget` objects.",
-          "items": {
-            "$ref": "#/definitions/resourceSizeBudget",
-          },
+          "items": { "$ref": "#/definitions/resourceSizeBudget" },
           "type": "array",
         },
         "resourceType": {
@@ -38,13 +34,8 @@
       "additionalProperties": false,
       "description": "A `resourceCountBudget` object consists of two required properties: `resourceType` and `budget`.",
       "properties": {
-        "budget": {
-          "description": "the number of requests",
-          "type": "number",
-        },
-        "resourceType": {
-          "$ref": "#/definitions/resourceType",
-        },
+        "budget": { "description": "the number of requests", "type": "number" },
+        "resourceType": { "$ref": "#/definitions/resourceType" },
       },
       "required": ["budget", "resourceType"],
       "type": "object",
@@ -53,13 +44,8 @@
       "additionalProperties": false,
       "description": "A `resourceSizeBudget` object contains two properties: `resourceType` and `budget`.",
       "properties": {
-        "budget": {
-          "description": "the _transfer size_ of a resource, in kilobytes",
-          "type": "number",
-        },
-        "resourceType": {
-          "$ref": "#/definitions/resourceType",
-        },
+        "budget": { "description": "the _transfer size_ of a resource, in kilobytes", "type": "number" },
+        "resourceType": { "$ref": "#/definitions/resourceType" },
       },
       "type": "object",
     },
@@ -69,9 +55,7 @@
     },
   },
   "description": "the format used by Lighthouse for declaring performance budgets",
-  "items": {
-    "$ref": "#/definitions/budget",
-  },
+  "items": { "$ref": "#/definitions/budget" },
   "title": "Lighthouse budget",
   "type": "array",
 }

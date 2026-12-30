@@ -1,20 +1,20 @@
 import { join } from 'node:path';
 
-import { type CoverageOptions } from 'vitest/node';
-import defineThresholds from './define-thresholds.js';
+import type { CoverageOptions } from 'vitest/node';
+import { defineThresholds } from './define-thresholds.js';
 import { EXCLUDE } from './exclude.js';
+
+export type QuisidoCoverageOptions = Omit<IstanbulCoverageOptions, 'provider'>;
 
 interface IstanbulCoverageOptions extends CoverageOptions {
   readonly provider: 'istanbul';
 }
 
-export type QuisidoCoverageOptions = Omit<IstanbulCoverageOptions, 'provider'>;
-
-export default function defineCoverageOptions({
+export function defineCoverageOptions({
   exclude = [],
   thresholds = {},
   ...coverageOptions
-}: QuisidoCoverageOptions): IstanbulCoverageOptions {
+}: Readonly<QuisidoCoverageOptions>): Readonly<IstanbulCoverageOptions> {
   return {
     clean: true,
     enabled: true,
@@ -24,7 +24,6 @@ export default function defineCoverageOptions({
     skipFull: true,
     thresholds: defineThresholds(thresholds),
     ...coverageOptions,
-
     provider: 'istanbul',
     reporter: [
       ['clover', { file: 'clover.xml' }],

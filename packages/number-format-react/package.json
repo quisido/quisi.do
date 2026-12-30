@@ -17,7 +17,7 @@
     "clean": "rimraf .cache .tests dist node_modules",
     "eslint": "eslint --cache --cache-location ./.cache/ --cache-strategy content --quiet .",
     "fix": "quactory fix",
-    "publint": "quisido publint",
+    "publint": "publint --strict",
     "vitest": "vitest",
     "vitest:run": "vitest run",
     "vitest:watch": "vitest watch"

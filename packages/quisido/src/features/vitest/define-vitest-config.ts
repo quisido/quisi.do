@@ -1,6 +1,6 @@
-import defineVitestInlineConfig from './define-vitest-inline-config.js';
+import { defineVitestInlineConfig } from './define-vitest-inline-config.js';
 import { PLUGIN_OPTIONS } from './plugin-options.js';
-import type QuisidoUserConfig from './quisido-user-config.js';
+import type { QuisidoUserConfig } from './quisido-user-config.js';
 
 const getDisableReports = (): boolean => process.env['VITEST_VSCODE'] === 'true';
 
@@ -13,12 +13,12 @@ interface Options extends QuisidoUserConfig {
   readonly disableReports?: boolean | undefined;
 }
 
-export default function defineVitestConfig({
+export function defineVitestConfig({
   disableReports = getDisableReports(),
   plugins = [],
   test = {},
   ...userConfig
-}: Options): Options {
+}: Readonly<Options>): Readonly<Options> {
   return {
     plugins: [...PLUGIN_OPTIONS, ...plugins],
     test: defineVitestInlineConfig({ ...test, disableReports }),

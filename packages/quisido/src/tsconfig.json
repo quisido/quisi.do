@@ -27,8 +27,6 @@
     "forceConsistentCasingInFileNames": true,
     "generateCpuProfile": null,
     "importHelpers": true,
-    // @deprecated
-    // "importsNotUsedAsValues": "error",
     "incremental": true,
     "inlineSourceMap": false,
     "inlineSources": true,
@@ -39,8 +37,6 @@
     "listEmittedFiles": false,
     "listFiles": false,
     "mapRoot": null,
-    // Option 'listFilesOnly' can only be specified on command line.
-    // "listFilesOnly": false,
     "maxNodeModuleJsDepth": 0,
     "module": "NodeNext",
     "moduleDetection": "force",
@@ -91,6 +87,6 @@
     "types": [],
     "useDefineForClassFields": true,
     "useUnknownInCatchVariables": true,
-    "verbatimModuleSyntax": true
-  }
+    "verbatimModuleSyntax": true,
+  },
 }

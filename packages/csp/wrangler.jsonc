@@ -8,9 +8,7 @@
 
   "compatibility_date": "2026-11-14",
 
-  "d1_databases": [
-    { "binding": "CSP_DB", "database_id": "CSP", "database_name": "csp-dev" },
-  ],
+  "d1_databases": [{ "binding": "CSP_DB", "database_id": "CSP", "database_name": "csp-dev" }],
 
   "dev": {
     "local_protocol": "https",
@@ -18,11 +16,7 @@
   },
 
   "env": {
-    "development": {
-      "vars": {
-        "ENVIRONMENT_NAME": "development",
-      },
-    },
+    "development": { "vars": { "ENVIRONMENT_NAME": "development" } },
 
     "production": {
       "analytics_engine_datasets": [
@@ -38,12 +32,8 @@
         },
       ],
       "name": "quisido-csp",
-      "routes": [
-        { "custom_domain": true, "pattern": "csp.quisi.do" },
-      ],
-      "vars": {
-        "ENVIRONMENT_NAME": "production",
-      },
+      "routes": [{ "custom_domain": true, "pattern": "csp.quisi.do" }],
+      "vars": { "ENVIRONMENT_NAME": "production" },
     },
 
     "staging": {
@@ -52,19 +42,11 @@
         { "binding": "PUBLIC_DATASET", "dataset": "CSP_PUBLIC_STAGING" },
       ],
       "d1_databases": [
-        {
-          "binding": "CSP_DB",
-          "database_id": "a5299acf-42a8-47bb-95e7-c062bc772b48",
-          "database_name": "csp-staging",
-        },
+        { "binding": "CSP_DB", "database_id": "a5299acf-42a8-47bb-95e7-c062bc772b48", "database_name": "csp-staging" },
       ],
       "name": "quisido-csp-staging",
-      "routes": [
-        { "custom_domain": true, "pattern": "staging.csp.quisi.do" },
-      ],
-      "vars": {
-        "ENVIRONMENT_NAME": "staging",
-      },
+      "routes": [{ "custom_domain": true, "pattern": "staging.csp.quisi.do" }],
+      "vars": { "ENVIRONMENT_NAME": "staging" },
       "workers_dev": true,
     },
   },
@@ -74,28 +56,16 @@
 
   "observability": {
     "enabled": true,
-    "issues": {
-      "enabled": true,
-    },
-    "logs": {
-      "enabled": true,
-      "persist": true,
-    },
-    "traces": {
-      "enabled": true,
-      "persist": true,
-    },
+    "issues": { "enabled": true },
+    "logs": { "enabled": true, "persist": true },
+    "traces": { "enabled": true, "persist": true },
   },
 
-  "placement": {
-    "mode": "smart",
-  },
+  "placement": { "mode": "smart" },
 
   "send_metrics": true,
   "tsconfig": "./tsconfig.build.json",
   "upload_source_maps": true,
 
-  "vars": {
-    "ENVIRONMENT_NAME": "unknown",
-  },
+  "vars": { "ENVIRONMENT_NAME": "unknown" },
 }

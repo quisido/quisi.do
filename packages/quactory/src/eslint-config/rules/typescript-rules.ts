@@ -14,6 +14,7 @@ import { ES_X_NO_NONSTANDARD_RULES } from './es-x-no-nonstandard-rules.js';
 import {
   CONSTANT_BINARY_EXPRESSION,
   FUNC_STYLE_OPTIONS,
+  IMMUTABLE_DATA,
   IMMUTABLE_TYPES,
   IMPLICIT_DEPENDENCIES,
   MAGIC_NUMBERS,
@@ -105,7 +106,7 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'eslint-comments/no-unused-enable': 'error',
   'eslint-comments/require-description': ['error', { ignore: [] }],
   'func-style': ['error', 'expression', FUNC_STYLE_OPTIONS],
-  'functional/immutable-data': 'error',
+  'functional/immutable-data': ['error', IMMUTABLE_DATA],
   'functional/no-let': 'error',
   'functional/prefer-immutable-types': ['error', IMMUTABLE_TYPES],
   'functional/prefer-property-signatures': 'error',
