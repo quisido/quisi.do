@@ -1,9 +1,0 @@
-{
-  "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/v0.24.2/schema/markdownlint-cli2-config-schema.json",
-  "config": { "extends": "quactory/markdownlint-cli2" },
-  "ignores": ["node_modules/", "packages/"],
-  "overrides": [
-    // `modern-web-guidance` uses non-standard link fragments.
-    { "combine": "merge", "config": { "MD051": false }, "filter": [".agents/skills/modern-web-guidance/**/*.md"] },
-  ],
-}

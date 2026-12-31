@@ -5,7 +5,7 @@ import { Permission } from '../constants/permission.js';
 import { SELECT_PERMISSION_FROM_KEYS, SELECT_USER_ID_FROM_PROJECTS } from '../constants/queries.js';
 import type { CspFetchHandler } from '../csp-fetch-handler.js';
 import type { ReportBody } from '../types/report-body.js';
-import { type ReportBodyArray } from '../types/report-body-array.js';
+import type { ReportBodyArray } from '../types/report-body-array.js';
 import { CspResponse } from '../utils/csp-response.js';
 import { mapReportBodyToArray } from '../utils/map-report-body-to-array.js';
 import { parseReport } from '../utils/parse-report.js';
@@ -31,11 +31,12 @@ INSERT INTO \`reports\` (
 `;
 
 const createSelects = (count: number): string =>
+  // eslint-disable-next-line functional/immutable-data -- Not worth addressing.
   new Array(count).fill('SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?').join(' UNION ALL ');
 
 export async function handlePost(this: CspFetchHandler, projectId: number): Promise<Response> {
   // Key
-  const key: string | null = this.getRequestSearchParam('key');
+  const key: null | string = this.getRequestSearchParam('key');
   if (key === null) {
     this.emitPublicMetric(MetricName.MissingPostKey);
     return new CspResponse(StatusCode.BadRequest);

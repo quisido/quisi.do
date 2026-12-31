@@ -8,7 +8,12 @@ const CONFIG: ReadonlyArray<Readonly<ConfigObject>> = [
 
   // Entry files
   {
-    files: ['src/dependency-cruiser/index.ts', 'src/eslint-config/index.ts', 'src/prettier-config/index.ts'],
+    files: [
+      'src/dependency-cruiser/index.ts',
+      'src/eslint-config/index.ts',
+      'src/markdownlint-cli2/index.ts',
+      'src/prettier-config/index.ts',
+    ],
     rules: { 'import-x/avoid-barrel-files': 'off', 'import-x/no-default-export': 'off' },
   },
 ];

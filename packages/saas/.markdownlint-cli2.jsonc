@@ -1,5 +1,0 @@
-{
-  "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/v0.24.2/schema/markdownlint-cli2-config-schema.json",
-  "config": { "extends": "quactory/markdownlint-cli2" },
-  "ignores": [".cache/", ".tests/"],
-}

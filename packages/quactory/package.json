@@ -30,7 +30,8 @@
       "default": "./out/eslint-config/index.js"
     },
     "./markdownlint-cli2": {
-      "default": "./src/markdownlint-cli2/index.jsonc"
+      "types": "./out/markdownlint-cli2/index.d.ts",
+      "default": "./out/markdownlint-cli2/index.js"
     },
     "./package.json": {
       "default": "./package.json"
