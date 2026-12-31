@@ -44,7 +44,7 @@
     "fmrs": "^3.0.0",
     "i18next": "^27.2.17",
     "logrocket": "^12.5.0",
-    "posthog-js": "^1.467.13",
+    "posthog-js": "^1.467.14",
     "react": "^19.3.1",
     "react-aria": "^3.54.0",
     "react-dom": "^19.3.1",
