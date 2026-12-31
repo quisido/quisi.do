@@ -86,7 +86,6 @@
     "markdownlint": "^0.42.2",
     "playwright": "^1.65.1",
     "postcss": "^8.5.32",
-    "prettier": "^3.10.3",
     "quactory": "*",
     "quisido": "*",
     "rimraf": "^6.1.4",
