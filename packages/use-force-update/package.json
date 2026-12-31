@@ -59,6 +59,7 @@
     "jsdom": "^31.0.1",
     "knip": "^6.57.0",
     "markdownlint": "^0.42.2",
+    "publint": "^0.3.25",
     "quactory": "*",
     "quisido": "*",
     "react": "^19.3.1",

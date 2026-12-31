@@ -59,6 +59,7 @@
     "eslint": "^10.17.0",
     "knip": "^6.57.0",
     "markdownlint": "^0.42.2",
+    "publint": "^0.3.25",
     "quactory": "*",
     "quisido": "*",
     "rimraf": "^6.1.4",

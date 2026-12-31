@@ -79,6 +79,7 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.28",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-es-x": "^10.1.0",
@@ -106,7 +107,6 @@
   },
   "devDependencies": {
     "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.17.0",
     "jiti": "^2.7.0",
     "knip": "^6.57.0",
     "prettier": "^3.10.3",
