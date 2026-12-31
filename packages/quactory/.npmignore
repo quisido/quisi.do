@@ -7,7 +7,7 @@
 /.editorconfig
 /.eslintcache
 /.gitignore
-/.markdownlint.jsonc
+/.markdownlint-cli2.jsonc
 /.npmignore
 /.semgrepignore
 /eslint.config.ts

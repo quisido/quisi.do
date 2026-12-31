@@ -29,8 +29,8 @@
       "types": "./out/eslint-config/index.d.ts",
       "default": "./out/eslint-config/index.js"
     },
-    "./markdownlint": {
-      "default": "./src/markdownlint/index.jsonc"
+    "./markdownlint-cli2": {
+      "default": "./src/markdownlint-cli2/index.jsonc"
     },
     "./package.json": {
       "default": "./package.json"

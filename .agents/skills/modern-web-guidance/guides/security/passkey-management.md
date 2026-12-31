@@ -131,7 +131,7 @@ async function syncAcceptedCredentials(rpId, userId, currentCredentialsList) {
 async function loadManagementPanel() {
   const response = await listFetch();
   const { rpId, userId, credentials } = await response.json();
-  
+
   renderUI(credentials);
   // Sync accepted credentials on initial load using server-provided rpId and userId
   await syncAcceptedCredentials(rpId, userId, credentials);
@@ -142,7 +142,7 @@ async function performDelete(credentialId) {
   if (response.ok) {
     const updatedResponse = await listFetch();
     const { rpId, userId, credentials } = await updatedResponse.json();
-    
+
     renderUI(credentials);
     // Sync remaining accepted credentials after deletion
     await syncAcceptedCredentials(rpId, userId, credentials);

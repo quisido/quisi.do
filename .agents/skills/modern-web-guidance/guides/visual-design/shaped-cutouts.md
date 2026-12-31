@@ -4,11 +4,11 @@
 
 CSS Masking allows you to clip an element to a custom shape, such as adding a notch to a card or creating a shaped border. When combining shapes for complex layouts, choose your masking strategy based on the type of content the element contains:
 
-| Masking strategy                | Best For                        | Text Impact                    |
-| ------------------------------- | ------------------------------- | ------------------------------ |
-| Direct Element SVG Masking      | Images, Icons, Decorative shapes, Complex shapes | Not recommended (can crop text) |
-| Adjacent Element SVG Masking    | Cards with Text, Crucial content | Text remains fully readable    |
-| Pure CSS Gradients              | Simple Geometric Shapes           | Not recommended (can crop text) |
+| Masking strategy             | Best For                                         | Text Impact                     |
+| ---------------------------- | ------------------------------------------------ | ------------------------------- |
+| Direct Element SVG Masking   | Images, Icons, Decorative shapes, Complex shapes | Not recommended (can crop text) |
+| Adjacent Element SVG Masking | Cards with Text, Crucial content                 | Text remains fully readable     |
+| Pure CSS Gradients           | Simple Geometric Shapes                          | Not recommended (can crop text) |
 
 ---
 
@@ -48,7 +48,6 @@ Using `maskContentUnits="objectBoundingBox"` inside the SVG mask ensures that th
   width: 200px;
   height: 200px;
   object-fit: cover;
-  
   /* Apply the SVG mask ID with standard and webkit-prefixed properties */
   -webkit-mask-image: url(#splat-mask);
   mask-image: url(#splat-mask);

@@ -121,6 +121,7 @@
     {
       "fileMatch": [
         "**/*.code-workspace",
+        "**/*.jsonc",
         "**/.devcontainer/*.json",
         "**/.hintrc",
         "**/.vscode/*.json",
