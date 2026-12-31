@@ -30,7 +30,6 @@ const setSession = (session: Readonly<Session>, key: keyof Session, value: unkno
 class BrowserGame<State extends StringifiableRecord, Action> {
   readonly #canvas: Readonly<HTMLCanvasElement>;
 
-  // eslint-disable-next-line functional/prefer-immutable-types -- `Readonly<FunctionComponent<State>>` strips the call signature JSX rendering requires.
   readonly #Game: FunctionComponent<State>;
 
   readonly #reconciler = new BrowserReconciler();

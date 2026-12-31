@@ -8,9 +8,9 @@ import { useActiveTreeItem } from './use-active-tree-item.js';
 
 const TreeCanvas = ({ children }: Readonly<PropsWithChildren>): ReactElement => (
   <div className={classes['canvas']}>
-    <i className={classes['dots']} aria-hidden="true" />
-    <i className={classes['mint']} aria-hidden="true" />
-    <i className={classes['coral']} aria-hidden="true" />
+    <i aria-hidden="true" className={classes['dots']} />
+    <i aria-hidden="true" className={classes['mint']} />
+    <i aria-hidden="true" className={classes['coral']} />
     {children}
   </div>
 );
@@ -37,8 +37,8 @@ export default function Tree({
 
   const children: ReactNode = items.map((item: TreeGroup | TreeItem): ReactElement => (
     <TreeItemComponent
-      activeKey={treeNav.activeKey}
       actions={actions}
+      activeKey={treeNav.activeKey}
       item={item}
       key={item.key}
       parentKey={undefined}

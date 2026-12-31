@@ -2,24 +2,12 @@
   "compilerOptions": {
     "declarationDir": "dist",
     "jsx": "react-jsxdev",
-    "lib": [
-      "DOM",
-      "ESNext",
-    ],
+    "lib": ["DOM", "ESNext"],
     "outDir": "dist",
     "rootDir": ".",
     "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo",
   },
   "extends": "quisido/tsconfig.json",
-  "include": [
-    "*.json",
-    "*.ts",
-    ".*.ts",
-    "src/",
-  ],
-  "references": [
-    {
-      "path": "../quisido/tsconfig.build.json",
-    },
-  ],
+  "include": ["*.json", "*.ts", ".*.ts", "src/"],
+  "references": [{ "path": "../quisido/tsconfig.build.json" }],
 }

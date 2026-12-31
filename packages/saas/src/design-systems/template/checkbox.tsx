@@ -48,8 +48,8 @@ export default function Checkbox({
         disabled={disabled}
         onChange={handleChange}
         readOnly={readOnly}
-        required={required}
         ref={ref}
+        required={required}
         role="checkbox"
         type="checkbox"
       />

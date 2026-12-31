@@ -38,8 +38,8 @@ export default function SpinButton({ label, max, min, name, onChange, step, valu
         max={max}
         min={min}
         name={name}
-        role="spinbutton"
         onChange={handleChange}
+        role="spinbutton"
         step={step}
         type="number"
         value={value}

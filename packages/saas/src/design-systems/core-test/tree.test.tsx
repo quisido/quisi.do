@@ -9,7 +9,7 @@ const { Tree } = await importTestedDesignSystem();
 describe('Tree', (): void => {
   it('should expose a named vertical tree of tree items', (): void => {
     const { getByName, getRoleCount } = render(
-      <Tree label="File browser" required items={[{ content: 'README', key: 'readme' }]} />,
+      <Tree items={[{ content: 'README', key: 'readme' }]} label="File browser" required />,
     );
 
     const tree: HTMLElement = getByName('tree', 'File browser');
@@ -27,7 +27,7 @@ describe('Tree', (): void => {
     const { getByName } = render(
       <>
         <span id="tree-label">Repository outline</span>
-        <Tree labelledBy="tree-label" orientation="horizontal" items={[{ content: 'Packages', key: 'packages' }]} />
+        <Tree items={[{ content: 'Packages', key: 'packages' }]} labelledBy="tree-label" orientation="horizontal" />
       </>,
     );
 
@@ -37,8 +37,8 @@ describe('Tree', (): void => {
   it('should make child groups accessibility children of expandable tree items', (): void => {
     const { getByName, getByRole, getRoleCount } = render(
       <Tree
-        label="Project files"
         items={[{ content: 'Source', expanded: true, items: [{ content: 'index.ts', key: 'index' }], key: 'source' }]}
+        label="Project files"
       />,
     );
 
@@ -58,8 +58,8 @@ describe('Tree', (): void => {
   it('should omit collapsed child groups from the accessibility tree', (): void => {
     const { getByName, getRoleCount } = render(
       <Tree
-        label="Collapsed files"
         items={[{ content: 'Source', expanded: false, items: [{ content: 'index.ts', key: 'index' }], key: 'source' }]}
+        label="Collapsed files"
       />,
     );
 
@@ -71,7 +71,6 @@ describe('Tree', (): void => {
   it('should manage focus among visible tree items', async (): Promise<void> => {
     const { getByName } = render(
       <Tree
-        label="Focusable tree"
         items={[
           { content: 'First', key: 'first' },
           {
@@ -82,6 +81,7 @@ describe('Tree', (): void => {
           },
           { content: 'Third', key: 'third' },
         ]}
+        label="Focusable tree"
       />,
     );
 
@@ -126,9 +126,9 @@ describe('Tree', (): void => {
     const handleToggle = vi.fn<(key: TreeItemKey) => void>();
     const { getByName } = render(
       <Tree
+        items={[{ content: 'Parent', expanded: true, items: [{ content: 'Child', key: 'child' }], key: 'parent' }]}
         label="Expandable tree"
         onToggle={handleToggle}
-        items={[{ content: 'Parent', expanded: true, items: [{ content: 'Child', key: 'child' }], key: 'parent' }]}
       />,
     );
 
@@ -155,9 +155,9 @@ describe('Tree', (): void => {
     const handleToggle = vi.fn<VoidFunction>();
     const { getByName } = render(
       <Tree
+        items={[{ content: 'Parent', expanded: false, items: [{ content: 'Child', key: 'child' }], key: 'parent' }]}
         label="Collapsed tree"
         onToggle={handleToggle}
-        items={[{ content: 'Parent', expanded: false, items: [{ content: 'Child', key: 'child' }], key: 'parent' }]}
       />,
     );
 
@@ -175,12 +175,12 @@ describe('Tree', (): void => {
     const handleSelect = vi.fn<(key: TreeItemKey) => void>();
     const { getByName } = render(
       <Tree
-        label="Single select tree"
-        onSelect={handleSelect}
         items={[
           { content: 'Selected', key: 'selected', selected: true },
           { content: 'Available', key: 'available', selected: false },
         ]}
+        label="Single select tree"
+        onSelect={handleSelect}
       />,
     );
 
@@ -201,12 +201,12 @@ describe('Tree', (): void => {
   it('should support checked state for multi-select trees without selected state', (): void => {
     const { getByName } = render(
       <Tree
-        label="Multi select tree"
-        multiselectable
         items={[
           { checked: true, content: 'Checked', key: 'checked' },
           { checked: false, content: 'Unchecked', key: 'unchecked' },
         ]}
+        label="Multi select tree"
+        multiselectable
       />,
     );
 

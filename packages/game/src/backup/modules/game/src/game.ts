@@ -43,11 +43,11 @@ interface GameOptions<GameState, Action extends GameAction> {
 
 class Game<GameState, Action extends GameAction> {
   readonly #entities: ReadonlyArray<GameEntity<unknown, Action>> = [];
-  // eslint-disable-next-line functional/prefer-immutable-types -- The tick timestamp must advance as the simulation runs.
+
   #lastTick: number;
   readonly #listeners = new ActionListeners<Action>();
   readonly #maxLag: number;
-  // eslint-disable-next-line functional/prefer-immutable-types -- The id counter must advance as entities register.
+
   #nextEntityId: number = 1;
   readonly #now: () => number;
   readonly #random: () => number;
@@ -97,7 +97,6 @@ class Game<GameState, Action extends GameAction> {
   }
 
   #createEntityId(): number {
-    // eslint-disable-next-line functional/immutable-data -- The id counter must advance with each registration.
     this.#nextEntityId += 1;
     return this.#nextEntityId;
   }
@@ -142,7 +141,6 @@ class Game<GameState, Action extends GameAction> {
       ),
     );
 
-    // eslint-disable-next-line functional/immutable-data -- Advancing the tick timestamp is the purpose of tick().
     this.#lastTick = now;
   }
 }

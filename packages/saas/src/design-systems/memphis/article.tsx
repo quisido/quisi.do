@@ -31,7 +31,7 @@ export default function Article({
       <div aria-hidden="true" className={classes['triangle']} />
       <div aria-hidden="true" className={classes['squiggle']} />
       <div className={classes['composition']}>
-        <div className={classes['kicker']} aria-hidden="true">
+        <div aria-hidden="true" className={classes['kicker']}>
           <span>Independent</span>
           <span>№ 01</span>
         </div>

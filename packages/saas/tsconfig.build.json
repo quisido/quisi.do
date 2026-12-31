@@ -5,7 +5,7 @@
     "rootDir": "src",
     "skipLibCheck": true,
     "sourceRoot": "https://github.com/quisido/quisi.do/raw/main/packages/saas/src/",
-    "tsBuildInfoFile": ".cache/tsconfig.build.tsbuildinfo"
+    "tsBuildInfoFile": ".cache/tsconfig.build.tsbuildinfo",
   },
   "exclude": [
     "src/**/*.e2e.ts",
@@ -14,28 +14,15 @@
     "src/design-systems/core-test/",
     "src/*.test.ts",
     "src/*.test.tsx",
-    "src/test/"
+    "src/test/",
   ],
   "extends": "./tsconfig.json",
-  "include": [
-    "src/",
-    "src/**/*.json"
-  ],
+  "include": ["src/", "src/**/*.json"],
   "references": [
-    {
-      "path": "../fmrs/tsconfig.build.json"
-    },
-    {
-      "path": "../number-format-react/tsconfig.build.json"
-    },
-    {
-      "path": "../quisido/tsconfig.build.json"
-    },
-    {
-      "path": "../use-force-update/tsconfig.build.json"
-    },
-    {
-      "path": "../use-shallow-memo/tsconfig.build.json"
-    }
-  ]
+    { "path": "../fmrs/tsconfig.build.json" },
+    { "path": "../number-format-react/tsconfig.build.json" },
+    { "path": "../quisido/tsconfig.build.json" },
+    { "path": "../use-force-update/tsconfig.build.json" },
+    { "path": "../use-shallow-memo/tsconfig.build.json" },
+  ],
 }

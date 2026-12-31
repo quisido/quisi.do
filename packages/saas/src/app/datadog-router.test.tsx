@@ -18,7 +18,7 @@ describe(DatadogRouter, (): void => {
     render(
       <DatadogRouter>
         <Routes location="/privacy/">
-          <Route path="/privacy/" element={<span>privacy policy</span>} />
+          <Route element={<span>privacy policy</span>} path="/privacy/" />
         </Routes>
       </DatadogRouter>,
     );

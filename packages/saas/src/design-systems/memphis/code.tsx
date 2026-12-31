@@ -11,7 +11,7 @@ export default function Code({ children, describedBy }: CodeProps): ReactElement
       <span aria-hidden="true" className={classes['confetti']} />
       <code aria-describedby={describedBy} className={classes['code']} role="code">
         <span className={classes['content']}>{children}</span>
-        <span className={classes['cursor']} aria-hidden="true" />
+        <span aria-hidden="true" className={classes['cursor']} />
       </code>
       <span aria-hidden="true" className={classes['dots']} />
       <span aria-hidden="true" className={classes['squiggle']} />

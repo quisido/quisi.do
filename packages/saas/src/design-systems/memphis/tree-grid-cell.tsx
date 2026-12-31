@@ -198,9 +198,9 @@ export const TreeGridRowComponent = ({
         key={cell.key}
         lastColumns={lastColumns}
         onMove={onMove}
-        rowIndex={rowIndex}
         rowCount={rowCount}
         rowExpanded={row.expanded}
+        rowIndex={rowIndex}
       />
     ))}
   </tr>

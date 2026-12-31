@@ -120,9 +120,9 @@ export default function Grid({ caption, readOnly, rows, selected }: GridProps): 
 
   return (
     <table
-      aria-readonly={readOnly}
       aria-labelledby={captionId}
       aria-multiselectable={getGridMultiSelectable(selected)}
+      aria-readonly={readOnly}
       className={classes['grid']}
       ref={gridRef}
       role="grid"

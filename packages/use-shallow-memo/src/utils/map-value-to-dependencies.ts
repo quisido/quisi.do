@@ -12,6 +12,6 @@ export function mapValueToDependencies(
   }
 
   return Object.entries(value)
-    .sort(sortEntriesByKey)
+    .toSorted(sortEntriesByKey)
     .flatMap(([key, entryValue]: readonly [string, unknown]): readonly unknown[] => [key, entryValue]);
 }

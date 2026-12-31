@@ -28,8 +28,8 @@ export default function Meter({
   return (
     <meter
       aria-labelledby={labelledBy}
-      aria-valuemin={min}
       aria-valuemax={max}
+      aria-valuemin={min}
       aria-valuenow={value}
       className={classes['meter']}
       high={high}

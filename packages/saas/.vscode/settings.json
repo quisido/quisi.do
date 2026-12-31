@@ -1,16 +1,7 @@
 {
-  "eslint.options": {
-    "cache": true,
-  },
-  "files.associations": {
-    "hintrc.*.json": "jsonc",
-  },
-  "files.watcherExclude": {
-    ".cache/": true,
-    ".tests/": true,
-    "_site/": true,
-    "node_modules/": true,
-  },
+  "eslint.options": { "cache": true },
+  "files.associations": { "hintrc.*.json": "jsonc" },
+  "files.watcherExclude": { ".cache/": true, ".tests/": true, "_site/": true, "node_modules/": true },
   "scss.validate": false,
   "search.exclude": {
     ".cache/": true,

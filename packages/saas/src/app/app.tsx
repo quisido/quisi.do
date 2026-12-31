@@ -13,15 +13,15 @@ import Values from '../features/values.js';
 export default function App(): ReactElement {
   return (
     <Routes>
-      <Route path="/data/" element={<DataRetentionPolicy />} />
-      <Route path="/design-systems/" element={<DesignSystemDemo />} />
-      <Route path="/cookies/" element={<CookiePolicy />} />
-      <Route path="/privacy/" element={<PrivacyPolicy />} />
-      <Route path="/support/" element={<Support />} />
-      <Route path="/tos/" element={<TermsOfService />} />
-      <Route path="/values/" element={<Values />} />
-      <Route path="/*" element={<NotFound />} />
-      <Route index element={<Home />} />
+      <Route element={<DataRetentionPolicy />} path="/data/" />
+      <Route element={<DesignSystemDemo />} path="/design-systems/" />
+      <Route element={<CookiePolicy />} path="/cookies/" />
+      <Route element={<PrivacyPolicy />} path="/privacy/" />
+      <Route element={<Support />} path="/support/" />
+      <Route element={<TermsOfService />} path="/tos/" />
+      <Route element={<Values />} path="/values/" />
+      <Route element={<NotFound />} path="/*" />
+      <Route element={<Home />} index />
     </Routes>
   );
 }

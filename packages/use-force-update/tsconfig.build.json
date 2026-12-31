@@ -4,21 +4,10 @@
     "noEmit": false,
     "rootDir": "src",
     "sourceRoot": "https://github.com/quisido/quisi.do/raw/main/packages/use-force-update/src/",
-    "tsBuildInfoFile": ".cache/tsconfig.build.tsbuildinfo"
+    "tsBuildInfoFile": ".cache/tsconfig.build.tsbuildinfo",
   },
-  "exclude": [
-    "src/**/*.test.ts",
-    "src/**/*.test.tsx",
-    "src/*.test.ts",
-    "src/*.test.tsx"
-  ],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/*.test.ts", "src/*.test.tsx"],
   "extends": "./tsconfig.json",
-  "include": [
-    "src/"
-  ],
-  "references": [
-    {
-      "path": "../quisido/tsconfig.build.json"
-    }
-  ]
+  "include": ["src/"],
+  "references": [{ "path": "../quisido/tsconfig.build.json" }],
 }
