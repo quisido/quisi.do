@@ -70,6 +70,8 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   '@typescript-eslint/no-invalid-this': 'error',
   '@typescript-eslint/no-magic-numbers': 'off', // no-magic-numbers
   '@typescript-eslint/no-shadow': 'error',
+  // Allow explicit annotations even when TypeScript infers the same type.
+  '@typescript-eslint/no-unnecessary-type-annotations': 'off',
   '@typescript-eslint/no-unused-vars': ['error', UNUSED_VARS],
   '@typescript-eslint/no-use-before-define': 'off', // no-use-before-define
   '@typescript-eslint/prefer-nullish-coalescing': 'error',

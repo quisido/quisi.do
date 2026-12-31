@@ -52,6 +52,9 @@ export const TS_CONFIG: Config = defineConfig({
      */
     '@typescript-eslint/no-inferrable-types': 'off',
 
+    // Allow explicit annotations even when TypeScript infers the same type.
+    '@typescript-eslint/no-unnecessary-type-annotations': 'off',
+
     '@typescript-eslint/no-unused-vars': [
       'error',
       {

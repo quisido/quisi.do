@@ -2,19 +2,12 @@ import type { ErrorCode } from '@quisido/authn-shared';
 import { isErrorCode } from '@quisido/authn-shared';
 
 export default function mapHashToAuthnErrorCode(hash: string): ErrorCode | null {
-  const result: RegExpExecArray | null = /^#authn:error=(?<errorCode>\d+)$/u.exec(hash);
-  if (result === null) {
+  const match = /^#authn:error=(?<errorCode>\d+)$/u.exec(hash);
+  if (!match) {
     return null;
   }
 
-  const { groups } = result;
-
-  // Impossible. 😡
-  if (typeof groups === 'undefined') {
-    throw new Error('Expected groups.');
-  }
-
-  const { errorCode } = groups;
+  const errorCode = Number(match.groups?.['errorCode']);
   if (isErrorCode(errorCode)) {
     return errorCode;
   }
