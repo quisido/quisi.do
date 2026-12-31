@@ -16,12 +16,15 @@
   "settings": {
     "files.associations": {
       "**/*.code-workspace": "jsonc",
+      "**/*.jsonc": "jsonc",
       "**/.aiexclude": "ignore",
       "**/.devcontainer/*.json": "jsonc",
       "**/.hintrc": "jsonc",
       "**/.vscode/*.json": "jsonc",
       "**/config/api-extractor.json": "jsonc",
       "**/hintrc.*.json": "jsonc",
+      "**/tsconfig.*.json": "jsonc",
+      "**/tsconfig.json": "jsonc",
     },
     "files.exclude": { "packages/": true },
     "github.copilot.chat.codeGeneration.useInstructionFiles": true,

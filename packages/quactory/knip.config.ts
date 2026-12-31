@@ -7,6 +7,7 @@ const CONFIG: Readonly<KnipConfiguration> = {
     'src/vitest-config/index.ts',
     'src/assert.ts',
     '.dependency-cruiser.ts',
+    '.markdownlint-cli2.mjs',
   ],
   ignoreBinaries: ['dot'],
   ignoreDependencies: ['markdownlint', 'tslib'],

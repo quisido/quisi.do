@@ -6,6 +6,7 @@ const CONFIG: Readonly<KnipConfiguration> = {
     'src/cli.ts',
     'src/index.ts',
     '.dependency-cruiser.ts',
+    '.markdownlint-cli2.mjs',
     'prettier.config.ts',
   ],
   ignoreBinaries: [],

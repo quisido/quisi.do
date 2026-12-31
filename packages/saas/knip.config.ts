@@ -9,6 +9,7 @@ const config: Readonly<KnipConfiguration> = {
     'src/index.scss',
     'src/index.tsx',
     '.dependency-cruiser.ts',
+    '.markdownlint-cli2.mjs',
     'lighthouse.config.js',
   ],
   ignoreBinaries: ['dot'],

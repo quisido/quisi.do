@@ -1,7 +1,7 @@
 import type { KnipConfiguration } from 'knip';
 
 const CONFIG: Readonly<KnipConfiguration> = {
-  entry: ['src/index.ts', '.dependency-cruiser.ts'],
+  entry: ['src/index.ts', '.dependency-cruiser.ts', '.markdownlint-cli2.mjs'],
   ignoreBinaries: [],
   ignoreDependencies: ['@typescript/native', 'markdownlint', 'tslib'],
   project: ['**/*.ts'],

@@ -74,7 +74,7 @@
     { "action": "shell", "effect": "allow", "resource": "npx --workspace=* tsc *" },
     { "action": "shell", "effect": "allow", "resource": "npx --workspace=* vitest *" },
     { "action": "shell", "effect": "allow", "resource": "npx eslint *" },
-    { "action": "shell", "effect": "allow", "resource": "npx markdownlint *" },
+    { "action": "shell", "effect": "allow", "resource": "npx markdownlint-cli2 *" },
     { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance legacy-scan *" },
     { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance retrieve *" },
     { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance search *" },

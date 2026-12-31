@@ -80,6 +80,7 @@
   ],
   "files.associations": {
     "**/*.code-workspace": "jsonc",
+    "**/*.jsonc": "jsonc",
     "**/.aiexclude": "ignore",
     "**/.devcontainer/*.json": "jsonc",
     "**/.hintrc": "jsonc",
@@ -128,6 +129,7 @@
         "**/config/api-extractor.json",
         "**/hintrc.*.json",
         "**/tsconfig.*.json",
+        "**/tsconfig.json",
       ],
       "schema": {
         "allowTrailingCommas": true,
