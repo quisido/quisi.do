@@ -11,6 +11,7 @@ const config: Readonly<KnipConfiguration> = {
     '.dependency-cruiser.ts',
     '.markdownlint-cli2.mjs',
     'lighthouse.config.js',
+    'prettier.config.ts',
   ],
   ignoreBinaries: ['dot'],
   ignoreDependencies: ['bun-types', 'concurrently', 'markdownlint', 'wait-on'],
