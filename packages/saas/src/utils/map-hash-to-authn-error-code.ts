@@ -14,7 +14,7 @@ export default function mapHashToAuthnErrorCode(hash: string): ErrorCode | null 
     throw new Error('Expected groups.');
   }
 
-  const { errorCode } = groups;
+  const errorCode = Number(groups['errorCode']);
   if (isErrorCode(errorCode)) {
     return errorCode;
   }

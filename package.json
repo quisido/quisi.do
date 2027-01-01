@@ -87,6 +87,9 @@
     "zod-validation-error": "^5.0.1"
   },
   "overrides": {
+    "@sentry/bundler-plugins": {
+      "glob": "15.0.15"
+    },
     "@sentry/wizard": {
       "glob": "^14.0.6",
       "minimatch": "^11.0.9"

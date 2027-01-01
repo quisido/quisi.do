@@ -15,7 +15,7 @@ export function parseJsonc(value: string): unknown {
   }
 
   const mapToString = ({ error, length, offset }: Readonly<ParseError>): string => {
-    const id: string = value.substring(offset, offset + length);
+    const id = value.substring(offset, offset + length);
     return `${printParseErrorCode(error)}: ${id} at ${offset}`;
   };
 

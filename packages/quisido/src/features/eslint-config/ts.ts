@@ -52,6 +52,9 @@ export const TS_CONFIG: Config = defineConfig({
      */
     '@typescript-eslint/no-inferrable-types': 'off',
 
+    // Keep explicit annotations valid while allowing ESLint to remove redundant ones on fix.
+    '@typescript-eslint/no-unnecessary-type-annotations': 'warn',
+
     '@typescript-eslint/no-unused-vars': [
       'error',
       {
