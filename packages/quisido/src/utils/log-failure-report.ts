@@ -15,7 +15,7 @@ import type { FailureReport } from '../types/report.js';
  * };
  */
 
-export function logFailureReport({ context, message, tool }: Omit<Readonly<FailureReport>, 'status'>): void {
+export function logFailureReport({ context, message, tool }: Readonly<Omit<FailureReport, 'status'>>): void {
   globalThis.console.error(`
 --------------------------------------------------------------------------------
 ⚠️ ${tool} ⚠️
