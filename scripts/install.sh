@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail;
 
-# Codespace doesn't recognize Yarn's signing keys.
+# GitHub Codespace doesn't recognize Yarn's signing keys.
 # Since we use NPM, it's easier to just remove the Yarn package sources.
 grep -rl dl.yarnpkg.com /etc/apt/sources.list.d/ | xargs -r sudo rm -v || true;
 
@@ -33,8 +33,7 @@ sudo apt-get install --yes \
   xvfb;
 
 npm ci --no-audit --no-fund;
-
+npx modern-web-guidance@latest update;
 sudo npx playwright install-deps;
 sudo npx playwright install;
-
 pipx install semgrep;

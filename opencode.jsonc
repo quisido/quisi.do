@@ -78,6 +78,7 @@
     { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance legacy-scan *" },
     { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance retrieve *" },
     { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance search *" },
+    { "action": "shell", "effect": "allow", "resource": "npx modern-web-guidance@latest update" },
     { "action": "shell", "effect": "allow", "resource": "npx playwright *" },
     { "action": "shell", "effect": "allow", "resource": "npx tsc *" },
     { "action": "shell", "effect": "allow", "resource": "npx vitest *" },
