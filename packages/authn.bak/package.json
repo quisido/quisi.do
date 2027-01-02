@@ -49,7 +49,7 @@
     "jose": "^6.3.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261223.1",
+    "@cloudflare/workers-types": "^5.20261227.1",
     "@quisido/worker-test": "^1.0.1",
     "@types/cookie": "^1.0.0",
     "@types/eslint": "^9.6.1",
@@ -59,7 +59,7 @@
     "concurrently": "^10.1.0",
     "cookie": "^2.0.2",
     "quisido": "*",
-    "rimraf": "^6.1.6",
+    "rimraf": "^6.1.7",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
