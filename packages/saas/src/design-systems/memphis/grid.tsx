@@ -39,9 +39,9 @@ export default function Grid({ caption, readOnly, rows, selected }: GridProps): 
 
   return (
     <table
-      aria-readonly={readOnly}
       aria-labelledby={captionId}
       aria-multiselectable={getAriaMultiSelectable(selected)}
+      aria-readonly={readOnly}
       className={classes['grid']}
       ref={gridRef}
       role="grid"
@@ -56,10 +56,10 @@ export default function Grid({ caption, readOnly, rows, selected }: GridProps): 
             onMove={moveCell}
             readOnly={readOnly}
             row={row}
-            rowIndex={rowIndex}
             rowCount={rows.length}
-            selectionEnabled={selected !== undefined}
+            rowIndex={rowIndex}
             selectedCells={selectedMap.get(row.key) ?? EMPTY_SET}
+            selectionEnabled={selected !== undefined}
           />
         ))}
       </tbody>

@@ -5,6 +5,6 @@
  * [1, 2, 3].map(identity);
  */
 
-export default function identity<T>(value: T): T {
+export function identity<T>(value: T): T {
   return value;
 }

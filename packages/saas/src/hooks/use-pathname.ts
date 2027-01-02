@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router';
+
 export default function usePathname(): string {
-  return window.location.pathname;
+  return useLocation().pathname;
 }

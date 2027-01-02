@@ -1,0 +1,21 @@
+class Tuple<T> {
+  readonly #elements: readonly [T, T];
+
+  public constructor(first: T, second: T) {
+    this.#elements = [first, second];
+  }
+
+  public get 0(): T {
+    return this.#elements[0];
+  }
+
+  public get 1(): T {
+    return this.#elements[1];
+  }
+
+  public [Symbol.iterator](): IterableIterator<T> {
+    return this.#elements[Symbol.iterator]();
+  }
+}
+
+export { Tuple };

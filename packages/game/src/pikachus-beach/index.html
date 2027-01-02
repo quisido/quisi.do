@@ -1,20 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-US">
-
   <head>
     <meta charset="utf-8" />
-    <title>Game</title>
-    <meta name="viewport"
-      content="height=device-height, initial-scale=1, width=device-width" />
+    <title>Pikachu's Beach</title>
+    <meta name="viewport" content="height=device-height, initial-scale=1, width=device-width" />
     <link rel="stylesheet" media="screen" type="text/css" href="./index.css" />
     <link rel="icon" type="image/gif" href="./assets/favicon16.gif" />
   </head>
 
   <body>
-    <noscript>This game engine requires JavaScript.</noscript>
-    <canvas aria-label="Game" height="144" role="application"
-      width="160"></canvas>
-    <!-- <script src="./index.ts" type="module"></script> -->
+    <noscript>This game requires JavaScript.</noscript>
+    <div id="root"></div>
+    <script>
+      // React Fast Refresh runtime shim. The game Vite config turns on oxc JSX
+      // `refresh`, which emits `$RefreshSig$`/`$RefreshReg$` calls, but this
+      // package does not load @vitejs/plugin-react (the usual source of the
+      // real runtime). These no-ops let the component module evaluate; they
+      // only disable hot-reloading of components, which a canvas game does not
+      // need. Harmless in production, where refresh code is not emitted.
+      window.$RefreshReg$ = window.$RefreshReg$ || function () {};
+      window.$RefreshSig$ =
+        window.$RefreshSig$ ||
+        function () {
+          return function () {};
+        };
+    </script>
+    <script src="./index.tsx" type="module"></script>
   </body>
-
 </html>

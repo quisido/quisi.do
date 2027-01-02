@@ -4,7 +4,7 @@ import type { PatreonIdentity } from './patreon-identity.js';
 import { getPatreonIdentity } from './patreon-identity.js';
 import { createPatreonRedirectResponse } from './patreon-redirect-response.js';
 import type { PatreonStateValidation } from './patreon-state.js';
-import { getCsrfErrorCode, getPatreonStateValidation } from './patreon-state.js';
+import { getCsrfErrorCode, getPatreonStateValidation, MAX_PATREON_STATE_FIELD_LENGTH } from './patreon-state.js';
 import type { PatreonAccessToken } from './patreon-token.js';
 import { getPatreonAccessToken } from './patreon-token.js';
 import { registerUserId } from './user-registration.js';
@@ -12,6 +12,7 @@ import { registerUserId } from './user-registration.js';
 import { createToken } from '#lib/create-token.js';
 import { ErrorCode } from '#lib/error-code.js';
 import { getUserId } from '#lib/get-user-id.js';
+import { logError } from '#lib/log.js';
 import { OAuthProvider } from '#lib/oauth-provider.js';
 import type { ReadonlyDeep } from '#lib/readonly-deep.js';
 
@@ -26,6 +27,15 @@ const getPatreonPreflightResponse = (env: ReadonlyDeep<Env>): ReadonlyDeep<Respo
 
 const resolveUserId = async (identityId: string): Promise<null | number> =>
   await getUserId(OAuthProvider.Patreon, identityId);
+
+const logPatreonOAuthError = (error: string): void => {
+  const errorLog: string = JSON.stringify({
+    code: ErrorCode.PatreonOAuthError,
+    error: error.slice(0, MAX_PATREON_STATE_FIELD_LENGTH),
+  });
+
+  logError(new Error(errorLog));
+};
 
 const createPatreonAuthenticatedResponse = async (
   env: ReadonlyDeep<Env>,
@@ -65,12 +75,18 @@ const completePatreonCallbackResponse = async (
   return await createPatreonAuthenticatedResponse(env, returnPath, identity.identityId);
 };
 
-const getPatreonCallbackResponse = async (
+const getPatreonCallbackErrorRedirect = (
   env: ReadonlyDeep<Env>,
   request: ReadonlyDeep<Request>,
-): Promise<ReadonlyDeep<Response>> => {
-  const url: ReadonlyDeep<URL> = new URL(request.url);
-  const validation: ReadonlyDeep<PatreonStateValidation> = getPatreonStateValidation(url.searchParams.get('state'));
+  validation: ReadonlyDeep<PatreonStateValidation>,
+): null | ReadonlyDeep<Response> => {
+  const patreonOAuthError: null | string = new URL(request.url).searchParams.get('error');
+
+  if (patreonOAuthError !== null) {
+    logPatreonOAuthError(patreonOAuthError);
+
+    return createPatreonRedirectResponse(env, validation.returnPath, { errorCode: ErrorCode.PatreonOAuthError });
+  }
 
   if ('errorCode' in validation) {
     return createPatreonRedirectResponse(env, validation.returnPath, { errorCode: validation.errorCode });
@@ -80,6 +96,21 @@ const getPatreonCallbackResponse = async (
 
   if (csrfErrorCode !== null) {
     return createPatreonRedirectResponse(env, validation.returnPath, { errorCode: csrfErrorCode });
+  }
+
+  return null;
+};
+
+const getPatreonCallbackResponse = async (
+  env: ReadonlyDeep<Env>,
+  request: ReadonlyDeep<Request>,
+): Promise<ReadonlyDeep<Response>> => {
+  const url: ReadonlyDeep<URL> = new URL(request.url);
+  const validation: ReadonlyDeep<PatreonStateValidation> = getPatreonStateValidation(url.searchParams.get('state'));
+  const errorRedirect: null | ReadonlyDeep<Response> = getPatreonCallbackErrorRedirect(env, request, validation);
+
+  if (errorRedirect !== null) {
+    return errorRedirect;
   }
 
   return await completePatreonCallbackResponse(env, validation.returnPath, url);

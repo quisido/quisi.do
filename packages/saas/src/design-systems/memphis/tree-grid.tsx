@@ -36,8 +36,8 @@ export default function TreeGrid({ caption, readOnly: isTreeGridReadOnly = true,
             lastColumns={bounds.lastColumns}
             onMove={moveCellTo}
             row={row}
-            rowIndex={rowIndex}
             rowCount={bounds.rowCount}
+            rowIndex={rowIndex}
           />
         ))}
       </tbody>

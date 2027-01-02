@@ -1,4 +1,4 @@
-export type ReportBodyArray = [
+export type ReportBodyArray = readonly [
   string,
   string | null,
   string | null,

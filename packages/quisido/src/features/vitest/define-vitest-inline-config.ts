@@ -1,10 +1,10 @@
 import { cpus } from 'node:os';
 import process from 'node:process';
 
-import { type ResolvedConfig } from 'vitest/node';
-import defineCoverageOptions from './define-coverage-options.js';
+import type { ResolvedConfig } from 'vitest/node';
+import { defineCoverageOptions } from './define-coverage-options.js';
 import { EXCLUDE } from './exclude.js';
-import type QuisidoVitestInlineConfig from './quisido-vitest-inline-config.js';
+import type { QuisidoVitestInlineConfig } from './quisido-vitest-inline-config.js';
 
 interface Options extends QuisidoVitestInlineConfig {
   readonly disableReports: boolean;
@@ -23,7 +23,7 @@ const DEFAULT_REPORTERS: readonly Reporter[] = [
   ['junit', { outputFile: '.tests/vitest/report.junit.xml' }],
 ];
 
-export default function defineVitestInlineConfig({
+export function defineVitestInlineConfig({
   coverage = {},
   disableReports,
   exclude = [],
@@ -31,8 +31,8 @@ export default function defineVitestInlineConfig({
   setupFiles = [],
   typecheck,
   ...vitestInlineConfig
-}: Options): QuisidoVitestInlineConfig {
-  const getReporters = (): NonNullable<QuisidoVitestInlineConfig['reporters']> => {
+}: Readonly<Options>): Readonly<QuisidoVitestInlineConfig> {
+  const getReporters = (): Readonly<Extract<QuisidoVitestInlineConfig['reporters'], unknown[]>> => {
     if (disableReports) {
       return [];
     }
@@ -64,7 +64,7 @@ export default function defineVitestInlineConfig({
     mockReset: true,
     name: 'Vitest',
     // pool: 'typescript',
-    reporters: getReporters(),
+    reporters: [...getReporters()],
     restoreMocks: true,
     setupFiles: ['quisido/vitest-setup-file.js', ...getSetupFiles()],
     silent: 'passed-only',

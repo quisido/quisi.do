@@ -3,7 +3,7 @@
 set -Eeuo pipefail;
 
 npx eslint --cache --cache-strategy content --quiet .;
-npx markdownlint --dot --ignore-path ".gitignore" "**/*.md";
+npx markdownlint-cli2 "**/*.md";
 npx vitest run;
 
 for ws in $(npm query .workspace | node -pe "JSON.parse(fs.readFileSync(0)).map(({ name }) => name).join(' ')"); do

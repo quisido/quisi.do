@@ -24,7 +24,7 @@ describe('Slider', (): void => {
   it('should support custom range values and vertical orientation', (): void => {
     const handleChange = vi.fn<(value: number) => void>();
     const { getByName } = render(
-      <Slider label="Zoom" onChange={handleChange} max={3} min={1} orientation="vertical" value={2} />,
+      <Slider label="Zoom" max={3} min={1} onChange={handleChange} orientation="vertical" value={2} />,
     );
 
     const slider: HTMLElement = getByName('slider', 'Zoom');

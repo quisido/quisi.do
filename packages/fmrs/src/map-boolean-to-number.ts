@@ -4,7 +4,7 @@
  * @example
  * flags.map(mapBooleanToNumber);
  */
-export default function mapBooleanToNumber(value: boolean): number {
+export function mapBooleanToNumber(value: boolean): number {
   if (value) {
     return 1;
   }

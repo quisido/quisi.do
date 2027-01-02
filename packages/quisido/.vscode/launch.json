@@ -9,7 +9,7 @@
       "runtimeArgs": ["run", "build"],
       "runtimeExecutable": "npm",
       "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
-      "type": "node"
+      "type": "node",
     },
     {
       "console": "integratedTerminal",
@@ -20,8 +20,8 @@
       "runtimeArgs": ["run", "start"],
       "runtimeExecutable": "npm",
       "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
-      "type": "node"
-    }
+      "type": "node",
+    },
   ],
-  "version": "0.2.0"
+  "version": "0.2.0",
 }

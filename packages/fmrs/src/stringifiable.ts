@@ -1,3 +1,3 @@
-export default interface Stringifiable<T = unknown> {
+export interface Stringifiable<T = unknown> {
   readonly toString: () => T;
 }

@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
-import { Main, Marquee, Region } from '../components/design-system.js';
-import Page from './page.js';
+import Page from '../app/page.js';
+import { Marquee, Region } from '../components/design-system.js';
 
 const QUOTES = [
   'quisi.do will not be televised.',
@@ -23,11 +23,9 @@ export default function Home(): ReactElement {
 
   return (
     <Page>
-      <Main>
-        <Region heading="About">
-          <Marquee>{quote}</Marquee>
-        </Region>
-      </Main>
+      <Region heading="About">
+        <Marquee>{quote}</Marquee>
+      </Region>
     </Page>
   );
 }

@@ -1,1 +1,3 @@
-export { default } from './components/number-format/index.js';
+import { NumberFormat } from './components/number-format/index.js';
+
+export default NumberFormat;

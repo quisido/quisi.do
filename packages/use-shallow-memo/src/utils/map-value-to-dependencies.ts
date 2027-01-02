@@ -1,6 +1,6 @@
 import { sortEntriesByKey } from 'fmrs';
 
-export default function mapValueToDependencies(
+export function mapValueToDependencies(
   value: boolean | null | number | object | string | undefined,
 ): readonly unknown[] {
   if (typeof value !== 'object') {
@@ -12,6 +12,6 @@ export default function mapValueToDependencies(
   }
 
   return Object.entries(value)
-    .sort(sortEntriesByKey)
-    .flatMap(([key, value]: readonly [string, unknown]): readonly unknown[] => [key, value]);
+    .toSorted(sortEntriesByKey)
+    .flatMap(([key, entryValue]: readonly [string, unknown]): readonly unknown[] => [key, entryValue]);
 }

@@ -2,8 +2,8 @@
 
 set -Eeuo pipefail;
 
-eslint --cache --cache-strategy content --fix --quiet .;
-npx markdownlint --dot --fix --ignore-path ".gitignore" --quiet "**/*.md";
+npx eslint --cache --fix --quiet .;
+npx markdownlint-cli2 --fix "**/*.md";
 
 # Semgrep
 if semgrep show identity >/dev/null 2>&1; then

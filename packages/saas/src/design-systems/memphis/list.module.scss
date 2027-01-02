@@ -13,7 +13,9 @@
 }
 
 .list::before {
-  background: radial-gradient(circle, #f22f87 0 6px, transparent 7px) 0 0 / 27px 27px, #ffe12c;
+  background:
+    radial-gradient(circle, #f22f87 0 6px, transparent 7px) 0 0 / 27px 27px,
+    #ffe12c;
   border: 4px solid var(--ink);
   clip-path: polygon(3% 6%, 96% 0, 100% 91%, 83% 100%, 6% 94%, 0 48%);
   content: '';
@@ -47,13 +49,24 @@
   min-height: 5.25rem;
   position: relative;
   transform: rotate(-0.6deg);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
-.list-item:nth-child(3n + 2) { --accent: #f22f87; }
-.list-item:nth-child(3n) { --accent: #7b3ff2; }
-.list-item:nth-child(even) { margin-left: clamp(0.4rem, 4vw, 2.4rem); transform: rotate(0.6deg); }
-.list-item:nth-child(odd) { margin-right: clamp(0.4rem, 3vw, 1.6rem); }
+.list-item:nth-child(3n + 2) {
+  --accent: #f22f87;
+}
+.list-item:nth-child(3n) {
+  --accent: #7b3ff2;
+}
+.list-item:nth-child(even) {
+  margin-left: clamp(0.4rem, 4vw, 2.4rem);
+  transform: rotate(0.6deg);
+}
+.list-item:nth-child(odd) {
+  margin-right: clamp(0.4rem, 3vw, 1.6rem);
+}
 
 .marker {
   align-items: center;
@@ -114,17 +127,42 @@
   width: 1.15rem;
 }
 
-.list-item:nth-child(even) .confetti { border-radius: 50%; }
-.list-item:hover { box-shadow: 11px 11px 0 var(--ink); transform: rotate(0) translate(-2px, -2px); }
+.list-item:nth-child(even) .confetti {
+  border-radius: 50%;
+}
+.list-item:hover {
+  box-shadow: 11px 11px 0 var(--ink);
+  transform: rotate(0) translate(-2px, -2px);
+}
+
+// Paragraphs render page-sized margins by default; inside an item, keep them
+// snug — just enough for the paragraph's edge artwork (sun, triangle) to fit
+// within the content cell instead of bleeding over the item's border.
+.content p {
+  margin: clamp(1rem, 2.5vw, 1.6rem) clamp(0.75rem, 2vw, 1.25rem);
+}
 
 @media (max-width: 30rem) {
-  .list { margin-inline: 0.5rem; padding: 1rem; }
-  .list-item { grid-template-columns: 3.4rem minmax(0, 1fr); }
-  .list-item:nth-child(n) { margin-inline: 0; }
+  .list {
+    margin-inline: 0.5rem;
+    padding: 1rem;
+  }
+  .list-item {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+  }
+  .list-item:nth-child(n) {
+    margin-inline: 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .list-item:nth-child(3n + 1) .confetti { animation: orbit 5s ease-in-out infinite; }
+  .list-item:nth-child(3n + 1) .confetti {
+    animation: orbit 5s ease-in-out infinite;
+  }
 }
 
-@keyframes orbit { 50% { transform: translate(0.2rem, -0.35rem) rotate(18deg); } }
+@keyframes orbit {
+  50% {
+    transform: translate(0.2rem, -0.35rem) rotate(18deg);
+  }
+}

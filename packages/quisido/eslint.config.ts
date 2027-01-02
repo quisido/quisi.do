@@ -1,22 +1,24 @@
-import { type Config, defineESLintConfig } from './src/features/eslint-config/index.js';
+import type { ConfigObject } from 'eslint/config';
+import { CONFIG as DEFAULT_CONFIG } from 'quactory/eslint-config';
 
-const CONFIG: readonly Config[] = defineESLintConfig(
+const CONFIG: readonly ConfigObject[] = [
+  ...DEFAULT_CONFIG,
   { rules: { 'import-x/no-nodejs-modules': 'off' } },
 
   // Entry files
   {
-    files: ['src/cli.ts', 'src/index.ts', 'src/features/vitest/setup-file.ts'],
+    files: [
+      '**/*.test.ts',
+      'eslint.config.ts',
+      'knip.config.ts',
+      'prettier.config.ts',
+      'src/cli.ts',
+      'src/index.ts',
+      'src/features/vitest/setup-file.ts',
+      'vitest.config.ts',
+    ],
     rules: { 'import-x/no-unused-modules': 'off' },
   },
-
-  // Configuration files
-  {
-    files: ['eslint.config.ts', 'knip.config.ts', 'prettier.config.ts', 'vitest.config.ts'],
-    rules: { 'import-x/no-unused-modules': 'off' },
-  },
-
-  // Test files
-  { files: ['**/*.test.ts'], rules: { 'import-x/no-unused-modules': 'off' } },
-);
+];
 
 export default CONFIG;

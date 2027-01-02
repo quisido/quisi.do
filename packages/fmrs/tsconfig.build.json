@@ -3,19 +3,10 @@
     "noEmit": false,
     "rootDir": "src",
     "sourceRoot": "https://github.com/quisido/quisi.do/raw/main/packages/fmrs/src/",
-    "tsBuildInfoFile": ".cache/tsconfig.build.tsbuildinfo"
+    "tsBuildInfoFile": ".cache/tsconfig.build.tsbuildinfo",
   },
-  "exclude": [
-    "src/**/*.test.ts",
-    "src/*.test.ts"
-  ],
+  "exclude": ["src/**/*.test.ts", "src/*.test.ts"],
   "extends": "./tsconfig.json",
-  "include": [
-    "src/"
-  ],
-  "references": [
-    {
-      "path": "../quisido/tsconfig.build.json"
-    }
-  ]
+  "include": ["src/"],
+  "references": [{ "path": "../quisido/tsconfig.build.json" }],
 }

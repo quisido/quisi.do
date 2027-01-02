@@ -9,9 +9,8 @@
   "type": "module",
   "scripts": {
     "build": "tsc --build tsconfig.build.json --generateCpuProfile \"$PWD/.cache/tsc-output.build.cpuprofile\" && vite build",
-    "start": "vite",
+    "start": "vite --host",
     "test": "quactory test",
-    "attw": "quisido attw",
     "clean": "rimraf _site .cache .tests .wrangler node_modules .eslintcache dependency-graph.svg",
     "dependency-graph": "dependency-cruiser --cache --cache-strategy content --output-type dot | dot -T svg > dependency-graph.svg .",
     "eslint": "eslint --cache --cache-strategy content --quiet .",
@@ -36,6 +35,9 @@
     "url": "git+https://github.com/quisido/quisi.do.git"
   },
   "dependencies": {
+    "@datadog/browser-logs": "^7.22.0",
+    "@datadog/browser-rum": "^7.22.0",
+    "@datadog/browser-rum-react": "^7.22.0",
     "@quisido/authn-shared": "^1.1.5",
     "@react-aria/overlays": "^3.32.1",
     "@sentry/browser": "^11.29.0",
@@ -60,7 +62,6 @@
     "@testing-library/user-event": "^14.6.15",
     "@types/aria-query": "^5.0.4",
     "@types/bun": "^1.5.0",
-    "@types/eslint-plugin-jsx-a11y": "^6.10.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.7",
@@ -79,16 +80,11 @@
     "dependency-cruiser": "^18.9.1",
     "dotenv": "^18.0.10",
     "eslint": "^10.17.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react-compiler": "^19.1.0-rc.2",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.7",
     "knip": "^6.58.0",
     "lighthouse": "^13.9.1",
     "markdownlint": "^0.42.2",
     "playwright": "^1.66.1",
     "postcss": "^8.5.35",
-    "prettier": "^3.10.3",
     "quactory": "*",
     "quisido": "*",
     "rimraf": "^6.1.6",
@@ -103,9 +99,6 @@
   "overrides": {
     "eslint-plugin-jsx-a11y": {
       "eslint": ">=3"
-    },
-    "eslint-plugin-react-hooks": {
-      "zod-validation-error": "^4.0.2"
     }
   }
 }

@@ -1,8 +1,8 @@
 import { GetErrorCode } from '@quisido/csp-shared';
 import { StatusCode } from 'cloudflare-utils';
 import { MetricName } from '../constants/metric-name.js';
-import type CspFetchHandler from '../csp-fetch-handler.js';
-import CspResponse from '../utils/csp-response.js';
+import type { CspFetchHandler } from '../csp-fetch-handler.js';
+import { CspResponse } from '../utils/csp-response.js';
 
 const MILLISECONDS_PER_MONTH = 2629746000;
 
@@ -31,7 +31,7 @@ WHERE \`projectId\` = ?
 AND \`timestamp\` > ?;
 `;
 
-export default async function handleGet(this: CspFetchHandler, projectId: number): Promise<Response> {
+export async function handleGet(this: CspFetchHandler, projectId: number): Promise<Response> {
   // Key
   const key: string | null = this.getRequestSearchParam('key');
   if (key === null) {

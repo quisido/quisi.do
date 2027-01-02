@@ -48,6 +48,10 @@ const PATREON_IDENTITY_FIELD_ERROR_CODES: ReadonlyDeep<
   id: { invalid: ErrorCode.PatreonIdentityIdInvalid, missing: ErrorCode.PatreonIdentityIdMissing },
 };
 
+const PATREON_IDENTITY_PII_FIELDS: readonly string[] = ['email', 'first_name', 'full_name', 'gender', 'last_name'];
+
+const REDACTED_PII: string = '<REDACTED>';
+
 const getPatreonIdentityUrl = (env: ReadonlyDeep<Env>): string => {
   const search: string = [
     `fields%5Bcampaign%5D=${PATREON_CAMPAIGN_FIELDS}`,
@@ -57,15 +61,40 @@ const getPatreonIdentityUrl = (env: ReadonlyDeep<Env>): string => {
   return `https://${env.PATREON_OAUTH_HOST}/api/oauth2/v2/identity?${search}`;
 };
 
+const redactPatreonIdentityValue = (value: unknown): unknown => {
+  if (Array.isArray(value)) {
+    return value.map((entry: unknown): unknown => redactPatreonIdentityValue(entry));
+  }
+
+  if (isObjectRecord(value)) {
+    return Object.fromEntries(
+      Object.entries(value).map(([field, entry]: readonly [string, unknown]): readonly [string, unknown] => [
+        field,
+        PATREON_IDENTITY_PII_FIELDS.includes(field) ? REDACTED_PII : redactPatreonIdentityValue(entry),
+      ]),
+    );
+  }
+
+  return value;
+};
+
+const redactPatreonIdentityBody = (body: string): string => {
+  const parse: ReadonlyDeep<JsonBody> = parseJsonBody(body);
+
+  return parse.isJson ? JSON.stringify(redactPatreonIdentityValue(parse.value)) : body;
+};
+
 const logPatreonIdentityError = (
   errorCode: ErrorCode,
   message: string,
   status: null | number,
 ): ReadonlyDeep<PatreonIdentity> => {
+  const redactedMessage: string = redactPatreonIdentityBody(message);
+
   const errorLog: string =
     status === null
-      ? JSON.stringify({ code: errorCode, message })
-      : JSON.stringify({ code: errorCode, message, status });
+      ? JSON.stringify({ code: errorCode, message: redactedMessage })
+      : JSON.stringify({ code: errorCode, message: redactedMessage, status });
 
   logError(new Error(errorLog));
 

@@ -6,6 +6,6 @@ const encoder = new TextEncoder();
  * @example
  * mapStringToByteLength('hello');
  */
-export default function mapStringToByteLength(value: string): number {
+export function mapStringToByteLength(value: string): number {
   return encoder.encode(value).length;
 }

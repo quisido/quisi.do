@@ -51,7 +51,7 @@ export default function Alert({
       <span aria-hidden="true" className={classes['confetti']} />
       {isDefined(icon) && (
         <span aria-hidden="true" className={classes['icon']}>
-          <span className={classes['icon-burst']} aria-hidden="true" />
+          <span aria-hidden="true" className={classes['icon-burst']} />
           <span className={classes['icon-value']}>{icon}</span>
         </span>
       )}

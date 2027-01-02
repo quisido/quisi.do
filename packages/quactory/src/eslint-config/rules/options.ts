@@ -2,17 +2,25 @@ const CONSTANT_BINARY_EXPRESSION = { checkRelationalComparisons: true } as const
 
 const FUNC_STYLE_OPTIONS = { overrides: { namedExports: 'ignore' } } as const;
 
+const IMMUTABLE_DATA = {
+  ignoreAccessorPattern: ['process.exitCode', 'this.#*'],
+  ignoreClasses: false,
+  ignoreImmediateMutation: false,
+  ignoreMapsAndSets: false,
+  ignoreNonConstDeclarations: false,
+} as const;
+
 const IMMUTABLE_TYPES = {
   enforcement: 'ReadonlyShallow',
-  ignoreClasses: false,
+  ignoreClasses: 'fieldsOnly',
   ignoreInferredTypes: false,
-  parameters: { enforcement: 'ReadonlyShallow', ignoreClasses: false, ignoreInferredTypes: false },
-  returnTypes: { enforcement: 'ReadonlyShallow', ignoreClasses: false, ignoreInferredTypes: false },
+  parameters: { enforcement: 'ReadonlyShallow', ignoreClasses: 'fieldsOnly', ignoreInferredTypes: false },
+  returnTypes: { enforcement: 'ReadonlyShallow', ignoreClasses: 'fieldsOnly', ignoreInferredTypes: false },
   variables: {
     enforcement: 'ReadonlyShallow',
-    ignoreClasses: false,
-    ignoreInFunctions: false,
+    ignoreClasses: 'fieldsOnly',
     ignoreInferredTypes: false,
+    ignoreInFunctions: false,
   },
 } as const;
 
@@ -88,6 +96,7 @@ const UNUSED_VARS = {
 export {
   CONSTANT_BINARY_EXPRESSION,
   FUNC_STYLE_OPTIONS,
+  IMMUTABLE_DATA,
   IMMUTABLE_TYPES,
   IMPLICIT_DEPENDENCIES,
   MAGIC_NUMBERS,

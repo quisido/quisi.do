@@ -1,7 +1,7 @@
-import type ReportBody from '../types/report-body.js';
+import { type ReportBody } from '../types/report-body.js';
 import { type ReportBodyArray } from '../types/report-body-array.js';
 
-export default function mapReportBodyToArray({
+export function mapReportBodyToArray({
   blockedURL,
   columnNumber,
   disposition,

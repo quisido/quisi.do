@@ -1,17 +1,18 @@
-import { type ChildProcess, type ExecException, execFile } from 'node:child_process';
+import type { ChildProcess, ExecException } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { EOL } from 'node:os';
 import process from 'node:process';
 
-import hasToStringMethod from './has-to-string-method.js';
+import { hasToStringMethod } from './has-to-string-method.js';
 
 interface Options {
   readonly env?: Partial<Record<string, string | undefined>> | undefined;
-  readonly onStdErr?: undefined | ((data: string) => void);
-  readonly onStdOut?: undefined | ((data: string) => void);
+  readonly onStdErr?: ((data: string) => void) | undefined;
+  readonly onStdOut?: ((data: string) => void) | undefined;
 }
 
 const ERROR_STATUS_CODE = 1;
-const DEFAULT_ENV: Partial<Record<string, string | undefined>> = {};
+const DEFAULT_ENV: Readonly<Partial<Record<string, string | undefined>>> = {};
 const SUCCESS_STATUS_CODE = 0;
 
 export interface ExecutionResult {
@@ -20,17 +21,18 @@ export interface ExecutionResult {
   readonly stdout: string;
 }
 
-export default function execute(
+export async function execute(
   command: string,
   args: readonly string[],
   { env = DEFAULT_ENV, onStdErr, onStdOut }: Options = {},
 ): Promise<ExecutionResult> {
   return new Promise<ExecutionResult>((resolve): void => {
-    const childProcess: ChildProcess = execFile(
+    const childProcess: Readonly<ChildProcess> = execFile(
       command,
       args,
       { cwd: process.cwd(), encoding: 'utf8', env: { ...process.env, ...env }, shell: false },
-      (err: ExecException | null, stdout: string, stderr: string): void => {
+      // eslint-disable-next-line promise/prefer-await-to-callbacks -- There is no async version of this.
+      (err: null | Readonly<ExecException>, stdout: string, stderr: string): void => {
         const { exitCode } = childProcess;
 
         if (err === null) {

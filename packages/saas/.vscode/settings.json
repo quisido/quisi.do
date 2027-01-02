@@ -1,16 +1,7 @@
 {
-  "eslint.options": {
-    "cache": true,
-  },
-  "files.associations": {
-    "hintrc.*.json": "jsonc",
-  },
-  "files.watcherExclude": {
-    ".cache/": true,
-    ".tests/": true,
-    "_site/": true,
-    "node_modules/": true,
-  },
+  "eslint.options": { "cache": true },
+  "files.associations": { "hintrc.*.json": "jsonc" },
+  "files.watcherExclude": { ".cache/": true, ".tests/": true, "_site/": true, "node_modules/": true },
   "scss.validate": false,
   "search.exclude": {
     ".cache/": true,
@@ -24,5 +15,5 @@
     "vitest.config.ts.timestamp-*-*.mjs": true,
   },
   "stylelint.validate": ["css", "scss"],
-  "vitest.nodeExecArgs": [ ".env.vitest-explorer","--env-file"],
+  "vitest.nodeExecArgs": ["--env-file", ".env.vitest-explorer"],
 }

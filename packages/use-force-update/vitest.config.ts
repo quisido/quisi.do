@@ -1,5 +1,6 @@
-import { defineVitestConfig, type VitestConfig } from 'quisido';
+import type { VitestConfig } from 'quisido';
+import { defineVitestConfig } from 'quisido';
 
-const CONFIG: VitestConfig = defineVitestConfig({ test: { environment: 'jsdom' } });
+const CONFIG: Readonly<VitestConfig> = defineVitestConfig({ test: { environment: 'jsdom' } });
 
 export default CONFIG;

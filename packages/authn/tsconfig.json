@@ -1,21 +1,6 @@
 {
-  "compilerOptions": {
-    "paths": {
-      "#lib/*": ["./lib/*"],
-    },
-    "rootDir": ".",
-  },
-  "exclude": [
-    ".ruff_cache/",
-    ".wrangler/",
-    "coverage/",
-    "node_modules/",
-  ],
+  "compilerOptions": { "paths": { "#lib/*": ["./lib/*"] }, "rootDir": "." },
+  "exclude": [".ruff_cache/", ".wrangler/", "coverage/", "node_modules/"],
   "extends": "quactory/tsconfig.json",
-  "include": [
-    "**/*.json",
-    "**/*.jsonc",
-    "**/*.ts",
-    "**/.*.ts",
-  ],
+  "include": ["**/*.json", "**/*.jsonc", "**/*.ts", "**/.*.ts"],
 }

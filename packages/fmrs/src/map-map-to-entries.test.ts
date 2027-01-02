@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mapMapToEntries } from './index.js';
 
-const TEST_ENTRIES: readonly [string, string][] = [
+const TEST_ENTRIES: ReadonlyArray<[string, string]> = [
   ['a', 'first'],
   ['b', 'second'],
   ['c', 'third'],

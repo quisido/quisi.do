@@ -1,8 +1,5 @@
 {
-  "eslint.options": {
-    "cache": true,
-    "cacheLocation": "./.cache/",
-  },
+  "eslint.options": { "cache": true },
   "files.watcherExclude": {
     ".cache/": true,
     ".tests/": true,

@@ -7,6 +7,6 @@
  * values.find(findObject);
  * isObject({});
  */
-export default function isObject(value: unknown): value is object {
+export function isObject(value: unknown): value is object {
   return typeof value === 'object' && value !== null;
 }

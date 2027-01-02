@@ -25,7 +25,7 @@ export { type ImageProps } from './image-props.js';
 export { setInertSiblings, unsetInertSiblings } from './inert.js';
 export { type LinkProps } from './link-props.js';
 export { type ListBoxProps } from './list-box-props.js';
-export { type ListProps } from './list-props.js';
+export { type ListItem, type ListProps } from './list-props.js';
 export { type LogProps } from './log-props.js';
 export { type MainProps } from './main-props.js';
 export { type MarkProps } from './mark-props.js';

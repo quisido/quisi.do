@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly CYPRESS_SCREENSHOTS_SUBFOLDER?: string | undefined;
   readonly DD_APPLICATION_ID?: string | undefined;
   readonly DD_CLIENT_TOKEN?: string | undefined;
+  readonly DD_ENV?: string | undefined;
+  readonly DD_SERVICE?: string | undefined;
   readonly DEPLOYMENT_ENVIRONMENT?: string | undefined;
   readonly GITHUB_REPOSITORY?: string | undefined;
   readonly GITHUB_SHA?: string | undefined;

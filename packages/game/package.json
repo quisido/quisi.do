@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "build": "exit 0",
-    "start": "vite",
+    "start": "vite --host",
     "test": "exit 0",
     "clean": "rimraf _site .cache .tests node_modules",
     "eslint": "eslint --cache --cache-location ./.cache/ --cache-strategy content .",
@@ -23,6 +23,10 @@
     "email": "game@quisi.do",
     "url": "https://github.com/quisido/quisi.do/issues"
   },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/quisido"
+  },
   "keywords": [
     "browser-game",
     "game-engine",
@@ -30,10 +34,6 @@
     "typescript",
     "vite"
   ],
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/quisido"
-  },
   "repository": {
     "directory": "packages/game",
     "type": "git",
@@ -42,6 +42,7 @@
   "dependencies": {
     "fmrs": "*",
     "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-reconciler": "^0.34.0"
   },
   "devDependencies": {
@@ -58,7 +59,6 @@
     "jsdom": "^31.0.1",
     "knip": "^6.58.0",
     "lighthouse": "^13.9.1",
-    "prettier": "^3.10.3",
     "quactory": "*",
     "quisido": "*",
     "rimraf": "^6.1.6",

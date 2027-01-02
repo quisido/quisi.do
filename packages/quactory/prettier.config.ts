@@ -1,5 +1,2 @@
-import type { Config } from 'prettier';
-
-const CONFIG: Readonly<Config> = { objectWrap: 'collapse', proseWrap: 'always', singleQuote: true };
-
-export default CONFIG;
+// The ESLint/Prettier TypeScript parser doesn't support `.js` extensions, so we must import the built config instead.
+export { default } from './out/prettier-config/index.js';

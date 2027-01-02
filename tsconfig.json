@@ -1,7 +1,5 @@
 {
-  "compilerOptions": {
-    "rootDir": ".",
-  },
+  "compilerOptions": { "rootDir": "." },
   "extends": "quactory/tsconfig.json",
   "include": [
     "*.code-workspace",
@@ -20,11 +18,7 @@
     "types/",
   ],
   "references": [
-    {
-      "path": "./packages/quactory/tsconfig.build.json",
-    },
-    {
-      "path": "./packages/quisido/tsconfig.build.json",
-    },
+    { "path": "./packages/quactory/tsconfig.build.json" },
+    { "path": "./packages/quisido/tsconfig.build.json" },
   ],
 }

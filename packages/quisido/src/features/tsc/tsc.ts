@@ -1,8 +1,9 @@
 import { join } from 'node:path';
 import process from 'node:process';
 
-import ReportingTool, { type ReportingToolResult } from '../../utils/reporting-tool.js';
-import npx from '../npx/npx.js';
+import type { ReportingToolResult } from '../../utils/reporting-tool.js';
+import { ReportingTool } from '../../utils/reporting-tool.js';
+import { npx } from '../npx/npx.js';
 
 interface Options {
   readonly build?: boolean | undefined;
@@ -17,9 +18,11 @@ export const tsc: ReportingTool<[Options]> = new ReportingTool<[Options]>(
     const cwd: string = process.cwd();
 
     // const args: string[] = [build ? '--build' : '--project', tsconfigFile];
+    // eslint-disable-next-line functional/prefer-immutable-types -- Deliberately mutable.
     const args: string[] = [];
 
     if (build) {
+      // eslint-disable-next-line functional/immutable-data -- Deliberately mutable.
       args.push(
         '--build',
         join(cwd, 'tsconfig.build.json'),
@@ -27,6 +30,7 @@ export const tsc: ReportingTool<[Options]> = new ReportingTool<[Options]>(
         join(cwd, '.cache', 'tsc-output.build.cpuprofile'),
       );
     } else {
+      // eslint-disable-next-line functional/immutable-data -- Deliberately mutable.
       args.push(
         '--generateCpuProfile',
         join(cwd, '.cache', 'tsc-output.cpuprofile'),
@@ -36,6 +40,7 @@ export const tsc: ReportingTool<[Options]> = new ReportingTool<[Options]>(
     }
 
     if (watch) {
+      // eslint-disable-next-line functional/immutable-data -- Deliberately mutable.
       args.push('--watch');
     }
 

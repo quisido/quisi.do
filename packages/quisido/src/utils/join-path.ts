@@ -6,7 +6,7 @@ import process from 'node:process';
  * that the resulting path does not traverse outside the current working
  * directory.
  */
-export default function joinCwdPath(...segments: readonly string[]): string {
+export function joinCwdPath(...segments: readonly string[]): string {
   const cwd: string = process.cwd();
   const resolvedPath: string = resolve(cwd, ...segments);
   const relativePath: string = relative(cwd, resolvedPath);

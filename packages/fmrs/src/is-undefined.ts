@@ -6,6 +6,6 @@
  * values.filter(filterByUndefined);
  * isUndefined(value);
  */
-export default function isUndefined(value: unknown): value is undefined {
+export function isUndefined(value: unknown): value is undefined {
   return typeof value === 'undefined';
 }

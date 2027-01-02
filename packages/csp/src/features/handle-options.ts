@@ -1,12 +1,12 @@
 import { StatusCode } from 'cloudflare-utils';
 import { MetricName } from '../constants/metric-name.js';
 import { SELECT_ORIGINS_USER_ID_FROM_PROJECTS } from '../constants/queries.js';
-import type CspFetchHandler from '../csp-fetch-handler.js';
-import CspResponse from '../utils/csp-response.js';
-import InvalidOriginResponse from '../utils/invalid-origin-response.js';
-import MissingOriginResponse from '../utils/missing-origin-response.js';
+import type { CspFetchHandler } from '../csp-fetch-handler.js';
+import { CspResponse } from '../utils/csp-response.js';
+import { InvalidOriginResponse } from '../utils/invalid-origin-response.js';
+import { MissingOriginResponse } from '../utils/missing-origin-response.js';
 
-export default async function handleOptions(this: CspFetchHandler, projectId: number): Promise<Response> {
+export async function handleOptions(this: CspFetchHandler, projectId: number): Promise<Response> {
   // Origin
   if (this.origin === null) {
     this.emitPublicMetric(MetricName.MissingOrigin);
@@ -38,7 +38,7 @@ export default async function handleOptions(this: CspFetchHandler, projectId: nu
 
   // Allow origin
   const originsArr: readonly string[] = origins.split(' ');
-  const originsSet: Set<string> = new Set<string>(originsArr);
+  const originsSet: ReadonlySet<string> = new Set<string>(originsArr);
   if (!originsSet.has(this.origin)) {
     this.emitPublicMetric(MetricName.InvalidOrigin);
     this.emitPrivateMetric(MetricName.InvalidOrigin, { origin: this.origin });

@@ -56,9 +56,7 @@
     "noUncheckedSideEffectImports": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "plugins": [
-      { "name": "typescript-eslint-language-service" },
-    ],
+    "plugins": [{ "name": "typescript-eslint-language-service" }],
     "preserveConstEnums": true,
     "preserveSymlinks": true,
     "preserveWatchOutput": false,
@@ -82,6 +80,6 @@
     "traceResolution": false,
     "types": [],
     "useUnknownInCatchVariables": true,
-    "verbatimModuleSyntax": true,
-  },
+    "verbatimModuleSyntax": true
+  }
 }

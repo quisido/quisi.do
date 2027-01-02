@@ -18,8 +18,8 @@ export default function Region({ children, heading }: RegionProps): ReactElement
         <i />
       </span>
       <header className={classes['header']}>
-        <span aria-hidden="true" className={classes['eyebrow']}>
-          Selected signal
+        <span aria-hidden="true" className={classes['eyebrow']} style={{ userSelect: 'none' }}>
+          ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â
         </span>
         <Heading id={headingId}>{heading}</Heading>
       </header>

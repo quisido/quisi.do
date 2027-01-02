@@ -2,47 +2,26 @@
 import process from 'node:process';
 
 import { attw } from './features/attw/attw.js';
-import { eslint } from './features/eslint/eslint.js';
-import { knip } from './features/knip/knip.js';
-import { publint } from './features/publint/publint.js';
 import { tsc } from './features/tsc/tsc.js';
-import { vitest } from './features/vitest/vitest.js';
-import { type Report } from './types/report.js';
-import { handleExit } from './utils/exit.js';
-import logFailureReport from './utils/log-failure-report.js';
-import writeTestsFile from './utils/write-tests-file.js';
+import type { Report } from './types/report.js';
+import { logFailureReport } from './utils/log-failure-report.js';
+import { writeTestsFile } from './utils/write-tests-file.js';
 
 const [, , command] = process.argv;
 
-process.on('beforeExit', (): void => {
-  void handleExit();
-});
-
-const eventualReports: Promise<Report>[] = [];
+// eslint-disable-next-line functional/prefer-immutable-types -- Deliberately mutable.
+const eventualReports: Array<Promise<Report>> = [];
 
 switch (command) {
   case 'attw': {
+    // eslint-disable-next-line functional/immutable-data -- Deliberately mutable.
     eventualReports.push(attw.run());
     break;
   }
 
   case 'build': {
+    // eslint-disable-next-line functional/immutable-data -- Deliberately mutable.
     eventualReports.push(tsc.run({ build: true }));
-    break;
-  }
-
-  case 'eslint': {
-    eventualReports.push(eslint.run());
-    break;
-  }
-
-  case 'knip': {
-    eventualReports.push(knip.run());
-    break;
-  }
-
-  case 'publint': {
-    eventualReports.push(publint.run());
     break;
   }
 
@@ -59,19 +38,7 @@ switch (command) {
     break;
   }
 
-  case 'test': {
-    eventualReports.push(attw.run());
-    eventualReports.push(eslint.run());
-    eventualReports.push(publint.run());
-    eventualReports.push(vitest.run());
-    break;
-  }
-
-  case 'vitest': {
-    eventualReports.push(vitest.run());
-    break;
-  }
-
+  case undefined:
   default: {
     globalThis.console.error(`Unknown command: ${command}`);
     process.exitCode = 1;
@@ -79,7 +46,8 @@ switch (command) {
   }
 }
 
-const settledReports: PromiseSettledResult<Report>[] = await Promise.allSettled(eventualReports);
+// eslint-disable-next-line functional/prefer-immutable-types -- Deliberately mutable.
+const settledReports: Array<Readonly<PromiseSettledResult<Report>>> = await Promise.allSettled(eventualReports);
 
 if (settledReports.length > 0) {
   await writeTestsFile(`quisido.${command}.json`, JSON.stringify(settledReports));

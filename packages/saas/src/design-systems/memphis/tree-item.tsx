@@ -207,8 +207,8 @@ const TreeItemComponent = ({
         <div className={classes['group']} role="group">
           {childItems.map((childItem: TreeItem): ReactElement => (
             <TreeItemComponent
-              activeKey={activeKey}
               actions={actions}
+              activeKey={activeKey}
               item={childItem}
               key={childItem.key}
               parentKey={item.key}

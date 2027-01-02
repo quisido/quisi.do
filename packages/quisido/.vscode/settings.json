@@ -1,14 +1,6 @@
 {
-  "eslint.options": {
-    "cache": true,
-    "cacheLocation": "./.cache/",
-  },
-  "files.watcherExclude": {
-    ".cache/": true,
-    ".tests/": true,
-    "dist/": true,
-    "node_modules/": true,
-  },
+  "eslint.options": { "cache": true },
+  "files.watcherExclude": { ".cache/": true, ".tests/": true, "dist/": true, "node_modules/": true },
   "search.exclude": {
     ".cache/": true,
     ".tests/": true,

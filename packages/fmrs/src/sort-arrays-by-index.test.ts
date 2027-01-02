@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import sortArraysByIndex from './sort-arrays-by-index.js';
+import { sortArraysByIndex } from './sort-arrays-by-index.js';
 
 const FIRST = 0;
 const LARGER_NUMBER = 5678;

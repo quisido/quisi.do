@@ -1,48 +1,22 @@
 {
-  "mcp": {
-    "allowed": []
-  },
+  "mcp": { "allowed": [] },
   "mcpServers": {
     "eslint": {
-      "args": [
-        "@eslint/mcp",
-        "--no-install"
-      ],
+      "args": ["@eslint/mcp", "--no-install"],
       "command": "npx",
       "sandbox": {
-        "filesystem": {
-          "allowWrite": [],
-          "denyRead": [],
-          "denyWrite": []
-        },
-        "network": {
-          "allowedDomains": [],
-          "deniedDomains": []
-        }
+        "filesystem": { "allowWrite": [], "denyRead": [], "denyWrite": [] },
+        "network": { "allowedDomains": [], "deniedDomains": [] }
       },
       "sandboxEnabled": true,
       "type": "stdio"
     },
     "playwright": {
-      "args": [
-        "@playwright/mcp",
-        "--headless",
-        "--isolated",
-        "--no-install"
-      ],
+      "args": ["@playwright/mcp", "--headless", "--isolated", "--no-install"],
       "command": "npx",
       "sandbox": {
-        "filesystem": {
-          "allowWrite": [],
-          "denyRead": [],
-          "denyWrite": []
-        },
-        "network": {
-          "allowedDomains": [
-            "localhost"
-          ],
-          "deniedDomains": []
-        }
+        "filesystem": { "allowWrite": [], "denyRead": [], "denyWrite": [] },
+        "network": { "allowedDomains": ["localhost"], "deniedDomains": [] }
       },
       "sandboxEnabled": true,
       "type": "stdio"

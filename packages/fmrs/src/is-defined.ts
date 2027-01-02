@@ -7,6 +7,6 @@
  * values.find(findDefined);
  * isDefined(value);
  */
-export default function isDefined<T>(value: T | undefined): value is T {
+export function isDefined<T>(value: T | undefined): value is T {
   return typeof value !== 'undefined';
 }

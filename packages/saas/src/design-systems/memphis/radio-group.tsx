@@ -109,10 +109,10 @@ const Choices = <T extends string | number>({
     <div className={classes['choices']}>
       {radios.map(({ key, label, positionInSet: positionInSetProp, value }: Radio<T>, index: number): ReactElement => (
         <RadioInput<T>
-          key={key}
           checked={value === groupValue}
           groupName={groupName}
           index={index}
+          key={key}
           label={label}
           onChange={onChange}
           positionInSet={positionInSetProp ?? getPositionInSet(index)}
@@ -158,8 +158,8 @@ export default function RadioGroup<T extends string | number = string | number>(
       <span aria-hidden="true" className={classes['zigzag']} />
       {isDefined(label) && <GroupLabel id={labelledBy} label={label} />}
       <Choices<T>
-        groupValue={groupValue}
         groupName={id}
+        groupValue={groupValue}
         onChange={onChange}
         ownsProp={ownsProp}
         radios={radios}

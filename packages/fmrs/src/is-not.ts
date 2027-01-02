@@ -1,5 +1,5 @@
-import is from './is.js';
-import not from './not.js';
+import { is } from './is.js';
+import { not } from './not.js';
 
 /**
  * Creates a predicate that returns `true` when its input does not equal `value`.
@@ -8,6 +8,6 @@ import not from './not.js';
  * values.filter(isNot(0));
  * values.filter(isNotEqualTo('draft'));
  */
-export default function isNot<T>(value: T): (value: T) => boolean {
+export function isNot<T>(value: T): (value: T) => boolean {
   return not(is(value));
 }

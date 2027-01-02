@@ -4,15 +4,15 @@ import { RESTRICTED_SYNTAX } from './restricted-syntax.js';
 
 const IMMUTABLE_TYPES = {
   enforcement: 'ReadonlyDeep',
-  ignoreClasses: false,
+  ignoreClasses: 'fieldsOnly',
   ignoreInferredTypes: false,
-  parameters: { enforcement: 'ReadonlyDeep', ignoreClasses: false, ignoreInferredTypes: false },
-  returnTypes: { enforcement: 'ReadonlyShallow', ignoreClasses: false, ignoreInferredTypes: false },
+  parameters: { enforcement: 'ReadonlyDeep', ignoreClasses: 'fieldsOnly', ignoreInferredTypes: false },
+  returnTypes: { enforcement: 'ReadonlyShallow', ignoreClasses: 'fieldsOnly', ignoreInferredTypes: false },
   variables: {
     enforcement: 'ReadonlyDeep',
-    ignoreClasses: false,
-    ignoreInFunctions: false,
+    ignoreClasses: 'fieldsOnly',
     ignoreInferredTypes: false,
+    ignoreInFunctions: false,
   },
 } as const;
 

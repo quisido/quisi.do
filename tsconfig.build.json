@@ -4,16 +4,12 @@
     "noEmit": false,
     "outDir": "dist",
     "rootDir": "src",
-    "sourceRoot": "https://github.com/quisido/quisi.do/raw/main/"
+    "sourceRoot": "https://github.com/quisido/quisi.do/raw/main/",
   },
   "extends": "./tsconfig.json",
   "include": ["src/"],
   "references": [
-    {
-      "path": "./packages/quactory/tsconfig.build.json"
-    },
-    {
-      "path": "./packages/quisido/tsconfig.build.json"
-    }
-  ]
+    { "path": "./packages/quactory/tsconfig.build.json" },
+    { "path": "./packages/quisido/tsconfig.build.json" },
+  ],
 }

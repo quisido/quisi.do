@@ -33,6 +33,10 @@
     "vitest:watch": "vitest watch",
     "whoami": "wrangler whoami"
   },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/quisido"
+  },
   "keywords": [
     "cloudflare-workers",
     "content-security-policy",
@@ -41,10 +45,6 @@
     "security",
     "serverless"
   ],
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/quisido"
-  },
   "repository": {
     "directory": "packages/csp",
     "type": "git",
@@ -66,7 +66,6 @@
     "eslint": "^10.17.0",
     "knip": "^6.58.0",
     "markdownlint": "^0.42.2",
-    "prettier": "^3.10.3",
     "quactory": "*",
     "quisido": "*",
     "rimraf": "^6.1.6",

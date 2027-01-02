@@ -1,1 +1,1 @@
-export { default } from './number-format.view.js';
+export { NumberFormat } from './number-format.view.js';

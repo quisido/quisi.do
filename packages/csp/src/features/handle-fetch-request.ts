@@ -1,15 +1,15 @@
 import { MetricName } from '../constants/metric-name.js';
-import type CspFetchHandler from '../csp-fetch-handler.js';
-import isStaticPathname from '../utils/is-static-pathname.js';
-import mapPathnameToProjectId from '../utils/map-pathname-to-project-id.js';
-import MethodNotAllowedResponse from '../utils/method-not-allowed-response.js';
-import NotFoundResponse from '../utils/not-found-response.js';
-import handleGet from './handle-get.js';
-import handleOptions from './handle-options.js';
-import handlePost from './handle-post.js';
-import handleStaticPathname from './handle-static-pathname.js';
+import type { CspFetchHandler } from '../csp-fetch-handler.js';
+import { isStaticPathname } from '../utils/is-static-pathname.js';
+import { mapPathnameToProjectId } from '../utils/map-pathname-to-project-id.js';
+import { MethodNotAllowedResponse } from '../utils/method-not-allowed-response.js';
+import { NotFoundResponse } from '../utils/not-found-response.js';
+import { handleGet } from './handle-get.js';
+import { handleOptions } from './handle-options.js';
+import { handlePost } from './handle-post.js';
+import { handleStaticPathname } from './handle-static-pathname.js';
 
-export default async function handleFetchRequest(this: CspFetchHandler): Promise<Response> {
+export async function handleFetchRequest(this: CspFetchHandler): Promise<Response> {
   // Static responses
   if (isStaticPathname(this.requestPathname)) {
     return handleStaticPathname.call(this, this.requestPathname);
@@ -18,9 +18,8 @@ export default async function handleFetchRequest(this: CspFetchHandler): Promise
   // Project pathnames
   const projectId: number = mapPathnameToProjectId(this.requestPathname);
   if (Number.isNaN(projectId)) {
-    const error = new Error(`The pathname "${this.requestPathname}" does not exist.`, { cause: this.requestPathname });
+    this.logError(new Error(`The pathname "${this.requestPathname}" does not exist.`, { cause: this.requestPathname }));
 
-    this.logError(error);
     this.emitPublicMetric(MetricName.InvalidPathname, { pathname: this.requestPathname });
 
     return new NotFoundResponse(this.requestPathname);

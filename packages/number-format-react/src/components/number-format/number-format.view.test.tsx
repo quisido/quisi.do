@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import NumberFormat from '../../index.js';
 
 describe('NumberFormat', (): void => {
@@ -10,7 +10,7 @@ describe('NumberFormat', (): void => {
       </>,
     );
 
-    getByText('The number is 21.');
+    expect(getByText('The number is 21.')).toBeDefined();
   });
 
   it('should render numbers', (): void => {
@@ -20,6 +20,6 @@ describe('NumberFormat', (): void => {
       </>,
     );
 
-    getByText('The number is 24.');
+    expect(getByText('The number is 24.')).toBeDefined();
   });
 });

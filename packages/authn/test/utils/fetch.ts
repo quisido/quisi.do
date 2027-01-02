@@ -46,11 +46,11 @@ export async function fetch(url: string, { headers = {}, method = 'GET' }: Fetch
 
   // Universal headers
   expect(responseHeaders).toMatchObject({
-    allow: 'GET, OPTIONS',
     'access-control-allow-credentials': 'true',
     'access-control-allow-headers': 'Baggage, Sentry-Trace',
     'access-control-allow-methods': 'GET, OPTIONS',
     'access-control-expose-headers': 'allow',
+    allow: 'GET, OPTIONS',
     'content-security-policy': "frame-ancestors 'none';",
     'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
   });
@@ -106,7 +106,7 @@ export async function fetch(url: string, { headers = {}, method = 'GET' }: Fetch
 
   return {
     expectAuthCookie: async (userId: number | string): Promise<void> => {
-      const setCookie: string | null = response.headers.get('set-cookie');
+      const setCookie: null | string = response.headers.get('set-cookie');
       assert(setCookie !== null, 'Expected a `set-cookie` header.');
       const [cookieValue, ...cookieParts]: readonly string[] = setCookie.split('; ');
 
@@ -131,6 +131,7 @@ export async function fetch(url: string, { headers = {}, method = 'GET' }: Fetch
     },
 
     expectErrorRedirect: async (code: ErrorCode, returnPath = '/'): Promise<void> => {
+      expect(responseHeaders).not.toHaveProperty('set-cookie');
       expectUncacheable();
       const errorUrl = `${env.ORIGIN}${returnPath}#authn:error=${code.toString()}`;
       await expectRedirect(errorUrl);

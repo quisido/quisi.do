@@ -17,7 +17,7 @@
     "clean": "rimraf .cache .tests dist node_modules",
     "eslint": "eslint --cache --cache-location ./.cache/ --cache-strategy content --quiet .",
     "fix": "quactory fix",
-    "publint": "quisido publint",
+    "publint": "publint --strict",
     "vitest": "vitest",
     "vitest:run": "vitest run",
     "vitest:watch": "vitest watch"
@@ -30,6 +30,10 @@
     "types": "./dist/index.d.ts",
     "default": "./dist/index.js"
   },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/quisido"
+  },
   "keywords": [
     "filter",
     "functional-programming",
@@ -39,10 +43,6 @@
     "typescript",
     "utilities"
   ],
-  "funding": {
-    "type": "individual",
-    "url": "https://github.com/sponsors/quisido"
-  },
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -56,9 +56,10 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/ui": "^5.1.2",
     "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
     "knip": "^6.58.0",
     "markdownlint": "^0.42.2",
-    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
     "quactory": "*",
     "quisido": "*",
     "rimraf": "^6.1.6",

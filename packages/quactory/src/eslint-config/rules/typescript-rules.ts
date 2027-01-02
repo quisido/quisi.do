@@ -3,6 +3,7 @@ import stylisticPlugin from '@stylistic/eslint-plugin';
 import prettierConfig from 'eslint-config-prettier/flat';
 import functionalPlugin from 'eslint-plugin-functional';
 import { importX } from 'eslint-plugin-import-x';
+import perfectionistPlugin from 'eslint-plugin-perfectionist';
 import prettierPlugin from 'eslint-plugin-prettier';
 import promisePlugin from 'eslint-plugin-promise';
 import securityPlugin from 'eslint-plugin-security';
@@ -13,6 +14,7 @@ import { ES_X_NO_NONSTANDARD_RULES } from './es-x-no-nonstandard-rules.js';
 import {
   CONSTANT_BINARY_EXPRESSION,
   FUNC_STYLE_OPTIONS,
+  IMMUTABLE_DATA,
   IMMUTABLE_TYPES,
   IMPLICIT_DEPENDENCIES,
   MAGIC_NUMBERS,
@@ -26,15 +28,15 @@ import { toFixable } from './to-fixable.js';
 import { TYPESCRIPT_ESLINT_NO_UNSAFE_RULES } from './typescript-eslint-no-unsafe-rules.js';
 import { TYPESCRIPT_ESLINT_STRICT_TYPE_CHECKED_RULES } from './typescript-eslint-strict-type-checked-rules.js';
 
+assert(perfectionistPlugin.rules !== undefined, 'Expected Perfectionist plugin to have rules.');
 assert(prettierPlugin.rules !== undefined, 'Expected Prettier plugin to have rules.');
-
 assert(sonarjsPlugin.rules !== undefined, 'Expected SonarJS plugin to have rules.');
-
 assert(TYPESCRIPT_ESLINT_PLUGIN.rules !== undefined, 'Expected TypeScript ESLint plugin to have rules.');
 
 export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   ...toFixable(functionalPlugin.rules, 'functional'),
   ...toFixable(importX.rules, 'import-x'),
+  ...toFixable(perfectionistPlugin.rules, 'perfectionist'),
   ...toFixable(prettierPlugin.rules, 'prettier'),
   ...toFixable(promisePlugin.rules, 'promise'),
   ...toFixable(securityPlugin.rules, 'security'),
@@ -104,7 +106,7 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'eslint-comments/no-unused-enable': 'error',
   'eslint-comments/require-description': ['error', { ignore: [] }],
   'func-style': ['error', 'expression', FUNC_STYLE_OPTIONS],
-  'functional/immutable-data': 'error',
+  'functional/immutable-data': ['error', IMMUTABLE_DATA],
   'functional/no-let': 'error',
   'functional/prefer-immutable-types': ['error', IMMUTABLE_TYPES],
   'functional/prefer-property-signatures': 'error',
@@ -188,6 +190,9 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'no-var': 'error',
   'no-with': 'error',
   'one-var': ['error', 'never'],
+  'perfectionist/sort-arrays': 'off',
+  'perfectionist/sort-constructor-parameters': 'off',
+  'perfectionist/sort-imports': 'off', // Prefer `simple-import-sort/imports`.
   'prefer-const': 'error',
   /**
    * Until this rule can be disabled for exports, it is incompatible with
@@ -235,5 +240,6 @@ export const TYPESCRIPT_RULES: Readonly<Partial<RulesConfig>> = {
   'sonarjs/prefer-immediate-return': 'error',
   'sonarjs/prefer-object-literal': 'error',
   'sonarjs/unicode-aware-regex': 'error',
+  'unicorn/filename-case': ['error', { case: 'kebabCase' }],
   'use-isnan': ['error', { enforceForIndexOf: true }],
 };

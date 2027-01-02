@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import type { LinkProps } from '../design-systems/memphis/index.js';
 import { Link as DesignSystemLink } from '../design-systems/memphis/index.js';
 
+export { type ListItem } from '../design-systems/core/index.js';
 export {
   Alert,
   AlertDialog,

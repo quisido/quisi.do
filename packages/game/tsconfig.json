@@ -2,36 +2,16 @@
   "compilerOptions": {
     "declarationDir": "_site",
     "jsx": "react-jsxdev",
-    "lib": [
-      "DOM",
-      "DOM.Iterable",
-      "ESNext"
-    ],
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "outDir": "_site",
     "rootDir": ".",
     "skipLibCheck": true,
     "sourceRoot": "src",
-    "types": [
-      "@types/node"
-    ]
+    "types": ["@types/node"],
   },
   "extends": "quisido/tsconfig.json",
-  "include": [
-    ".vscode/*.json",
-    "src/",
-    "tests/",
-    "types/",
-    ".*.json",
-    "*.json",
-    ".*.ts",
-    "*.jsonc",
-    "*.ts"
-  ],
-  "references": [
-    {
-      "path": "../fmrs/tsconfig.build.json"
-    }
-  ]
+  "include": ["*.json", "*.jsonc", "*.ts", ".*.json", ".*.ts", ".vscode/*.json", "src/", "tests/", "types/"],
+  "references": [{ "path": "../fmrs/tsconfig.build.json" }],
 }

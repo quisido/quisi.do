@@ -80,12 +80,15 @@
   ],
   "files.associations": {
     "**/*.code-workspace": "jsonc",
+    "**/*.jsonc": "jsonc",
     "**/.aiexclude": "ignore",
     "**/.devcontainer/*.json": "jsonc",
     "**/.hintrc": "jsonc",
     "**/.vscode/*.json": "jsonc",
     "**/config/api-extractor.json": "jsonc",
     "**/hintrc.*.json": "jsonc",
+    "**/tsconfig.*.json": "jsonc",
+    "**/tsconfig.json": "jsonc",
   },
   "files.eol": "\n",
   "files.watcherExclude": {
@@ -119,11 +122,14 @@
     {
       "fileMatch": [
         "**/*.code-workspace",
+        "**/*.jsonc",
         "**/.devcontainer/*.json",
         "**/.hintrc",
         "**/.vscode/*.json",
         "**/config/api-extractor.json",
         "**/hintrc.*.json",
+        "**/tsconfig.*.json",
+        "**/tsconfig.json",
       ],
       "schema": {
         "allowTrailingCommas": true,

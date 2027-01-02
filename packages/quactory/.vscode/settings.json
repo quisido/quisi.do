@@ -1,9 +1,5 @@
 {
-  "files.watcherExclude": {
-    "out/": true,
-  },
-  "search.exclude": {
-    "node_modules/": true,
-    "out/": true,
-  },
+  "files.associations": { "tsconfig.*.json": "jsonc" },
+  "files.watcherExclude": { "out/": true },
+  "search.exclude": { "node_modules/": true, "out/": true },
 }
